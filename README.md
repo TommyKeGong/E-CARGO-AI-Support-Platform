@@ -47,16 +47,24 @@ export DATABASE_URL="postgresql+psycopg://enterprise_support:${POSTGRES_PASSWORD
 .venv/bin/python -m app.embeddings.cli
 ```
 
-After configuring ignored local `.env` from [.env.example](.env.example), start services with:
+Create ignored local `.env` from [.env.example](.env.example), set a private password, and start the local services:
 
 ```bash
 docker compose up --build -d
+docker compose exec api alembic -c alembic.ini upgrade head
+docker compose exec api sh -lc 'python -m app.ingestion.cli /app/kb/*.pdf'
+docker compose exec api python -m app.embeddings.cli
 curl http://127.0.0.1:8000/health
 ```
 
+Compose mounts the user-provided `papers/papers/` directory read-only at `/app/kb`; source PDFs stay outside Git.
+The PostgreSQL and Hugging Face model caches use persistent Docker volumes. Compose binds the API and database
+only to loopback. The default provider is `mock`; it retrieves evidence without generating an answer. To use an
+already-installed local Ollama model, configure its model and explicitly trusted endpoint in the ignored `.env`.
+
 Then open [Swagger UI](http://127.0.0.1:8000/docs). Under the **papers** group, use **Try it out** on:
 
-- `GET /api/v1/papers` to see the two imported records and chunk counts.
+- `GET /api/v1/papers` to see imported records and chunk counts.
 - `GET /api/v1/papers/{document_id}` after copying an ID from the list.
 - `GET /api/v1/papers/{document_id}/chunks` with `limit` and `offset` to inspect bounded source text.
 - `GET /api/v1/papers/search` with `q=E-CARGO`; this is explicitly a bounded keyword search, not semantic retrieval.
@@ -86,13 +94,13 @@ Ollama. Start the existing private backend first, then in a second terminal:
 ```bash
 cd frontend
 cp .env.example .env.local
-npm install
-npm run dev
+npm ci
+npm run dev -- --host 127.0.0.1 --port 5174
 ```
 
 `VITE_API_BASE_URL` defaults to `http://127.0.0.1:8000`; set it in ignored `frontend/.env.local` when the local
-backend uses another origin. The backend permits only explicit local origins from `FRONTEND_ORIGINS` (by default
-`http://localhost:5173,http://127.0.0.1:5173`) and does not use wildcard CORS or browser credentials.
+backend uses another origin. This workspace uses port 5174 because another local app occupies 5173. The backend
+permits only explicit loopback origins from `FRONTEND_ORIGINS` and does not use wildcard CORS or browser credentials.
 
 The Chat view calls `POST /api/v1/ask` or `POST /api/v1/agent/ask` according to the selected mode and renders
 the returned evidence, citations, status, and safe agent trace. The Library view calls the existing document
@@ -100,6 +108,13 @@ list/upload/detail/chunk/delete endpoints. The Sources view calls the existing i
 labels that text as incomplete indexed extraction rather than an original PDF page. The frontend must remain
 local/private until the API has authentication, authorisation, rights-aware content exposure, and a deployment
 security review.
+
+## Cloudflare development deployment
+
+The isolated Cloudflare setup is documented in [docs/cloudflare-dev.md](docs/cloudflare-dev.md). Its first
+deployment is intentionally fail-closed: `https://ecargoragdev.kegong.dev` returns HTTP 503 until the Access
+allowlist, API Service Auth, and dedicated Tunnel are configured and reviewed. Do not change
+`SITE_ACCESS_READY` to `true` before those controls are active.
 
 ## Document management
 

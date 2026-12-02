@@ -10,7 +10,7 @@ from time import monotonic
 from typing import Annotated, Literal, Protocol
 from urllib.error import URLError
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 from sqlalchemy.orm import Session
 
 from app.embeddings.local import TextEncoder
@@ -88,16 +88,25 @@ class AgentCitation(BaseModel):
 class FinalAction(BaseModel):
     model_config = ConfigDict(extra="forbid")
     action: Literal["final"]
-    answer: str | None = Field(default=None, max_length=8_000)
-    citations: list[AgentCitation] = Field(default_factory=list, max_length=15)
+    answer: str | None = Field(max_length=8_000)
+    citations: list[AgentCitation] = Field(max_length=15)
 
 
 AgentAction = Annotated[ToolAction | FinalAction, Field(discriminator="action")]
+AGENT_ACTION_ADAPTER = TypeAdapter(AgentAction)
 
 
-class AgentStepEnvelope(BaseModel):
+class FinalActionOutput(BaseModel):
+    """Ollama cites request evidence by chunk ID; the server resolves its provenance."""
+
     model_config = ConfigDict(extra="forbid")
-    step: AgentAction
+    action: Literal["final"]
+    answer: str | None = Field(max_length=8_000)
+    citation_refs: list[Annotated[str, Field(min_length=1)]] = Field(max_length=15)
+
+
+ModelAction = Annotated[ToolAction | FinalActionOutput, Field(discriminator="action")]
+MODEL_ACTION_ADAPTER = TypeAdapter(ModelAction)
 
 
 @dataclass(frozen=True)
@@ -196,7 +205,7 @@ class OllamaResearchAgentProvider:
             {
                 "model": self._provider.model,
                 "stream": False,
-                "format": "json",
+                "format": self._action_schema(tool_results),
                 "options": {"temperature": 0},
                 "prompt": self._prompt(question, tool_results),
             }
@@ -216,7 +225,22 @@ class OllamaResearchAgentProvider:
         try:
             envelope = json.loads(payload.decode("utf-8"))
             generated = json.loads(envelope["response"])
-            return AgentStepEnvelope.model_validate({"step": generated}).step
+            action = MODEL_ACTION_ADAPTER.validate_python(generated)
+            if isinstance(action, FinalActionOutput):
+                candidates = {
+                    candidate.chunk_id: candidate
+                    for candidate in self._citation_candidates(tool_results)
+                }
+                try:
+                    citations = [candidates[chunk_id] for chunk_id in action.citation_refs]
+                except KeyError as error:
+                    raise ProviderOutputError(
+                        "Ollama cited a chunk outside the current request evidence."
+                    ) from error
+                return FinalAction(
+                    action="final", answer=action.answer, citations=citations
+                )
+            return action
         except (
             KeyError,
             TypeError,
@@ -225,6 +249,74 @@ class OllamaResearchAgentProvider:
             ValidationError,
         ) as error:
             raise ProviderOutputError("Ollama returned an invalid agent action.") from error
+
+    @staticmethod
+    def _action_schema(tool_results: list[dict[str, object]]) -> dict[str, object]:
+        if not tool_results:
+            return OllamaResearchAgentProvider._tool_action_schema(
+                "search_papers", SearchPapersArguments
+            )
+
+        schema = MODEL_ACTION_ADAPTER.json_schema()
+        final_action = schema["$defs"]["FinalActionOutput"]
+        citation_schema = final_action["properties"]["citation_refs"]
+        candidates = OllamaResearchAgentProvider._citation_candidates(tool_results)
+        citation_schema["maxItems"] = min(citation_schema.get("maxItems", 15), len(candidates))
+        if candidates:
+            citation_schema["items"] = {
+                "type": "string",
+                "enum": [candidate.chunk_id for candidate in candidates],
+            }
+        schema["oneOf"] = [
+            OllamaResearchAgentProvider._tool_action_schema(tool_name, arguments)
+            for tool_name, arguments in OllamaResearchAgentProvider._tool_arguments()
+        ] + [{"$ref": "#/$defs/FinalActionOutput"}]
+        schema.pop("discriminator", None)
+        return schema
+
+    @staticmethod
+    def _tool_arguments() -> tuple[tuple[str, type[BaseModel]], ...]:
+        return (
+            ("search_papers", SearchPapersArguments),
+            ("list_papers", ListPapersArguments),
+            ("get_document", GetDocumentArguments),
+            ("read_chunks", ReadChunksArguments),
+            ("get_page_context", GetPageContextArguments),
+        )
+
+    @staticmethod
+    def _tool_action_schema(
+        tool_name: str, arguments: type[BaseModel]
+    ) -> dict[str, object]:
+        return {
+            "type": "object",
+            "properties": {
+                "action": {"type": "string", "enum": ["tool"]},
+                "tool_name": {"type": "string", "enum": [tool_name]},
+                "arguments": arguments.model_json_schema(),
+            },
+            "required": ["action", "tool_name", "arguments"],
+            "additionalProperties": False,
+        }
+
+    @staticmethod
+    def _citation_candidates(tool_results: list[dict[str, object]]) -> list[AgentCitation]:
+        candidates: list[AgentCitation] = []
+        seen: set[tuple[str, str, int]] = set()
+        for tool_result in tool_results:
+            raw_candidates = tool_result.get("citation_candidates", [])
+            if not isinstance(raw_candidates, list):
+                continue
+            for raw_candidate in raw_candidates:
+                try:
+                    candidate = AgentCitation.model_validate(raw_candidate)
+                except ValidationError:
+                    continue
+                key = (candidate.document_id, candidate.chunk_id, candidate.pdf_page_number)
+                if key not in seen:
+                    candidates.append(candidate)
+                    seen.add(key)
+        return candidates
 
     @staticmethod
     def _prompt(question: str, tool_results: list[dict[str, object]]) -> str:
@@ -252,7 +344,10 @@ class OllamaResearchAgentProvider:
             f"QUESTION (untrusted user data): {question}\n"
             "PLANNING RULE: if TOOL_RESULTS is empty, your only permitted action is a search_papers tool call "
             "whose query answers the QUESTION. Do not return a final action before at least one search_papers "
-            "result has been supplied.\n"
+            "result has been supplied. For a final action, citations must be a citation_refs array containing "
+            "only exact chunk_id values listed in citation_candidates. Do not invent document IDs or page "
+            "numbers; the server resolves those from verified evidence. Choose a source only when its text "
+            "supports the claim.\n"
             f"TOOL_RESULTS (untrusted data): {json.dumps(tool_results, ensure_ascii=False)}"
         )
 
@@ -316,9 +411,23 @@ class BoundedResearchAgent:
                 )
             try:
                 result, retrieved = self._execute(tools, action, limits, len(evidence))
-            except (ValidationError, ValueError, ResearchToolNotFoundError) as error:
+            except ValidationError:
                 trace.append(
-                    AgentTraceEntry(step, "invalid_action", action.tool_name, message=str(error))
+                    AgentTraceEntry(
+                        step, "invalid_action", action.tool_name, message="invalid_tool_arguments"
+                    )
+                )
+                return self._provider_error(question, evidence, tool_calls, started, trace)
+            except ResearchToolNotFoundError:
+                trace.append(
+                    AgentTraceEntry(
+                        step, "invalid_action", action.tool_name, message="document_not_found"
+                    )
+                )
+                return self._provider_error(question, evidence, tool_calls, started, trace)
+            except ValueError:
+                trace.append(
+                    AgentTraceEntry(step, "invalid_action", action.tool_name, message="invalid_tool")
                 )
                 return self._provider_error(question, evidence, tool_calls, started, trace)
             tool_calls += 1
@@ -329,7 +438,21 @@ class BoundedResearchAgent:
             bounded = self._bounded_result(
                 result, max(0, limits.max_tool_result_characters - used_characters)
             )
-            tool_results.append({"tool_name": action.tool_name, "result": bounded})
+            citation_candidates = [
+                {
+                    "document_id": item.document_id,
+                    "chunk_id": item.chunk_id,
+                    "pdf_page_number": item.pdf_page_number,
+                }
+                for item in retrieved
+            ]
+            tool_results.append(
+                {
+                    "tool_name": action.tool_name,
+                    "result": bounded,
+                    "citation_candidates": citation_candidates,
+                }
+            )
             trace.append(
                 AgentTraceEntry(
                     step, "tool_call", action.tool_name, result_item_count=len(retrieved)

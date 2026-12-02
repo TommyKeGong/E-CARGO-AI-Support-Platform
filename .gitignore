@@ -2,6 +2,12 @@
 .env
 .env.*
 !.env.example
+!.env.cloudflare.example
+.dev.vars*
+.wrangler/
+frontend/.dev.vars*
+frontend/.wrangler/
+frontend/.cloudflare/
 .venv/
 node_modules/
 __pycache__/
@@ -15,6 +21,7 @@ dist/
 build/
 kb/raw/
 kb/processed/
+papers/
 postgres_data/
 *.dump
 *.backup

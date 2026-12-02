@@ -30,7 +30,10 @@ GMRA solving, optimisation, arbitrary code execution, experiment execution, auto
 ```text
 Client / Swagger
   -> FastAPI (validation, session handling, limits)
-  -> Grounded RAG orchestrator
+  -> Conservative query-intent router
+       -> exact social/help replies; optionally bounded creative small talk
+       -> research and contextual follow-ups continue to the existing RAG path
+  -> Grounded RAG orchestrator (research only)
        -> semantic retrieval -> pgvector -> model/revision-scoped paper chunks
        -> evidence selector -> bounded, exact-deduplicated evidence registry + selection audit
        -> provider interface -> Mock provider (default) | local Ollama provider (implemented, not live-verified) | approved Bedrock/Strands (future)
@@ -56,23 +59,35 @@ Ingest only material the user provides, is authorised to use, or is publicly usa
 
 ## Retrieval and answer workflow
 
-1. Receive question and session scope.
-2. Phase 2A generates a 384-dimensional local query embedding matching its stored local-model **and
+1. The deterministic intent router handles only explicit standalone social/help phrases and narrowly
+   matched creative requests. Greetings, thanks, farewells, and help replies skip embedding, pgvector,
+   evidence selection, citation validation, and model inference. Unknown or factual-looking questions
+   remain on the research path.
+2. A follow-up is contextual only when bounded request history contains a preceding research question.
+   The router uses recent user research questions to form the retrieval query; previous assistant text is
+   never treated as evidence. Without matching research context, ambiguous follow-up phrasing falls through
+   to ordinary retrieval.
+3. An explicit creative small-talk request may use the configured local Ollama provider with a 15-second
+   ceiling, at most 128 output tokens, and non-thinking mode for Qwen3 when supported. It receives no paper
+   evidence, produces no citations, and is constrained not to make academic claims. If that optional path
+   is unavailable, the API returns a deterministic E-CARGO scope response.
+4. Research requests then enter the existing grounded pipeline unchanged. Phase 2A generates a
+   384-dimensional local query embedding matching its stored local-model **and
    revision** configuration.
-3. PostgreSQL pgvector calculates cosine distance and returns top-k chunks with document, section, text, score, and reliable page metadata. Do not calculate corpus similarity in Python and do not compare model families.
-4. Evidence selection bounds total characters, deduplicates exact chunk text, retains provenance, and may
+5. PostgreSQL pgvector calculates cosine distance and returns top-k chunks with document, section, text, score, and reliable page metadata. Do not calculate corpus similarity in Python and do not compare model families.
+6. Evidence selection bounds total characters, deduplicates exact chunk text, retains provenance, and may
    abstain when no result clears its retrieval-eligibility threshold. This threshold is not answer confidence.
-5. The Phase 3A default provider is an explicitly labelled, non-generative local Mock provider. It produces no
+7. The Phase 3A default provider is an explicitly labelled, non-generative local Mock provider. It produces no
    scholarly synthesis. The optional Phase 3B Ollama provider is enabled only with `RAG_PROVIDER=ollama` and a
    user-selected `OLLAMA_MODEL`. A loopback endpoint is allowed by default; a non-loopback endpoint must exactly
    match the explicit `OLLAMA_TRUSTED_BASE_URL` acknowledgement before selected evidence is transmitted. It
    requests JSON answer/citation output and is never allowed to choose citations outside that evidence set.
-6. Validate provider citations against the request-scoped evidence registry and authoritative chunk/document/
+8. Validate provider citations against the request-scoped evidence registry and authoritative chunk/document/
    page fields in PostgreSQL. Reject citations outside the retrieved set or with mismatched IDs/pages.
-7. Explicitly abstain when evidence is insufficient or structural citation validation fails.
+9. Explicitly abstain when evidence is insufficient or structural citation validation fails.
    Provider unavailability, timeout, missing local model, or malformed model output is distinct from an
    evidence insufficiency abstention.
-8. In local-development inspection mode only, return selected persisted chunk text and optional ranked
+10. In local-development inspection mode only, return selected persisted chunk text and optional ranked
    retrieval/selection audit. Do not log it or expose it in a public deployment without rights-aware access
    control.
 

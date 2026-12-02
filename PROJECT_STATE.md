@@ -1,14 +1,226 @@
 # Project State — Update After Every Session
 
-Last updated: 2026-11-10
-Current phase: Phase 5A — Local React frontend foundation implemented and static-verified. Phase 4C.1 real
-Ollama Agent verification remains incomplete and infrastructure-dependent; Phase 5B/public deployment remains
-approval-gated.
+Last updated: 2026-12-02
+Current phase: Phase 5B - conservative query intent routing is implemented, regression-tested, and deployed
+to the private ecargo-rag-dev development Worker. The local API remains healthy; Qwen research and contextual
+follow-up requests succeeded with structurally validated citations. PostgreSQL academic counts are unchanged.
+SITE_ACCESS_READY remains false and public production remains approval-gated.
 Phase 1 ingestion, Phase 1.5 inspection, and Phase 2A local retrieval remain verified. The ask flow has
-bounded evidence and structural citation validation using a Mock provider; real LLM quality, Strands, Titan,
-Bedrock, and AWS remain unimplemented/untested.
+bounded evidence and structural citation validation. Strands, Titan, Bedrock, and AWS remain
+unimplemented/untested.
 
-## Current-session status (2026-11-10)
+## Chat avatar animation (2026-12-02)
+
+- While a turn is pending, the chat assistant plays the user-provided
+  `frontend/public/network_loading_reversed_transparent.gif` (GIF89a, 307×306, 16 transparent frames,
+  infinite loop, 2.56 seconds per cycle). SHA-256 matches the desktop source file. Completed and failed turns
+  render the original static E-CARGO PNG; `prefers-reduced-motion` also falls back to that PNG.
+- The interface accent was aligned with the avatar graph's sampled dark blue (`#4249A4`): Tailwind `signal`
+  controls primary buttons, source links, selection/focus treatments, and the loading spinner. Semantic health
+  and answer-status green indicators remain unchanged.
+- Changed `frontend/src/AssistantAvatar.tsx`, `frontend/src/App.tsx`, `frontend/src/styles.css`,
+  `frontend/tailwind.config.ts`, and added `frontend/tests/assistant-avatar.test.mjs`. Avatar/theme tests passed
+  4/4; Worker/config tests passed 10/10; frontend lint, Cloudflare build, preflight, and `git diff --check`
+  passed. The build contains the GIF byte-for-byte and compiled the avatar-blue token into primary controls.
+- Deployed only to the existing `ecargo-rag-dev` Worker; latest version
+  `8511c9f6-6bd9-405e-a304-d6dbe80df74e`. Bindings still show `API_ACCESS_READY=true` and
+  `SITE_ACCESS_READY=false`. Anonymous homepage GET returned HTTP 302 to the existing Cloudflare Access flow.
+  No Access policy, API setting, backend, data, Personal RAG, or production site changed.
+- An authenticated visual chat test was not completed in this pass. Refresh the already-authenticated
+  development site and submit a question to see the GIF while it is pending, then the static PNG when the
+  answer completes or errors.
+
+## Phase 3 retrieval and inference evaluation (2026-12-02)
+
+- Read the current project Skill, repository instructions, project status/decisions, backend retrieval/provider/
+  citation code, Compose configuration, and Personal RAG reference code/reports (read-only).
+- Added an isolated `evaluation/phase3/` benchmark and runner. The benchmark has 32 questions (28 supported
+  source proposals, 4 unsupported/false-premise prompts); every target remains `automatically_proposed` and
+  there are 0 `human_verified` labels. The runner reports proxy metrics separately and leaves formal metrics
+  null. All 27 unique proposed target chunk IDs were present in the corpus.
+- Read-only integrity run: 25 papers, 1,012 chunks, 1,012 pinned embeddings. Canonical chunk-ID hash is
+  `43a22186b20384ec732d563bb166add5` (MD5 of sorted IDs joined by newline). The earlier audit hash
+  `0673d7315c9a4c4dd0f2e508a3e0d640` has no recorded algorithm and is not comparable. The benchmark used a
+  read-only transaction; no paper, chunk, embedding, volume, or database schema was changed.
+- Final retrieval run: dense p50/p95 21.81/50.78 ms; hybrid RRF+phrase 285.73/353.30 ms. Its automatic-label
+  proxy chunk Recall@3/MRR@5/nDCG@5 were 0.500/0.430/0.492 vs dense 0.143/0.077/0.119. These are not
+  human-validated quality metrics. The full-text query used sequential scan; no GIN index was created.
+- Three sequential local Qwen `qwen3:4b` calls all returned `answered` with 1 structurally valid citation and
+  0 invalid citations each. Current request took 55.29 s; one `think:false` request took 1.87 s; reduced
+  evidence took 24.15 s. Each setting ran once, answers were not retained, and semantic support was not
+  reviewed. No model, provider, prompt, or live RAG setting changed.
+- Added 9 evaluation unit/contract tests. The complete backend plus Phase 3 suite passed: 70 tests in 2.19 s.
+  A prior run with an intentionally mismatched CORS origin failed one environment-dependent assertion; the
+  final run supplied the repository's two configured local origins. Ruff format/check passed for all 12 Phase 3
+  files. Four evaluation Python files passed `py_compile` after the final formatting pass.
+- Local API `/health` returned HTTP 200. Current VS Code integrated browser `/api/health` showed
+  `{"status":"healthy", ...}`; this pass did not submit a website question or re-test the home page.
+- No backend/Worker code or configuration was changed or deployed. Existing `API_ACCESS_READY=true` and
+  `SITE_ACCESS_READY=false` remain; Access/Service Auth/Tunnel, Personal RAG, production portfolio, and
+  academic data were not modified.
+- Main reports: `evaluation/phase3/FINAL_REPORT.md`, `RETRIEVAL_COMPARISON.md`,
+  `INFERENCE_PERFORMANCE.md`, `CITATION_EVALUATION.md`, and `IMPLEMENTATION_SUMMARY.md`.
+- Blockers: human-reviewed relevance judgments, holdout evaluation, and claim-to-evidence semantic review are
+  absent; section metadata is absent, preventing safe same-section neighbor expansion. Do not switch production
+  retrieval or Qwen defaults until these checks are complete.
+- Next three steps: (1) review `benchmark_annotation_queue.csv` labels and claims; (2) validate math/control-glyph
+  extraction against the original PDFs without overwriting data until a corrected extraction is verified;
+  (3) repeat randomized Qwen profile runs with supervised semantic-support review, then decide whether to
+  integrate a flagged retrieval or inference setting.
+
+## Current verified deployment status (2026-12-02)
+
+- Deployed the private development Worker `ecargo-rag-dev`; latest deployed version is
+  `5223af38-904a-46e1-a7b8-842c72fce4a5`. `API_ACCESS_READY=true` is in the local Wrangler configuration
+  and deployed Worker variables. `SITE_ACCESS_READY=false` remains unchanged.
+- The Worker `GET /api/health` performed a real authenticated request through Cloudflare Service Auth and
+  the Tunnel to FastAPI `/health`, returned HTTP 200, and was correlated with the matching local FastAPI
+  request log. Both required Worker Secrets remain configured as `secret_text`; their values were not read.
+- Authorized access in the VS Code integrated browser loaded the actual SPA. An anonymous request to the
+  frontend hostname returned HTTP 302 into the existing Cloudflare Access login flow. The existing Access
+  applications and policies were not changed.
+- Two live website questions completed through `POST /api/v1/ask` with FastAPI HTTP 200. Qwen `qwen3:4b`
+  answers appeared in the page, with citations rendered from retrieved academic evidence. Each response
+  showed 3 retrieved evidence items; the model-definition answer showed 1 citation, and the role-assignment
+  answer showed 2 citations. The interface does not expose exact latency or a separate invalid-citation
+  counter; the answers completed in approximately 75 seconds and 85 seconds respectively during browser
+  polling.
+- The local `api`, `db`, and `cloudflared-dev` Compose services are running; API and PostgreSQL report
+  healthy. The API container can reach Ollama and `qwen3:4b` is available. Read-only database checks report
+  pgvector 0.8.7, 25 papers, 1,012 chunks, and 1,012 embeddings. No academic records or persistent volumes
+  were changed.
+- Wrangler Secret listing confirmed only the names `ECARGO_API_ACCESS_CLIENT_ID` and
+  `ECARGO_API_ACCESS_CLIENT_SECRET`; no secret values were displayed. The frontend remains behind its
+  existing Access login. No Personal RAG or production portfolio resource was changed.
+- Cloudflare Worker preflight, 10 Worker/config regression tests, ESLint, Cloudflare build, and Wrangler
+  dry-run passed before deployment. The deployed API readiness gate is enabled only after the authenticated
+  health probe succeeded.
+
+## Mobile layout update (2026-12-02)
+
+- Updated the mobile viewport to use safe-area insets and prevent iOS Safari's automatic page zoom when a
+  small-font input is focused: mobile text inputs now use 16px. Removed the app shell's fixed 520px minimum
+  height so short phone screens are not clipped; kept native browser zoom enabled.
+- A follow-up inspection found the Document Library/Source Chunks grid could retain a fixed 22rem sidebar at
+  the `lg` breakpoint. The layout now explicitly becomes a single shrinkable column below 1024px and wraps
+  long document metadata instead of allowing it to set the page width.
+- Chat citations now use full-width, wrapping cards on phones. Retrieved Evidence source buttons, metadata,
+  and evidence text wrap within the chat column; expandable summaries and source targets have a 44px minimum
+  touch height for easier use.
+- Deployed static assets to the existing `ecargo-rag-dev` Worker. Wrangler 4.170.0 reported version
+  `2ddc069b-b1e8-4cb6-ba58-df4ce27e09a5`; `SITE_ACCESS_READY=false`, `API_ACCESS_READY=true`, existing routes,
+  rate limit binding, and secret names were preserved. No Access resource, backend, data, or other site changed.
+- `npm run build:cloudflare`, `npm run lint`, Cloudflare preflight, and Wrangler dry-run passed. Post-deploy
+  physical-phone interaction has not been independently verified.
+
+## Chat request progress display (2026-12-02)
+
+- Added a compact gray progress line to pending chat answers. Literature Q&A and Research Agent use distinct
+  high-level status messages; the display advances on elapsed time and shows request duration. It does not
+  expose model chain-of-thought or claim to stream actual backend stage events (the API does not currently emit
+  progress events).
+- Deployed to the existing private `ecargo-rag-dev` Worker as version
+  `5223af38-904a-46e1-a7b8-842c72fce4a5`. Existing `SITE_ACCESS_READY=false`, `API_ACCESS_READY=true`, routes,
+  Access, and secrets were preserved.
+- `npm run build:cloudflare`, `npm run lint`, Cloudflare preflight, and Wrangler dry-run passed. Browser-level
+  request flow was not exercised for this presentation-only update.
+
+## Research Agent mode repair (2026-12-02)
+
+- Reproduced the user's Research Agent failure. Retrieval itself succeeded; Qwen selected `read_chunks` but
+  supplied `chunk_ids`, while that tool requires `document_id`, `page`, and `page_size`. Strict Pydantic
+  validation rejected the action. The earlier generic JSON action schema did not constrain tool-specific
+  arguments.
+- Updated `backend/app/rag/agent.py` to give Ollama a per-tool JSON Schema, forcing the first action to
+  `search_papers` and validating each later tool's actual argument shape. Validation traces now use safe
+  error categories instead of returning raw invalid argument values.
+- The agent also generated citation identifiers that failed the existing request-evidence/database check.
+  The final model protocol now returns only a chunk ID selected from the current evidence candidates. The
+  backend resolves that ID to the stored document/page record and runs the existing citation validator; no
+  citation validation rule was relaxed.
+- Rebuilt and restarted only the `api` Compose service with
+  `docker compose -f docker-compose.yml -f docker-compose.cloudflare-dev.yml up -d --build api`. API health
+  returned HTTP 200; API and PostgreSQL reported healthy, and the existing Tunnel remained running. No Worker,
+  Access policy, Service Token, database volume, or academic record was changed.
+- Verified through the authenticated website in Research Agent mode with the exact reported question. The
+  page showed `Answer ready` in 49.3 seconds, one tool call, 10 evidence items, and two structurally valid
+  rendered citations (2020 paper, PDF page 4; 2022 paper, PDF page 2). This confirms the original invalid
+  action and citation rejection are resolved for this request; it is not a broader semantic-quality audit.
+- Automated pytest was not run in this repair pass; the live website-to-FastAPI-to-Ollama flow was verified.
+
+## Current-session status (2026-12-01 local deployment)
+
+- Read `AGENTS.md`, the repository Skill and all references, `PROJECT_STATE.md`, `DECISIONS.md`, and the source
+  before deployment. The repository is the E-CARGO Knowledge Agent, a local-first academic RAG application.
+- Cloned the requested GitHub repository into this folder and preserved the user's existing `papers/` directory.
+  The 27 PDFs remain under `papers/papers/`, outside Git; `.gitignore` now excludes that user-provided corpus.
+- Added a new, isolated Compose project with loopback-only API/database ports and fresh named PostgreSQL and
+  Hugging Face model-cache volumes. The older stopped E-CARGO containers and their volume were left untouched.
+  The backend image now includes Alembic files, pins `sentence-transformers==6.2.0`, and installs CPU-only
+  PyTorch. Compose mounts `papers/papers/` read-only and passes the explicit frontend-origin allowlist and
+  local Ollama settings from ignored `.env`.
+- Fixed PDF extraction to replace NUL bytes before storing text in PostgreSQL. The initial all-or-nothing import
+  failed on a PDF containing NUL bytes and rolled back. After the fix, all **25 unique PDFs** imported from 27
+  files (two duplicate copies skipped), producing **1,012 chunks**. The pinned local 384-dimensional embedding
+  run processed all 1,012 chunks with zero failures; all 25 documents report `indexed`. Bibliographic fields
+  remain null and `rights_status` remains `unknown`; no metadata or rights were inferred.
+- Alembic is at `0004_embedding_revision (head)`. `docker compose ps` reports API running and PostgreSQL
+  healthy. `GET /health` returned 200; document listing returned 25 records; semantic search returned three
+  results. Both services bind only to `127.0.0.1` (`8000` and `5432`). The previous e-cargo PostgreSQL volume
+  remains preserved separately.
+- Downloaded only the pinned public Sentence Transformers model artifacts into the persistent local model
+  volume; the PDFs/chunk text were not sent to Hugging Face. Reused the already-installed, previously approved
+  local `qwen3:4b` Ollama model. Two live `/api/v1/ask` requests did not pass citation validation: one returned
+  `provider_error`, the other `insufficient_evidence` with one invalid citation. The service rejected those
+  generated outputs; do not claim successful answer generation or Phase 4C.1 completion.
+- Installed the frontend with `npm.cmd ci`; `npm.cmd run build` passed. npm reported **8 dependency
+  vulnerabilities (7 moderate, 1 critical)**; no automatic upgrade/fix was applied. The user's existing local
+  service occupied port 5173, so it was left alone and E-CARGO Vite runs at `127.0.0.1:5174`. Frontend GET
+  returned 200 and the API CORS preflight from that origin returned 200.
+- `git diff --check` passed. Pytest and Ruff were not run for this deployment task. No AWS/Bedrock calls, public
+  deployment, Git commit/push, source-PDF modification, or data deletion occurred.
+
+### Private Cloudflare development deployment (2026-12-01)
+
+- Added a standalone Wrangler configuration and Worker for the Vite build, plus a separate optional Compose overlay for a dedicated Cloudflare Tunnel. The Worker allows only existing frontend API routes, uses same-origin requests, strips browser credentials, injects a dedicated API Service Token server-side, and applies body-size, timeout, cache, and approximate rate limits.
+- Deployed `ecargo-rag-dev` to `https://ecargoragdev.kegong.dev` with `workers_dev=false`, `preview_urls=false`, and `SITE_ACCESS_READY=false`. The Worker handles all paths before static assets and currently returns HTTP 503 without app content. Anonymous homepage GET, built-JavaScript GET, and API POST each returned HTTP 503, no redirect. The Worker has no active `workers.dev` or version-preview endpoint in its config.
+- Public DNS lookups for `ecargoragdev.kegong.dev` and `ecargo-api-dev.kegong.dev` returned no records before deployment. Wrangler created the frontend custom domain. The API hostname remains reserved; no Tunnel route exists.
+- Cloudflare Access applications, approved-email policy, API Service Auth policy/secret, and Tunnel have **not** been configured. The exact allowed email list is pending. Keep `SITE_ACCESS_READY=false` until the manual steps in `docs/cloudflare-dev.md` are completed and checked. No API credentials or Tunnel token were stored or printed.
+- A read-only HTTP HEAD check of the separate existing services returned `kegong.dev=200`, `rag-preview.kegong.dev=302`, and `rag-api-test.kegong.dev=302` (the two Personal RAG hosts redirected to Access). No existing Worker, Access app, DNS record, or database was changed. Wrangler's current OAuth scopes do not include Access application/policy management; the Dashboard browser connector did not respond, so Access setup remains a manual step.
+- Verification: Cloudflare-mode TypeScript/Vite build passed; ESLint passed; Wrangler dry-run passed; the built bundle contains no localhost API URL; local `GET /health` returned `{"status":"healthy"}`; deployed anonymous frontend GET returned HTTP 503. The first full backend test run reported 53 passed and 3 failed: one test expected Mock while the local provider is Ollama; two assert a hard-coded two-document fixture while the live corpus contains 25. A rerun with `RAG_PROVIDER=mock` and those two fixture-dependent tests deselected reported 54 passed, 2 deselected. Pytest was installed only in disposable test containers. The document total remains 25; no corpus/database changes were made.
+- Local live RAG check: `POST /api/v1/ask` for `What is the E-CARGO model?` reached the local `ollama` provider and retrieved 3 evidence items, but returned `status=insufficient_evidence`, 0 accepted citations, and 1 invalid citation. This does not verify a valid cited answer. No corpus text was sent to Cloudflare.
+- `npm install --save-dev wrangler` added Wrangler 4.170.0 to the frontend. npm reported 11 dependency audit findings (7 moderate, 3 high, 1 critical); no audit fix or upgrade was applied.
+- No Personal RAG or portfolio resources were touched. The frontend has not been enabled; authenticated website/API/RAG flows and isolation against existing apps remain unverified until Access and Tunnel are configured.
+
+### Deployment commands
+
+```powershell
+docker compose up --build -d
+docker compose exec api alembic -c alembic.ini upgrade head
+docker compose exec api sh -lc 'python -m app.ingestion.cli /app/kb/*.pdf'
+docker compose exec api python -m app.embeddings.cli
+Set-Location frontend
+npm.cmd ci
+npm.cmd run dev -- --host 127.0.0.1 --port 5174
+```
+
+Open `http://127.0.0.1:5174/`; API docs are at `http://127.0.0.1:8000/docs`. Keep the API local/private:
+document upload/deletion and content inspection routes have no authentication.
+
+### Chat UI redesign (2026-12-01)
+
+- Replaced the dashboard-style chat page with a ChatGPT-inspired conversation workspace: working collapsible navigation, in-memory recent chats, centered welcome prompts, message bubbles, and a docked multiline composer with RAG/Agent mode selection.
+- Preserved live API-backed citations, evidence expansion, source navigation, Agent trace, Library, upload/delete, and indexed page-context views. Recent chats remain in the current page only because backend session persistence is not implemented.
+- Updated `frontend/src/App.tsx` and `frontend/src/styles.css`. `npm.cmd run build` and `npm.cmd run lint` passed. Local requests to `/`, `/src/App.tsx`, and `/src/styles.css` returned HTTP 200; `git diff --check` passed. Browser automation timed out, so visual inspection in a browser remains unverified.
+
+### Local Qwen response diagnostic (2026-12-01)
+
+- The local API health check returned 200. `RAG_PROVIDER=ollama` and `OLLAMA_MODEL=qwen3:4b` are configured; the private Ollama endpoint returned HTTP 200 and listed `qwen3:4b` as both available and loaded. The endpoint address is intentionally not recorded here.
+- A live `POST /api/v1/ask` for `What is the E-CARGO model?` returned `status=answered`, provider `ollama`, three evidence items, one citation, and `invalid_citation_count=0`. The UI label “模型暂不可用” maps to API status `provider_error`; that condition was not reproduced in this diagnostic.
+- After seeing the graph-image preview, the user confirmed it should be used as the Agent avatar. Cropped away the blue outer frame, saved the image at `frontend/public/e-cargo-graph-avatar.png`, and reused the same cache-busted PNG for the assistant avatar, home welcome mark, and sidebar mark.
+- Translated all static frontend UI copy and accessibility labels to English across chat, navigation, Library, Sources, response states, citations, evidence, and Agent trace. A CJK scan of `frontend/src` and `frontend/index.html` found no remaining Chinese UI text; frontend build and lint passed. User-entered content and model-generated answers are still displayed in their original language.
+
+## Previous-session status (2026-11-10)
 
 - Phase 4C.1 is **not passed**. Before this lightweight/static session, the approved private Ollama endpoint
   listed `qwen3:4b`, and one English Agent request returned a syntactically valid JSON `final` action before
@@ -395,28 +607,116 @@ human reviewer must label relevant chunks before Recall@K, MRR, or a Keyword-vs-
 
 ## Blockers / next three actions
 
-1. Obtain authorised bibliographic metadata for the two PDFs (or confirm that null metadata is acceptable for
-   the fixture corpus) and decide a reliable section/printed-page-label extraction policy.
-2. Have a qualified reviewer label `evaluation/phase2a_retrieval_review.md`, including topical relevance,
-   bibliography/table-of-contents noise, and claim-level support before publishing metrics.
-3. Before Phase 5 or any public/frontend exposure, obtain explicit approval for authentication, authorisation,
-   rights-aware text policy, reproducible evaluation, and deployment security. Do not treat citation provenance
-   as semantic entailment or expose the unauthenticated local APIs.
+1. Investigate why the approved `qwen3:4b` model did not return citations accepted by the current `/api/v1/ask`
+   contract. Keep citation validation and abstention enabled; the real Agent workflow remains unverified.
+2. Supply or review authoritative bibliographic metadata and rights/provenance for the new corpus, then have a
+   qualified reviewer assess retrieval relevance and claim-level evidence support before publishing metrics.
+3. Address the frontend dependency audit findings and add authentication, authorisation, and rights-aware content
+   controls before considering any non-local deployment. Do not treat structural citation validity as semantic
+   entailment.
 
 ## Session handoff
 
-Phase 4C has local ingestion/document management, 178 pinned 384-dimensional embeddings, 178 preserved
-unknown-revision legacy embeddings, pgvector semantic retrieval, structural citation validation, optional private
-Ollama generation, deterministic read-only `ResearchTools`, and bounded request-scoped research-agent
-orchestration. It does not have persisted sessions/audit events, structured section extraction, verified
-bibliographic metadata, semantic citation-support evaluation, human relevance labels, Titan vectors, Bedrock
-verification, or academic answer-quality/citation readiness. Do not claim these unimplemented capabilities.
+Phase 5A is deployed locally: the API and pgvector database run in Docker Compose, the React frontend serves on
+`127.0.0.1:5174`, and 25 user-provided unique PDFs have 1,012 pinned 384-dimensional embeddings. The current
+Ollama provider safely rejected the two generated outputs checked because their citation contracts failed.
+Pytest, Ruff, Agent live-flow verification, human retrieval review, semantic citation-support evaluation,
+verified bibliographic metadata, Titan, Bedrock, and public-deployment security remain outstanding.
 
 ## Current blockers
 
-- Docker Compose does not yet mount a persistent local Hugging Face model cache. Recreating the API container
-  may therefore require another model-artifact download and adds startup/query latency; this is a local
-  developer-experience limitation, not a corpus-data upload path.
-- The document-management and page-context endpoints remain unauthenticated local/private interfaces. A future
-  frontend or network deployment needs authentication, authorisation, rights-aware content exposure, and a
-  separate security review.
+- `qwen3:4b` has not yet produced an answer with citations that pass current validation for this corpus; API
+  retrieval and the evidence-only Mock path are available locally.
+- `npm ci` reported 8 vulnerabilities (7 moderate and 1 critical). No upgrades or automatic audit fixes were
+  applied during deployment.
+- Document upload/deletion and evidence inspection are unauthenticated. The app remains bound to loopback; do
+  not expose these services publicly without the security work above.
+
+## Most recent follow-up — 2026-12-02
+
+- PowerShell effective policy is `Restricted`; every policy scope is `Undefined`, so it is not imposed by Group
+  Policy. No policy was changed. Added `scripts/test_cloudflare_access.py`, a standard-library checker that
+  prompts for the Client ID and masks the secret, blocks redirects, keeps credentials in memory only, and tests
+  anonymous, invalid, and valid requests. Anonymous access returned HTTP 401; random invalid credentials
+  returned HTTP 401. The valid-credential test is pending because credentials are absent from the local process
+  and `.env`.
+- Replaced model-generated document/chunk/page identifiers in the ordinary Ollama RAG response with integer
+  references into the current request's selected evidence. Ollama receives a JSON Schema output constraint;
+  the server maps references to persisted evidence and keeps the existing strict citation validator. No
+  thresholds or validation rules were weakened.
+- With patched source in an isolated one-off container, the live Qwen definition request took 81.7 seconds,
+  retrieved 5, selected 3, and returned 1 structurally valid citation (0 invalid). A sample-size request took
+  21.69 seconds, retrieved 5 and selected 2, then abstained with no citations; a participant-count wording
+  selected no evidence. Semantic entailment still needs human review. The API image was subsequently rebuilt.
+- Verification: `pytest tests -q` reported 61 passed; Ruff passed for backend code/tests and the new checker.
+  API health remained HTTP 200; PostgreSQL retained 25 papers, 1,012 chunks, and 1,012 vectors; pgvector is
+  0.8.7. The dedicated Tunnel container was up with four registered-connection log entries and no matched
+  errors. `SITE_ACCESS_READY=false` and `API_ORIGIN` remain correct. No Worker deploy or Dashboard change was
+  made.
+- Before final activation, complete the valid Service Token test, human-review claim-to-source support, and
+  rotate the dedicated development Tunnel token.
+
+## Frontend availability follow-up — 2026-12-02 (intermediate state; superseded above)
+
+- Root cause of the authenticated frontend HTTP 503 was the Worker-level `SITE_ACCESS_READY !== 'true'` check
+  executing before both API dispatch and static asset fetch. This returned 503 before the `ASSETS` binding.
+- Changed the Worker to serve static assets independently. Added `API_ACCESS_READY=false` as a distinct,
+  fail-closed gate for supported API paths. Kept `SITE_ACCESS_READY=false` in Wrangler config for Dashboard
+  compatibility. The API proxy still injects Service Auth headers only server-side and remains disabled until
+  authentication is verified. The UI health probe shows a controlled service-unavailable banner.
+- Rebuilt and restarted only the local API service using `docker compose up -d --build api`; API is healthy
+  and the updated evidence-reference citation implementation is present. PostgreSQL and its persistent
+  volumes were not rebuilt or removed.
+- Frontend Cloudflare build, ESLint, and Wrangler 4.170.0 dry-run passed. Local Worker preview served HTML,
+  JavaScript, and CSS with HTTP 200; `/api/health` returned HTTP 503 with a safe message. The built bundle has
+  no localhost API URL. Wrangler authentication matched the configured account. The deploy script uses
+  `--keep-vars` and targets only `ecargo-rag-dev`.
+- Anonymous request to the existing public hostname returned HTTP 302 to the existing Access flow. No
+  Access application, policy, allowlist, custom domain, or Tunnel route was changed. Authorized post-deploy
+  browser access has not been tested because no deployment has happened.
+- At this intermediate point, the `.env` modification time predated the Tunnel-token rotation, so the
+  connector and Worker were intentionally not restarted or deployed. The owner later confirmed the token
+  rotation; the existing connector was subsequently verified through the live authenticated health probe.
+- At this intermediate point, Worker-to-FastAPI Service Auth was unverified and API functionality remained
+  unavailable. The later authenticated health probe returned HTTP 200, after which `API_ACCESS_READY=true`
+  was deployed. See the current verified deployment status at the top of this file.
+
+## Query intent routing - 2026-12-02
+
+- Implemented shared pre-retrieval intent routing for /api/v1/ask and /api/v1/agent/ask: deterministic
+  greeting/social and help replies, constrained optional Qwen creative chat, research fallback, and contextual
+  follow-ups. The API request body remains backward-compatible; bounded history and response intent metadata
+  are additive. Frontend pending text is route-neutral and completed responses identify their answer mode.
+- Changed: backend/app/rag/intent.py, backend/app/main.py, backend/app/rag/providers.py,
+  backend/app/schemas.py, backend/tests/test_intent_routing.py, frontend/src/App.tsx,
+  frontend/src/api.ts, frontend/src/types.ts, frontend/src/styles.css,
+  evaluation/intent-routing/cases.json, evaluation/intent-routing/README.md, DECISIONS.md,
+  .agents/skills/enterprise-ai-support-agent/references/architecture.md, and contracts.md.
+- Acceptance set: 12/12 routing expectations matched; false bypass 0/6 explicit research/follow-up cases;
+  unnecessary retrieval 0/6 greeting/help/creative cases. Extra multilingual/adversarial cases are tested but
+  excluded from the acceptance-label denominator.
+- Backend and Phase 3 tests: 102 passed. Ruff check passed across backend and Phase 3; targeted Ruff formatting
+  passed for all five feature-modified Python files. Whole-repository format check still reports pre-existing
+  differences in backend/app/rag/agent.py and backend/app/research_tools.py, which were not changed.
+  Frontend ESLint passed; Cloudflare build passed; frontend/avatar/config/Worker tests passed 14/14; deployment
+  Worker/config tests passed 10/10; Wrangler 4.170.0 dry-run and preflight passed.
+- Rebuilt only the API with docker compose up -d --build api; did not run down or remove volumes. API /health
+  and Docker-network http://api:8000/health returned 200. PostgreSQL counts stayed 25 papers, 1,012 chunks,
+  1,012 embeddings before and after. API and database were healthy; existing cloudflared-dev container remained up.
+- Local request metrics (one Qwen request each; not a performance study): baseline What is the E-CARGO model?
+  52,562.6 ms, 5 retrieved/3 selected/1 valid citation; post-router same query 61,685.7 ms,
+  5 retrieved/3 selected/1 valid/0 invalid; Hi 145.6 ms, no retrieval; contextual Explain that again
+  with prior user query What is the E-CARGO model? 34,923.1 ms, 5 retrieved/2 selected/1 valid/0 invalid.
+  Citation validity is structural and does not prove semantic entailment.
+- Deployed only the existing ecargo-rag-dev Worker, version a61771ca-03d2-4b4a-8452-4ce462fc71fa.
+  Deployment output retained API_ACCESS_READY=true and SITE_ACCESS_READY=false. Read-only Wrangler
+  secret list confirmed the two required Service Token secret names still exist; no secret values were read.
+  Anonymous requests to both / and /api/health returned HTTP 302 into the existing Access flow. No Access
+  policy, Tunnel, DNS, Personal RAG resource, production website, or corpus setting changed.
+- Browser boundary: the signed-in Chrome window showed the existing E-CARGO UI, but this pass could not submit
+  a new chat through the native/browser automation bridge. The post-deploy live website chat interaction and
+  Worker-to-FastAPI Qwen question were not claimed as verified. No source documents, chunks, embeddings, or
+  volumes were changed.
+- Next three actions: (1) refresh the signed-in E-CARGO tab and submit Hi, checking for the Conversation label
+  and empty evidence; (2) submit a contextual follow-up after an academic answer through the website; (3) obtain
+  human relevance and claim-to-evidence review before publishing retrieval-quality claims.

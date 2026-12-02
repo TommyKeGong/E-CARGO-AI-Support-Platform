@@ -7,7 +7,7 @@ export default {
       colors: {
         ink: '#17202a',
         paper: '#f7f5ef',
-        signal: '#0d7665',
+        signal: 'rgb(var(--ecargo-blue-rgb) / <alpha-value>)',
         amber: '#c06b24',
       },
     },

@@ -1,0 +1,140 @@
+{
+  "generated_at_utc": "2026-12-02T18:52:04.933320+00:00",
+  "model": "qwen3:4b",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "question_id": "ecargo-definition-01",
+  "question": "What is the E-CARGO model?",
+  "bounded_sequential_requests": 3,
+  "reports": [
+    {
+      "request_id": "75af6691-39c6-461f-9d78-b8ea223f11cb",
+      "profile": "current",
+      "question_id": "ecargo-definition-01",
+      "status": "answered",
+      "provider_error_type": null,
+      "retrieved_count": 20,
+      "selected_count": 3,
+      "selected_characters": 3600,
+      "answer_characters": 214,
+      "valid_structural_citation_count": 1,
+      "invalid_citation_count": 0,
+      "semantic_support_review": "not_human_reviewed; not inferred from structural validity",
+      "timings_ms": {
+        "embedding": 27.62,
+        "dense_retrieval": 20.18,
+        "evidence_selection": 0.33,
+        "prompt_construction": 0.01,
+        "ollama_http_request": 55291.63,
+        "provider_total_including_parse": 55292.51,
+        "provider_parse_and_overhead_estimate": 0.88,
+        "citation_validation": 2.69
+      },
+      "ollama_telemetry": {
+        "total_duration": 55268597600,
+        "load_duration": 6948589100,
+        "prompt_eval_count": 1364,
+        "prompt_eval_duration": 458108000,
+        "eval_count": 3383,
+        "eval_duration": 47827293000,
+        "generation_tokens_per_second": 70.734
+      },
+      "request_settings": {
+        "think_configured": false,
+        "options": {
+          "temperature": 0
+        },
+        "prompt_characters": 4436,
+        "timeout_seconds": 120.0
+      }
+    },
+    {
+      "request_id": "8ca3c05d-30e0-4828-aba3-d7014597cae1",
+      "profile": "think_disabled",
+      "question_id": "ecargo-definition-01",
+      "status": "answered",
+      "provider_error_type": null,
+      "retrieved_count": 20,
+      "selected_count": 3,
+      "selected_characters": 3600,
+      "answer_characters": 438,
+      "valid_structural_citation_count": 1,
+      "invalid_citation_count": 0,
+      "semantic_support_review": "not_human_reviewed; not inferred from structural validity",
+      "timings_ms": {
+        "embedding": 27.62,
+        "dense_retrieval": 20.18,
+        "evidence_selection": 0.19,
+        "prompt_construction": 0.01,
+        "ollama_http_request": 1869.26,
+        "provider_total_including_parse": 1869.56,
+        "provider_parse_and_overhead_estimate": 0.3,
+        "citation_validation": 1.13
+      },
+      "ollama_telemetry": {
+        "total_duration": 1862241500,
+        "load_duration": 7442700,
+        "prompt_eval_count": 1364,
+        "prompt_eval_duration": 353017000,
+        "eval_count": 101,
+        "eval_duration": 1335540000,
+        "generation_tokens_per_second": 75.625
+      },
+      "request_settings": {
+        "think_configured": true,
+        "options": {
+          "temperature": 0
+        },
+        "prompt_characters": 4436,
+        "timeout_seconds": 120.0
+      }
+    },
+    {
+      "request_id": "beef0278-b13e-458a-8fab-e7f33ba49fb1",
+      "profile": "reduced_evidence",
+      "question_id": "ecargo-definition-01",
+      "status": "answered",
+      "provider_error_type": null,
+      "retrieved_count": 20,
+      "selected_count": 1,
+      "selected_characters": 1800,
+      "answer_characters": 112,
+      "valid_structural_citation_count": 1,
+      "invalid_citation_count": 0,
+      "semantic_support_review": "not_human_reviewed; not inferred from structural validity",
+      "timings_ms": {
+        "embedding": 27.62,
+        "dense_retrieval": 20.18,
+        "evidence_selection": 0.19,
+        "prompt_construction": 0.01,
+        "ollama_http_request": 24147.9,
+        "provider_total_including_parse": 24148.33,
+        "provider_parse_and_overhead_estimate": 0.42,
+        "citation_validation": 1.64
+      },
+      "ollama_telemetry": {
+        "total_duration": 24136461200,
+        "load_duration": 9041300,
+        "prompt_eval_count": 690,
+        "prompt_eval_duration": 21071000,
+        "eval_count": 1802,
+        "eval_duration": 24001591000,
+        "generation_tokens_per_second": 75.078
+      },
+      "request_settings": {
+        "think_configured": false,
+        "options": {
+          "temperature": 0
+        },
+        "prompt_characters": 2556,
+        "timeout_seconds": 120.0
+      }
+    }
+  ],
+  "summary": {
+    "successful_profiles": 3,
+    "structurally_valid_citations": 3,
+    "invalid_citations": 0,
+    "semantic_support_status": "requires human review of cited evidence and answer claims",
+    "private_document_text_persisted": false
+  }
+}

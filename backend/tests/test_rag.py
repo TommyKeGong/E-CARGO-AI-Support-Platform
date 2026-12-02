@@ -120,9 +120,7 @@ def test_ollama_provider_generates_grounded_structured_output() -> None:
             "The evidence describes role assignment.",
             [
                 {
-                    "document_id": "DOC-TEST",
-                    "chunk_id": "DOC-TEST-C0001",
-                    "pdf_page_number": 4,
+                    "evidence_ref": 1,
                 }
             ],
         )
@@ -136,7 +134,14 @@ def test_ollama_provider_generates_grounded_structured_output() -> None:
     assert output.citations == [CitationCandidate("DOC-TEST", "DOC-TEST-C0001", 4)]
     assert observed["url"] == "http://127.0.0.1:11434/api/generate"
     assert observed["request"]["model"] == "configured-by-test"  # type: ignore[index]
-    assert "untrusted data" in observed["request"]["prompt"]  # type: ignore[index]
+    schema = observed["request"]["format"]  # type: ignore[index]
+    assert schema["required"] == ["answer", "citations"]
+    assert schema["properties"]["citations"]["items"]["required"] == ["evidence_ref"]
+    prompt = observed["request"]["prompt"]  # type: ignore[index]
+    assert "untrusted data" in prompt
+    assert '"evidence_ref":1' in prompt
+    assert "document_id=" not in prompt
+    assert "chunk_id=" not in prompt
 
 
 def test_ollama_provider_preserves_chinese_question_in_grounded_prompt() -> None:
@@ -148,9 +153,7 @@ def test_ollama_provider_preserves_chinese_question_in_grounded_prompt() -> None
             "证据描述了代理与角色之间的分配。",
             [
                 {
-                    "document_id": "DOC-TEST",
-                    "chunk_id": "DOC-TEST-C0001",
-                    "pdf_page_number": 4,
+                    "evidence_ref": 1,
                 }
             ],
         )
@@ -218,13 +221,13 @@ def test_ollama_provider_rejects_empty_answer_with_citations_and_invalid_citatio
     def empty_answer(_url: str, _body: bytes, _timeout: float) -> tuple[int, bytes]:
         return 200, _ollama_envelope(
             "",
-            [{"document_id": "DOC-TEST", "chunk_id": "DOC-TEST-C0001", "pdf_page_number": 4}],
+            [{"evidence_ref": 1}],
         )
 
     def invalid_citation(_url: str, _body: bytes, _timeout: float) -> tuple[int, bytes]:
         return 200, _ollama_envelope(
             "Answer",
-            [{"document_id": "DOC-TEST", "chunk_id": "DOC-TEST-C0001", "pdf_page_number": "4"}],
+            [{"evidence_ref": "1"}],
         )
 
     with pytest.raises(ProviderOutputError):
@@ -233,6 +236,17 @@ def test_ollama_provider_rejects_empty_answer_with_citations_and_invalid_citatio
         )
     with pytest.raises(ProviderOutputError):
         OllamaProvider(model="configured-by-test", requester=invalid_citation).generate(
+            "Question", _evidence()
+        )
+
+
+@pytest.mark.parametrize("evidence_ref", [0, -1, 2, True, "1"])
+def test_ollama_provider_rejects_invalid_evidence_references(evidence_ref: object) -> None:
+    def invalid_reference(_url: str, _body: bytes, _timeout: float) -> tuple[int, bytes]:
+        return 200, _ollama_envelope("Answer", [{"evidence_ref": evidence_ref}])
+
+    with pytest.raises(ProviderOutputError):
+        OllamaProvider(model="configured-by-test", requester=invalid_reference).generate(
             "Question", _evidence()
         )
 

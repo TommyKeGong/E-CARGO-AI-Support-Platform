@@ -1,0 +1,22 @@
+{
+  "label_source": "The explicit acceptance examples in the user-provided task; not independent academic ground truth.",
+  "cases": [
+    {"question": "Hi", "expected_intent": "greeting", "expected_source": "user acceptance example"},
+    {"question": "Hello!", "expected_intent": "greeting", "expected_source": "user acceptance example"},
+    {"question": "你好", "expected_intent": "greeting", "expected_source": "user acceptance example"},
+    {"question": "Thanks", "expected_intent": "greeting", "expected_source": "user acceptance example"},
+    {"question": "What can you do?", "expected_intent": "system_help", "expected_source": "user acceptance example"},
+    {"question": "Hi, what is GMRA?", "expected_intent": "research", "expected_source": "user acceptance example"},
+    {"question": "Thanks, explain GRA constraints", "expected_intent": "research", "expected_source": "user acceptance example"},
+    {"question": "What is E-CARGO?", "expected_intent": "research", "expected_source": "user acceptance example"},
+    {"question": "Compare GRA and GMRA", "expected_intent": "research", "expected_source": "user acceptance example"},
+    {
+      "question": "Explain that again",
+      "expected_intent": "follow_up",
+      "history": [{"role": "user", "content": "What is E-CARGO?"}],
+      "expected_source": "user acceptance example"
+    },
+    {"question": "Tell me a joke", "expected_intent": "general_chat", "expected_source": "user acceptance example; scope response also accepted"},
+    {"question": "What are the results of the optimization experiment?", "expected_intent": "research", "expected_source": "user acceptance example"}
+  ]
+}

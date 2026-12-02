@@ -1,0 +1,42 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ecargo-rag-dev",
+  "account_id": "20a951cf1f2e66e910336ebd22e66654",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "routes": [
+    {
+      "pattern": "ecargoragdev.kegong.dev",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "API_ORIGIN": "https://ecargo-api-dev.kegong.dev",
+    "SITE_ACCESS_READY": "false",
+    "API_ACCESS_READY": "true"
+  },
+  "secrets": {
+    "required": [
+      "ECARGO_API_ACCESS_CLIENT_ID",
+      "ECARGO_API_ACCESS_CLIENT_SECRET"
+    ]
+  },
+  "ratelimits": [
+    {
+      "name": "API_RATE_LIMITER",
+      "namespace_id": "2026120171903581",
+      "simple": {
+        "limit": 90,
+        "period": 60
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "timestamp": "2026-12-02",
+  "git_revision": "a38a8823577056a74e19ce6e79eed0309835e87a",
+  "dataset": {
+    "papers": 25,
+    "chunks": 1012,
+    "pinned_embeddings": 1012,
+    "chunk_id_fingerprint": "43a22186b20384ec732d563bb166add5",
+    "chunk_id_fingerprint_algorithm": "MD5 of newline-joined, lexicographically sorted paper_chunks.chunk_id values",
+    "previous_audit_fingerprint": "0673d7315c9a4c4dd0f2e508a3e0d640",
+    "previous_audit_fingerprint_algorithm": "not recorded; not directly comparable",
+    "source_corpus": "existing user-provided papers; database read-only"
+  },
+  "embedding": {
+    "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "dimension": 384,
+    "distance": "cosine"
+  },
+  "retrieval": {
+    "strategy": "dense",
+    "candidate_top_k": 20,
+    "evidence_selector_max_items": 3,
+    "evidence_selector_character_budget": 3600,
+    "evidence_selector_minimum_similarity": 0.45,
+    "hnsw_index_present": true,
+    "hnsw_used_by_measured_plan": false,
+    "full_text_index_present": false,
+    "full_text_candidate": "simple-config websearch_to_tsquery over sanitized OR terms",
+    "retrieval_only_latency_results": "baseline_retrieval.json"
+  },
+  "inference": {
+    "provider": "ollama",
+    "model": "qwen3:4b",
+    "provider_timeout_seconds": 120,
+    "temperature": 0,
+    "structured_json": true,
+    "thinking_mode": "not explicitly configured",
+    "context_length": "not explicitly configured",
+    "maximum_output_tokens": "not explicitly configured",
+    "keep_alive": "server default; not set by the application",
+    "bounded_profile_results": "inference_profiles.json",
+    "profile_sample_count": 3,
+    "profile_repeats_per_configuration": 1
+  },
+  "security": {
+    "database_checks_read_only": true,
+    "academic_data_modified": false,
+    "credentials_recorded": false,
+    "cloudflare_modified": false
+  },
+  "benchmark": {
+    "file": "benchmark.jsonl",
+    "query_count": 32,
+    "supported_label_proposals": 28,
+    "unsupported_or_false_premise_proposals": 4,
+    "development_split_only": true,
+    "label_status": "provisional; no entries are human_verified yet",
+    "formal_metrics_allowed": false
+  }
+}

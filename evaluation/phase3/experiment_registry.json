@@ -1,0 +1,121 @@
+{
+  "registry_version": 1,
+  "dataset_fingerprint": "43a22186b20384ec732d563bb166add5",
+  "dataset_fingerprint_algorithm": "MD5 of newline-joined, lexicographically sorted paper_chunks.chunk_id values",
+  "previous_audit_fingerprint": "0673d7315c9a4c4dd0f2e508a3e0d640",
+  "previous_audit_fingerprint_algorithm": "not recorded; not directly comparable",
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2@e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "benchmark": {
+    "queries": 32,
+    "human_verified_labels": 0,
+    "split": "development-only; no held-out evaluation set",
+    "results": "baseline_retrieval.json",
+    "csv": "baseline_retrieval.csv"
+  },
+  "baseline": {
+    "name": "dense",
+    "candidate_count": 20,
+    "status": "measured",
+    "provisional_proxy_results": {
+      "document_recall_at_3": 0.7976,
+      "chunk_recall_at_3": 0.1429,
+      "mrr_at_5": 0.0768,
+      "ndcg_at_5": 0.1191,
+      "latency_p50_ms": 23.05,
+      "latency_p95_ms": 27.47
+    }
+  },
+  "candidates": [
+    {
+      "name": "domain_expanded_rrf60",
+      "query_expansion": "exact acronym/full-form hints, maximum two expansions",
+      "fusion": "RRF k=60 over original and expanded dense lists",
+      "status": "measured_no_proxy_improvement",
+      "provisional_results": {
+        "chunk_recall_at_3": 0.0714,
+        "mrr_at_5": 0.0631,
+        "latency_p50_ms": 26.41
+      }
+    },
+    {
+      "name": "dense_phrase",
+      "query_expansion": "none",
+      "phrase_weight": 0.035,
+      "status": "measured_no_proxy_improvement",
+      "provisional_results": {
+        "chunk_recall_at_3": 0.0714,
+        "mrr_at_5": 0.056,
+        "latency_p50_ms": 23.05
+      }
+    },
+    {
+      "name": "hybrid_rrf20",
+      "lexical_backend": "PostgreSQL simple websearch_to_tsquery over sanitized OR terms; query-time scan; no index or migration",
+      "dense_candidates": 20,
+      "lexical_candidates": 20,
+      "fusion": "RRF k=20",
+      "status": "measured_provisional_proxy_gain_not_deployed",
+      "provisional_results": {
+        "chunk_recall_at_3": 0.4286,
+        "mrr_at_5": 0.2923,
+        "ndcg_at_5": 0.3797,
+        "latency_p50_ms": 290.12
+      }
+    },
+    {
+      "name": "hybrid_rrf60",
+      "lexical_backend": "same unindexed PostgreSQL scan",
+      "dense_candidates": 20,
+      "lexical_candidates": 20,
+      "fusion": "RRF k=60",
+      "status": "measured_provisional_proxy_gain_not_deployed",
+      "provisional_results": {
+        "chunk_recall_at_3": 0.4286,
+        "mrr_at_5": 0.2923,
+        "ndcg_at_5": 0.3797,
+        "latency_p50_ms": 290.12
+      }
+    },
+    {
+      "name": "hybrid_rrf100",
+      "lexical_backend": "same unindexed PostgreSQL scan",
+      "dense_candidates": 20,
+      "lexical_candidates": 20,
+      "fusion": "RRF k=100",
+      "status": "measured_provisional_proxy_gain_not_deployed",
+      "provisional_results": {
+        "chunk_recall_at_3": 0.4286,
+        "mrr_at_5": 0.2923,
+        "ndcg_at_5": 0.3797,
+        "latency_p50_ms": 290.12
+      }
+    },
+    {
+      "name": "hybrid_phrase",
+      "lexical_backend": "same unindexed PostgreSQL scan",
+      "fusion": "RRF k=60, then bounded phrase/token reranking",
+      "phrase_weight": 0.004,
+      "status": "highest_provisional_proxy_not_deployed",
+      "provisional_results": {
+        "document_recall_at_3": 0.8274,
+        "chunk_recall_at_3": 0.5,
+        "mrr_at_5": 0.4298,
+        "ndcg_at_5": 0.4916,
+        "latency_p50_ms": 290.12
+      }
+    },
+    {
+      "name": "intent_hybrid_phrase_diverse",
+      "fusion": "RRF over original dense, optional expansion, and FTS; phrase rerank; source round-robin on comparison/publication intent",
+      "status": "measured_mixed_not_deployed",
+      "provisional_results": {
+        "document_recall_at_3": 0.7976,
+        "chunk_recall_at_3": 0.3571,
+        "mrr_at_5": 0.3196,
+        "ndcg_at_5": 0.382,
+        "latency_p50_ms": 301.34
+      }
+    }
+  ],
+  "decision_gate": "No production-default change without human-reviewed relevance labels, semantic citation review, regression tests, and acceptable latency."
+}

@@ -108,11 +108,19 @@ Response:
   excerpt, and `similarity_score = 1 - cosine_distance`. The score is a ranking value, not an answer
   probability or a claim of evidence support. An unknown `document_id` returns 404; invalid query/top-k
   returns 422; unavailable local model/database returns controlled 503.
-- `POST /api/v1/ask` accepts `{ "question": "...", "top_k": 5, "debug_retrieval": false }`, with a 1..500
+- A shared conservative intent router runs before both chat endpoints. It provides deterministic replies for
+  exact social/help inputs, may use bounded local generation for narrowly matched creative requests, and
+  routes factual, ambiguous, and academic questions to the existing evidence-grounded path.
+- `POST /api/v1/ask` accepts `{ "question": "...", "top_k": 5, "debug_retrieval": false, "history": [] }`, with a 1..500
   character question and 1..20 `top_k`. It returns `{question, answer, status, provider, citations, evidence,
-  debug_retrieval, retrieval, invalid_citation_count}`. `status` is `answered`, `evidence_retrieved`,
-  `insufficient_evidence`, or `provider_error`. `answered` is reserved for a real provider that generated an
-  answer. The current `mock` provider returns `evidence_retrieved` and `answer: null`.
+  debug_retrieval, retrieval, invalid_citation_count, intent, response_mode}`. `history` is optional and
+  accepts at most 12 `{role: user|assistant, content}` messages, with each content value bounded to 1,600
+  characters. Existing request bodies remain valid. Only prior user research questions may contribute to a
+  contextual retrieval query; assistant messages are never evidence. `intent` and `response_mode` are
+  additive metadata. `status` is `answered`, `evidence_retrieved`, `insufficient_evidence`, or
+  `provider_error`. A no-retrieval response has empty citation/evidence/debug collections, zero retrieval
+  counts, and `status: answered`. The current `mock` provider returns `evidence_retrieved` and `answer: null`
+  on research requests.
 - Each selected `evidence` item is `{document_id, chunk_id, source_filename, pdf_page_number,
   similarity_score, selected: true, text}`. `text` is the full persisted source chunk in the local-development
   API; it is not provider-generated. The score is the retrieved cosine ranking score, not answer confidence
@@ -169,18 +177,20 @@ of semantic support for a future generated claim.
 
 ## Phase 4C bounded agent contract
 
-`POST /api/v1/agent/ask` accepts `{question, max_tool_calls=5, debug_trace=false}`. The question is 1..500
+`POST /api/v1/agent/ask` accepts `{question, max_tool_calls=5, debug_trace=false, history=[]}`. The question is 1..500
 characters and requested calls are 1..5. It returns `status`, nullable `answer`, structurally validated
 citations, retrieved evidence, provider name, `tool_call_count`, `execution_time_ms`, invalid-citation count,
-and an optional safe trace containing only event/tool/count/reason metadata. It never exposes prompts,
-credentials, endpoints, or raw provider transport data.
+and an optional safe trace containing only event/tool/count/reason metadata. It also returns additive `intent`
+and `response_mode` metadata. Deterministic conversation fast paths return empty citations/evidence and zero
+tool calls; research intents continue through the fixed-tool agent. It never exposes prompts, credentials,
+endpoints, or raw provider transport data.
 
 Only `search_papers`, `list_papers`, `get_document`, `read_chunks`, and `get_page_context` can be called. Their
 Pydantic argument contracts forbid unknown fields. Environment variables `AGENT_MAX_TOOL_CALLS`,
 `AGENT_MAX_STEPS`, `AGENT_MAX_EVIDENCE_ITEMS`, `AGENT_MAX_TOOL_RESULT_CHARACTERS`, and
 `AGENT_TIMEOUT_SECONDS` may tighten defaults but cannot exceed 5, 8, 15, 20,000, and 180 respectively. Invalid
 actions/provider failures return `provider_error`; limits, empty evidence, or bad citations return a safe
-`insufficient_evidence` response. `/api/v1/ask` is unchanged.
+`insufficient_evidence` response. The `/api/v1/ask` request shape remains backward-compatible.
 
 ## Error contract
 

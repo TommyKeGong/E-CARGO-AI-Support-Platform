@@ -193,10 +193,18 @@ class SemanticSearchResponse(BaseModel):
     results: list[SemanticSearchResult]
 
 
+class ConversationMessage(BaseModel):
+    """Small, user-provided conversation turn used only to resolve follow-up references."""
+
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=1600)
+
+
 class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=500)
     top_k: int = Field(default=5, ge=1, le=20)
     debug_retrieval: bool = False
+    history: list[ConversationMessage] = Field(default_factory=list, max_length=12)
 
 
 class AnswerCitation(BaseModel):
@@ -244,12 +252,15 @@ class AskResponse(BaseModel):
     debug_retrieval: list[DebugRetrievalResult] | None = None
     retrieval: RetrievalResponse
     invalid_citation_count: int = Field(default=0, ge=0)
+    intent: Literal["greeting", "system_help", "general_chat", "research", "follow_up"] = "research"
+    response_mode: Literal["research", "conversation", "help"] = "research"
 
 
 class AgentAskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=500)
     max_tool_calls: int = Field(default=5, ge=1, le=5)
     debug_trace: bool = False
+    history: list[ConversationMessage] = Field(default_factory=list, max_length=12)
 
 
 class AgentTraceResponse(BaseModel):
@@ -271,3 +282,5 @@ class AgentAskResponse(BaseModel):
     execution_time_ms: int = Field(ge=0)
     invalid_citation_count: int = Field(default=0, ge=0)
     debug_trace: list[AgentTraceResponse] | None = None
+    intent: Literal["greeting", "system_help", "general_chat", "research", "follow_up"] = "research"
+    response_mode: Literal["research", "conversation", "help"] = "research"

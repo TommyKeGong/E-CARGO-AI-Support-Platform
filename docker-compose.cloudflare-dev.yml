@@ -1,0 +1,10 @@
+services:
+  cloudflared-dev:
+    image: cloudflare/cloudflared:2026.10.7
+    command: tunnel --no-autoupdate run
+    restart: unless-stopped
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN in .env after creating the dedicated tunnel}
+    depends_on:
+      api:
+        condition: service_healthy

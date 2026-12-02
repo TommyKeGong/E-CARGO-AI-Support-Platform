@@ -1,5 +1,38 @@
 # Architecture Decision Log
 
+## ADR-017 — 2026-12-02 — Conservative query intent routing before retrieval
+Status: Accepted (explicit user direction)
+
+Decision: Run one shared deterministic intent router before both chat endpoints. Exact standalone
+greetings, thanks, farewells, and assistant-help requests return short responses without embedding,
+pgvector retrieval, evidence selection, citation validation, or Ollama inference. Only narrowly matched
+creative small-talk requests may use the configured Ollama provider, with a 15-second ceiling, 128-token
+output bound, and Qwen3 non-thinking mode when supported; these responses have no citations or evidence.
+Factual, academic, ambiguous, and unmatched messages continue through the existing research path. A
+follow-up becomes contextual only when bounded history includes a preceding research question; history
+questions may shape retrieval but assistant messages never serve as evidence.
+
+Consequences: Existing `POST /api/v1/ask` fields remain valid; request history and response intent metadata
+are additive. No evidence selection, citation validation, academic corpus, database, Ollama deployment,
+Cloudflare configuration, or research-agent tools are weakened or replaced. The frontend shows neutral
+pending text until the route is known and labels non-research replies separately.
+
+## ADR-016 — 2026-12-01 — Isolated, fail-closed Cloudflare development deployment
+Status: Accepted (explicit user authorization)
+
+Decision: Add a dedicated `ecargo-rag-dev` Worker and static frontend, with the new host
+`ecargoragdev.kegong.dev`. Keep the API, PostgreSQL/pgvector, corpus, embeddings, and local Ollama on the user's
+Windows machine. Route only an allowlisted set of existing frontend API paths through the Worker to a separate
+`ecargo-api-dev.kegong.dev` hostname protected by a dedicated Cloudflare Access Service Auth token and Tunnel.
+Disable `workers.dev` and preview/version URLs. Keep the Worker closed until the frontend email allowlist, API
+Service Auth policy, token, and Tunnel have been configured and checked.
+
+Consequences: The first Worker deployment is a 503 placeholder, not an enabled website. The Cloudflare hostname,
+Access apps, API Service Token, and Tunnel must remain independent of the Personal RAG/portfolio resources. The
+local workstation and services must be on for RAG requests. No backend/data migration or changes to the existing
+local Compose stack are required. Approved frontend Access email addresses and Dashboard-created credentials are
+still required before activation.
+
 ## ADR-015 — 2026-11-10 — Local frontend foundation with explicit development CORS
 Status: Accepted (explicit user direction)
 

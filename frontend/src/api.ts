@@ -1,6 +1,7 @@
 import type {
   AgentAskResponse,
   AskResponse,
+  ConversationMessage,
   DocumentChunkPage,
   DocumentDetail,
   DocumentListResponse,
@@ -36,7 +37,14 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  ask(question: string, mode: 'rag' | 'agent'): Promise<AskResponse | AgentAskResponse> {
+  health(): Promise<{ status: string }> {
+    return request('/api/health')
+  },
+  ask(
+    question: string,
+    mode: 'rag' | 'agent',
+    history: ConversationMessage[] = [],
+  ): Promise<AskResponse | AgentAskResponse> {
     return request<AskResponse | AgentAskResponse>(
       mode === 'agent' ? '/api/v1/agent/ask' : '/api/v1/ask',
       {
@@ -44,8 +52,8 @@ export const api = {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(
           mode === 'agent'
-            ? { question, max_tool_calls: 5, debug_trace: true }
-            : { question, top_k: 5, debug_retrieval: false },
+            ? { question, max_tool_calls: 5, debug_trace: true, history }
+            : { question, top_k: 5, debug_retrieval: false, history },
         ),
       },
     )

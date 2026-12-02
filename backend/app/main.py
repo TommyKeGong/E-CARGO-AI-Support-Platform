@@ -24,8 +24,9 @@ from app.ingestion.pdf import PDFIngestionError
 from app.ingestion.service import ingest_pdf
 from app.models import AcademicDocument, ChunkEmbedding, DocumentChunk, DocumentSection
 from app.rag.agent import AgentLimits, BoundedResearchAgent, get_default_agent_provider
+from app.rag.intent import IntentDecision, route_query
 from app.rag.orchestrator import GroundedRAGOrchestrator
-from app.rag.providers import get_default_provider
+from app.rag.providers import ProviderError, get_default_provider
 from app.research_tools import ResearchToolNotFoundError, ResearchTools
 from app.schemas import (
     AgentAskRequest,
@@ -417,14 +418,23 @@ def _excerpt(chunk_text: str, query: str, maximum_length: int = 400) -> str:
 
 
 def run_grounded_rag(
-    db: Session, question: str, top_k: int, debug_retrieval: bool = False
+    db: Session,
+    question: str,
+    top_k: int,
+    debug_retrieval: bool = False,
+    *,
+    retrieval_question: str | None = None,
 ) -> AskResponse:
     """Run the offline mock-backed grounded RAG path; no remote provider is contacted."""
     result = GroundedRAGOrchestrator(provider=get_default_provider()).answer(
-        db, question, get_local_encoder(), top_k=top_k, debug_retrieval=debug_retrieval
+        db,
+        retrieval_question or question,
+        get_local_encoder(),
+        top_k=top_k,
+        debug_retrieval=debug_retrieval,
     )
     return AskResponse(
-        question=result.question,
+        question=question,
         answer=result.answer,
         status=result.status,
         provider=result.provider,
@@ -476,6 +486,50 @@ def run_grounded_rag(
             selected_count=result.retrieval.selected_count,
         ),
         invalid_citation_count=result.invalid_citation_count,
+    )
+
+
+def _intent_response_text(question: str, decision: IntentDecision) -> tuple[str, str]:
+    """Answer only explicitly non-research intents without entering the RAG pipeline."""
+    if decision.allow_generation:
+        provider = get_default_provider()
+        generate_conversation = getattr(provider, "generate_conversation", None)
+        if callable(generate_conversation):
+            try:
+                return generate_conversation(question), "ollama"
+            except ProviderError:
+                # Keep the fast path available when the optional local generator is down.
+                pass
+    return decision.response_text or "I can help with E-CARGO literature-grounded research.", (
+        "intent-router"
+    )
+
+
+def _no_retrieval_metadata() -> RetrievalResponse:
+    """Keep the legacy response shape while making skipped retrieval explicit with zero counts."""
+    return RetrievalResponse(
+        search_type="semantic",
+        model_id=LOCAL_MODEL_ID,
+        model_revision=LOCAL_MODEL_REVISION,
+        distance_metric="cosine",
+        retrieved_count=0,
+        selected_count=0,
+    )
+
+
+def _ask_intent_response(question: str, decision: IntentDecision) -> AskResponse:
+    answer, provider = _intent_response_text(question, decision)
+    return AskResponse(
+        question=question,
+        answer=answer,
+        status="answered",
+        provider=provider,
+        citations=[],
+        evidence=[],
+        debug_retrieval=None,
+        retrieval=_no_retrieval_metadata(),
+        intent=decision.intent,
+        response_mode=decision.response_mode,
     )
 
 
@@ -584,9 +638,26 @@ def search_papers_semantic(
 def ask_question(
     request: AskRequest, db: Annotated[Session, Depends(get_db_session)]
 ) -> AskResponse:
-    """Return selected local evidence; the default Mock provider never claims an answer."""
+    """Route deterministic conversation before preserving the existing grounded RAG path."""
+    decision = route_query(request.question, request.history)
+    if decision.response_mode != "research":
+        return _ask_intent_response(request.question, decision)
     try:
-        return run_grounded_rag(db, request.question, request.top_k, request.debug_retrieval)
+        if decision.intent == "follow_up":
+            response = run_grounded_rag(
+                db,
+                request.question,
+                request.top_k,
+                request.debug_retrieval,
+                retrieval_question=decision.retrieval_question,
+            )
+        else:
+            response = run_grounded_rag(
+                db, request.question, request.top_k, request.debug_retrieval
+            )
+        return response.model_copy(
+            update={"intent": decision.intent, "response_mode": decision.response_mode}
+        )
     except (RuntimeError, SQLAlchemyError) as error:
         raise _database_unavailable() from error
 
@@ -595,11 +666,28 @@ def ask_question(
 def ask_research_agent(
     request: AgentAskRequest, db: Annotated[Session, Depends(get_db_session)]
 ) -> AgentAskResponse:
-    """Run the bounded fixed-tool research agent; no model-generated code is ever executed."""
+    """Share intent routing while keeping research inside the fixed-tool agent."""
+    decision = route_query(request.question, request.history)
+    if decision.response_mode != "research":
+        answer, provider = _intent_response_text(request.question, decision)
+        return AgentAskResponse(
+            question=request.question,
+            answer=answer,
+            status="answered",
+            provider=provider,
+            citations=[],
+            evidence=[],
+            tool_call_count=0,
+            execution_time_ms=0,
+            invalid_citation_count=0,
+            debug_trace=[] if request.debug_trace else None,
+            intent=decision.intent,
+            response_mode=decision.response_mode,
+        )
     try:
         limits = AgentLimits.from_environment(request.max_tool_calls)
         result = BoundedResearchAgent(provider=get_default_agent_provider()).answer(
-            db, request.question, get_local_encoder(), limits
+            db, decision.retrieval_question or request.question, get_local_encoder(), limits
         )
     except ValueError as error:
         raise HTTPException(
@@ -608,7 +696,7 @@ def ask_research_agent(
     except (RuntimeError, SQLAlchemyError) as error:
         raise _database_unavailable() from error
     return AgentAskResponse(
-        question=result.question,
+        question=request.question,
         answer=result.answer,
         status=result.status,
         provider=result.provider,
@@ -649,6 +737,8 @@ def ask_research_agent(
             if request.debug_trace
             else None
         ),
+        intent=decision.intent,
+        response_mode=decision.response_mode,
     )
 
 

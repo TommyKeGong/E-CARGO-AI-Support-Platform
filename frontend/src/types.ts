@@ -4,6 +4,14 @@ export type AnswerStatus =
   | 'insufficient_evidence'
   | 'provider_error'
 
+export type QueryIntent = 'greeting' | 'system_help' | 'general_chat' | 'research' | 'follow_up'
+export type ResponseMode = 'research' | 'conversation' | 'help'
+
+export interface ConversationMessage {
+  role: 'user' | 'assistant'
+  content: string
+}
+
 export interface Citation {
   document_id: string
   chunk_id: string
@@ -40,6 +48,8 @@ export interface AskResponse {
   debug_retrieval: (Evidence & { rank: number; selection_reason: string })[] | null
   retrieval: Retrieval
   invalid_citation_count: number
+  intent?: QueryIntent
+  response_mode?: ResponseMode
 }
 
 export interface AgentTraceEntry {
@@ -61,6 +71,8 @@ export interface AgentAskResponse {
   execution_time_ms: number
   invalid_citation_count: number
   debug_trace: AgentTraceEntry[] | null
+  intent?: QueryIntent
+  response_mode?: ResponseMode
 }
 
 export interface DocumentListItem {

@@ -33,7 +33,9 @@ class PDFExtraction:
 
 def clean_text(raw: str) -> str:
     return "\n".join(
-        " ".join(line.split()) for line in raw.replace("\r", "\n").splitlines() if line.strip()
+        " ".join(line.split())
+        for line in raw.replace("\x00", " ").replace("\r", "\n").splitlines()
+        if line.strip()
     )
 
 

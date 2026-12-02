@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { AssistantAvatar } from './AssistantAvatar'
 import { ApiError, api } from './api'
 import type {
   AgentAskResponse,
   AgentTraceEntry,
   AskResponse,
   Citation,
+  ConversationMessage,
   DocumentChunk,
   DocumentDetail,
   DocumentListItem,
@@ -21,178 +23,377 @@ interface SourceTarget {
   page: number
 }
 
+interface ChatTurn {
+  id: string
+  question: string
+  mode: Mode
+  state: 'pending' | 'complete' | 'error'
+  response?: ResearchResponse
+  error?: string
+}
+
+interface ChatSession {
+  id: string
+  title: string
+  turns: ChatTurn[]
+}
+
+function createChatSession(): ChatSession {
+  return {
+    id: 'chat-' + Date.now() + '-' + Math.random().toString(36).slice(2),
+    title: 'New chat',
+    turns: [],
+  }
+}
+
+function chatTitle(question: string): string {
+  const title = question.trim().replace(/\\s+/g, ' ')
+  return title.length > 32 ? title.slice(0, 32) + '…' : title
+}
+
 function isAgentResponse(response: ResearchResponse): response is AgentAskResponse {
   return 'tool_call_count' in response
 }
 
 function errorMessage(error: unknown): string {
-  return error instanceof ApiError || error instanceof Error ? error.message : 'Unexpected local API error.'
+  if (error instanceof ApiError) return error.message
+  return 'The E-CARGO RAG service is temporarily unavailable. Please try again later.'
 }
 
 function statusLabel(status: ResearchResponse['status']): string {
-  return status.replaceAll('_', ' ')
+  const labels: Record<ResearchResponse['status'], string> = {
+    answered: 'Answer ready',
+    evidence_retrieved: 'Evidence retrieved',
+    insufficient_evidence: 'Insufficient evidence',
+    provider_error: 'Model unavailable',
+  }
+  return labels[status]
+}
+
+function responseModeLabel(response: ResearchResponse): string {
+  switch (response.intent) {
+    case 'greeting': return 'Conversation'
+    case 'system_help': return 'Assistant guide'
+    case 'general_chat': return 'General chat'
+    case 'follow_up': return 'Research follow-up'
+    default: return response.response_mode === 'conversation' ? 'Conversation' : 'Paper-grounded'
+  }
+}
+
+function requestHistory(turns: ChatTurn[]): ConversationMessage[] {
+  const history: ConversationMessage[] = []
+  for (const turn of turns.filter((item) => item.state === 'complete').slice(-6)) {
+    history.push({ role: 'user', content: turn.question.slice(0, 500) })
+  }
+  return history.slice(-12)
 }
 
 export default function App() {
   const [view, setView] = useState<View>('chat')
+  const [apiAvailable, setApiAvailable] = useState<boolean | null>(null)
   const [sourceTarget, setSourceTarget] = useState<SourceTarget | null>(null)
+  const [sessions, setSessions] = useState<ChatSession[]>(() => [createChatSession()])
+  const [activeChatId, setActiveChatId] = useState(() => sessions[0].id)
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+  const activeSession = sessions.find((session) => session.id === activeChatId) ?? sessions[0]
+  const recentSessions = sessions.filter((session) => session.turns.length > 0)
+
+  useEffect(() => {
+    let mounted = true
+    api.health().then(({ status }) => {
+      if (mounted) setApiAvailable(status === 'healthy')
+    }).catch(() => {
+      if (mounted) setApiAvailable(false)
+    })
+    return () => { mounted = false }
+  }, [])
 
   function openSource(documentId: string, page: number) {
     setSourceTarget({ documentId, page })
     setView('sources')
+    setSidebarOpen(false)
   }
 
+  function startNewChat() {
+    const session = createChatSession()
+    setSessions((current) => [...current.filter((item) => item.turns.length > 0), session])
+    setActiveChatId(session.id)
+    setView('chat')
+    setSidebarOpen(false)
+  }
+
+  function addTurn(sessionId: string, turn: ChatTurn) {
+    setSessions((current) => current.map((session) => {
+      if (session.id !== sessionId) return session
+      return {
+        ...session,
+        title: session.turns.length === 0 ? chatTitle(turn.question) : session.title,
+        turns: [...session.turns, turn],
+      }
+    }))
+  }
+
+  function updateTurn(sessionId: string, turnId: string, update: Partial<ChatTurn>) {
+    setSessions((current) => current.map((session) => session.id !== sessionId ? session : {
+      ...session,
+      turns: session.turns.map((turn) => turn.id === turnId ? { ...turn, ...update } : turn),
+    }))
+  }
+
+  const viewTitle = view === 'chat' ? activeSession.title : view === 'library' ? 'Document library' : 'Source chunks'
+
   return (
-    <main className="mx-auto min-h-screen max-w-7xl px-4 py-6 sm:px-8">
-      <header className="mb-8 flex flex-col justify-between gap-5 border-b border-ink/10 pb-6 md:flex-row md:items-end">
-        <div>
-          <p className="eyebrow">Local-first academic research</p>
-          <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight">E-CARGO Knowledge Agent</h1>
-          <p className="mt-2 max-w-2xl text-sm text-ink/70">
-            Evidence-grounded answers, inspectable source chunks, and bounded local research tools.
-          </p>
+    <main className={sidebarCollapsed ? 'app-shell app-shell-collapsed' : 'app-shell'}>
+      {sidebarOpen && <button aria-label="Close navigation" className="sidebar-backdrop" onClick={() => setSidebarOpen(false)} type="button" />}
+      <aside aria-label="Main navigation" className={'sidebar' + (sidebarOpen ? ' sidebar-open' : '')}>
+        <div className="sidebar-brand-row">
+          <a className="brand" href="#chat" onClick={(event) => { event.preventDefault(); setView('chat') }}>
+            <span className="brand-mark"><ECargoMark /></span>
+            <span className="brand-name"><strong>E-CARGO</strong><small>Knowledge Agent</small></span>
+          </a>
+          <button aria-label="Collapse sidebar" className="icon-button sidebar-collapse" onClick={() => { setSidebarCollapsed(true); setSidebarOpen(false) }} type="button"><Icon name="panel" /></button>
         </div>
-        <nav className="flex gap-2" aria-label="Main navigation">
-          {(['chat', 'library', 'sources'] as const).map((item) => (
-            <button
-              className={view === item ? 'button-primary' : 'button-quiet'}
-              key={item}
-              onClick={() => setView(item)}
-              type="button"
-            >
-              {item[0].toUpperCase() + item.slice(1)}
+
+        <button className="new-chat-button" onClick={startNewChat} type="button">
+          <Icon name="plus" /><span>New chat</span>
+        </button>
+
+        <nav aria-label="Workspace navigation" className="sidebar-nav">
+          <button className={view === 'chat' ? 'nav-item nav-item-active' : 'nav-item'} onClick={() => { setView('chat'); setSidebarOpen(false) }} type="button"><Icon name="chat" /><span>Research chat</span></button>
+          <button className={view === 'library' ? 'nav-item nav-item-active' : 'nav-item'} onClick={() => { setView('library'); setSidebarOpen(false) }} type="button"><Icon name="library" /><span>Document library</span></button>
+          <button className={view === 'sources' ? 'nav-item nav-item-active' : 'nav-item'} onClick={() => { setView('sources'); setSidebarOpen(false) }} type="button"><Icon name="sources" /><span>Source chunks</span></button>
+        </nav>
+
+        <div className="sidebar-section-title">Recent chats</div>
+        <div className="chat-history-list">
+          {recentSessions.length === 0 ? (
+            <p className="sidebar-empty">Chats from this browser session will appear here.</p>
+          ) : recentSessions.map((session) => (
+            <button className={activeChatId === session.id && view === 'chat' ? 'history-item history-item-active' : 'history-item'} key={session.id} onClick={() => { setActiveChatId(session.id); setView('chat'); setSidebarOpen(false) }} type="button">
+              <span className="history-item-title">{session.title}</span>
             </button>
           ))}
-        </nav>
-      </header>
-      {view === 'chat' && <ChatView onOpenSource={openSource} />}
-      {view === 'library' && <LibraryView onOpenSource={openSource} />}
-      {view === 'sources' && <SourcesView target={sourceTarget} onOpenSource={openSource} />}
+        </div>
+
+        <div className="sidebar-bottom">
+          <div className="local-workspace-icon"><Icon name="lock" /></div>
+          <div><strong>Local research workspace</strong><span>Chats stay in this browser tab.</span></div>
+        </div>
+      </aside>
+
+      <section className="workspace">
+        <header className="topbar">
+          {sidebarCollapsed && <button aria-label="Expand sidebar" className="icon-button desktop-sidebar-button" onClick={() => setSidebarCollapsed(false)} type="button"><Icon name="panel" /></button>}
+          <button aria-label="Open navigation" className="icon-button mobile-menu-button" onClick={() => setSidebarOpen(true)} type="button"><Icon name="menu" /></button>
+          <div className="topbar-heading"><span className="topbar-title">{viewTitle}</span><span className="topbar-subtitle">E-CARGO Research Assistant</span></div>
+          <div className="topbar-right"><span className={apiAvailable === false ? 'connection-dot connection-dot-unavailable' : 'connection-dot'} /><span>{apiAvailable === false ? 'RAG service unavailable' : apiAvailable === null ? 'Checking RAG service' : 'RAG service ready'}</span><span className="topbar-divider" /><span className="topbar-safe">Evidence first</span></div>
+        </header>
+
+        {apiAvailable === false && (
+          <div className="service-unavailable-banner" role="status">
+            The research interface is available, but the RAG service is temporarily unavailable. Please try again later.
+          </div>
+        )}
+
+        <div className={view === 'chat' ? 'workspace-body workspace-body-chat' : 'workspace-body'}>
+          {view === 'chat' && <ChatView key={activeSession.id} session={activeSession} onAddTurn={addTurn} onUpdateTurn={updateTurn} onOpenSource={openSource} />}
+          {view === 'library' && <div className="view-page"><LibraryView onOpenSource={openSource} /></div>}
+          {view === 'sources' && <div className="view-page"><SourcesView target={sourceTarget} onOpenSource={openSource} /></div>}
+        </div>
+      </section>
     </main>
   )
 }
 
-function ChatView({ onOpenSource }: { onOpenSource: (documentId: string, page: number) => void }) {
+function ChatView({
+  session,
+  onAddTurn,
+  onUpdateTurn,
+  onOpenSource,
+}: {
+  session: ChatSession
+  onAddTurn: (sessionId: string, turn: ChatTurn) => void
+  onUpdateTurn: (sessionId: string, turnId: string, update: Partial<ChatTurn>) => void
+  onOpenSource: (documentId: string, page: number) => void
+}) {
   const [mode, setMode] = useState<Mode>('rag')
   const [question, setQuestion] = useState('')
-  const [history, setHistory] = useState<ResearchResponse[]>([])
-  const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+  const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const endRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+  }, [session.turns])
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const trimmed = question.trim()
     if (!trimmed || loading) return
+    const turn: ChatTurn = {
+      id: 'turn-' + Date.now() + '-' + Math.random().toString(36).slice(2),
+      question: trimmed,
+      mode,
+      state: 'pending',
+    }
+    onAddTurn(session.id, turn)
+    setQuestion('')
+    if (textareaRef.current) textareaRef.current.style.height = 'auto'
     setLoading(true)
-    setError(null)
     try {
-      const response = await api.ask(trimmed, mode)
-      setHistory((items) => [...items, response])
-      setQuestion('')
+      const response = await api.ask(trimmed, mode, requestHistory(session.turns))
+      onUpdateTurn(session.id, turn.id, { state: 'complete', response })
     } catch (requestError) {
-      setError(errorMessage(requestError))
+      onUpdateTurn(session.id, turn.id, { state: 'error', error: errorMessage(requestError) })
     } finally {
       setLoading(false)
     }
   }
 
+  const suggestions = [
+    { icon: '◌', title: 'Understand E-CARGO', detail: 'How the model describes collaboration', question: 'How does the E-CARGO model describe a collaborative environment?' },
+    { icon: '⌘', title: 'Explore role assignment', detail: 'Search the relationship between tasks and roles', question: 'How does role assignment help teams complete tasks?' },
+    { icon: '◇', title: 'Find conflict resolution', detail: 'Review evidence about collaboration constraints', question: 'How does the literature address conflict in collaboration?' },
+    { icon: '⌕', title: 'Browse application research', detail: 'Search the indexed literature', question: 'Which papers discuss applications of E-CARGO?' },
+  ]
+
   return (
-    <section className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_17rem]">
-      <div className="panel min-h-[38rem] p-5 sm:p-7">
-        <div className="mb-6 flex items-center justify-between gap-3">
-          <div>
-            <p className="eyebrow">Research conversation</p>
-            <h2 className="text-xl font-semibold">Ask from the indexed literature</h2>
-          </div>
-          <span className="rounded-full bg-signal/10 px-3 py-1 text-xs font-medium text-signal">Private/local API</span>
-        </div>
-        {history.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-ink/20 p-6 text-sm text-ink/65">
-            Submit a question to retrieve evidence. Answers and citations are rendered only from the API response.
-          </div>
-        ) : (
-          <div className="space-y-5">
-            {history.map((response, index) => (
-              <ConversationItem key={`${response.question}-${index}`} response={response} onOpenSource={onOpenSource} />
-            ))}
-          </div>
-        )}
-        <form className="mt-8 border-t border-ink/10 pt-5" onSubmit={submit}>
-          <label className="mb-2 block text-sm font-medium" htmlFor="question">Research question</label>
-          <textarea
-            className="control min-h-28 w-full resize-y"
-            id="question"
-            maxLength={500}
-            onChange={(event) => setQuestion(event.target.value)}
-            placeholder="Ask about the authorised E-CARGO literature…"
-            value={question}
-          />
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex rounded-lg border border-ink/15 p-1" role="group" aria-label="Answer mode">
-              {(['rag', 'agent'] as const).map((candidate) => (
-                <button
-                  className={`rounded-md px-3 py-1.5 text-sm ${mode === candidate ? 'bg-ink text-white' : 'text-ink/70'}`}
-                  key={candidate}
-                  onClick={() => setMode(candidate)}
-                  type="button"
-                >
-                  {candidate === 'rag' ? 'RAG' : 'Agent'}
+    <section className="chat-view">
+      <div className="chat-scroll-area">
+        {session.turns.length === 0 ? (
+          <div className="welcome-screen">
+            <div className="welcome-symbol"><ECargoMark /></div>
+            <p className="welcome-eyebrow">E-CARGO Knowledge Agent</p>
+            <h1>What would you like to research?</h1>
+            <p className="welcome-copy">Ask the local literature collection and review retrieved evidence and traceable citations.</p>
+            <div className="suggestion-grid">
+              {suggestions.map((item) => (
+                <button key={item.title} onClick={() => { setQuestion(item.question); textareaRef.current?.focus() }} type="button">
+                  <span className="suggestion-icon">{item.icon}</span>
+                  <span><strong>{item.title}</strong><small>{item.detail}</small></span>
+                  <Icon name="arrow-up-right" />
                 </button>
               ))}
             </div>
-            <button className="button-primary" disabled={loading || question.trim().length === 0} type="submit">
-              {loading ? 'Retrieving evidence…' : 'Ask question'}
-            </button>
           </div>
-          {error && <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800" role="alert">{error}</p>}
-        </form>
+        ) : (
+          <div className="message-list">
+            {session.turns.map((turn) => <ConversationItem key={turn.id} turn={turn} onOpenSource={onOpenSource} />)}
+            <div ref={endRef} />
+          </div>
+        )}
       </div>
-      <aside className="panel h-fit p-5 text-sm text-ink/70">
-        <p className="eyebrow">Mode guide</p>
-        <h2 className="mt-1 font-semibold text-ink">Bounded by design</h2>
-        <p className="mt-3">RAG calls the direct evidence workflow. Agent mode may use only the backend’s fixed read-only research tools.</p>
-        <p className="mt-4 text-xs">Citation IDs are structurally validated by the backend, but that check alone does not prove every generated claim is semantically supported.</p>
-      </aside>
+
+      <div className="composer-dock">
+        <form className="composer-wrap" onSubmit={submit}>
+          <label className="sr-only" htmlFor="question">Enter a research question</label>
+          <textarea
+            autoComplete="off"
+            className="composer-input"
+            id="question"
+            maxLength={500}
+            onChange={(event) => setQuestion(event.target.value)}
+            onInput={(event) => {
+              event.currentTarget.style.height = 'auto'
+              event.currentTarget.style.height = Math.min(event.currentTarget.scrollHeight, 180) + 'px'
+            }}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault()
+                event.currentTarget.form?.requestSubmit()
+              }
+            }}
+            placeholder="Ask your E-CARGO literature collection…"
+            ref={textareaRef}
+            rows={1}
+            value={question}
+          />
+          <div className="composer-toolbar">
+            <div aria-label="Answer mode" className="mode-switch" role="group">
+              <button aria-pressed={mode === 'rag'} className={mode === 'rag' ? 'mode-button mode-button-active' : 'mode-button'} onClick={() => setMode('rag')} type="button"><Icon name="sparkle" />Literature Q&amp;A</button>
+              <button aria-pressed={mode === 'agent'} className={mode === 'agent' ? 'mode-button mode-button-active' : 'mode-button'} onClick={() => setMode('agent')} type="button"><Icon name="agent" />Research Agent</button>
+            </div>
+            <div className="composer-actions">
+              <span className="input-hint">{question.length}/500</span>
+              <button aria-label="Send question" className="send-button" disabled={loading || question.trim().length === 0} type="submit"><Icon name="arrow-up" /></button>
+            </div>
+          </div>
+        </form>
+        <p className="composer-disclaimer">Answers use local retrieval evidence. Citations are validated · Shift + Enter for a new line</p>
+      </div>
     </section>
   )
 }
 
-function ConversationItem({
-  response,
-  onOpenSource,
-}: {
-  response: ResearchResponse
-  onOpenSource: (documentId: string, page: number) => void
-}) {
+function ConversationItem({ turn, onOpenSource }: { turn: ChatTurn; onOpenSource: (documentId: string, page: number) => void }) {
   return (
-    <article className="rounded-xl border border-ink/10 bg-paper/50 p-4">
-      <p className="text-sm font-medium">{response.question}</p>
-      <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-        <span className="rounded-full bg-ink/8 px-2 py-1 capitalize">{statusLabel(response.status)}</span>
-        <span className="text-ink/55">Provider: {response.provider}</span>
-        {isAgentResponse(response) && <span className="text-ink/55">{response.tool_call_count} tool call(s) · {response.execution_time_ms} ms</span>}
+    <article className="conversation-turn">
+      <div className="user-message-row">
+        <div className="user-message-bubble">{turn.question}</div>
       </div>
-      <p className="mt-4 whitespace-pre-wrap text-sm leading-6 text-ink/85">
-        {response.answer ?? 'No generated answer was returned. Review the retrieved evidence or refine the question.'}
-      </p>
-      {response.invalid_citation_count > 0 && <p className="mt-3 text-sm text-amber">{response.invalid_citation_count} citation(s) were rejected by validation.</p>}
-      <CitationList citations={response.citations} onOpenSource={onOpenSource} />
-      <EvidenceList evidence={response.evidence} onOpenSource={onOpenSource} />
-      {isAgentResponse(response) && response.debug_trace && <AgentTrace trace={response.debug_trace} />}
+      <div className="assistant-message-row">
+        <AssistantAvatar isThinking={turn.state === 'pending'} />
+        <div className="assistant-message-content">
+          {turn.state === 'pending' ? (
+            <PendingAnswer />
+          ) : turn.state === 'error' ? (
+            <div className="request-error" role="alert"><strong>Request failed</strong><p>{turn.error}</p></div>
+          ) : turn.response ? (
+            <>
+              <div className="answer-meta">
+                <span className="answer-author">E-CARGO</span>
+                <span className="provider-label">{turn.response.provider === 'ollama' ? 'Local model' : turn.response.provider === 'intent-router' ? 'Quick response' : turn.response.provider}</span>
+                <span className="response-mode-label">{responseModeLabel(turn.response)}</span>
+                <span className={'status-label status-' + turn.response.status}>{statusLabel(turn.response.status)}</span>
+                {isAgentResponse(turn.response) && <span className="agent-meta">{turn.response.tool_call_count} tool calls · {(turn.response.execution_time_ms / 1000).toFixed(1)} sec</span>}
+              </div>
+              <div className="answer-text">{turn.response.answer ?? 'Evidence was retrieved, but this mode did not generate an answer. Expand the evidence below or revise your question and try again.'}</div>
+              {turn.response.invalid_citation_count > 0 && <p className="citation-warning" role="status">{turn.response.invalid_citation_count} citation(s) failed validation and were excluded from the answer.</p>}
+              <CitationList citations={turn.response.citations} onOpenSource={onOpenSource} />
+              <EvidenceList evidence={turn.response.evidence} onOpenSource={onOpenSource} />
+              {isAgentResponse(turn.response) && turn.response.debug_trace && <AgentTrace trace={turn.response.debug_trace} />}
+            </>
+          ) : null}
+        </div>
+      </div>
     </article>
+  )
+}
+
+function PendingAnswer() {
+  const [elapsedSeconds, setElapsedSeconds] = useState(0)
+  const message = elapsedSeconds < 5 ? 'Preparing a response…' : 'Still working on your response…'
+  const elapsedLabel = elapsedSeconds < 60
+    ? `${elapsedSeconds}s`
+    : `${Math.floor(elapsedSeconds / 60)}m ${elapsedSeconds % 60}s`
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setElapsedSeconds((elapsed) => elapsed + 1), 1000)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  return (
+    <div aria-live="polite" className="pending-answer" role="status">
+      <span aria-hidden="true" className="loading-indicator" />
+      <span className="pending-copy">
+        <span className="pending-stage" key={message}>{message}</span>
+        <span aria-hidden="true" className="pending-elapsed">{elapsedLabel}</span>
+      </span>
+    </div>
   )
 }
 
 function CitationList({ citations, onOpenSource }: { citations: Citation[]; onOpenSource: (documentId: string, page: number) => void }) {
   if (!citations.length) return null
   return (
-    <div className="mt-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-ink/55">Citations</p>
-      <ul className="mt-2 flex flex-wrap gap-2">
+    <div className="citation-section">
+      <p className="section-kicker">Citations</p>
+      <ul className="citation-list">
         {citations.map((citation) => (
-          <li key={`${citation.document_id}-${citation.chunk_id}`}>
-            <button className="rounded-md bg-signal/10 px-2 py-1 text-xs text-signal hover:bg-signal/20" onClick={() => onOpenSource(citation.document_id, citation.pdf_page_number)} type="button">
-              {citation.source_filename} · p. {citation.pdf_page_number}
+          <li key={citation.document_id + '-' + citation.chunk_id}>
+            <button className="citation-chip" onClick={() => onOpenSource(citation.document_id, citation.pdf_page_number)} type="button">
+              <Icon name="file" /><span>{citation.source_filename}</span><small>Page {citation.pdf_page_number}</small>
             </button>
           </li>
         ))}
@@ -204,16 +405,16 @@ function CitationList({ citations, onOpenSource }: { citations: Citation[]; onOp
 function EvidenceList({ evidence, onOpenSource }: { evidence: Evidence[]; onOpenSource: (documentId: string, page: number) => void }) {
   if (!evidence.length) return null
   return (
-    <details className="mt-4 rounded-lg border border-ink/10 bg-white p-3">
-      <summary className="cursor-pointer text-sm font-medium">Evidence ({evidence.length})</summary>
-      <div className="mt-3 space-y-3">
+    <details className="evidence-details">
+      <summary><span>Retrieved evidence</span><span className="evidence-count">{evidence.length}</span></summary>
+      <div className="evidence-list">
         {evidence.map((item) => (
-          <article className="border-l-2 border-signal/50 pl-3" key={item.chunk_id}>
-            <button className="text-left text-xs font-semibold text-signal hover:underline" onClick={() => onOpenSource(item.document_id, item.pdf_page_number)} type="button">
-              {item.source_filename} · page {item.pdf_page_number} · {item.chunk_id}
+          <article className="evidence-item" key={item.chunk_id}>
+            <button className="evidence-source" onClick={() => onOpenSource(item.document_id, item.pdf_page_number)} type="button">
+              <Icon name="file" /><span>{item.source_filename} · Page {item.pdf_page_number}</span><span className="evidence-open-label">View source</span>
             </button>
-            {item.similarity_score !== null && <span className="ml-2 text-xs text-ink/45">score {item.similarity_score.toFixed(3)}</span>}
-            <p className="mt-1 line-clamp-5 whitespace-pre-wrap text-xs leading-5 text-ink/75">{item.text}</p>
+            <div className="evidence-item-meta"><code>{item.chunk_id}</code>{item.similarity_score !== null && <span>Similarity {item.similarity_score.toFixed(3)}</span>}</div>
+            <p className="evidence-text">{item.text}</p>
           </article>
         ))}
       </div>
@@ -223,13 +424,35 @@ function EvidenceList({ evidence, onOpenSource }: { evidence: Evidence[]; onOpen
 
 function AgentTrace({ trace }: { trace: AgentTraceEntry[] }) {
   return (
-    <details className="mt-4 text-xs text-ink/65">
-      <summary className="cursor-pointer font-medium">Agent execution details</summary>
-      <ol className="mt-2 space-y-1 border-l border-ink/15 pl-3">
-        {trace.map((item) => <li key={`${item.step}-${item.event}`}>Step {item.step}: {item.event}{item.tool_name ? ` · ${item.tool_name}` : ''}{item.result_item_count !== null ? ` · ${item.result_item_count} evidence item(s)` : ''}{item.message ? ` · ${item.message}` : ''}</li>)}
+    <details className="agent-trace">
+      <summary>Agent trace</summary>
+      <ol>
+        {trace.map((item) => <li key={item.step + '-' + item.event}>{'Step ' + item.step + ': ' + item.event}{item.tool_name ? ' · ' + item.tool_name : ''}{item.result_item_count !== null ? ' · ' + item.result_item_count + ' evidence items' : ''}{item.message ? ' · ' + item.message : ''}</li>)}
       </ol>
     </details>
   )
+}
+
+function Icon({ name }: { name: 'chat' | 'library' | 'sources' | 'plus' | 'panel' | 'menu' | 'arrow-up' | 'arrow-up-right' | 'sparkle' | 'agent' | 'file' | 'lock' }) {
+  const paths: Record<string, ReactNode> = {
+    chat: <><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-7.5A7.5 7.5 0 0 1 10.5 6H12a8 8 0 0 1 8 5.5Z" /><path d="M8 11h8M8 14h5" /></>,
+    library: <><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z" /><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8" /></>,
+    sources: <><path d="M7 3h8l4 4v14H7z" /><path d="M15 3v5h4M10 12h6M10 16h6" /></>,
+    plus: <><path d="M12 5v14M5 12h14" /></>,
+    panel: <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16" /></>,
+    menu: <><path d="M4 7h16M4 12h16M4 17h16" /></>,
+    'arrow-up': <><path d="M12 19V5M5 12l7-7 7 7" /></>,
+    'arrow-up-right': <><path d="M7 17 17 7M8 7h9v9" /></>,
+    sparkle: <><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z" /><path d="m19 14 .8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14Z" /></>,
+    agent: <><circle cx="12" cy="12" r="8" /><path d="M12 8v4l3 2M4 4l2 2M20 4l-2 2" /></>,
+    file: <><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></>,
+    lock: <><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" /></>,
+  }
+  return <svg aria-hidden="true" className="ui-icon" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" viewBox="0 0 24 24">{paths[name]}</svg>
+}
+
+function ECargoMark() {
+  return <img alt="" aria-hidden="true" className="ecargo-mark-image" src="/e-cargo-graph-avatar.png?v=2" />
 }
 
 function LibraryView({ onOpenSource }: { onOpenSource: (documentId: string, page: number) => void }) {

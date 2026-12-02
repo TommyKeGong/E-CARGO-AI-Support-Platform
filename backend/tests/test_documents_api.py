@@ -97,6 +97,9 @@ async def test_valid_upload_generates_embeddings_and_duplicate_is_idempotent(
 async def test_upload_rejects_invalid_empty_and_oversized_files(
     document_session: Session, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    existing_document_count = document_session.scalar(
+        select(func.count()).select_from(AcademicDocument)
+    )
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         invalid_type = await client.post(
             "/api/v1/documents",
@@ -117,7 +120,10 @@ async def test_upload_rejects_invalid_empty_and_oversized_files(
     assert empty.status_code == 422
     assert malformed.status_code == 422
     assert oversized.status_code == 413
-    assert document_session.scalar(select(func.count()).select_from(AcademicDocument)) == 2
+    assert (
+        document_session.scalar(select(func.count()).select_from(AcademicDocument))
+        == existing_document_count
+    )
 
 
 async def test_document_listing_detail_chunks_and_transactional_deletion(
