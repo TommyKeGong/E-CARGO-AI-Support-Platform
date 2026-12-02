@@ -23,6 +23,9 @@ Strands, Titan, Bedrock, and AWS remain unimplemented/untested.
   a historical/component reference. No application source or runtime configuration was changed.
 - Git baseline before this documentation update: branch `main`, commit
   `b6f78157ad71517f3641830ed5468f36eb5738e5`; worktree was clean.
+- The roadmap documentation commit `3566eb1` was accepted by GitHub. GitHub reported that the requested
+  repository URL moved to `TommyKeGong/E-CARGO-AI-Support-Platform`; the local `origin` now uses that canonical
+  URL. The roadmap repository identity was updated accordingly.
 - Current environment: Windows Python 3.13.5 only; project requires Python `>=3.12,<3.13`. Docker API runtime is
   Python 3.12.16 but does not have pytest. `backend/tests` has 10 files and 66 top-level test functions. The
   previous record of 102 backend plus Phase 3 tests passing is historical and was not rerun in this audit.

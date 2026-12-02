@@ -46,7 +46,7 @@ The existing Knowledge Agent MVP constraints remain in force unless the owner ap
 
 ### Repository and audit boundary
 
-- Repository: `TommyKeGong/E-CARGOEnterpriseAISupportAgent`; branch `main`.
+- Canonical repository: [`TommyKeGong/E-CARGO-AI-Support-Platform`](https://github.com/TommyKeGong/E-CARGO-AI-Support-Platform); the requested `E-CARGOEnterpriseAISupportAgent` URL now redirects to it. Branch `main`.
 - Audit baseline: `b6f78157ad71517f3641830ed5468f36eb5738e5`.
 - The working tree was clean at the beginning of this audit. The audit changed documentation only.
 - Source PDFs remain local and ignored; no PDF was staged or read into this roadmap.
