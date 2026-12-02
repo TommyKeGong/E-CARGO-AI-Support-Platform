@@ -1,5 +1,7 @@
 # E-CARGO Knowledge Agent — Roadmap, Acceptance Criteria & Evaluation v2.0
 
+> This is the original Knowledge Agent phase-level design and acceptance reference. Current product modules, stage statuses, audit evidence, blockers, and progress history are maintained in the canonical [E-CARGO AI Platform Development Roadmap](../../../../docs/DEVELOPMENT_ROADMAP.md). Do not treat dated status claims below as the latest implementation snapshot when they conflict with `PROJECT_STATE.md` or current executable evidence.
+
 ## Phase 0 — Local Development Foundation
 
 **Status: local verification complete.** `PROJECT_STATE.md` records Python 3.12.16, dependencies, pytest, Ruff, Docker Compose, FastAPI `/health`, PostgreSQL 16.15, and pgvector 0.8.7. AWS and Bedrock are intentionally untested.

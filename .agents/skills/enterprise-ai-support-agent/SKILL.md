@@ -4,7 +4,7 @@ description: "Maintain the architecture, evidence standards, and delivery bounda
 ---
 # E-CARGO Knowledge Agent — Project Skill
 
-The repository-local Skill path remains `enterprise-ai-support-agent` for continuity. Its project identity is **E-CARGO Knowledge Agent**.
+The repository-local Skill path remains `enterprise-ai-support-agent` for continuity. This Skill maintains the current Research Copilot module (still named **E-CARGO Knowledge Agent** in code) within the broader **E-CARGO AI Platform**. The **Solution Advisor** is a planned separate product module. See [`docs/DEVELOPMENT_ROADMAP.md`](../../../docs/DEVELOPMENT_ROADMAP.md) for the canonical platform roadmap and current evidence-based status; this Skill continues to define Research Copilot architecture, evidence standards, and MVP boundaries.
 
 ## When to use
 

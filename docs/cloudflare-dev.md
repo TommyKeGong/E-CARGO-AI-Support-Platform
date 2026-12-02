@@ -5,18 +5,15 @@
 - Worker: `ecargo-rag-dev`
 - Frontend hostname: `https://ecargoragdev.kegong.dev`
 - API hostname reserved for the dedicated Tunnel: `https://ecargo-api-dev.kegong.dev`
-- The Worker is deployed with `SITE_ACCESS_READY=false`; anonymous requests receive HTTP 503 and no app/API content.
+- The Worker is deployed. `SITE_ACCESS_READY=false` remains in Wrangler configuration, but current Worker source does not consult it when serving static assets. Anonymous homepage requests currently redirect to the existing Cloudflare Access login; a current audit request returned HTTP 302.
 - `workers.dev` and Worker preview/version URLs are disabled.
 - The frontend Access application is already configured as `ecargoragdev` with One-time PIN, policy `ecargoragdevPOLICY`, three approved email addresses, and a one-month session. Do not recreate or change it as part of backend setup.
 - Per the owner, the API Service Token `ecargo-rag-dev-worker`, backend Service Auth application/policy, dedicated Tunnel, protected hostname route, Access protection, and correct AUD are configured in Cloudflare. This task did not inspect or modify Dashboard resources. An anonymous backend request was independently verified to return HTTP 401.
-- Local verification on 2026-12-02 found 25 documents, 1,012 chunks, and 1,012 model-scoped embeddings; pgvector is 0.8.7 and Alembic is at `0004_embedding_revision`. API, PostgreSQL, and Qwen were reachable. The non-empty Tunnel token is present in the ignored root `.env`; the dedicated Compose connector has registered connections to Cloudflare.
+- Local verification on 2026-12-02 found 25 documents, 1,012 chunks, and 1,012 model-scoped embeddings; pgvector is 0.8.7 and Alembic is at `0004_embedding_revision`. The current API and PostgreSQL containers are healthy; the API container reached the configured Ollama tags endpoint and found its configured model. No token value is recorded here. The dedicated Compose connector was running; its logs show successful registrations and transient remote QUIC stream closures followed by reconnections. The cause and impact of those warnings are not established.
 
 ## Architecture and boundaries
 
-The React/Vite frontend is built to `frontend/dist` and served as Worker Static Assets. Browser calls use same-origin
-`/api/...` URLs. `frontend/src/worker.ts` gates every request until the Access setup is complete, then proxies only
-the frontend's existing health, RAG, Agent, papers, and document routes. It strips incoming cookies, authorization,
-origin, and Access headers and adds a dedicated Cloudflare Access Service Token only on the Worker-to-API request.
+The React/Vite frontend is built to `frontend/dist` and served as Worker Static Assets. Cloudflare Access at the edge protects the hostname. Browser calls use same-origin `/api/...` URLs. `frontend/src/worker.ts` serves non-API requests through `ASSETS.fetch`; it does not read `SITE_ACCESS_READY`. For API requests it proxies only the explicit health, RAG, Agent, papers, and document route/method allowlist. It strips incoming cookies, authorization, origin, and Access headers and adds a dedicated Cloudflare Access Service Token only on the Worker-to-API request.
 It enforces a 27 MiB request-body cap, a 130-second upstream timeout, `no-store` responses, and an approximate
 90-requests-per-60-seconds rate limit per client IP and Cloudflare location. Cloudflare documents that Worker rate
 limits are approximate and location-local; shared public IPs can group users together.
@@ -42,9 +39,9 @@ The Worker integration reads these secrets from `ecargo-rag-dev`:
 - `ECARGO_API_ACCESS_CLIENT_ID`
 - `ECARGO_API_ACCESS_CLIENT_SECRET`
 
-It sends them only in `CF-Access-Client-Id` and `CF-Access-Client-Secret`. Worker Secrets are independent from regular Wrangler vars and are never supplied to the deployment command. Keep `API_ACCESS_READY=false` until valid Service Auth is verified. `SITE_ACCESS_READY=false` is retained for compatibility and no longer gates static assets.
+It sends them only in `CF-Access-Client-Id` and `CF-Access-Client-Secret`. Worker Secrets are independent from regular Wrangler vars and are never supplied to the deployment command. The current Wrangler configuration and latest deployment record `API_ACCESS_READY=true`, following the authenticated health verification recorded in `PROJECT_STATE.md`. `SITE_ACCESS_READY=false` is retained but is not consulted by current Worker source; Cloudflare Access is the control that redirects unauthenticated users. The Worker still fails closed for non-health API paths if `API_ACCESS_READY` is not `true`.
 
-Use `scripts/test-cloudflare-access.ps1` after supplying the credentials through the secure local prompt shown below. The test checks that anonymous and deliberately invalid-token requests are denied (HTTP 401 or 403), then checks that a valid token reaches FastAPI and returns HTTP 200 with a healthy payload. It disables redirects, prints only statuses, and clears process environment variables on exit.
+Use `python scripts/test_cloudflare_access.py` from an interactive terminal for the credential test. It prompts for the Client ID and uses a hidden `getpass` prompt for the Client Secret; it does not store credentials and prints statuses only. It checks anonymous and deliberately invalid-token denial, then checks that valid Service Auth reaches FastAPI and returns HTTP 200 with a healthy payload. The PowerShell script is also present, but do not bypass a Windows execution-policy restriction to run it.
 
 Cloudflare's official references:
 [Self-hosted Access applications](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/choose-application-type/),
@@ -123,7 +120,7 @@ python .\scripts\test_cloudflare_access.py --anonymous-only
 - Local Cloudflare Worker preview returned HTTP 200 for `/`, the generated JavaScript, and CSS. `/api/health` returned HTTP 503 with the controlled service-unavailable response. Wrangler 4.170.0 dry-run packaged the worker and five static files successfully. Frontend build and lint passed.
 - Before deployment, anonymous access to the existing custom domain returned HTTP 302, confirming the Access redirect. The Worker has not yet been deployed, so post-deploy authorized HTML/assets and browser navigation remain unverified.
 - The API image was rebuilt with the citation update and is healthy; the database was not rebuilt or removed. The local `.env` file modification time still predates the Tunnel-token disclosure, so the cloudflared connector was not restarted and the Worker was not deployed. Rotate the dedicated development token, replace only that `.env` entry, then restart `cloudflared-dev` and verify the new connection before running `npm run deploy:cloudflare-dev`.
-- The API gate remains closed because Worker-to-FastAPI Service Auth has not been verified. Do not set `API_ACCESS_READY=true` until an authenticated `/api/health` test returns HTTP 200. No Access app, allowlist, Tunnel route, Personal RAG resource, or production site was modified.
+- Historical intermediate state: the API gate was closed pending Worker-to-FastAPI Service Auth verification. Later `PROJECT_STATE.md` entries record a successful authenticated health probe and the current Wrangler configuration uses `API_ACCESS_READY=true`. This dated entry is not the current deployment status. No Access app, allowlist, Tunnel route, Personal RAG resource, or production site was modified during this audit.
 
 ### Follow-up citation and authentication verification (2026-12-02)
 

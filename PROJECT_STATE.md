@@ -1,13 +1,51 @@
 # Project State — Update After Every Session
 
 Last updated: 2026-12-02
-Current phase: Phase 5B - conservative query intent routing is implemented, regression-tested, and deployed
-to the private ecargo-rag-dev development Worker. The local API remains healthy; Qwen research and contextual
-follow-up requests succeeded with structurally validated citations. PostgreSQL academic counts are unchanged.
-SITE_ACCESS_READY remains false and public production remains approval-gated.
-Phase 1 ingestion, Phase 1.5 inspection, and Phase 2A local retrieval remain verified. The ask flow has
-bounded evidence and structural citation validation. Strands, Titan, Bedrock, and AWS remain
-unimplemented/untested.
+Current phase: Research Copilot Phase 5B query-intent implementation remains deployed to the private
+ecargo-rag-dev Worker. The E-CARGO AI Platform now has a canonical two-module development roadmap in
+`docs/DEVELOPMENT_ROADMAP.md`; the current repository implements Research Copilot, while Solution Advisor is
+planned. The local API/PostgreSQL containers and Ollama endpoint/model discovery were observed healthy in this
+audit. The owner-reported long-running Qwen RAG request is **NOT VERIFIED**; do not infer a cause or treat
+dependency availability as proof of a successful answer. `SITE_ACCESS_READY=false` remains configured and
+public production remains approval-gated. Backend tests were not rerun because the Windows host has Python 3.13
+and the running Python 3.12 API container has no pytest.
+Phase 1 ingestion, Phase 1.5 inspection, and Phase 2A local retrieval have historical verification records.
+The ask flow has bounded evidence and structural citation validation; semantic support remains unmeasured.
+Strands, Titan, Bedrock, and AWS remain unimplemented/untested.
+
+## Comprehensive E-CARGO AI Platform audit (2026-12-02)
+
+- Created `docs/DEVELOPMENT_ROADMAP.md` as the canonical product roadmap and status dashboard. It separates the
+  shared infrastructure, current Research Copilot, planned Solution Advisor, evaluation, security, and deployment.
+- Reconciled project-document roles and corrected stale public/current-status text in `README.md` and
+  `docs/cloudflare-dev.md`. Clarified in `AGENTS.md` and the project Skill that the current repository is the
+  Research Copilot within the broader E-CARGO AI Platform; the original Skill phase roadmap is now explicitly
+  a historical/component reference. No application source or runtime configuration was changed.
+- Git baseline before this documentation update: branch `main`, commit
+  `b6f78157ad71517f3641830ed5468f36eb5738e5`; worktree was clean.
+- Current environment: Windows Python 3.13.5 only; project requires Python `>=3.12,<3.13`. Docker API runtime is
+  Python 3.12.16 but does not have pytest. `backend/tests` has 10 files and 66 top-level test functions. The
+  previous record of 102 backend plus Phase 3 tests passing is historical and was not rerun in this audit.
+- Current Docker, read-only database, and model discovery checks: API and PostgreSQL healthy; PostgreSQL 16.15,
+  pgvector 0.8.7, Alembic `0004_embedding_revision`; 25 papers, 1,012 chunks, and 1,012 384-d pinned embeddings.
+  The API container reached the configured Ollama tags endpoint (HTTP 200); the configured Qwen model was listed.
+- Frontend checks in this audit: `npm.cmd run lint` passed; `npm.cmd run build:cloudflare` passed;
+  `node --test frontend/tests/assistant-avatar.test.mjs frontend/tests/cloudflare-config.test.mjs frontend/tests/worker.test.mjs`
+  passed 14/14. `npm.cmd run test:worker` passed 10/10. No dependencies were installed.
+- Read-only Cloudflare checks: Wrangler listed deployed Worker version
+  `a61771ca-03d2-4b4a-8452-4ce462fc71fa` at 100%; the two expected Worker Secret names were present and their
+  values were not read. Anonymous frontend returned HTTP 302 to Access; anonymous API hostname returned HTTP 401.
+  Authenticated browser chat was not repeated in this audit. The `cloudflared-dev` container was running; logs
+  showed connection registrations and transient remote QUIC stream closures followed by registrations. This
+  audit did not assign a cause or repeat an authenticated Worker-to-FastAPI health request.
+- Live RAG disposition: the owner reported that the current Qwen/Ollama request had remained pending for more
+  than 20 minutes. Per instruction, record it as **NOT VERIFIED — request did not complete within the observation
+  window**. No further inference or RAG/network tests were run after that report, no service was restarted, and
+  no root cause was inferred. An earlier tool call in this audit had returned an HTTP 200 after 52.58 seconds,
+  but that result did not assess answer semantics and is not used to clear the owner's reported pending request.
+- Next three actions: (1) provide an approved Python 3.12 backend test environment with pytest/Ruff; (2) investigate
+  the reported RAG reliability issue in a separate task with a strict time budget and stage timings; (3) obtain
+  human-verified retrieval/claim-evidence labels and resolve the documented two-tool/five-tool Agent policy mismatch.
 
 ## Chat avatar animation (2026-12-02)
 

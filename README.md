@@ -1,6 +1,6 @@
-# E-CARGO Knowledge Agent
+# E-CARGO AI Platform
 
-An agentic RAG research assistant for E-CARGO and Role-Based Collaboration (RBC). The MVP answers research questions only from authorised academic literature, with validated citations and explicit abstention when evidence is insufficient.
+The platform is intended to provide an **E-CARGO Research Copilot** and a future **E-CARGO Solution Advisor**. This repository currently implements the Research Copilot / E-CARGO Knowledge Agent; the Solution Advisor has not been implemented. See the [canonical development roadmap](docs/DEVELOPMENT_ROADMAP.md) for audited status, milestones, evidence, and blockers.
 
 ## Scope
 
@@ -10,29 +10,9 @@ The MVP excludes GMRA solving, optimisation, experiment execution, arbitrary cod
 
 ## Current status
 
-Phase 5A adds a local React/TypeScript/Vite/Tailwind interface with Chat, Library, and Sources views. It calls the existing FastAPI API with no fake research results, has a configurable Vite API base URL, and keeps the browser interface separate from the local/private backend boundary. The UI has passed static build and lint checks; it has not been exercised against a running database or Ollama service in this phase.
+As of 2026-12-02, the local API and PostgreSQL/pgvector containers are healthy; the corpus contains 25 papers, 1,012 chunks, and 1,012 pinned 384-dimensional embeddings. The configured Ollama endpoint and Qwen model are available. Frontend lint, Cloudflare build, and 14 frontend tests passed in the audit. Backend tests were not rerun because the host has Python 3.13 (the project requires Python 3.12) and the running Python 3.12 API image has no pytest.
 
-Phase 4C.1 real Ollama Agent verification remains incomplete: an interrupted attempt confirmed that the approved remote Ollama host listed `qwen3:4b`, but Docker infrastructure became unavailable before the four required end-to-end requests could be completed. Do not treat the JSON action protocol or Agent workflow as live-verified.
-
-Phase 3B adds an optional Ollama provider. It remains disabled by default. Loopback Ollama endpoints work
-without extra configuration; a private-network endpoint requires an explicit exact-match trust configuration
-before the service sends selected, bounded evidence to it. The provider validates model citations against the
-request-scoped evidence and PostgreSQL. Structural validation does not prove semantic entailment.
-
-Phase 4A adds local/private document management: bounded PDF upload, existing pinned-model indexing, document
-metadata/chunk inspection, and transactional deletion. The service does not retain uploaded PDF originals. These
-unauthenticated management endpoints must not be exposed to the public internet.
-
-Phase 4B adds a deterministic, route-independent research-tool foundation. It reuses persisted metadata,
-chunks, and revision-scoped pgvector retrieval; it does not invoke an LLM or autonomously call tools.
-
-Phase 4C adds a bounded local research-agent endpoint. It permits only the Phase 4B read-only tools, validates
-every JSON action server-side, and applies backend limits before a configured Ollama model can receive another
-tool result. It is not an unrestricted autonomous agent.
-
-Phase 2A fixed the local model as `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` at revision `e8f8c211226b894fcb81acc59f3b34ba3efd5f42` (384 dimensions; `sentence-transformers` 6.2.0). Phase 3A/3A.1 adds bounded evidence selection, structural citation validation, transparent local evidence inspection, and an offline Mock provider. Phase 3B adds local or explicitly trusted private-network Ollama inference. `pytest` has 54 passing tests and Ruff passes; PyMuPDF emits five upstream SWIG deprecation warnings.
-
-The source PDFs remain local and ignored by Git. Persisted bibliographic fields are null until authorised metadata is supplied; the service does not infer titles, authors, dates, venues, DOI values, page labels, or research conclusions.
+The current user-reported live RAG request exceeded its observation window and is **not verified**; no cause is assigned. The private Cloudflare development deployment is separate from production. Source PDFs remain local and ignored by Git; bibliographic metadata is not inferred from filenames or paper contents.
 
 ## Local commands
 
@@ -111,10 +91,7 @@ security review.
 
 ## Cloudflare development deployment
 
-The isolated Cloudflare setup is documented in [docs/cloudflare-dev.md](docs/cloudflare-dev.md). Its first
-deployment is intentionally fail-closed: `https://ecargoragdev.kegong.dev` returns HTTP 503 until the Access
-allowlist, API Service Auth, and dedicated Tunnel are configured and reviewed. Do not change
-`SITE_ACCESS_READY` to `true` before those controls are active.
+The isolated development deployment is documented in [docs/cloudflare-dev.md](docs/cloudflare-dev.md). The current Worker is deployed behind the existing Cloudflare Access application; an anonymous homepage request returned HTTP 302 to Access, while an anonymous API-host request returned HTTP 401. `SITE_ACCESS_READY=false` remains in Wrangler configuration, but the current Worker does not read that value when serving static assets. Cloudflare Access is the frontend edge control; API readiness and Service Auth are handled separately. Do not weaken or remove the Access policy.
 
 ## Document management
 
