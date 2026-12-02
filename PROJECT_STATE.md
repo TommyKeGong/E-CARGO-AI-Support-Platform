@@ -13,6 +13,14 @@ Phase 1 ingestion, Phase 1.5 inspection, and Phase 2A local retrieval have histo
 The ask flow has bounded evidence and structural citation validation; semantic support remains unmeasured.
 Strands, Titan, Bedrock, and AWS remain unimplemented/untested.
 
+## Public README redesign (2026-12-02)
+
+- Replaced the engineering-handoff-oriented README with a concise English project homepage covering the platform vision, the planned Solution Advisor, the in-progress Research Copilot, current architecture, evidence-backed progress, roadmap summary, research directions, actual technology stack, and local setup.
+- Kept implementation status aligned with `docs/DEVELOPMENT_ROADMAP.md`; the reported long-running RAG request remains unverified, semantic citation support is not claimed, and the Solution Advisor remains planned. Added links to the canonical roadmap, engineering state, decisions, architecture reference, setup section, Cloudflare guide, and repository instructions.
+- Changed: `README.md`, `PROJECT_STATE.md`. No application code, runtime configuration, research documents, or secrets changed.
+- Verification: checked all 9 Markdown links in README against the repository (all resolved); `git diff --check` passed. No application tests were run because this change is documentation-only.
+- Next action: review the staged documentation-only diff, commit it on `main`, and push to the canonical `origin` if the branch remains synchronized.
+
 ## Comprehensive E-CARGO AI Platform audit (2026-12-02)
 
 - Created `docs/DEVELOPMENT_ROADMAP.md` as the canonical product roadmap and status dashboard. It separates the
