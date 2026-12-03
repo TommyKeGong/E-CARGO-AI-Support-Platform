@@ -21,6 +21,7 @@ from app.embeddings.local import (
     semantic_search,
 )
 from app.ingestion.pdf import PDFIngestionError
+from app.ingestion.sections import is_bibliographic_query
 from app.ingestion.service import ingest_pdf
 from app.models import AcademicDocument, ChunkEmbedding, DocumentChunk, DocumentSection
 from app.rag.agent import AgentLimits, BoundedResearchAgent, get_default_agent_provider
@@ -228,6 +229,7 @@ def list_document_chunks(
                 chunk_index=chunk.chunk_index,
                 pdf_page_number=chunk.pdf_page_number,
                 chunk_text=chunk.chunk_text,
+                content_type=chunk.content_type.value,
             )
             for chunk in chunks
         ],
@@ -428,10 +430,11 @@ def run_grounded_rag(
     """Run the offline mock-backed grounded RAG path; no remote provider is contacted."""
     result = GroundedRAGOrchestrator(provider=get_default_provider()).answer(
         db,
-        retrieval_question or question,
+        question,
         get_local_encoder(),
         top_k=top_k,
         debug_retrieval=debug_retrieval,
+        retrieval_question=retrieval_question,
     )
     return AskResponse(
         question=question,
@@ -456,6 +459,7 @@ def run_grounded_rag(
                 text=evidence.original_chunk_text,
                 similarity_score=evidence.similarity_score,
                 selected=True,
+                content_type=evidence.content_type.value,
             )
             for evidence in result.selected_evidence
         ],
@@ -471,6 +475,7 @@ def run_grounded_rag(
                     selected=decision.selected,
                     rank=rank,
                     selection_reason=decision.selection_reason,
+                    content_type=decision.result.content_type.value,
                 )
                 for rank, decision in enumerate(result.debug_retrieval, start=1)
             ]
@@ -608,7 +613,14 @@ def search_papers_semantic(
     try:
         if document_id is not None and db.get(AcademicDocument, document_id) is None:
             raise _paper_not_found(document_id)
-        results = semantic_search(db, q, get_local_encoder(), top_k=top_k, document_id=document_id)
+        results = semantic_search(
+            db,
+            q,
+            get_local_encoder(),
+            top_k=top_k,
+            document_id=document_id,
+            include_bibliography=is_bibliographic_query(q),
+        )
     except ValueError as error:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(error)
@@ -628,6 +640,7 @@ def search_papers_semantic(
                 pdf_page_number=result.pdf_page_number,
                 similarity_score=result.similarity_score,
                 excerpt=_excerpt(result.chunk_text, q),
+                content_type=result.content_type.value,
             )
             for result in results
         ],
@@ -687,7 +700,16 @@ def ask_research_agent(
     try:
         limits = AgentLimits.from_environment(request.max_tool_calls)
         result = BoundedResearchAgent(provider=get_default_agent_provider()).answer(
-            db, decision.retrieval_question or request.question, get_local_encoder(), limits
+            db,
+            request.question,
+            get_local_encoder(),
+            limits,
+            retrieval_context=(
+                decision.retrieval_question
+                if decision.intent == "follow_up"
+                and decision.retrieval_question != request.question
+                else None
+            ),
         )
     except ValueError as error:
         raise HTTPException(
@@ -717,6 +739,7 @@ def ask_research_agent(
                 pdf_page_number=item.pdf_page_number,
                 text=item.chunk_text,
                 similarity_score=item.similarity_score,
+                content_type=item.content_type.value,
             )
             for item in result.evidence
         ],

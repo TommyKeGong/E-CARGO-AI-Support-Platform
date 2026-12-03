@@ -5,6 +5,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+ContentTypeLiteral = Literal["MAIN_CONTENT", "BIBLIOGRAPHY", "UNKNOWN"]
+
 
 class PaperListItem(BaseModel):
     document_id: str
@@ -34,6 +36,7 @@ class PaperChunkResponse(BaseModel):
     chunk_index: int
     pdf_page_number: int
     chunk_text: str
+    content_type: ContentTypeLiteral = "UNKNOWN"
 
 
 class PaperChunkPageResponse(BaseModel):
@@ -96,6 +99,7 @@ class ResearchChunkReference(BaseModel):
     chunk_index: int = Field(ge=0)
     pdf_page_number: int = Field(ge=1)
     chunk_text: str
+    content_type: ContentTypeLiteral = "UNKNOWN"
 
 
 class ResearchChunkPage(BaseModel):
@@ -136,6 +140,7 @@ class ResearchSearchResult(BaseModel):
     pdf_page_number: int = Field(ge=1)
     chunk_text: str
     similarity_score: float
+    content_type: ContentTypeLiteral = "UNKNOWN"
 
 
 class ResearchSearchResponse(BaseModel):
@@ -180,6 +185,7 @@ class SemanticSearchResult(BaseModel):
     pdf_page_number: int
     similarity_score: float
     excerpt: str
+    content_type: ContentTypeLiteral = "UNKNOWN"
 
 
 class SemanticSearchResponse(BaseModel):
@@ -224,6 +230,7 @@ class EvidenceResponse(BaseModel):
     text: str
     similarity_score: float | None
     selected: bool = True
+    content_type: ContentTypeLiteral = "UNKNOWN"
 
 
 class DebugRetrievalResult(EvidenceResponse):

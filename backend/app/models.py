@@ -16,6 +16,8 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
+from app.ingestion.sections import ContentType, content_type_for_heading
+
 
 class Base(DeclarativeBase):
     pass
@@ -55,6 +57,10 @@ class DocumentSection(Base):
         UniqueConstraint("document_id", "section_index", name="uq_paper_sections_document_index"),
     )
 
+    @property
+    def content_type(self) -> ContentType:
+        return content_type_for_heading(self.heading)
+
 
 class DocumentChunk(Base):
     __tablename__ = "paper_chunks"
@@ -78,6 +84,10 @@ class DocumentChunk(Base):
         CheckConstraint("pdf_page_index >= 0", name="ck_paper_chunks_page_index_nonnegative"),
         CheckConstraint("pdf_page_number > 0", name="ck_paper_chunks_page_number_positive"),
     )
+
+    @property
+    def content_type(self) -> ContentType:
+        return self.section.content_type if self.section is not None else ContentType.UNKNOWN
 
 
 class ChunkEmbedding(Base):

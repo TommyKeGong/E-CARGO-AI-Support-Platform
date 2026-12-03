@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 from app.embeddings.local import SemanticResult
+from app.ingestion.sections import ContentType
 
 
 @dataclass(frozen=True)
@@ -14,6 +15,7 @@ class Evidence:
     chunk_text: str
     similarity_score: float
     source_chunk_text: str | None = None
+    content_type: ContentType = ContentType.UNKNOWN
 
     @property
     def original_chunk_text(self) -> str:
@@ -82,6 +84,7 @@ class EvidenceSelector:
                     chunk_text=chunk_text,
                     similarity_score=result.similarity_score,
                     source_chunk_text=result.chunk_text,
+                    content_type=result.content_type,
                 )
             )
             decisions.append(EvidenceDecision(result, True, "selected"))

@@ -76,16 +76,16 @@ The existing Knowledge Agent MVP constraints remain in force unless the owner ap
 | Component | What the source implements | Current status |
 |---|---|---|
 | API and health | FastAPI routes for liveness, papers, document management, RAG, and Research Agent. `/health` is liveness-only; it does not query PostgreSQL or Ollama. | **VERIFIED — LOCAL** for the liveness route; API container is healthy. |
-| Data model | `papers`, `paper_sections`, `paper_chunks`, and model/revision-scoped `chunk_embeddings`; four Alembic migrations. No session, user, or workspace tables. | **VERIFIED — INTEGRATED** for the current schema/data snapshot. Sections are modeled but the current PDF ingestion path does not populate section records. |
+| Data model | `papers`, `paper_sections`, `paper_chunks`, and model/revision-scoped `chunk_embeddings`; four Alembic migrations. No session, user, or workspace tables. | **VERIFIED — INTEGRATED** for the existing schema/data snapshot. The legacy corpus has 0 section rows and 0 linked chunks; new-ingestion section recording is now locally verified by deterministic fixtures. |
 | PDF ingestion | PyMuPDF text extraction; physical PDF page mapping; SHA-256 identity; deterministic page-bounded word chunking (350 target / 50 overlap); duplicate skip. Upload validation and transactional deletion are present. | **VERIFIED — INTEGRATED** by existing corpus and historical test records; current backend tests were not rerun. Scanned-document OCR is not implemented. |
 | Embedding storage | Pinned 384-dimensional Sentence Transformers model; model/revision filtering; 1,012 persisted embeddings. | **VERIFIED — INTEGRATED** for the current corpus and schema. |
-| Semantic retrieval path | pgvector cosine search with model/revision filtering. | **IMPLEMENTED — UNVERIFIED** in this audit; pgvector/vector presence alone does not verify result behavior or relevance, and the current reported RAG request is not accepted as verification. |
+| Semantic retrieval path | pgvector cosine search with model/revision filtering. | **VERIFIED - LOCAL** for bounded candidate retrieval; the exact definition query returned low-relevance candidates and missed the proposed definition chunk in the top ten, so relevance acceptance remains unverified. |
 | Keyword search | Bounded PostgreSQL `ILIKE` search. | **IMPLEMENTED — UNVERIFIED** in this audit; it is not full-text search. |
 | Hybrid retrieval | Query expansion, lexical signals, source diversity, and RRF/phrase strategies exist in Phase 3 evaluation code. The production ask orchestrator calls dense semantic retrieval, not these experimental hybrid strategies. | **IN PROGRESS**; evaluation candidates only, not selected for production. |
 | RAG generation | Evidence selection, bounded prompt, provider abstraction, Ollama structured output, and request/database-scoped structural citation validation. `mock` remains the Compose default; the current local `.env` configures Ollama. | **IMPLEMENTED — UNVERIFIED** for the request currently reported as hanging. Do not mark the current RAG request integrated/verified. Structural citation provenance does not prove semantic support. |
 | Ollama | Configured local provider path, model setting, bounded requests, and explicit trust gate for non-loopback endpoints. | **VERIFIED — INTEGRATED** for API-to-Ollama endpoint/model discovery only. Current RAG generation is not considered verified. |
 | Intent routing | Shared deterministic routing for standalone conversation/help, narrow optional general generation, research, and contextual follow-up. | **VERIFIED — LOCAL** by the historical 102-test run and frontend tests; a current backend test rerun was blocked by the missing test runner. |
-| Research Agent | Request-scoped, bounded, read-only tool agent. Source exposes five tools: `search_papers`, `list_papers`, `get_document`, `read_chunks`, and `get_page_context`. | **IMPLEMENTED — UNVERIFIED**; prior end-to-end results are historical. Tool count conflicts with the two-tool MVP rule in `AGENTS.md` and the Skill. |
+| Research Agent | Request-scoped, bounded, read-only tool agent. Source exposes five tools: `search_papers`, `list_papers`, `get_document`, `read_chunks`, and `get_page_context`. | **VERIFIED — LOCAL** for deterministic message-role separation, original-question preservation, prompt-local source references, citation provenance mapping, and internal-state rejection. Live answer relevance/semantic support is **UNVERIFIED**. Tool count conflicts with the two-tool MVP rule in `AGENTS.md` and the Skill. |
 | Frontend | React/Vite/Tailwind single-page UI with Research Chat, Document Library, Source Chunks, Literature QA and Research Agent modes, responsive layout, citations/evidence, loading/error states, and supplied avatar assets. | **VERIFIED — LOCAL** for lint, build, and 14 frontend tests. Full authenticated browser flow was not reverified in this audit. |
 | Cloudflare Worker | Static Assets plus an explicit API route/method allowlist, Service Token injection from Worker Secrets, bounded request/response handling, time limit, and rate limiting. | **DEPLOYED — VERIFIED** for the deployed version listing and anonymous Access redirect; authenticated chat behavior was not repeated here. |
 | Access and backend authorization | Cloudflare Access protects the development host; Worker-to-backend Service Auth protects the API hostname. FastAPI itself has no user authentication or per-user document authorization. | **IN PROGRESS**; appropriate only for the current private development boundary, not general enterprise multi-user release. |
@@ -109,9 +109,14 @@ Links below identify the implementation surface. Test files are evidence of avai
 
 ### RAG request disposition
 
-The owner reports that the current live Qwen/Ollama RAG request remained pending for more than 20 minutes. Per instruction, its status is **NOT VERIFIED — request did not complete within the observation window**. No further live inference was attempted, and no cause is assigned to Ollama, PostgreSQL, GPU, networking, or the Worker.
+The owner-reported request that exceeded 20 minutes remains **NOT VERIFIED - request did not complete within the observation window**. This audit performed two separate bounded diagnostics and did not retry either request:
 
-A separate local tool call earlier in this audit displayed HTTP 200 after 52.58 seconds, with five retrieved items, three selected, one structural citation, and zero invalid citations. That call did not assess answer semantics and does not resolve the owner's separately reported hanging request. It is not used to mark RAG as **VERIFIED — INTEGRATED**.
+- Literature Q&A: same dense pgvector path as `/api/v1/ask`; 5 retrieved, 2 selected (cosine 0.5516 and 0.4755), three below the existing 0.45 selector floor. The selected texts did not show literal E-CARGO or simple definition/role/collaboration terms in a privacy-preserving diagnostic. The Qwen provider hit a 25-second hard deadline and returned `ProviderTimeoutError`; no answer, citation parsing, or validation occurred. The earlier user-observed "Insufficient" response was not reproduced.
+- Research Agent: first Qwen planning step hit a 12-second deadline; 0 tool calls, 0 retrieved evidence, and no citation generation or validation. The earlier user-observed invalid citation was not reproduced.
+- Read-only corpus counts found exact `E-CARGO` mentions in 163 chunks across 19 papers. The dense top five therefore missed a potentially relevant part of the corpus. This establishes a query-specific relevance gap, not that every matching chunk supports the definition.
+- A more specific dense query changed the top results but did not put the benchmark's proposed E-CARGO definition chunk in the top ten. The Phase 3 hybrid/phrase ranking remains an experimental candidate: its labels are automatic, not human-reviewed, and its lexical stage used sequential scans. No production retrieval strategy was changed.
+
+The source currently exposes Literature Q&A and Research Agent only; it does not contain a distinct E-CARGO mode. The owner's reported successful E-CARGO mode could not be traced or tested in this checkout and is not treated as a verified grounded answer.
 
 ## 4. Development Milestone Overview
 
@@ -160,13 +165,14 @@ The dashboard contains 12 stages. Statuses describe the stage as a whole, not ev
   - [x] Preserve source PDFs outside Git and mount the local corpus read-only in Compose.
   - [ ] Add reviewed rights/provenance metadata for every source before redistribution or wider sharing.
   - [ ] Verify malformed, encrypted, scanned/image-only, unusually large, and partially extractable PDFs.
-  - [ ] Decide whether section extraction and Markdown ingestion are in scope; current ingestion accepts PDFs and does not populate `paper_sections`.
+  - [x] Add conservative PDF bibliography/appendix section detection and section-linked chunks for newly ingested PDFs; keep ambiguous and layout-free text `UNKNOWN`.
+  - [ ] Prepare and review a dry-run classification/backfill for the existing corpus; do not update rows until mixed boundaries and page mismatches are resolved and a rollback plan is approved.
   - [ ] Re-run idempotency, failed-file, rollback, and persistence checks in a supported Python test environment.
 - **Dependencies:** Authorized source corpus; PostgreSQL/pgvector; supported backend runtime.
-- **Acceptance criteria:** An approved fixture corpus can be ingested repeatedly without duplicate document/chunk/vector records; extraction failures are individually visible; page references are physical and accurate; model ID/revision/dimension are recorded and queried consistently; restart preserves counts.
-- **Current status / verification evidence:** **VERIFIED — INTEGRATED** for current persisted data/schema: 25 papers, 1,012 chunks, 1,012 vectors, PostgreSQL 16.15, pgvector 0.8.7, Alembic `0004_embedding_revision`. Test records exist in `PROJECT_STATE.md`; pytest was unavailable in this audit.
-- **Risks:** Text extraction is not OCR; rights status defaults to `unknown`; bibliographic fields are intentionally not inferred; batch CLI transaction boundaries may make error recovery coarse.
-- **Next tasks:** Rights review and a supported, repeatable ingestion test environment.
+- **Acceptance criteria:** An approved fixture corpus can be ingested repeatedly without duplicate document/chunk/vector records; extraction failures are individually visible; page references are physical and accurate; model ID/revision/dimension are recorded and queried consistently; confirmed bibliography is excluded from normal retrieval; ambiguous chunks remain available as `UNKNOWN`; restart preserves counts.
+- **Current status / verification evidence:** **VERIFIED — LOCAL** for synthetic PDF heading/layout classification, same-page section splitting, database section associations, and bibliography-filter query tests (138 backend/Phase 3 tests passed in Python 3.12). Existing integrated data remains 25 papers, 1,012 chunks, 1,012 vectors, and **0 sections / 0 linked chunks**. No existing data changed.
+- **Risks:** Text extraction is not OCR; section detection is heuristic and does not cover every layout; rights status defaults to `unknown`; bibliographic fields are intentionally not inferred; the legacy bibliography inventory is a page-range estimate with three alignment mismatches.
+- **Next tasks:** Review bibliography audit estimates and create a dry-run/backfill procedure only after human review and rollback planning.
 
 ### Stage 2 — Retrieval, evidence, and grounded RAG
 
@@ -180,12 +186,15 @@ The dashboard contains 12 stages. Statuses describe the stage as a whole, not ev
   - [ ] Create human-reviewed relevance and claim/evidence labels, including unsupported and false-premise questions, with a held-out split.
   - [ ] Compare dense and hybrid approaches on the reviewed set before changing production retrieval.
   - [ ] Add repeatable timeout, provider failure, missing-model, malformed-output, and citation regression checks.
+  - [x] Separate original user intent from follow-up retrieval context; isolate Agent tool results from final-answer instructions and map prompt-local citation aliases to verified evidence.
+  - [x] Add a nine-query answer-relevance/topic-drift review set and deterministic output-leakage checks.
   - [ ] Measure false acceptance, false abstention, citation provenance, semantic support, and p50/p95 latency separately.
 - **Dependencies:** Stage 1; supported Python test runner; reviewer-approved dataset; local model reliability.
 - **Acceptance criteria:** Every returned citation resolves to a persisted source and request-selected evidence; unsupported citations are rejected; formal retrieval metrics use human-verified labels and explicit numerators/denominators; claim support and abstention results are separately reported; a hanging request has a bounded timeout and a diagnosable stage trace. Establish numeric quality/SLO thresholds after the human-reviewed baseline rather than copying proxy results.
 - **Current status / verification evidence:** **IN PROGRESS**. pgvector extension and vectors are present, and the retrieval/RAG code exists. The current live RAG request is **NOT VERIFIED — request did not complete within the observation window** per owner report. Existing 32-question evaluation has 28 automatic supported-source proposals, 4 unsupported prompts, 27 target chunk IDs, and zero human-verified labels. Reported retrieval metrics are provisional only: dense p50/p95 21.81/50.78 ms; hybrid phrase p50/p95 285.73/353.30 ms; proxy Chunk Recall@3/MRR@5/nDCG@5 0.143/0.077/0.119 dense and 0.500/0.430/0.492 hybrid phrase. They do not establish real quality improvement.
-- **Risks:** Structurally valid citation provenance does not establish semantic entailment. One-off latency and automatically proposed labels cannot establish a performance or quality claim.
-- **Next tasks:** First make backend tests reproducible, then obtain reviewed labels, then investigate bounded RAG latency with one instrumented request.
+- **Current status / verification evidence:** **IN PROGRESS**. pgvector extension and vectors are present, and the retrieval/RAG code exists. The current live RAG request is **NOT VERIFIED — request did not complete within the observation window** per owner report. The reliability matrix now has 63 candidates across ten categories, all unlabeled and requiring review. Existing 32-question evaluation has 28 automatic supported-source proposals, 4 unsupported prompts, 27 target chunk IDs, and zero human-verified labels. Reported retrieval metrics are provisional only: dense p50/p95 21.81/50.78 ms; hybrid phrase p50/p95 285.73/353.30 ms; proxy Chunk Recall@3/MRR@5/nDCG@5 0.143/0.077/0.119 dense and 0.500/0.430/0.492 hybrid phrase. They do not establish real quality improvement.
+- **Risks:** Structurally valid citation provenance does not establish semantic entailment or answer relevance. The narrow internal-state guard is not a semantic validator; the owner-reported answers were not reproduced after the fix. One-off latency and automatically proposed labels cannot establish a performance or quality claim.
+- **Next tasks:** Have reviewers label answer relevance, retrieval evidence, and claim support; then run one bounded end-to-end answer verification after the prompt/interface change is deployed through the approved development workflow.
 
 ### Stage 3 — Research Copilot core experience
 
@@ -360,11 +369,12 @@ The dashboard contains 12 stages. Statuses describe the stage as a whole, not ev
 | Feature | Status | Evidence / limitation |
 |---|---|---|
 | Knowledge Base / Paper Library | **VERIFIED — INTEGRATED** | 25 documents and document management APIs/UI; uploaded originals are not retained. |
-| Dense semantic retrieval | **IMPLEMENTED — UNVERIFIED** in this audit | pgvector extension and vectors exist; this audit does not count dependency availability or the reported pending request as a verified retrieval result. |
+| Dense semantic retrieval | **IMPLEMENTED — UNVERIFIED** for user relevance | pgvector extension and vectors exist. Read-only top-k snapshots were collected; relevance labels and claim support remain unreviewed. |
+| Bibliography-aware ingestion/retrieval | **VERIFIED — LOCAL** for fixture behavior; existing corpus **IN PROGRESS** | New PDFs receive conservative section records; confirmed bibliography sections are excluded by default and included for explicit bibliography questions. Existing 25-paper corpus has 0 section rows / 0 linked chunks and remains unchanged; dry-run review/backfill is pending. |
 | Hybrid retrieval | **IN PROGRESS** | Evaluation-only query expansion/RRF/phrase strategies; not production path. |
 | Research RAG generation | **IMPLEMENTED — UNVERIFIED** | Code and provider exist; the current user-reported request did not complete within observation window. |
 | Citation provenance | **VERIFIED — INTEGRATED** | Server checks request evidence/database identity structurally. Claim support is not established. |
-| Bounded Research Agent | **IMPLEMENTED — UNVERIFIED** | Five read-only tools exist; current backend tests and live user request were not rerun. Prior browser evidence is historical. |
+| Bounded Research Agent | **VERIFIED — LOCAL** for provider/API execution; answer quality **IN PROGRESS** | After rebuilding the stale API image, three bounded live Qwen HTTP requests completed with structurally valid citations. A 512-token truncation failure was reproduced and fixed with `think:false` plus an explicit 90-second Agent deadline. Role-assignment output retained tangential logistics details; broad conflict retrieval also returned tangential papers. Semantic claim support and authenticated Worker/browser flow remain unverified. |
 | Academic Paper Management | **VERIFIED — LOCAL** | List/upload/detail/chunks/delete; frontend build/tests passed, while API integration evidence is historical. It remains unauthenticated at FastAPI. |
 | Multi-Paper Comparison | **PLANNED** | No comparison workflow found. |
 | Mathematical Explanation | **IN PROGRESS** | The RAG system can answer evidence-based conceptual questions; no separately evaluated mathematical explanation contract exists. |
@@ -395,16 +405,18 @@ The stage denominator is the 12 stages in Section 4. Counts describe stage statu
 | Shared infrastructure | Database, current corpus, and pinned vectors are integrated locally. Backend test reproducibility, user isolation, and recovery remain open. |
 | Research Copilot | Functional UI/data infrastructure exists; current live RAG request is not verified; semantic answer quality is unmeasured. |
 | Solution Advisor | Planned; no implementation verified. Constraint Discovery Engine is the first strategic milestone. |
-| Testing | Frontend: 14 Node tests, lint, and Cloudflare build passed in this audit. Backend: historical record says 102 passed; not rerun because host Python is 3.13 and the Python 3.12 API image lacks pytest. |
+| Testing | Frontend checks remain as recorded above. This follow-up ran 138 backend/Phase 3 tests in an ephemeral Python 3.12 container with the mock provider, plus 5 evaluation-runner tests. Ruff check passed and all 19 changed Python files are formatted. The host still lacks a repeatable Python 3.12 test environment. |
 | Deployment | Private Cloudflare Worker is deployed and Access-protected at the edge. It is not a public multi-user or production-ready platform. |
-| RAG reliability | **BLOCKED** for verification. **NOT VERIFIED — request did not complete within the observation window** per owner report. Treat as a performance/reliability investigation, with no assigned cause. |
+| RAG reliability | **BLOCKED** for end-to-end verification. The owner-reported request remains **NOT VERIFIED — request did not complete within the observation window**. Three historical bounded Qwen requests ended in `ProviderOutputError` before citation validation; two newer user-reported answer relevance/leakage failures have not been reproduced after local changes. |
 
 ## 8. Current Blockers
 
 | Blocker | Status | Impact | Owner / action |
 |---|---|---|---|
-| Backend test environment | **BLOCKED** | Backend regression suite cannot be rerun in this audit. Windows has Python 3.13.5 (outside project range); API image has Python 3.12.16 but no pytest. | Project maintainer: provide an approved Python 3.12 development environment with declared dev dependencies; then run tests and Ruff. No software was installed in this audit. |
+| Backend test environment | **IN PROGRESS** | The 71-test targeted suite ran in a disposable container for this audit, but the host still lacks the declared Python 3.12 test environment and repeatability is not established. Windows has Python 3.13.5; the API image lacks pytest. | Project maintainer: provide a repeatable Python 3.12 development environment with declared test/lint dependencies. |
 | Long-running RAG request | **BLOCKED**; implementation exists | Current user-reported Qwen/Ollama request did not complete within the observation window; answer, citations, and stage latencies are not verified for that request. | Project maintainer/developer: investigate later with a strict ≤30-second diagnostic budget per optional check, stage timing, and no speculative root-cause assignment. |
+| Agent answer relevance and state leakage | **IN PROGRESS**; targeted local fix verified | Owner-reported responses interpreted retrieved context as the user's task and narrated a tool JSON object. Source-level prompt/orchestration weaknesses were confirmed and fixed locally; the exact request trace and post-fix live answer are unavailable. | Human review of answer quality, followed by one bounded development end-to-end run after the local Worker/API changes are deployed through the approved workflow. |
+| Legacy bibliography metadata | **IN PROGRESS**; current rows unchanged | 25 papers / 1,012 chunks have 0 section rows and 0 chunk-section links. Read-only estimates indicate 185 bibliography-only, 26 mixed, 34 unknown; three alignment mismatches remain. | Generate a reviewed dry run and rollback plan; no backfill until human review and authorization. |
 | Human-verified research benchmark | **BLOCKED** | Existing retrieval metrics are proxy-only and cannot establish relevance or answer quality. | Research/domain reviewers (not individually assigned): label relevance, required claims, and evidence sufficiency; adjudicate and hold out cases. |
 | Agent tool policy mismatch | **BLOCKED** | `AGENTS.md`/Skill specify a two-tool MVP; current Agent source exposes five tools. | Project owner: decide whether to reduce tools or approve and document the extension before additional Agent features. |
 | Per-user/project authorization | **BLOCKED** | Cloudflare Access currently protects a small private site, but FastAPI has no user-level document or project authorization. | Project owner/security design: define identity propagation, document ownership, tenant boundaries, and deletion rights. |
@@ -416,13 +428,13 @@ No missing external approval was inferred for AWS: Bedrock/Titan/Strands are not
 
 ## 9. Technical Debt and Known Risks
 
-1. **RAG reliability:** a user-reported request exceeded 20 minutes without a usable result. This is unresolved; no component is assigned as cause. The current audit did not run another inference.
+1. **RAG reliability:** a user-reported request exceeded 20 minutes without a usable result. This remains unresolved; no component is assigned as cause. Earlier bounded diagnostics timed out; three later bounded requests raised `ProviderOutputError` (two Literature requests after retrieval/selection; one Agent request before tools). None reached citation validation, and the sanitized run did not capture a safe reason code.
 2. **Test reproducibility:** supported Python 3.12 is available only inside the running API container, where pytest is absent. No local backend virtual environment or Ruff executable is present. The 102-test result is historical, not rerun.
 3. **Research quality:** the 32-question evaluation has no human-verified labels or holdout set. Retrieval scores are explicitly proxy metrics.
 4. **Citation meaning:** server validation establishes provenance and request scope, not whether a source semantically supports each answer claim.
 5. **Retrieval strategy:** production RAG uses dense search. Hybrid RRF/phrase evaluation had higher automatic proxy scores but roughly 13× dense p50 latency and sequential-scan lexical search; it must not be promoted from those labels alone.
 6. **Agent policy:** five read-only tools conflict with the two-tool MVP instruction. This is a governance decision, not a reason to silently change code.
-7. **Ingestion fidelity:** PyMuPDF extraction has no OCR; section records exist in schema but are not populated by the current importer; bibliographic fields and printed page labels remain null unless authorized metadata is supplied.
+7. **Ingestion fidelity:** PyMuPDF extraction has no OCR; new PDFs now receive high-confidence section rows, but existing data remains unclassified (0 section rows, 0 linked chunks); bibliography classification is heuristic; bibliographic fields and printed page labels remain null unless authorized metadata is supplied.
 8. **Authorization:** upload/delete endpoints have no FastAPI authentication. Current loopback binding and private Cloudflare Access reduce exposure but do not implement per-user data isolation.
 9. **Session lifecycle:** chat sessions and history are held in browser memory and are not persisted or isolated by backend identity.
 10. **Local availability:** Cloudflare serves the frontend, but API, PostgreSQL, corpus, and Ollama depend on the Windows workstation, Docker, network, and local services remaining available.
@@ -435,8 +447,8 @@ No missing external approval was inferred for AWS: Bedrock/Titan/Strands are not
 
 ### Immediate — next three tasks
 
-1. **Restore backend test reproducibility.** Use an approved Python 3.12 development environment with pytest and Ruff; rerun backend and Phase 3 suites. This is the foundation for safely changing the live research pipeline.
-2. **Investigate bounded RAG reliability.** After the test environment is ready, run one explicitly approved diagnostic request with a strict timeout and per-stage timing. Distinguish retrieval, evidence selection, provider wait, parse, and citation validation; do not assume the service responsible before observing it.
+1. **Review the answer-relevance and bibliography audit artifacts.** Label source relevance and claim support; review the estimated legacy bibliography/mixed chunks before proposing any data update.
+2. **Reproduce the Agent prompt change in a bounded development run.** Use an explicit request timeout and capture only sanitized stage counts; do not use a live answer as proof of claim support.
 3. **Resolve evidence and architecture gates.** Have reviewers label the current benchmark and decide the two-tool/five-tool policy. Until then, do not publish retrieval-quality claims or expand Agent permissions.
 
 ### Medium-term — next three milestones
@@ -516,3 +528,78 @@ Numeric release thresholds for quality should be set after the first human-revie
 
 **Next**
 - Restore a supported backend test environment; bound and instrument one future RAG diagnostic; review benchmark labels and resolve the Agent tool-policy mismatch.
+
+### 2026-12-02 - Cross-mode RAG reliability diagnosis
+
+**Confirmed and corrected locally**
+- The Research Agent prompt's final-action example contradicted its required `citation_refs` contract by showing arbitrary citation objects. Updated the prompt example and unsupported-answer instructions to use the implemented schema.
+- Citation references remain restricted to chunk IDs present in current retrieved tool results; the server resolves them to stored document/page records and runs the existing strict validator. No citation validation or evidence threshold was weakened.
+- Separated "answer has no citations" from "citation failed validation" in the Agent response, preserving abstention while making the reason accurate.
+
+**Verification and unresolved findings**
+- Added regression coverage for the three named research queries staying on the shared research route, multiple cited Agent sources, uncited output, prompt/schema consistency, exact chunk-reference mapping, and fabricated references. Targeted backend plus Phase 3 tests passed: 71. Ruff check and targeted format check passed.
+- Bounded local diagnostics: Literature retrieved 5/selected 2 and timed out in Qwen generation at the 25-second overall deadline; Research Agent timed out during its first planning call at 12 seconds before retrieval. No long-running request was retried. Earlier user-observed status/citation failures were not reproduced.
+- "What is E-CARGO?" dense top five missed literal E-CARGO/domain-definition terms even though the corpus contains exact E-CARGO mentions in 163 chunks / 19 papers. This is a confirmed query-specific retrieval-relevance gap. The experimental hybrid strategy is not promoted because labels are unreviewed and query-time lexical scans were substantially slower.
+- No distinct E-CARGO mode exists in the current source; only Literature Q&A and Research Agent are selectable. No claim is made about the user-observed third mode.
+- The >20-minute user-reported request remains **NOT VERIFIED - request did not complete within the observation window**. No root cause for that historical request is assigned.
+
+**Next**
+1. Human-review the definition and unsupported-query evidence labels.
+2. Compare a narrowly scoped lexical/hybrid candidate on a held-out reviewed set before any production ranking change.
+3. Diagnose model/Agent latency with bounded per-stage timing and review claim-to-citation support.
+
+### 2026-12-02 — Reliability matrix, bounded evaluation, and timeout controls
+
+**Implemented locally**
+- Added a separate 54-case, nine-category cross-mode candidate matrix (43 development / 11 provisional held-out). All cases remain `UNLABELED` and `NEEDS REVIEW`; the split is not a verified quality holdout because source overlap has not been reviewed.
+- Added a standard-library runner with mode/category/split filters, serial capped requests, hard local worker deadlines, output-token limits, structured sanitized results, and safe provider-error codes. It does not save answers, prompts, evidence text, or credentials.
+- Added configurable `OLLAMA_MAX_OUTPUT_TOKENS` (default 1,024) to both Ollama paths and propagated the Agent's remaining execution budget to each provider step. No retrieval ranking or citation validation threshold was changed.
+- Added deterministic tests for token limits, Agent budget propagation, citation reference behavior, routing, matrix structure, filtering, and safe error classification.
+
+**Verification and limits**
+- Backend plus Phase 3 suite: 114 passed in a disposable Python 3.12 container using the mock provider. Reliability runner tests: 4 passed. Ruff checks and formatting checks passed; no live inference was part of those test suites.
+- Three serial post-change live requests (30-second per-request limit, 256 output tokens) ended in `ProviderOutputError`: Literature Group Role Assignment (7,701.82 ms; 5 retrieved / 2 selected), Agent same query (3,609.62 ms; 0 tools / 0 evidence), and Literature Group Multi-Role Assignment (3,840.71 ms; 5 / 2). No answer reached citation validation. A fourth request was not run due to the cap. No retries were made.
+- The specific provider-output cause is **NOT ESTABLISHED** because those sanitized results contain the exception type but no safe reason code. No model answer, citation quality, or RAG reliability improvement is claimed. The earlier >20-minute owner-reported request remains **NOT VERIFIED — request did not complete within the observation window**.
+- No academic data was changed, no services were restarted, and no Cloudflare deployment/configuration or Personal RAG resource was changed.
+
+**Next**
+1. Review matrix labels, relevant passages, and source overlap; establish a genuinely held-out human-reviewed subset.
+2. Run a future bounded diagnostic only after fixed safe error-code instrumentation is available, then investigate the failing provider boundary without repeating these queries.
+3. Resolve the documented Agent two-tool/five-tool policy mismatch before changing the registry, and assess claim-to-citation semantic support with reviewers.
+
+### 2026-12-02 — Research Agent answer boundaries and bibliography-aware retrieval
+
+**Implemented locally**
+- Replaced the Agent's flattened `/api/generate` request with Ollama `/api/chat` messages: system instructions, the original user question, prior assistant tool-call messages, and tool-role observations. The exact original question remains primary; follow-up retrieval context is separate.
+- Removed raw serialized tool-result objects and database chunk IDs from model-facing evidence. Passage refs use request-local aliases and resolve only to text visible in the tool messages before the existing citation provenance validator runs.
+- Added a narrow final-answer guard for internal tool/candidate/ID narration. It does not score semantic relevance or claim support.
+- Added conservative PDF section classification for new ingestion, section-linked chunks, default exclusion of confirmed bibliography chunks, explicit reference-query retrieval, and UNKNOWN handling for unlinked legacy content.
+- Added an answer-relevance rubric and nine development candidate queries. Read-only corpus estimate: 25 papers, 1,012 chunks, 1,012 vectors, 0 section rows, 0 linked chunks; estimated legacy class counts are 767 MAIN, 185 BIBLIOGRAPHY, 26 MIXED, 34 UNKNOWN, with three page/chunk alignment mismatches.
+
+**Verified locally**
+- Backend plus Phase 3 suite: 138 passed in an ephemeral Python 3.12 container using `RAG_PROVIDER=mock`; database-backed fixtures ran in rollback transactions. Reliability runner tests: 5 passed. Ruff check passed and all 19 changed Python files are formatted. No live inference, deployment, or corpus update occurred.
+- The owner-reported Agent outputs were not reproduced. The prompt/orchestration defect is confirmed from source, but its exact causal contribution to those responses is not established because no matching request trace was retained.
+
+**Open at that milestone (updated by the runtime verification below)**
+- Markdown/Git and Compose checks were pending at that point and were later completed; see the follow-up below.
+- The existing corpus requires human-reviewed classification before any backfill; all relevance cases remain unlabeled; citation provenance does not establish semantic support.
+- The earlier owner-reported RAG request remains **NOT VERIFIED — request did not complete within the observation window**; the separate live requests below do not identify its historical cause.
+
+### 2026-12-02 — Runtime alignment and live Qwen verification
+
+**Confirmed causes**
+- The active API image initially differed from the updated workspace source and had no backend bind mount. It still called Ollama `/api/generate`; the previous `/api/chat` role separation, original-query preservation, evidence aliases, and contamination guard were not active in the running service. This stale runtime is the confirmed reason those source fixes had not changed the user's site behavior.
+- After updating the local API image, a real Qwen call could still fail: the tool-planning response succeeded, then the final-stage response ended with Ollama `done_reason=length`, exactly 512 generated tokens, and empty `message.content`. With Qwen thinking enabled by default, the structured action could exhaust the generation budget before emitting JSON. This was a token-budget/output failure, not a broken Ollama connection.
+
+**Changes and live verification**
+- Rebuilt/recreated only the local `api` Compose service, with no database/Tunnel restart and no volume or corpus changes. Added `think:false`, explicit truncation error handling, and a 90-second Agent deadline in Compose. The API uses a 512-token output cap for the bounded checks.
+- Ollama 0.40.16 listed `qwen3:4b` with `thinking` capability. A short direct chat request through the configured container route returned HTTP 200 and `OLLAMA_CONNECTION_OK` in 0.6 seconds.
+- Real local API requests after the fix: `What is E-CARGO?` answered in 24.7 s (5 evidence / 1 valid citation); `Why is role-based assignment important?` answered in 3.0 s (3 / 1); `How does the literature address conflict in collaboration?` answered in 4.1 s (5 / 5). Each returned HTTP 200, `status=answered`, and 0 invalid citations. These citation checks establish provenance only.
+- A sanitized prompt diagnostic for the conflict question captured roles `[system,user]` and `[system,user,assistant,tool]`; the original query remained in the user message, and final `message.content` was structured JSON with evidence aliases. Passage contents and hidden thinking output were not logged. The local API response did not narrate JSON/tool metadata.
+- The sanitized per-question capture, including evidence IDs/pages and raw structured model responses, is in [`LIVE_AGENT_RUNTIME_CHECK.md`](../evaluation/reliability/LIVE_AGENT_RUNTIME_CHECK.md).
+- Post-change regression suite: **139 backend/Phase 3 tests passed**, reliability runner **5/5**, Ruff check passed. PostgreSQL stayed healthy at 25 papers / 1,012 chunks / 1,012 vectors; pgvector 0.8.7. Existing academic data was unchanged.
+
+**Still open**
+- Role-assignment output included specific logistics details not found verbatim in the cited passage; the conflict top-five included tangential source topics. The answers passed citation provenance, not semantic support or relevance review. Do not claim full semantic end-to-end success.
+- The three tests exercised the local FastAPI endpoint, not the authenticated Worker/browser/Cloudflare path. Cloudflare resources and policies were not changed or reconfigured. Conflict retrieval included a globalization paper and an AI staff-assessment paper; their claim-level relevance remains unreviewed.
+- Review claim-to-source support and measure retrieval relevance on human-labeled cases before adjusting ranking; then test one authenticated Worker/Tunnel request. The old owner-reported request remains **NOT VERIFIED**.

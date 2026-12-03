@@ -40,9 +40,16 @@ class ResearchTools:
     They cannot read filesystem paths, issue arbitrary SQL, or execute commands.
     """
 
-    def __init__(self, session: Session, encoder: TextEncoder) -> None:
+    def __init__(
+        self,
+        session: Session,
+        encoder: TextEncoder,
+        *,
+        include_bibliography: bool = False,
+    ) -> None:
         self._session = session
         self._encoder = encoder
+        self._include_bibliography = include_bibliography
 
     def search_papers(
         self,
@@ -61,6 +68,7 @@ class ResearchTools:
             self._encoder,
             top_k=top_k,
             document_ids=filter_ids,
+            include_bibliography=self._include_bibliography,
         )
         return ResearchSearchResponse(
             query=query,
@@ -75,6 +83,7 @@ class ResearchTools:
                     pdf_page_number=result.pdf_page_number,
                     chunk_text=result.chunk_text,
                     similarity_score=result.similarity_score,
+                    content_type=result.content_type.value,
                 )
                 for result in results
             ],
@@ -110,11 +119,14 @@ class ResearchTools:
         """Return stable, bounded chunks for exactly one persisted document."""
         self._require_document(document_id)
         offset = self._page_offset(page, page_size)
-        total = self._session.scalar(
-            select(func.count())
-            .select_from(DocumentChunk)
-            .where(DocumentChunk.document_id == document_id)
-        ) or 0
+        total = (
+            self._session.scalar(
+                select(func.count())
+                .select_from(DocumentChunk)
+                .where(DocumentChunk.document_id == document_id)
+            )
+            or 0
+        )
         chunks = self._session.scalars(
             select(DocumentChunk)
             .where(DocumentChunk.document_id == document_id)
@@ -163,19 +175,25 @@ class ResearchTools:
         self, document: AcademicDocument, *, chunk_count: int | None = None
     ) -> ResearchDocument:
         if chunk_count is None:
-            chunk_count = self._session.scalar(
+            chunk_count = (
+                self._session.scalar(
+                    select(func.count())
+                    .select_from(DocumentChunk)
+                    .where(DocumentChunk.document_id == document.document_id)
+                )
+                or 0
+            )
+        embedding_count = (
+            self._session.scalar(
                 select(func.count())
-                .select_from(DocumentChunk)
+                .select_from(ChunkEmbedding)
+                .join(DocumentChunk, DocumentChunk.chunk_id == ChunkEmbedding.chunk_id)
                 .where(DocumentChunk.document_id == document.document_id)
-            ) or 0
-        embedding_count = self._session.scalar(
-            select(func.count())
-            .select_from(ChunkEmbedding)
-            .join(DocumentChunk, DocumentChunk.chunk_id == ChunkEmbedding.chunk_id)
-            .where(DocumentChunk.document_id == document.document_id)
-            .where(ChunkEmbedding.model_id == LOCAL_MODEL_ID)
-            .where(ChunkEmbedding.model_revision == LOCAL_MODEL_REVISION)
-        ) or 0
+                .where(ChunkEmbedding.model_id == LOCAL_MODEL_ID)
+                .where(ChunkEmbedding.model_revision == LOCAL_MODEL_REVISION)
+            )
+            or 0
+        )
         return ResearchDocument(
             document_id=document.document_id,
             source_filename=document.source_filename,
@@ -201,6 +219,7 @@ class ResearchTools:
             chunk_index=chunk.chunk_index,
             pdf_page_number=chunk.pdf_page_number,
             chunk_text=chunk.chunk_text,
+            content_type=chunk.content_type.value,
         )
 
     def _require_document(self, document_id: str) -> AcademicDocument:

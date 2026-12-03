@@ -12,6 +12,7 @@ from app.embeddings.local import (
     SemanticResult,
     semantic_search,
 )
+from app.ingestion.sections import is_bibliographic_query
 from app.rag.citations import CitationValidator, ValidCitation
 from app.rag.evidence import Evidence, EvidenceDecision, EvidenceSelector
 from app.rag.providers import LLMProvider
@@ -67,8 +68,15 @@ class GroundedRAGOrchestrator:
         *,
         top_k: int,
         debug_retrieval: bool = False,
+        retrieval_question: str | None = None,
     ) -> RAGResult:
-        retrieved = self.retriever(session, question, encoder, top_k=top_k)
+        retrieved = self.retriever(
+            session,
+            retrieval_question or question,
+            encoder,
+            top_k=top_k,
+            include_bibliography=is_bibliographic_query(question),
+        )
         selection = self.selector.evaluate(retrieved)
         evidence = selection.evidence
         debug_results = list(selection.decisions) if debug_retrieval else []
@@ -91,7 +99,12 @@ class GroundedRAGOrchestrator:
                 debug_retrieval=debug_results,
             )
         try:
-            output = self.provider.generate(question, evidence)
+            if retrieval_question is not None and retrieval_question != question:
+                output = self.provider.generate(
+                    question, evidence, retrieval_context=retrieval_question
+                )
+            else:
+                output = self.provider.generate(question, evidence)
         except Exception:
             return RAGResult(
                 question=question,

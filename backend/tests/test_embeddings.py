@@ -16,7 +16,7 @@ from app.embeddings.local import (
     validate_embedding,
 )
 from app.main import app
-from app.models import AcademicDocument, ChunkEmbedding, DocumentChunk
+from app.models import AcademicDocument, ChunkEmbedding, DocumentChunk, DocumentSection
 
 
 @pytest.fixture()
@@ -157,6 +157,116 @@ def test_semantic_ranking_and_document_filter(database_session: Session) -> None
     assert results[0].similarity_score > results[1].similarity_score
     with pytest.raises(ValueError, match="top_k"):
         semantic_search(database_session, "roles", FakeEncoder(), top_k=21, model_id="test-search")
+
+
+def test_semantic_search_excludes_only_confirmed_bibliography(database_session: Session) -> None:
+    document_id = "TEST-EMBED-SECTIONS"
+    database_session.add(
+        AcademicDocument(
+            document_id=document_id,
+            title=None,
+            authors=None,
+            publication_year=None,
+            publication_venue=None,
+            doi=None,
+            source_filename="sections.pdf",
+            content_hash="d" * 64,
+            rights_status="unknown",
+            page_count=1,
+        )
+    )
+    database_session.add_all(
+        [
+            DocumentSection(
+                section_id=f"{document_id}-S1",
+                document_id=document_id,
+                heading="Main Content",
+                section_index=0,
+                page_start=1,
+                page_end=1,
+                content="Main evidence.",
+                content_hash="e" * 64,
+            ),
+            DocumentSection(
+                section_id=f"{document_id}-S2",
+                document_id=document_id,
+                heading="References",
+                section_index=1,
+                page_start=1,
+                page_end=1,
+                content="A listed source.",
+                content_hash="f" * 64,
+            ),
+        ]
+    )
+    database_session.add_all(
+        [
+            DocumentChunk(
+                chunk_id=f"{document_id}-main",
+                document_id=document_id,
+                section_id=f"{document_id}-S1",
+                chunk_index=0,
+                chunk_text="Role assignment supports teamwork.",
+                pdf_page_index=0,
+                pdf_page_number=1,
+            ),
+            DocumentChunk(
+                chunk_id=f"{document_id}-biblio",
+                document_id=document_id,
+                section_id=f"{document_id}-S2",
+                chunk_index=1,
+                chunk_text="[1] Author, A. (2020). Role assignment.",
+                pdf_page_index=0,
+                pdf_page_number=1,
+            ),
+            DocumentChunk(
+                chunk_id=f"{document_id}-unknown",
+                document_id=document_id,
+                section_id=None,
+                chunk_index=2,
+                chunk_text="Legacy chunk without a section association.",
+                pdf_page_index=0,
+                pdf_page_number=1,
+            ),
+        ]
+    )
+    database_session.flush()
+    generate_local_embeddings(
+        database_session, FakeEncoder(), model_id="test-section-filter", document_id=document_id
+    )
+
+    normal = semantic_search(
+        database_session,
+        "role assignment",
+        FakeEncoder(),
+        top_k=3,
+        document_id=document_id,
+        model_id="test-section-filter",
+    )
+    bibliographic = semantic_search(
+        database_session,
+        "role assignment",
+        FakeEncoder(),
+        top_k=3,
+        document_id=document_id,
+        model_id="test-section-filter",
+        include_bibliography=True,
+    )
+
+    assert {item.chunk_id for item in normal} == {
+        f"{document_id}-main",
+        f"{document_id}-unknown",
+    }
+    assert {item.content_type.value for item in normal} == {"MAIN_CONTENT", "UNKNOWN"}
+    assert {item.chunk_id for item in bibliographic} == {
+        f"{document_id}-main",
+        f"{document_id}-biblio",
+        f"{document_id}-unknown",
+    }
+    assert (
+        next(item for item in bibliographic if item.chunk_id.endswith("biblio")).content_type.value
+        == "BIBLIOGRAPHY"
+    )
 
 
 async def test_semantic_api_schema_and_validation(

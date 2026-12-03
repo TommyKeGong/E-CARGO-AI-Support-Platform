@@ -54,6 +54,22 @@ def test_multilingual_and_adversarial_variations_remain_conservative(
     assert route_query(question).intent == expected
 
 
+@pytest.mark.parametrize(
+    "question",
+    [
+        "What is E-CARGO?",
+        "What is Group Role Assignment?",
+        "What is the difference between GRA and GMRA?",
+    ],
+)
+def test_core_ecargo_questions_stay_on_the_shared_research_path(question: str) -> None:
+    decision = route_query(question)
+
+    assert decision.intent == "research"
+    assert decision.response_mode == "research"
+    assert decision.retrieval_question == question
+
+
 def test_follow_up_uses_only_actual_prior_research_questions_and_is_bounded() -> None:
     history = [
         ConversationMessage(role="user", content="What is E-CARGO?"),

@@ -134,6 +134,7 @@ def test_ollama_provider_generates_grounded_structured_output() -> None:
     assert output.citations == [CitationCandidate("DOC-TEST", "DOC-TEST-C0001", 4)]
     assert observed["url"] == "http://127.0.0.1:11434/api/generate"
     assert observed["request"]["model"] == "configured-by-test"  # type: ignore[index]
+    assert observed["request"]["options"]["num_predict"] == 1024  # type: ignore[index]
     schema = observed["request"]["format"]  # type: ignore[index]
     assert schema["required"] == ["answer", "citations"]
     assert schema["properties"]["citations"]["items"]["required"] == ["evidence_ref"]
@@ -142,6 +143,32 @@ def test_ollama_provider_generates_grounded_structured_output() -> None:
     assert '"evidence_ref":1' in prompt
     assert "document_id=" not in prompt
     assert "chunk_id=" not in prompt
+
+
+def test_qwen3_grounded_generation_disables_thinking() -> None:
+    observed: dict[str, object] = {}
+
+    def requester(_url: str, body: bytes, _timeout_seconds: float) -> tuple[int, bytes]:
+        observed["request"] = json.loads(body)
+        return 200, _ollama_envelope("The evidence supports this answer.", [{"evidence_ref": 1}])
+
+    output = OllamaProvider(model="Qwen3:4B", requester=requester).generate(
+        "What is E-CARGO?", _evidence()
+    )
+
+    assert output.status == "answered"
+    assert observed["request"]["think"] is False  # type: ignore[index]
+
+
+def test_ollama_provider_classifies_output_token_exhaustion() -> None:
+    def exhausted_requester(_url: str, _body: bytes, _timeout_seconds: float) -> tuple[int, bytes]:
+        truncated = {"response": "", "done_reason": "length", "eval_count": 512}
+        return 200, json.dumps(truncated).encode()
+
+    with pytest.raises(ProviderOutputError, match="output-token limit"):
+        OllamaProvider(model="configured-by-test", requester=exhausted_requester).generate(
+            "Question", _evidence()
+        )
 
 
 def test_ollama_provider_preserves_chinese_question_in_grounded_prompt() -> None:
@@ -188,6 +215,23 @@ def test_ollama_provider_classifies_timeout_and_unavailable_service() -> None:
         OllamaProvider(model="configured-by-test", requester=unavailable_requester).generate(
             "Question", _evidence()
         )
+
+
+def test_ollama_provider_rejects_unbounded_or_invalid_output_token_limit() -> None:
+    for value in (True, 31, 256.5, 4097):
+        with pytest.raises(ProviderError, match="OLLAMA_MAX_OUTPUT_TOKENS"):
+            OllamaProvider(model="configured-by-test", max_output_tokens=value)
+
+
+def test_ollama_provider_reads_output_token_limit_from_environment(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("OLLAMA_MODEL", "configured-by-test")
+    monkeypatch.setenv("OLLAMA_MAX_OUTPUT_TOKENS", "256")
+
+    provider = OllamaProvider.from_environment()
+
+    assert provider.max_output_tokens == 256
 
 
 def test_ollama_provider_classifies_missing_model_and_invalid_output() -> None:
@@ -335,6 +379,34 @@ def test_citation_validator_rejects_hallucinated_or_unretrieved_citations(
 
     assert [citation.chunk_id for citation in validation.citations] == [chunk.chunk_id]
     assert validation.invalid_count == 3
+
+
+def test_citation_validator_deduplicates_identical_valid_references(
+    database_session: Session,
+) -> None:
+    chunk = _add_chunk(database_session, "TEST-RAG-CITATION-DUPLICATE")
+    evidence = [
+        Evidence(
+            document_id=chunk.document_id,
+            source_filename="test-rag.pdf",
+            chunk_id=chunk.chunk_id,
+            pdf_page_number=1,
+            chunk_text=chunk.chunk_text,
+            similarity_score=0.8,
+        )
+    ]
+
+    validation = CitationValidator().validate(
+        database_session,
+        evidence,
+        [
+            CitationCandidate(chunk.document_id, chunk.chunk_id, 1),
+            CitationCandidate(chunk.document_id, chunk.chunk_id, 1),
+        ],
+    )
+
+    assert [citation.chunk_id for citation in validation.citations] == [chunk.chunk_id]
+    assert validation.invalid_count == 0
 
 
 def test_orchestrator_handles_no_results_unsupported_and_provider_failures(

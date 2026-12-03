@@ -7,8 +7,9 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.ingestion.pdf import chunk_extraction, extract_pdf
-from app.models import AcademicDocument, DocumentChunk
+from app.ingestion.pdf import chunk_classified_extraction, extract_pdf
+from app.ingestion.sections import classify_pdf_sections
+from app.models import AcademicDocument, DocumentChunk, DocumentSection
 
 
 @dataclass(frozen=True)
@@ -51,7 +52,9 @@ def ingest_pdf(
             extraction.empty_text_pages,
             extraction.replacement_character_pages,
         )
-    document_id, chunks = document_id_for(extraction.content_hash), chunk_extraction(extraction)
+    document_id = document_id_for(extraction.content_hash)
+    segments = classify_pdf_sections(extraction)
+    chunks = chunk_classified_extraction(extraction)
     if not chunks:
         raise ValueError(f"PDF produced no non-empty chunks: {path.name}")
     session.add(
@@ -68,17 +71,37 @@ def ingest_pdf(
             page_count=extraction.page_count,
         )
     )
-    for index, (page_index, page_number, text) in enumerate(chunks):
-        digest = sha256(f"{document_id}:{index}:{text}".encode()).hexdigest()[:16]
+    section_segments: dict[int, list] = {}
+    for segment in segments:
+        section_segments.setdefault(segment.section_index, []).append(segment)
+    section_ids = {index: f"{document_id}-S{index:04d}" for index in section_segments}
+    sections = []
+    for section_index, items in sorted(section_segments.items()):
+        content = "\n\n".join(item.text for item in items)
+        sections.append(
+            DocumentSection(
+                section_id=section_ids[section_index],
+                document_id=document_id,
+                heading=items[0].section_heading,
+                section_index=section_index,
+                page_start=min(item.pdf_page_number for item in items),
+                page_end=max(item.pdf_page_number for item in items),
+                content=content,
+                content_hash=sha256(content.encode()).hexdigest(),
+            )
+        )
+    session.add_all(sections)
+    for index, chunk in enumerate(chunks):
+        digest = sha256(f"{document_id}:{index}:{chunk.text}".encode()).hexdigest()[:16]
         session.add(
             DocumentChunk(
                 chunk_id=f"{document_id}-C{index:04d}-{digest}",
                 document_id=document_id,
-                section_id=None,
+                section_id=section_ids[chunk.section_index],
                 chunk_index=index,
-                chunk_text=text,
-                pdf_page_index=page_index,
-                pdf_page_number=page_number,
+                chunk_text=chunk.text,
+                pdf_page_index=chunk.pdf_page_index,
+                pdf_page_number=chunk.pdf_page_number,
                 printed_page_label=None,
                 embedding=None,
             )

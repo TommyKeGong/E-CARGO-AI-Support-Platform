@@ -16,7 +16,16 @@ import type {
 
 type View = 'chat' | 'library' | 'sources'
 type Mode = 'rag' | 'agent'
+type Theme = 'light' | 'dark'
 type ResearchResponse = AskResponse | AgentAskResponse
+
+function readThemePreference(): Theme {
+  try {
+    return window.localStorage.getItem('ecargo-theme') === 'dark' ? 'dark' : 'light'
+  } catch {
+    return 'light'
+  }
+}
 
 interface SourceTarget {
   documentId: string
@@ -90,6 +99,7 @@ function requestHistory(turns: ChatTurn[]): ConversationMessage[] {
 
 export default function App() {
   const [view, setView] = useState<View>('chat')
+  const [theme, setTheme] = useState<Theme>(readThemePreference)
   const [apiAvailable, setApiAvailable] = useState<boolean | null>(null)
   const [sourceTarget, setSourceTarget] = useState<SourceTarget | null>(null)
   const [sessions, setSessions] = useState<ChatSession[]>(() => [createChatSession()])
@@ -98,6 +108,14 @@ export default function App() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const activeSession = sessions.find((session) => session.id === activeChatId) ?? sessions[0]
   const recentSessions = sessions.filter((session) => session.turns.length > 0)
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('ecargo-theme', theme)
+    } catch {
+      // Keep theme switching available when browser storage is disabled.
+    }
+  }, [theme])
 
   useEffect(() => {
     let mounted = true
@@ -144,7 +162,7 @@ export default function App() {
   const viewTitle = view === 'chat' ? activeSession.title : view === 'library' ? 'Document library' : 'Source chunks'
 
   return (
-    <main className={sidebarCollapsed ? 'app-shell app-shell-collapsed' : 'app-shell'}>
+    <main className={sidebarCollapsed ? 'app-shell app-shell-collapsed' : 'app-shell'} data-theme={theme}>
       {sidebarOpen && <button aria-label="Close navigation" className="sidebar-backdrop" onClick={() => setSidebarOpen(false)} type="button" />}
       <aside aria-label="Main navigation" className={'sidebar' + (sidebarOpen ? ' sidebar-open' : '')}>
         <div className="sidebar-brand-row">
@@ -187,7 +205,19 @@ export default function App() {
           {sidebarCollapsed && <button aria-label="Expand sidebar" className="icon-button desktop-sidebar-button" onClick={() => setSidebarCollapsed(false)} type="button"><Icon name="panel" /></button>}
           <button aria-label="Open navigation" className="icon-button mobile-menu-button" onClick={() => setSidebarOpen(true)} type="button"><Icon name="menu" /></button>
           <div className="topbar-heading"><span className="topbar-title">{viewTitle}</span><span className="topbar-subtitle">E-CARGO Research Assistant</span></div>
-          <div className="topbar-right"><span className={apiAvailable === false ? 'connection-dot connection-dot-unavailable' : 'connection-dot'} /><span>{apiAvailable === false ? 'RAG service unavailable' : apiAvailable === null ? 'Checking RAG service' : 'RAG service ready'}</span><span className="topbar-divider" /><span className="topbar-safe">Evidence first</span></div>
+          <div className="topbar-actions">
+            <button
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-pressed={theme === 'dark'}
+              className="icon-button theme-toggle"
+              onClick={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              type="button"
+            >
+              <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
+            </button>
+            <div className="topbar-right"><span className={apiAvailable === false ? 'connection-dot connection-dot-unavailable' : 'connection-dot'} /><span>{apiAvailable === false ? 'RAG service unavailable' : apiAvailable === null ? 'Checking RAG service' : 'RAG service ready'}</span><span className="topbar-divider" /><span className="topbar-safe">Evidence first</span></div>
+          </div>
         </header>
 
         {apiAvailable === false && (
@@ -221,10 +251,12 @@ function ChatView({
   const [question, setQuestion] = useState('')
   const [loading, setLoading] = useState(false)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
-  const endRef = useRef<HTMLDivElement>(null)
+  const chatScrollRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+    const scrollArea = chatScrollRef.current
+    if (!scrollArea) return
+    scrollArea.scrollTo({ top: scrollArea.scrollHeight, behavior: 'smooth' })
   }, [session.turns])
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -260,7 +292,7 @@ function ChatView({
 
   return (
     <section className="chat-view">
-      <div className="chat-scroll-area">
+      <div className="chat-scroll-area" ref={chatScrollRef}>
         {session.turns.length === 0 ? (
           <div className="welcome-screen">
             <div className="welcome-symbol"><ECargoMark /></div>
@@ -280,7 +312,6 @@ function ChatView({
         ) : (
           <div className="message-list">
             {session.turns.map((turn) => <ConversationItem key={turn.id} turn={turn} onOpenSource={onOpenSource} />)}
-            <div ref={endRef} />
           </div>
         )}
       </div>
@@ -433,7 +464,7 @@ function AgentTrace({ trace }: { trace: AgentTraceEntry[] }) {
   )
 }
 
-function Icon({ name }: { name: 'chat' | 'library' | 'sources' | 'plus' | 'panel' | 'menu' | 'arrow-up' | 'arrow-up-right' | 'sparkle' | 'agent' | 'file' | 'lock' }) {
+function Icon({ name }: { name: 'chat' | 'library' | 'sources' | 'plus' | 'panel' | 'menu' | 'arrow-up' | 'arrow-up-right' | 'sparkle' | 'agent' | 'file' | 'lock' | 'moon' | 'sun' }) {
   const paths: Record<string, ReactNode> = {
     chat: <><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-7.5A7.5 7.5 0 0 1 10.5 6H12a8 8 0 0 1 8 5.5Z" /><path d="M8 11h8M8 14h5" /></>,
     library: <><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z" /><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8" /></>,
@@ -447,6 +478,8 @@ function Icon({ name }: { name: 'chat' | 'library' | 'sources' | 'plus' | 'panel
     agent: <><circle cx="12" cy="12" r="8" /><path d="M12 8v4l3 2M4 4l2 2M20 4l-2 2" /></>,
     file: <><path d="M6 3h8l4 4v14H6z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></>,
     lock: <><rect x="5" y="10" width="14" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" /></>,
+    moon: <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z" />,
+    sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></>,
   }
   return <svg aria-hidden="true" className="ui-icon" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" viewBox="0 0 24 24">{paths[name]}</svg>
 }

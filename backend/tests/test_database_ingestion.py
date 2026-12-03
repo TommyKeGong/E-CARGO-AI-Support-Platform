@@ -9,13 +9,27 @@ from sqlalchemy.orm import Session
 
 from app.db import create_database_engine
 from app.ingestion.service import document_id_for, ingest_pdf
-from app.models import AcademicDocument, DocumentChunk
+from app.models import AcademicDocument, DocumentChunk, DocumentSection
 
 
 def make_pdf(path: Path) -> None:
     document = pymupdf.open()
     page = document.new_page()
     page.insert_text((72, 72), "authorised fixture text " * 100)
+    document.save(path)
+    document.close()
+
+
+def make_pdf_with_bibliography(path: Path) -> None:
+    document = pymupdf.open()
+    page = document.new_page()
+    page.insert_text((72, 80), "Main content explains role assignment.", fontsize=11)
+    page.insert_text((250, 650), "REFERENCES", fontname="hebo", fontsize=14)
+    page.insert_text(
+        (72, 680),
+        "[1] Author, A. (2023). Collaboration and role assignment. Journal, 4(1), 1-8.",
+        fontsize=10,
+    )
     document.save(path)
     document.close()
 
@@ -61,6 +75,34 @@ def test_duplicate_ingestion_and_chunk_association(
         )
         is not None
     )
+
+
+def test_new_ingestion_persists_section_types_and_separate_chunks(
+    database_session: Session, tmp_path: Path
+) -> None:
+    path = tmp_path / "sections.pdf"
+    make_pdf_with_bibliography(path)
+
+    result = ingest_pdf(database_session, path)
+    sections = list(
+        database_session.scalars(
+            select(DocumentSection)
+            .where(DocumentSection.document_id == result.document_id)
+            .order_by(DocumentSection.section_index)
+        )
+    )
+    chunks = list(
+        database_session.scalars(
+            select(DocumentChunk)
+            .where(DocumentChunk.document_id == result.document_id)
+            .order_by(DocumentChunk.chunk_index)
+        )
+    )
+
+    assert [section.heading for section in sections] == ["Main Content", "References"]
+    assert [chunk.content_type.value for chunk in chunks] == ["MAIN_CONTENT", "BIBLIOGRAPHY"]
+    assert chunks[0].section_id != chunks[1].section_id
+    assert chunks[0].pdf_page_number == chunks[1].pdf_page_number == 1
 
 
 def test_chunk_foreign_key_is_enforced(database_session: Session) -> None:

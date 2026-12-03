@@ -7,11 +7,12 @@ from functools import lru_cache
 from time import monotonic
 from typing import Protocol
 
-from sqlalchemy import select
+from sqlalchemy import case, func, or_, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from app.models import AcademicDocument, ChunkEmbedding, DocumentChunk
+from app.ingestion.sections import ContentType, bibliography_sql_labels
+from app.models import AcademicDocument, ChunkEmbedding, DocumentChunk, DocumentSection
 
 LOCAL_MODEL_ID = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 LOCAL_MODEL_REVISION = "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
@@ -39,6 +40,7 @@ class SemanticResult:
     pdf_page_number: int
     chunk_text: str
     similarity_score: float
+    content_type: ContentType = ContentType.UNKNOWN
 
 
 def validate_embedding(
@@ -143,6 +145,7 @@ def semantic_search(
     document_ids: Sequence[str] | None = None,
     model_id: str = LOCAL_MODEL_ID,
     model_revision: str = LOCAL_MODEL_REVISION,
+    include_bibliography: bool = False,
 ) -> list[SemanticResult]:
     """Use pgvector cosine distance for one model family; never calculate similarity in Python."""
     if not query.strip():
@@ -153,10 +156,19 @@ def semantic_search(
         raise ValueError("provide document_id or document_ids, not both")
     query_vector = _vectors(encoder, [query])[0]
     distance = ChunkEmbedding.embedding.cosine_distance(query_vector).label("cosine_distance")
+    bibliography_labels = bibliography_sql_labels()
+    normalized_heading = func.lower(func.trim(DocumentSection.heading))
+    content_type = case(
+        (DocumentChunk.section_id.is_(None), ContentType.UNKNOWN.value),
+        (DocumentSection.heading.is_(None), ContentType.UNKNOWN.value),
+        (normalized_heading.in_(bibliography_labels), ContentType.BIBLIOGRAPHY.value),
+        else_=ContentType.MAIN_CONTENT.value,
+    ).label("content_type")
     statement = (
-        select(DocumentChunk, AcademicDocument.source_filename, distance)
+        select(DocumentChunk, AcademicDocument.source_filename, distance, content_type)
         .join(ChunkEmbedding, ChunkEmbedding.chunk_id == DocumentChunk.chunk_id)
         .join(AcademicDocument, AcademicDocument.document_id == DocumentChunk.document_id)
+        .outerjoin(DocumentSection, DocumentSection.section_id == DocumentChunk.section_id)
         .where(ChunkEmbedding.model_id == model_id)
         .where(ChunkEmbedding.model_revision == model_revision)
         .order_by(distance)
@@ -166,6 +178,14 @@ def semantic_search(
         statement = statement.where(DocumentChunk.document_id == document_id)
     if document_ids is not None:
         statement = statement.where(DocumentChunk.document_id.in_(list(document_ids)))
+    if not include_bibliography:
+        statement = statement.where(
+            or_(
+                DocumentChunk.section_id.is_(None),
+                DocumentSection.heading.is_(None),
+                normalized_heading.not_in(bibliography_labels),
+            )
+        )
     rows = session.execute(statement).all()
     return [
         SemanticResult(
@@ -175,6 +195,7 @@ def semantic_search(
             pdf_page_number=chunk.pdf_page_number,
             chunk_text=chunk.chunk_text,
             similarity_score=1.0 - float(cosine_distance),
+            content_type=ContentType(content_type),
         )
-        for chunk, source_filename, cosine_distance in rows
+        for chunk, source_filename, cosine_distance, content_type in rows
     ]
