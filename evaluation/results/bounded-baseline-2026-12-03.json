@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "created_at_utc": "2026-12-03T06:01:20.036799+00:00",
+  "run_kind": "bounded_live",
+  "matrix_path": "cross_mode_matrix.jsonl",
+  "matrix_case_count": 63,
+  "selected_case_count": 1,
+  "split": "development",
+  "labels": {
+    "AUTOMATICALLY PROPOSED": 0,
+    "HUMAN VERIFIED": 0,
+    "NEEDS REVIEW": 1,
+    "UNLABELED": 0,
+    "UNSUPPORTED BY CORPUS": 0
+  },
+  "max_requests": 1,
+  "timeout_seconds": 30.0,
+  "max_output_tokens": 512,
+  "parallel_requests": false,
+  "raw_answers_or_evidence_saved": false,
+  "results": [
+    {
+      "status": "answered",
+      "intent": "research",
+      "response_mode": "research",
+      "intent_ms": 0.08,
+      "retrieval_ms": 137.73,
+      "selection_ms": 0.11,
+      "provider_ms": 1852.34,
+      "citation_validation_ms": 3.35,
+      "provider_error_type": null,
+      "provider_error_code": null,
+      "retrieved_count": 5,
+      "selected_count": 2,
+      "selected_context_characters": 3600,
+      "truncated_evidence_count": 1,
+      "candidates": [
+        {
+          "document_id": "DOC-356dfc59be3c3ff43ec4",
+          "chunk_id": "DOC-356dfc59be3c3ff43ec4-C0007-df235b9552ac7205",
+          "score": 0.551556,
+          "chunk_characters": 1945,
+          "selected": true,
+          "selection_reason": "selected"
+        },
+        {
+          "document_id": "DOC-61491c15836b2cec5bb5",
+          "chunk_id": "DOC-61491c15836b2cec5bb5-C0003-edca8d55d48c0eac",
+          "score": 0.475463,
+          "chunk_characters": 2323,
+          "selected": true,
+          "selection_reason": "selected"
+        },
+        {
+          "document_id": "DOC-eab13a9250a8fb754f89",
+          "chunk_id": "DOC-eab13a9250a8fb754f89-C0003-7a77de6e9ba90d27",
+          "score": 0.421264,
+          "chunk_characters": 2205,
+          "selected": false,
+          "selection_reason": "below_minimum_similarity"
+        },
+        {
+          "document_id": "DOC-61491c15836b2cec5bb5",
+          "chunk_id": "DOC-61491c15836b2cec5bb5-C0006-3d2ee1030323513b",
+          "score": 0.414413,
+          "chunk_characters": 1806,
+          "selected": false,
+          "selection_reason": "below_minimum_similarity"
+        },
+        {
+          "document_id": "DOC-c154f19453a3811d6426",
+          "chunk_id": "DOC-c154f19453a3811d6426-C0007-c28a1f36fe7ab161",
+          "score": 0.390635,
+          "chunk_characters": 1912,
+          "selected": false,
+          "selection_reason": "below_minimum_similarity"
+        }
+      ],
+      "citation_chunk_ids": [
+        "DOC-356dfc59be3c3ff43ec4-C0007-df235b9552ac7205"
+      ],
+      "invalid_citation_count": 0,
+      "elapsed_ms": 11423.51,
+      "test_id": "A01",
+      "category": "basic_ecargo",
+      "mode": "literature"
+    }
+  ],
+  "request_count": 1,
+  "summary": {
+    "answered": 1
+  }
+}

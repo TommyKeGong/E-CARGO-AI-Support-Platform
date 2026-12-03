@@ -1,4 +1,4 @@
-"""HTTP entry point for the E-CARGO Knowledge Agent."""
+"""HTTP entry point for the E-CARGO Research Copilot."""
 
 import os
 import tempfile
@@ -61,7 +61,7 @@ UPLOAD_CHUNK_BYTES = 64 * 1024
 DEFAULT_UPLOAD_MAX_BYTES = 25 * 1024 * 1024
 
 app = FastAPI(
-    title="E-CARGO Knowledge Agent",
+    title="E-CARGO Research Copilot",
     version="0.1.0",
     description="Local-first, evidence-grounded academic RAG backend.",
 )

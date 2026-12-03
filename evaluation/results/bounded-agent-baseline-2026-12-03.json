@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "created_at_utc": "2026-12-03T06:12:28.161235+00:00",
+  "run_kind": "bounded_live",
+  "matrix_path": "cross_mode_matrix.jsonl",
+  "matrix_case_count": 63,
+  "selected_case_count": 1,
+  "split": "development",
+  "labels": {
+    "AUTOMATICALLY PROPOSED": 0,
+    "HUMAN VERIFIED": 0,
+    "NEEDS REVIEW": 1,
+    "UNLABELED": 0,
+    "UNSUPPORTED BY CORPUS": 0
+  },
+  "max_requests": 1,
+  "timeout_seconds": 30.0,
+  "max_output_tokens": 512,
+  "parallel_requests": false,
+  "raw_answers_or_evidence_saved": false,
+  "results": [
+    {
+      "status": "answered",
+      "intent": "research",
+      "response_mode": "research",
+      "intent_ms": 0.09,
+      "retrieval_ms": 249.37,
+      "provider_ms": 7461.99,
+      "citation_validation_ms": 3.63,
+      "provider_error_type": null,
+      "provider_error_code": null,
+      "retrieved_count": 5,
+      "selected_count": 5,
+      "evidence_ids": [
+        {
+          "document_id": "DOC-1734eb7a27088d2ba8e1",
+          "chunk_id": "DOC-1734eb7a27088d2ba8e1-C0018-9ed2643f962ee652",
+          "pdf_page_number": 6,
+          "score": 0.801126
+        },
+        {
+          "document_id": "DOC-356dfc59be3c3ff43ec4",
+          "chunk_id": "DOC-356dfc59be3c3ff43ec4-C0009-7dbc743e51708f38",
+          "pdf_page_number": 4,
+          "score": 0.672906
+        },
+        {
+          "document_id": "DOC-288cb79206f5d65daee6",
+          "chunk_id": "DOC-288cb79206f5d65daee6-C0008-d46dd966202b7e8c",
+          "pdf_page_number": 3,
+          "score": 0.672768
+        },
+        {
+          "document_id": "DOC-288cb79206f5d65daee6",
+          "chunk_id": "DOC-288cb79206f5d65daee6-C0030-c01e46b7f1b61ff5",
+          "pdf_page_number": 11,
+          "score": 0.654713
+        },
+        {
+          "document_id": "DOC-af6019d8a1c8e1918247",
+          "chunk_id": "DOC-af6019d8a1c8e1918247-C0005-dbaf990eec337c4f",
+          "pdf_page_number": 2,
+          "score": 0.648787
+        }
+      ],
+      "tool_call_count": 1,
+      "citation_chunk_ids": [
+        "DOC-1734eb7a27088d2ba8e1-C0018-9ed2643f962ee652",
+        "DOC-356dfc59be3c3ff43ec4-C0009-7dbc743e51708f38",
+        "DOC-288cb79206f5d65daee6-C0008-d46dd966202b7e8c",
+        "DOC-288cb79206f5d65daee6-C0030-c01e46b7f1b61ff5",
+        "DOC-af6019d8a1c8e1918247-C0005-dbaf990eec337c4f"
+      ],
+      "invalid_citation_count": 0,
+      "elapsed_ms": 14909.23,
+      "test_id": "R01",
+      "category": "answer_relevance_topic_drift",
+      "mode": "research_agent"
+    }
+  ],
+  "request_count": 1,
+  "summary": {
+    "answered": 1
+  }
+}

@@ -296,3 +296,12 @@ def test_no_retrieval_metadata_keeps_legacy_api_fields() -> None:
         "retrieval",
         "invalid_citation_count",
     }
+
+
+def test_name_question_uses_the_current_product_identity() -> None:
+    decision = route_query("Who are you?")
+
+    assert decision.response_mode == "conversation"
+    assert decision.response_text == (
+        "I am the E-CARGO Research Copilot for evidence-grounded academic research."
+    )

@@ -1,6 +1,6 @@
 # E-CARGO AI Platform
 
-**An AI-powered platform for E-CARGO research and real-world problem solving.**
+**Evidence-grounded AI for E-CARGO research and real-world problem solving.**
 
 The E-CARGO AI Platform aims to connect E-CARGO and Role-Based Collaboration (RBC) knowledge with language-model assistance and, over time, verifiable problem-solving workflows. This repository currently develops the **E-CARGO Research Copilot**. The **E-CARGO Solution Advisor** is a planned product module.
 
@@ -26,7 +26,7 @@ The **Constraint Discovery Engine** is the first strategic priority. Its design 
 
 ### E-CARGO Research Copilot — IN PROGRESS
 
-For E-CARGO researchers, graduate students, research assistants, and academic researchers. The current application is still named **E-CARGO Knowledge Agent** in parts of the codebase.
+For E-CARGO and RBC researchers, graduate students, and academic researchers. The **E-CARGO Research Copilot** provides an indexed literature workspace for evidence-grounded Q&A, paper discovery, and source inspection.
 
 **Implemented foundations** include an academic knowledge base, paper-management APIs and UI, PDF text ingestion, lexical and pgvector semantic search, an evidence-bounded RAG path, structural citation-provenance checks, a bounded read-only Research Agent, and a React chat/library/source-inspection interface.
 

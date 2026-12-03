@@ -1,0 +1,2 @@
+test_id,category,mode,status,elapsed_ms,intent_ms,retrieval_ms,selection_ms,provider_ms,citation_validation_ms,retrieved_count,selected_count,citation_count,invalid_citation_count,tool_call_count,provider_error_type,provider_error_code
+R01,answer_relevance_topic_drift,research_agent,answered,14909.23,0.09,249.37,,7461.99,3.63,5,5,5,0,1,,

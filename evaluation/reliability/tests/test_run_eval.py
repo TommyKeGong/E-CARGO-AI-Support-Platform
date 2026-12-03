@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Dependency-free checks for the reliability evaluation matrix and selector."""
 
+import csv
 import json
 import tempfile
 import unittest
@@ -11,6 +12,8 @@ from evaluation.reliability.run_eval import (
     load_matrix,
     safe_provider_error_code,
     select_cases,
+    timed_agent_search_wrapper,
+    write_csv_report,
 )
 
 
@@ -30,6 +33,7 @@ class ReliabilityMatrixTests(unittest.TestCase):
         self.assertTrue(all(case["ground_truth_status"] == "UNLABELED" for case in cases))
         self.assertTrue(all(case["evaluation_status"] == "NEEDS REVIEW" for case in cases))
         self.assertTrue(all(case["required_source_evidence"] == [] for case in cases))
+        self.assertTrue(all(case["expected_answer_elements"] == [] for case in cases))
 
     def test_answer_relevance_cases_are_review_only_and_match_existing_modes(self) -> None:
         cases = load_matrix(DEFAULT_MATRIX)
@@ -72,6 +76,79 @@ class ReliabilityMatrixTests(unittest.TestCase):
             )
             with self.assertRaisesRegex(ValueError, "duplicate test_id"):
                 load_matrix(path)
+
+    def test_matrix_rejects_invalid_answer_elements(self) -> None:
+        case = load_matrix(DEFAULT_MATRIX)[0]
+        case["expected_answer_elements"] = "not-a-list"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "invalid-elements.jsonl"
+            path.write_text(json.dumps(case), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "invalid expected_answer_elements"):
+                load_matrix(path)
+
+    def test_matrix_rejects_topic_group_split_leakage(self) -> None:
+        first, second = load_matrix(DEFAULT_MATRIX)[:2]
+        second["test_id"] = "SPLIT-CHECK"
+        second["query"] = "Unique query for a split check"
+        second["topic_group"] = first["topic_group"]
+        second["split"] = "held_out" if first["split"] == "development" else "development"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "topic-leakage.jsonl"
+            path.write_text(
+                "\n".join(json.dumps(item) for item in (first, second)), encoding="utf-8"
+            )
+            with self.assertRaisesRegex(ValueError, "topic_group crosses splits"):
+                load_matrix(path)
+
+    def test_timed_agent_search_wrapper_matches_query_keyword_contract(self) -> None:
+        calls = []
+        timings = []
+
+        def original(self, query, top_k, document_ids):
+            calls.append((self, query, top_k, document_ids))
+            return "search-result"
+
+        wrapper = timed_agent_search_wrapper(original, timings.append)
+        marker = object()
+        result = wrapper(marker, query="GRA research", top_k=7, document_ids=["DOC-1"])
+
+        self.assertEqual(result, "search-result")
+        self.assertEqual(calls, [(marker, "GRA research", 7, ["DOC-1"])])
+        self.assertEqual(len(timings), 1)
+        self.assertGreaterEqual(timings[0], 0)
+
+    def test_csv_export_contains_allowlisted_metrics_only(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "nested" / "result.csv"
+            write_csv_report(
+                path,
+                {
+                    "results": [
+                        {
+                            "test_id": "A01",
+                            "category": "basic_ecargo",
+                            "mode": "literature",
+                            "status": "answered",
+                            "elapsed_ms": 1234.5,
+                            "citation_chunk_ids": ["chunk-1"],
+                            "answer": "PRIVATE ANSWER",
+                            "evidence_text": "PRIVATE EVIDENCE",
+                        }
+                    ]
+                },
+            )
+
+            text = path.read_text(encoding="utf-8")
+            with path.open(encoding="utf-8", newline="") as stream:
+                reader = csv.DictReader(stream)
+                row = next(reader)
+                fieldnames = reader.fieldnames or []
+
+        self.assertEqual(row["citation_count"], "1")
+        self.assertEqual(row["elapsed_ms"], "1234.5")
+        self.assertNotIn("answer", fieldnames)
+        self.assertNotIn("evidence_text", fieldnames)
+        self.assertNotIn("PRIVATE", text)
 
     def test_provider_errors_are_reduced_to_safe_codes(self) -> None:
         self.assertEqual(

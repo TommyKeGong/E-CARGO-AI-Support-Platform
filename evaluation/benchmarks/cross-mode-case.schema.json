@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ecargo.local/schemas/cross-mode-case.schema.json",
+  "title": "E-CARGO Research Copilot evaluation case",
+  "type": "object",
+  "required": [
+    "test_id",
+    "category",
+    "query",
+    "language",
+    "intended_modes",
+    "expected_behavior_type",
+    "required_source_evidence",
+    "expected_answer_elements",
+    "known_ambiguity",
+    "ground_truth_status",
+    "evaluation_status",
+    "human_review_required",
+    "split",
+    "topic_group"
+  ],
+  "properties": {
+    "test_id": { "type": "string", "minLength": 1 },
+    "category": { "type": "string", "minLength": 1 },
+    "query": { "type": "string", "minLength": 1 },
+    "language": { "type": "string", "minLength": 1 },
+    "intended_modes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["ecargo", "literature", "research_agent"] }
+    },
+    "expected_behavior_type": { "type": "string", "minLength": 1 },
+    "required_source_evidence": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "expected_answer_elements": {
+      "description": "Leave empty until a qualified reviewer has verified answer criteria.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "known_ambiguity": { "type": "string" },
+    "ground_truth_status": {
+      "enum": [
+        "HUMAN VERIFIED",
+        "AUTOMATICALLY PROPOSED",
+        "UNLABELED",
+        "UNSUPPORTED BY CORPUS",
+        "NEEDS REVIEW"
+      ]
+    },
+    "evaluation_status": {
+      "enum": [
+        "HUMAN VERIFIED",
+        "AUTOMATICALLY PROPOSED",
+        "UNLABELED",
+        "UNSUPPORTED BY CORPUS",
+        "NEEDS REVIEW"
+      ]
+    },
+    "human_review_required": { "type": "boolean" },
+    "split": { "enum": ["development", "held_out"] },
+    "topic_group": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": true
+}

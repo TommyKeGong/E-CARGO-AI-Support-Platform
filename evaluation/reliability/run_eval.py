@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 import subprocess
@@ -11,7 +12,7 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 from time import monotonic
-from typing import Any
+from typing import Any, Callable
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_MATRIX = HERE / "cross_mode_matrix.jsonl"
@@ -32,6 +33,7 @@ REQUIRED_FIELDS = {
     "intended_modes",
     "expected_behavior_type",
     "required_source_evidence",
+    "expected_answer_elements",
     "known_ambiguity",
     "ground_truth_status",
     "evaluation_status",
@@ -64,6 +66,8 @@ def load_matrix(path: Path) -> list[dict[str, Any]]:
     """Load JSONL cases and reject missing, duplicated, or unsupported labels."""
     cases: list[dict[str, Any]] = []
     seen: set[str] = set()
+    seen_queries: set[str] = set()
+    topic_splits: dict[str, str] = {}
     for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
         if not line.strip():
             continue
@@ -77,12 +81,40 @@ def load_matrix(path: Path) -> list[dict[str, Any]]:
         if not isinstance(test_id, str) or not test_id or test_id in seen:
             raise ValueError(f"invalid or duplicate test_id on line {line_number}")
         seen.add(test_id)
+        for field in (
+            "category",
+            "query",
+            "language",
+            "expected_behavior_type",
+            "known_ambiguity",
+            "topic_group",
+        ):
+            if not isinstance(case[field], str) or not case[field].strip():
+                raise ValueError(f"invalid {field} on line {line_number}")
+        normalized_query = " ".join(case["query"].casefold().split())
+        if normalized_query in seen_queries:
+            raise ValueError(f"duplicate normalized query on line {line_number}")
+        seen_queries.add(normalized_query)
+        for field in (
+            "intended_modes",
+            "required_source_evidence",
+            "expected_answer_elements",
+        ):
+            value = case[field]
+            if not isinstance(value, list) or any(not isinstance(item, str) for item in value):
+                raise ValueError(f"invalid {field} on line {line_number}")
+        if not isinstance(case["human_review_required"], bool):
+            raise ValueError(f"invalid human_review_required on line {line_number}")
         if case["ground_truth_status"] not in VALID_LABELS:
             raise ValueError(f"invalid ground_truth_status on line {line_number}")
         if case["evaluation_status"] not in VALID_LABELS:
             raise ValueError(f"invalid evaluation_status on line {line_number}")
         if case["split"] not in VALID_SPLITS:
             raise ValueError(f"invalid split on line {line_number}")
+        topic_group = case["topic_group"]
+        previous_split = topic_splits.setdefault(topic_group, case["split"])
+        if previous_split != case["split"]:
+            raise ValueError(f"topic_group crosses splits on line {line_number}")
         modes = case["intended_modes"]
         if not isinstance(modes, list) or not modes or not set(modes) <= VALID_MODES:
             raise ValueError(f"invalid intended_modes on line {line_number}")
@@ -111,6 +143,56 @@ def select_cases(
         and (split == "all" or case["split"] == split)
     ]
     return selected[:limit] if limit is not None else selected
+
+
+def timed_agent_search_wrapper(
+    original_search: Callable[..., Any], record_elapsed_ms: Callable[[float], None]
+) -> Callable[..., Any]:
+    """Wrap the ResearchTools query-named contract while recording retrieval time."""
+
+    def timed_agent_search(
+        self: Any, query: str, top_k: int = 5, document_ids: Any = None
+    ) -> Any:
+        started = monotonic()
+        try:
+            return original_search(self, query, top_k, document_ids)
+        finally:
+            record_elapsed_ms((monotonic() - started) * 1000)
+
+    return timed_agent_search
+
+
+CSV_RESULT_FIELDS = (
+    "test_id",
+    "category",
+    "mode",
+    "status",
+    "elapsed_ms",
+    "intent_ms",
+    "retrieval_ms",
+    "selection_ms",
+    "provider_ms",
+    "citation_validation_ms",
+    "retrieved_count",
+    "selected_count",
+    "citation_count",
+    "invalid_citation_count",
+    "tool_call_count",
+    "provider_error_type",
+    "provider_error_code",
+)
+
+
+def write_csv_report(path: Path, report: dict[str, Any]) -> None:
+    """Write allowlisted metrics only; answer and evidence text are never exported."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=CSV_RESULT_FIELDS, extrasaction="ignore")
+        writer.writeheader()
+        for result in report.get("results", []):
+            row = {field: result.get(field, "") for field in CSV_RESULT_FIELDS}
+            row["citation_count"] = len(result.get("citation_chunk_ids", []))
+            writer.writerow(row)
 
 
 def _worker_result(
@@ -231,21 +313,15 @@ def _worker_result(
         finally:
             retrieval_ms += (monotonic() - t0) * 1000
 
-    def timed_agent_search(
-        self: ResearchTools,
-        search_query: str,
-        top_k: int = 5,
-        document_ids: Any = None,
-    ):
-        nonlocal retrieval_ms
-        t0 = monotonic()
-        try:
-            return original_agent_search(self, search_query, top_k, document_ids)
-        finally:
-            retrieval_ms += (monotonic() - t0) * 1000
-
     original_agent_search = ResearchTools.search_papers
-    ResearchTools.search_papers = timed_agent_search
+
+    def record_agent_retrieval(elapsed_ms: float) -> None:
+        nonlocal retrieval_ms
+        retrieval_ms += elapsed_ms
+
+    ResearchTools.search_papers = timed_agent_search_wrapper(
+        original_agent_search, record_agent_retrieval
+    )
     try:
         with Session(engine) as session:
             encoder = get_local_encoder()
@@ -434,6 +510,9 @@ def main(argv: list[str] | None = None) -> int:
         "--live", action="store_true", help="run actual local database/Ollama checks"
     )
     parser.add_argument("--output", type=Path, help="write the sanitized JSON report to this path")
+    parser.add_argument(
+        "--output-csv", type=Path, help="write allowlisted metrics to a CSV file"
+    )
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument(
         "--worker-mode",
@@ -562,6 +641,8 @@ def main(argv: list[str] | None = None) -> int:
         args.output.write_text(encoded + "\n", encoding="utf-8")
     else:
         print(encoded)
+    if args.output_csv:
+        write_csv_report(args.output_csv, report)
     return 0
 
 

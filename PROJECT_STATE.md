@@ -1,6 +1,35 @@
 # Project State — Update After Every Session
 
-Last updated: 2026-12-02
+Last updated: 2026-12-03
+
+## Research Copilot quality engineering and evaluation (2026-12-03)
+
+- **Scope:** read-only local audit plus bounded evaluation/tooling work. No deployment, commit, push, Cloudflare change, corpus write/re-ingestion, training, or weight download. The working tree was already dirty with the Research Copilot naming/avatar/theme work below; those changes were preserved.
+- **Runtime snapshot:** FastAPI `/health` returned HTTP 200 (liveness only); PostgreSQL healthy, pgvector 0.8.7; Ollama tags endpoint reachable and `qwen3:4b` available. Read-only database snapshot: 25 papers, 1,012 chunks, 1,012 pinned 384-D vectors, 0 section rows, 0 linked chunks. Chunk fingerprint `43a22186b20384ec732d563bb166add5` matched before/after the bounded Literature query.
+- **Bounded live samples:** Literature A01 (`What is E-CARGO?`) returned `answered` in 11,423.51 ms (5 retrieved / 2 selected, 1 structurally valid citation, 0 invalid). Research Agent R01 (`why role based assignment is important`) returned `answered` in 14,909.23 ms (1 tool call, 5 evidence items, 5 structurally valid citations, 0 invalid). Both had 30-second deadlines and 512-token caps; answer text was not retained. Relevance, topic drift, and semantic citation support are unverified.
+- **Evaluation runner defect fixed:** the timed Research Agent search wrapper used a stale `search_query` parameter instead of the actual `query=` tool contract. It now matches `ResearchTools.search_papers(query=...)`; regression test added. First failure is classified as a harness defect, not a product failure.
+- **Evaluation assets:** schema and runner validation, safe allowlisted CSV export, fine-tuning record schema/plan, and quality/retrieval/citation/Agent/performance reports added. The 63-case cross-mode matrix remains UNLABELED / NEEDS REVIEW; expected answer elements are empty. Existing Phase 3 relevance targets remain proxy labels.
+- **Verified tests:** backend + Phase 3 suite 143 passed in an ephemeral Python 3.12 container using `RAG_PROVIDER=mock`; runner unit tests 9 passed; frontend 20 tests passed, lint and Cloudflare build passed. Ruff check passed in an ephemeral Python 3.12 container; evaluation runner tests passed 9/9; schema gates, Python compilation, 32-file local Markdown link check, and `git diff --check` passed.
+- **Unresolved:** owner-reported request over 20 minutes remains **NOT VERIFIED — request did not complete within the observation window**; no cause assigned. Current legacy corpus has no section links, so estimated bibliography-only material remains eligible through the unknown-section fallback. Hybrid retrieval is not promoted; its benchmark has no human-verified targets. Five Agent tools still conflict with the documented two-tool MVP.
+- **Changed for this mission:** evaluation runner and tests, cross-mode matrix metadata, finetuning schema, sanitized bounded results, evaluation reports, `docs/FINE_TUNING_DATASET_PLAN.md`, `docs/DEVELOPMENT_ROADMAP.md`, and this state file. See [`evaluation/QUALITY_ENGINEERING_HANDOFF.md`](evaluation/QUALITY_ENGINEERING_HANDOFF.md).
+- **Next three actions:** (1) have a domain reviewer label source evidence and expected answer elements on a topic-isolated sample; (2) review semantic claim-to-citation support and legacy bibliography boundaries without mutating data; (3) align Agent tool policy and run the bounded harness on the approved reviewed set before any retrieval change.
+
+## Research Copilot product naming (2026-12-03)
+
+- Standardized current user-facing branding to **E-CARGO Research Copilot** across the browser title, navigation, welcome page, assistant accessibility label, FastAPI OpenAPI title, and the deterministic “Who are you?” response. Internal compatibility identifiers and historical ADR/status wording remain unchanged where they describe prior decisions.
+- Refined the top-bar service label, service-unavailable message, workspace/session copy, onboarding description, composer placeholder, and citation note to describe retrieved academic evidence without implying semantic citation entailment.
+- Changed: `AGENTS.md`, `.agents/skills/enterprise-ai-support-agent/SKILL.md` and current reference headings, `README.md`, `docs/DEVELOPMENT_ROADMAP.md`, `frontend/index.html`, `frontend/src/App.tsx`, `frontend/src/AssistantAvatar.tsx`, `frontend/tests/assistant-avatar.test.mjs`, new `frontend/tests/branding.test.mjs`, `backend/app/main.py`, `backend/app/rag/intent.py`, `backend/pyproject.toml`, `backend/tests/test_health.py`, and `backend/tests/test_intent_routing.py`.
+- Verification: `npm.cmd run lint`, `npm.cmd run build:cloudflare`, and `node --test tests/*.test.mjs` passed (20 frontend tests); Cloudflare Worker/config tests passed (10); focused backend pytest passed (40), Ruff passed, and `git diff --check` was clean.
+- Rebuilt and restarted only the API service with `docker compose -f docker-compose.yml -f docker-compose.cloudflare-dev.yml up -d --build --no-deps api`. `/health` returned `healthy` and `/openapi.json` reported `E-CARGO Research Copilot`. PostgreSQL remained healthy; the existing `cloudflared-dev` connector stayed running.
+- Deployed only `ecargo-rag-dev` with the existing `deploy:cloudflare-dev` script and `--keep-vars`; Worker version `3cac26c5-7365-4802-9c5e-235045cd2286`. Deployment output retained `API_ORIGIN=https://ecargo-api-dev.kegong.dev`, `API_ACCESS_READY=true`, and `SITE_ACCESS_READY=false`. No secrets or Access resources were changed.
+- Refreshed the existing authenticated Chrome session and verified the live title, sidebar name, welcome text, updated composer/citation description, and `Research service ready` status. No RAG inference was run.
+
+## Dark-mode GIF avatar backing (2026-12-03)
+
+- Kept the assistant avatar frame background white in dark mode so the transparent loading GIF has a white canvas; the surrounding interface retains its dark theme.
+- Changed: `frontend/src/styles.css`, `frontend/tests/assistant-avatar.test.mjs`, `PROJECT_STATE.md`.
+- Verification: `node --test tests/assistant-avatar.test.mjs tests/theme.test.mjs` passed (7 tests); `npm.cmd run lint`, `npm.cmd run build`, and `npm.cmd run preflight:cloudflare-dev` passed. The standard dev deployment ran its Cloudflare build and worker/config tests (10 passed). The refreshed VS Code site retained dark mode and showed the avatar on a white canvas; the GIF pending state itself was not triggered in the browser.
+- Deployed only `ecargo-rag-dev`, version `cb3472e8-31da-41ea-8931-17120d5a944f`. Deployment output retained `API_ACCESS_READY=true`, `SITE_ACCESS_READY=false`, and the configured API origin. No secrets, Access settings, backend, or academic data changed.
 
 
 ## Dark mode (2026-12-02)

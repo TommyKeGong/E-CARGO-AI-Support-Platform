@@ -260,7 +260,7 @@ def route_query(question: str, history: list[ConversationMessage] | None = None)
             intent="general_chat",
             response_mode="conversation",
             response_text=(
-                "I’m the E-CARGO Knowledge Agent, focused on literature-grounded research help."
+                "I am the E-CARGO Research Copilot for evidence-grounded academic research."
             ),
         )
 

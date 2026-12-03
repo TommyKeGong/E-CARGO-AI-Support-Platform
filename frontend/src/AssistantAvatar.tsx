@@ -4,7 +4,7 @@ const THINKING_AVATAR_SRC = '/network_loading_reversed_transparent.gif'
 export function AssistantAvatar({ isThinking }: { isThinking: boolean }) {
   return (
     <div
-      aria-label={isThinking ? 'E-CARGO Agent is preparing a response' : 'E-CARGO Agent'}
+      aria-label={isThinking ? 'E-CARGO Research Copilot is preparing a response' : 'E-CARGO Research Copilot'}
       className={isThinking ? 'assistant-avatar assistant-avatar-thinking' : 'assistant-avatar'}
       role="img"
     >

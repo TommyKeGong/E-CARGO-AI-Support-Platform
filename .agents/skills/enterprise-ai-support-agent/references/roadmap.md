@@ -1,6 +1,6 @@
-# E-CARGO Knowledge Agent — Roadmap, Acceptance Criteria & Evaluation v2.0
+# E-CARGO Research Copilot — Roadmap, Acceptance Criteria & Evaluation v2.0
 
-> This is the original Knowledge Agent phase-level design and acceptance reference. Current product modules, stage statuses, audit evidence, blockers, and progress history are maintained in the canonical [E-CARGO AI Platform Development Roadmap](../../../../docs/DEVELOPMENT_ROADMAP.md). Do not treat dated status claims below as the latest implementation snapshot when they conflict with `PROJECT_STATE.md` or current executable evidence.
+> This is the historical phase-level design and acceptance reference. Some older sections retain the Knowledge Agent wording. Current product modules, stage statuses, audit evidence, blockers, and progress history are maintained in the canonical [E-CARGO AI Platform Development Roadmap](../../../../docs/DEVELOPMENT_ROADMAP.md). Do not treat dated status claims below as the latest implementation snapshot when they conflict with `PROJECT_STATE.md` or current executable evidence.
 
 ## Phase 0 — Local Development Foundation
 

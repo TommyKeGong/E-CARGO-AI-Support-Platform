@@ -1,6 +1,6 @@
 # Codex Repository Instructions
 
-This repository currently implements the **Research Copilot** module of the broader **E-CARGO AI Platform** (the application is still named E-CARGO Knowledge Agent in code). The **Solution Advisor** is a future module, not an existing feature. `docs/DEVELOPMENT_ROADMAP.md` is the canonical product roadmap and evidence-based milestone status. Before modifying code, read `.agents/skills/enterprise-ai-support-agent/SKILL.md` and applicable files in `references/`. The Skill directory name is retained for continuity; its contents define the current Research Copilot boundaries.
+This repository currently implements the **E-CARGO Research Copilot** module of the broader **E-CARGO AI Platform**. Some internal package names, API paths, and historical records retain the legacy “Knowledge Agent” wording for compatibility and traceability; user-facing product copy uses Research Copilot. The **Solution Advisor** is a future module, not an existing feature. `docs/DEVELOPMENT_ROADMAP.md` is the canonical product roadmap and evidence-based milestone status. Before modifying code, read `.agents/skills/enterprise-ai-support-agent/SKILL.md` and applicable files in `references/`. The Skill directory name is retained for continuity; its contents define the current Research Copilot boundaries.
 
 ## Every task
 

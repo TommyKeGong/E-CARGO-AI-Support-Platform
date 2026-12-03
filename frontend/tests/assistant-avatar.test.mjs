@@ -32,7 +32,7 @@ test('pending avatar uses the provided animated GIF and keeps a static reduced-m
 
   assert.match(html, /src="\/network_loading_reversed_transparent\.gif"/)
   assert.match(html, /src="\/e-cargo-graph-avatar\.png\?v=2"/)
-  assert.match(html, /aria-label="E-CARGO Agent is preparing a response"/)
+  assert.match(html, /aria-label="E-CARGO Research Copilot is preparing a response"/)
   assert.equal(gif.toString('ascii', 0, 6), 'GIF89a')
 })
 
@@ -49,6 +49,13 @@ test('reduced-motion preference hides the GIF and shows the original avatar', ()
     css,
     /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.assistant-avatar-thinking-static \{ display: block; \}[\s\S]*?\.assistant-avatar-thinking-image \{ display: none; \}/,
   )
+})
+
+test('avatar frame stays white in dark mode for the transparent GIF', () => {
+  const darkAvatarRule = css.match(/\.app-shell\[data-theme="dark"\] \.assistant-avatar\s*\{([^}]*)\}/)
+
+  assert.ok(darkAvatarRule)
+  assert.match(darkAvatarRule[1], /background:\s*#fff\b/i)
 })
 
 test('primary controls, source actions, and loading spinner use the avatar blue', () => {

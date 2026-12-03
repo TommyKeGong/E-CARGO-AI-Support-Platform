@@ -1,8 +1,8 @@
-# E-CARGO Knowledge Agent — Architecture & Technology Specification v2.0
+# E-CARGO Research Copilot — Architecture & Technology Specification v2.0
 
 ## Scope
 
-E-CARGO Knowledge Agent is a local-first academic RAG assistant for authorised research on Role-Based Collaboration (RBC), E-CARGO, GRA, GMRA, role assignment, E-CARGO mathematics, and documented applications including immigration policy simulation, clinical therapy planning, and scheduling. MVP scope is literature-grounded question answering only.
+The E-CARGO Research Copilot is a local-first academic research assistant for authorised research on Role-Based Collaboration (RBC), E-CARGO, GRA, GMRA, role assignment, E-CARGO mathematics, and documented applications including immigration policy simulation, clinical therapy planning, and scheduling. MVP scope is literature-grounded question answering only. Some stable internal/API identifiers retain the legacy Knowledge Agent name.
 
 GMRA solving, optimisation, arbitrary code execution, experiment execution, automatic mathematical-model generation, automatic document download, and publication of restricted material are explicitly out of scope. They need separate future design and safety review.
 

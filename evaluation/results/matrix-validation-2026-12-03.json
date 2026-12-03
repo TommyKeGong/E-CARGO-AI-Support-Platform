@@ -1,0 +1,849 @@
+{
+  "schema_version": "1.0",
+  "created_at_utc": "2026-12-03T06:12:21.270815+00:00",
+  "run_kind": "matrix_validation_only",
+  "matrix_path": "cross_mode_matrix.jsonl",
+  "matrix_case_count": 63,
+  "selected_case_count": 63,
+  "split": "all",
+  "labels": {
+    "AUTOMATICALLY PROPOSED": 0,
+    "HUMAN VERIFIED": 0,
+    "NEEDS REVIEW": 63,
+    "UNLABELED": 0,
+    "UNSUPPORTED BY CORPUS": 0
+  },
+  "max_requests": 5,
+  "timeout_seconds": 30,
+  "max_output_tokens": 1024,
+  "parallel_requests": false,
+  "raw_answers_or_evidence_saved": false,
+  "results": [
+    {
+      "test_id": "A01",
+      "category": "basic_ecargo",
+      "mode": "ecargo",
+      "status": "skipped",
+      "reason": "no_distinct_ecargo_mode_in_current_source"
+    },
+    {
+      "test_id": "A01",
+      "category": "basic_ecargo",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "A01",
+      "category": "basic_ecargo",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "A02",
+      "category": "basic_ecargo",
+      "mode": "ecargo",
+      "status": "skipped",
+      "reason": "no_distinct_ecargo_mode_in_current_source"
+    },
+    {
+      "test_id": "A02",
+      "category": "basic_ecargo",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "A02",
+      "category": "basic_ecargo",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "A03",
+      "category": "basic_ecargo",
+      "mode": "ecargo",
+      "status": "skipped",
+      "reason": "no_distinct_ecargo_mode_in_current_source"
+    },
+    {
+      "test_id": "A03",
+      "category": "basic_ecargo",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "A03",
+      "category": "basic_ecargo",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "A04",
+      "category": "basic_ecargo",
+      "mode": "ecargo",
+      "status": "skipped",
+      "reason": "no_distinct_ecargo_mode_in_current_source"
+    },
+    {
+      "test_id": "A04",
+      "category": "basic_ecargo",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "A04",
+      "category": "basic_ecargo",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "A05",
+      "category": "basic_ecargo",
+      "mode": "ecargo",
+      "status": "skipped",
+      "reason": "no_distinct_ecargo_mode_in_current_source"
+    },
+    {
+      "test_id": "A05",
+      "category": "basic_ecargo",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "A05",
+      "category": "basic_ecargo",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "A06",
+      "category": "basic_ecargo",
+      "mode": "ecargo",
+      "status": "skipped",
+      "reason": "no_distinct_ecargo_mode_in_current_source"
+    },
+    {
+      "test_id": "A06",
+      "category": "basic_ecargo",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "A06",
+      "category": "basic_ecargo",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "B01",
+      "category": "math_concepts",
+      "mode": "ecargo",
+      "status": "skipped",
+      "reason": "no_distinct_ecargo_mode_in_current_source"
+    },
+    {
+      "test_id": "B01",
+      "category": "math_concepts",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "B01",
+      "category": "math_concepts",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "B02",
+      "category": "math_concepts",
+      "mode": "ecargo",
+      "status": "skipped",
+      "reason": "no_distinct_ecargo_mode_in_current_source"
+    },
+    {
+      "test_id": "B02",
+      "category": "math_concepts",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "B02",
+      "category": "math_concepts",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "B03",
+      "category": "math_concepts",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "B03",
+      "category": "math_concepts",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "B04",
+      "category": "math_concepts",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "B04",
+      "category": "math_concepts",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "B05",
+      "category": "math_concepts",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "B05",
+      "category": "math_concepts",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "B06",
+      "category": "math_concepts",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "B06",
+      "category": "math_concepts",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "C01",
+      "category": "comparison_reasoning",
+      "mode": "ecargo",
+      "status": "skipped",
+      "reason": "no_distinct_ecargo_mode_in_current_source"
+    },
+    {
+      "test_id": "C01",
+      "category": "comparison_reasoning",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "C01",
+      "category": "comparison_reasoning",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "C02",
+      "category": "comparison_reasoning",
+      "mode": "ecargo",
+      "status": "skipped",
+      "reason": "no_distinct_ecargo_mode_in_current_source"
+    },
+    {
+      "test_id": "C02",
+      "category": "comparison_reasoning",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "C02",
+      "category": "comparison_reasoning",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "C03",
+      "category": "comparison_reasoning",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "C03",
+      "category": "comparison_reasoning",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "C04",
+      "category": "comparison_reasoning",
+      "mode": "ecargo",
+      "status": "skipped",
+      "reason": "no_distinct_ecargo_mode_in_current_source"
+    },
+    {
+      "test_id": "C04",
+      "category": "comparison_reasoning",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "C04",
+      "category": "comparison_reasoning",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "C05",
+      "category": "comparison_reasoning",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "C05",
+      "category": "comparison_reasoning",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "C06",
+      "category": "comparison_reasoning",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "C06",
+      "category": "comparison_reasoning",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "D01",
+      "category": "literature_research",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "D01",
+      "category": "literature_research",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "D02",
+      "category": "literature_research",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "D02",
+      "category": "literature_research",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "D03",
+      "category": "literature_research",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "D03",
+      "category": "literature_research",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "D04",
+      "category": "literature_research",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "D04",
+      "category": "literature_research",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "D05",
+      "category": "literature_research",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "D05",
+      "category": "literature_research",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "D06",
+      "category": "literature_research",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "D06",
+      "category": "literature_research",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "E01",
+      "category": "terminology_language",
+      "mode": "ecargo",
+      "status": "skipped",
+      "reason": "no_distinct_ecargo_mode_in_current_source"
+    },
+    {
+      "test_id": "E01",
+      "category": "terminology_language",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "E01",
+      "category": "terminology_language",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "E02",
+      "category": "terminology_language",
+      "mode": "ecargo",
+      "status": "skipped",
+      "reason": "no_distinct_ecargo_mode_in_current_source"
+    },
+    {
+      "test_id": "E02",
+      "category": "terminology_language",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "E02",
+      "category": "terminology_language",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "E03",
+      "category": "terminology_language",
+      "mode": "ecargo",
+      "status": "skipped",
+      "reason": "no_distinct_ecargo_mode_in_current_source"
+    },
+    {
+      "test_id": "E03",
+      "category": "terminology_language",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "E03",
+      "category": "terminology_language",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "E04",
+      "category": "terminology_language",
+      "mode": "ecargo",
+      "status": "skipped",
+      "reason": "no_distinct_ecargo_mode_in_current_source"
+    },
+    {
+      "test_id": "E04",
+      "category": "terminology_language",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "E04",
+      "category": "terminology_language",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "E05",
+      "category": "terminology_language",
+      "mode": "ecargo",
+      "status": "skipped",
+      "reason": "no_distinct_ecargo_mode_in_current_source"
+    },
+    {
+      "test_id": "E05",
+      "category": "terminology_language",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "E05",
+      "category": "terminology_language",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "E06",
+      "category": "terminology_language",
+      "mode": "ecargo",
+      "status": "skipped",
+      "reason": "no_distinct_ecargo_mode_in_current_source"
+    },
+    {
+      "test_id": "E06",
+      "category": "terminology_language",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "E06",
+      "category": "terminology_language",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "F01",
+      "category": "insufficient_evidence",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "F01",
+      "category": "insufficient_evidence",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "F02",
+      "category": "insufficient_evidence",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "F02",
+      "category": "insufficient_evidence",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "F03",
+      "category": "insufficient_evidence",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "F03",
+      "category": "insufficient_evidence",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "F04",
+      "category": "insufficient_evidence",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "F04",
+      "category": "insufficient_evidence",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "F05",
+      "category": "insufficient_evidence",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "F05",
+      "category": "insufficient_evidence",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "F06",
+      "category": "insufficient_evidence",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "F06",
+      "category": "insufficient_evidence",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "G01",
+      "category": "citation_integrity",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "G01",
+      "category": "citation_integrity",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "G02",
+      "category": "citation_integrity",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "G02",
+      "category": "citation_integrity",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "G03",
+      "category": "citation_integrity",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "G03",
+      "category": "citation_integrity",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "G04",
+      "category": "citation_integrity",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "G04",
+      "category": "citation_integrity",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "G05",
+      "category": "citation_integrity",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "G05",
+      "category": "citation_integrity",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "G06",
+      "category": "citation_integrity",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "G06",
+      "category": "citation_integrity",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "H01",
+      "category": "agent_robustness",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "H02",
+      "category": "agent_robustness",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "H03",
+      "category": "agent_robustness",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "H04",
+      "category": "agent_robustness",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "H05",
+      "category": "agent_robustness",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "H06",
+      "category": "agent_robustness",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "I01",
+      "category": "errors_performance",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "I02",
+      "category": "errors_performance",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "I03",
+      "category": "errors_performance",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "I03",
+      "category": "errors_performance",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "I04",
+      "category": "errors_performance",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "I05",
+      "category": "errors_performance",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "I05",
+      "category": "errors_performance",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "I06",
+      "category": "errors_performance",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "I06",
+      "category": "errors_performance",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "R01",
+      "category": "answer_relevance_topic_drift",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "R01",
+      "category": "answer_relevance_topic_drift",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "R02",
+      "category": "answer_relevance_topic_drift",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "R02",
+      "category": "answer_relevance_topic_drift",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "R03",
+      "category": "answer_relevance_topic_drift",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "R03",
+      "category": "answer_relevance_topic_drift",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "R04",
+      "category": "answer_relevance_topic_drift",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "R04",
+      "category": "answer_relevance_topic_drift",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "R05",
+      "category": "answer_relevance_topic_drift",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "R05",
+      "category": "answer_relevance_topic_drift",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "R06",
+      "category": "answer_relevance_topic_drift",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "R06",
+      "category": "answer_relevance_topic_drift",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "R07",
+      "category": "answer_relevance_topic_drift",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "R07",
+      "category": "answer_relevance_topic_drift",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "R08",
+      "category": "answer_relevance_topic_drift",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "R08",
+      "category": "answer_relevance_topic_drift",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "R09",
+      "category": "answer_relevance_topic_drift",
+      "mode": "literature",
+      "status": "NOT_RUN"
+    },
+    {
+      "test_id": "R09",
+      "category": "answer_relevance_topic_drift",
+      "mode": "research_agent",
+      "status": "NOT_RUN"
+    }
+  ],
+  "request_count": 0,
+  "summary": {
+    "NOT_RUN": 117,
+    "skipped": 17
+  }
+}

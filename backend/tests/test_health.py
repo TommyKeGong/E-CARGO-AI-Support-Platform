@@ -3,6 +3,10 @@ from httpx import ASGITransport, AsyncClient
 from app.main import app
 
 
+def test_openapi_uses_the_current_product_name() -> None:
+    assert app.title == "E-CARGO Research Copilot"
+
+
 async def test_health_returns_healthy_status() -> None:
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         response = await client.get("/health")

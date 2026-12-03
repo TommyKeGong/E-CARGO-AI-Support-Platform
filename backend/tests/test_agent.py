@@ -581,6 +581,7 @@ async def test_agent_api_preserves_existing_mock_boundary(
     database_session: Session, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     _add_evidence(database_session, "TEST-AGENT-API")
+    monkeypatch.setenv("RAG_PROVIDER", "mock")
     monkeypatch.setattr(main_module, "get_local_encoder", lambda: FakeEncoder())
 
     def override_session() -> Generator[Session, None, None]:

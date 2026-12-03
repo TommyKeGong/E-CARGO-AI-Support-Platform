@@ -1,4 +1,4 @@
-# E-CARGO Knowledge Agent — Interfaces, Data Contracts & Invariants v2.0
+# E-CARGO Research Copilot — Interfaces, Data Contracts & Invariants v2.0
 
 ## Implementation status
 

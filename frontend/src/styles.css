@@ -392,7 +392,7 @@ a { color: inherit; text-decoration: none; }
 .app-shell[data-theme="dark"] .send-button:not(:disabled):hover { background: #a0a8ff; }
 .app-shell[data-theme="dark"] .send-button:disabled { background: #343b47; color: #9aa4b3; }
 .app-shell[data-theme="dark"] .user-message-bubble { background: var(--app-surface-muted); color: var(--app-text); }
-.app-shell[data-theme="dark"] .assistant-avatar { border: 1px solid var(--app-border); background: var(--app-surface); }
+.app-shell[data-theme="dark"] .assistant-avatar { border: 1px solid var(--app-border); background: #fff; }
 .app-shell[data-theme="dark"] .status-label { background: #303641; color: #d4dae4; }
 .app-shell[data-theme="dark"] .status-answered { background: #1f3a2d; color: #a7e0bc; }
 .app-shell[data-theme="dark"] .status-evidence_retrieved { background: #243548; color: #b8d5f0; }

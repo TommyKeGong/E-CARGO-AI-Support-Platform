@@ -82,7 +82,7 @@ function statusLabel(status: ResearchResponse['status']): string {
 function responseModeLabel(response: ResearchResponse): string {
   switch (response.intent) {
     case 'greeting': return 'Conversation'
-    case 'system_help': return 'Assistant guide'
+    case 'system_help': return 'Research help'
     case 'general_chat': return 'General chat'
     case 'follow_up': return 'Research follow-up'
     default: return response.response_mode === 'conversation' ? 'Conversation' : 'Paper-grounded'
@@ -168,7 +168,7 @@ export default function App() {
         <div className="sidebar-brand-row">
           <a className="brand" href="#chat" onClick={(event) => { event.preventDefault(); setView('chat') }}>
             <span className="brand-mark"><ECargoMark /></span>
-            <span className="brand-name"><strong>E-CARGO</strong><small>Knowledge Agent</small></span>
+            <span className="brand-name"><strong>E-CARGO</strong><small>Research Copilot</small></span>
           </a>
           <button aria-label="Collapse sidebar" className="icon-button sidebar-collapse" onClick={() => { setSidebarCollapsed(true); setSidebarOpen(false) }} type="button"><Icon name="panel" /></button>
         </div>
@@ -186,7 +186,7 @@ export default function App() {
         <div className="sidebar-section-title">Recent chats</div>
         <div className="chat-history-list">
           {recentSessions.length === 0 ? (
-            <p className="sidebar-empty">Chats from this browser session will appear here.</p>
+            <p className="sidebar-empty">Your chats from this session will appear here.</p>
           ) : recentSessions.map((session) => (
             <button className={activeChatId === session.id && view === 'chat' ? 'history-item history-item-active' : 'history-item'} key={session.id} onClick={() => { setActiveChatId(session.id); setView('chat'); setSidebarOpen(false) }} type="button">
               <span className="history-item-title">{session.title}</span>
@@ -196,7 +196,7 @@ export default function App() {
 
         <div className="sidebar-bottom">
           <div className="local-workspace-icon"><Icon name="lock" /></div>
-          <div><strong>Local research workspace</strong><span>Chats stay in this browser tab.</span></div>
+          <div><strong>Research workspace</strong><span>Chats last for this browser session.</span></div>
         </div>
       </aside>
 
@@ -204,7 +204,7 @@ export default function App() {
         <header className="topbar">
           {sidebarCollapsed && <button aria-label="Expand sidebar" className="icon-button desktop-sidebar-button" onClick={() => setSidebarCollapsed(false)} type="button"><Icon name="panel" /></button>}
           <button aria-label="Open navigation" className="icon-button mobile-menu-button" onClick={() => setSidebarOpen(true)} type="button"><Icon name="menu" /></button>
-          <div className="topbar-heading"><span className="topbar-title">{viewTitle}</span><span className="topbar-subtitle">E-CARGO Research Assistant</span></div>
+          <div className="topbar-heading"><span className="topbar-title">{viewTitle}</span><span className="topbar-subtitle">Evidence-grounded E-CARGO research</span></div>
           <div className="topbar-actions">
             <button
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -216,13 +216,13 @@ export default function App() {
             >
               <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
             </button>
-            <div className="topbar-right"><span className={apiAvailable === false ? 'connection-dot connection-dot-unavailable' : 'connection-dot'} /><span>{apiAvailable === false ? 'RAG service unavailable' : apiAvailable === null ? 'Checking RAG service' : 'RAG service ready'}</span><span className="topbar-divider" /><span className="topbar-safe">Evidence first</span></div>
+            <div className="topbar-right"><span className={apiAvailable === false ? 'connection-dot connection-dot-unavailable' : 'connection-dot'} /><span>{apiAvailable === false ? 'Research service unavailable' : apiAvailable === null ? 'Checking research service' : 'Research service ready'}</span><span className="topbar-divider" /><span className="topbar-safe">Evidence first</span></div>
           </div>
         </header>
 
         {apiAvailable === false && (
           <div className="service-unavailable-banner" role="status">
-            The research interface is available, but the RAG service is temporarily unavailable. Please try again later.
+            The research workspace is available, but answers are temporarily unavailable. Please try again later.
           </div>
         )}
 
@@ -296,9 +296,9 @@ function ChatView({
         {session.turns.length === 0 ? (
           <div className="welcome-screen">
             <div className="welcome-symbol"><ECargoMark /></div>
-            <p className="welcome-eyebrow">E-CARGO Knowledge Agent</p>
-            <h1>What would you like to research?</h1>
-            <p className="welcome-copy">Ask the local literature collection and review retrieved evidence and traceable citations.</p>
+            <p className="welcome-eyebrow">E-CARGO Research Copilot</p>
+            <h1>Explore E-CARGO and RBC research</h1>
+            <p className="welcome-copy">Ask about E-CARGO and Role-Based Collaboration, then inspect retrieved evidence and source citations.</p>
             <div className="suggestion-grid">
               {suggestions.map((item) => (
                 <button key={item.title} onClick={() => { setQuestion(item.question); textareaRef.current?.focus() }} type="button">
@@ -335,7 +335,7 @@ function ChatView({
                 event.currentTarget.form?.requestSubmit()
               }
             }}
-            placeholder="Ask your E-CARGO literature collection…"
+            placeholder="Ask a question about E-CARGO research…"
             ref={textareaRef}
             rows={1}
             value={question}
@@ -351,7 +351,7 @@ function ChatView({
             </div>
           </div>
         </form>
-        <p className="composer-disclaimer">Answers use local retrieval evidence. Citations are validated · Shift + Enter for a new line</p>
+        <p className="composer-disclaimer">Answers use retrieved literature. Citations are checked against indexed sources · Shift + Enter for a new line</p>
       </div>
     </section>
   )
