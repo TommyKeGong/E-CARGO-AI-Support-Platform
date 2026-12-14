@@ -13,6 +13,7 @@ from app.embeddings.local import (
     semantic_search,
 )
 from app.models import AcademicDocument, ChunkEmbedding, DocumentChunk
+from app.rag.definition_retrieval import DefinitionQuery, definition_aware_search
 from app.schemas import (
     ResearchChunkPage,
     ResearchChunkReference,
@@ -27,6 +28,8 @@ MAX_SEARCH_TOP_K = 20
 MAX_PAGE_SIZE = 100
 MAX_DOCUMENT_FILTERS = 20
 MAX_QUERY_LENGTH = 500
+FOUNDATIONAL_ECARGO_DOCUMENT_PATTERN = "%cargo%role%based%collaboration%2021%zhu%"
+FOUNDATIONAL_ECARGO_QUERY_BOOST = 2.0
 
 
 class ResearchToolNotFoundError(LookupError):
@@ -46,10 +49,28 @@ class ResearchTools:
         encoder: TextEncoder,
         *,
         include_bibliography: bool = False,
+        prioritize_foundational_ecargo_paper: bool = False,
+        definition_intent: DefinitionQuery | None = None,
     ) -> None:
         self._session = session
         self._encoder = encoder
         self._include_bibliography = include_bibliography
+        self._definition_intent = definition_intent
+        self._document_rank_boosts = (
+            self._find_foundational_ecargo_document_boosts()
+            if prioritize_foundational_ecargo_paper
+            else {}
+        )
+
+    def _find_foundational_ecargo_document_boosts(self) -> dict[str, float]:
+        """Find the imported 2021 Zhu paper by indexed filename, without a DB ID assumption."""
+        pattern = FOUNDATIONAL_ECARGO_DOCUMENT_PATTERN
+        document_ids = self._session.scalars(
+            select(AcademicDocument.document_id).where(
+                func.lower(AcademicDocument.source_filename).like(pattern)
+            )
+        ).all()
+        return {document_id: FOUNDATIONAL_ECARGO_QUERY_BOOST for document_id in document_ids}
 
     def search_papers(
         self,
@@ -62,14 +83,29 @@ class ResearchTools:
         self._validate_top_k(top_k)
         filter_ids = self._validate_document_ids(document_ids)
         self._require_documents(filter_ids)
-        results = semantic_search(
-            self._session,
-            query,
-            self._encoder,
-            top_k=top_k,
-            document_ids=filter_ids,
-            include_bibliography=self._include_bibliography,
-        )
+        if self._definition_intent is not None:
+            results = [
+                hit.result
+                for hit in definition_aware_search(
+                    self._session,
+                    self._definition_intent.original_question,
+                    self._definition_intent,
+                    self._encoder,
+                    top_k=top_k,
+                    document_ids=filter_ids,
+                    include_bibliography=self._include_bibliography,
+                )
+            ]
+        else:
+            results = semantic_search(
+                self._session,
+                query,
+                self._encoder,
+                top_k=top_k,
+                document_ids=filter_ids,
+                include_bibliography=self._include_bibliography,
+                document_rank_boosts=self._document_rank_boosts or None,
+            )
         return ResearchSearchResponse(
             query=query,
             model_id=LOCAL_MODEL_ID,

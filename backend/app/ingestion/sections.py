@@ -153,7 +153,10 @@ def _looks_like_structural_heading(
     score = 2 + structural_signals + int(entry_signal) + int(in_body_area)
     if require_entry_signal and not entry_signal:
         return False
-    return score >= 4
+    # Repeated running headers on bibliography pages are followed by reference
+    # entries too. Require a visible heading cue so they cannot replace the real
+    # section boundary during the document-wide final-heading scan.
+    return score >= 4 and (not require_entry_signal or structural_signals > 0)
 
 
 def _has_two_columns(lines: Sequence[ExtractedLine], page_width: float) -> bool:
@@ -203,11 +206,13 @@ def ordered_page_lines(page: ExtractedPage) -> list[ExtractedLine]:
 
 
 def classify_pdf_sections(extraction: PDFExtraction) -> list[PageSegment]:
-    """Split pages at high-confidence bibliography/appendix headings.
+    """Split pages at the final high-confidence bibliography and appendix headings.
 
-    A bibliography boundary requires a standalone heading plus independent
-    typographic/context evidence. Unknown or legacy unlinked chunks remain usable
-    by retrieval; only confirmed bibliography sections are filtered.
+    Books can contain chapter-level reference lists and a contents page that names
+    the final References page. Only the final structurally supported References
+    heading starts the document-level bibliography exclusion. Unknown or legacy
+    unlinked chunks remain usable by retrieval; only confirmed bibliography
+    sections are filtered.
     """
     segments: list[PageSegment] = []
     current_type = ContentType.MAIN_CONTENT
@@ -215,6 +220,42 @@ def classify_pdf_sections(extraction: PDFExtraction) -> list[PageSegment]:
     section_heading = "Main Content"
 
     ordered_lines_by_page = [ordered_page_lines(page) for page in extraction.pages]
+
+    def following_lines(page_index: int, line_index: int) -> list[ExtractedLine]:
+        lines = ordered_lines_by_page[page_index]
+        following = list(lines[line_index + 1 : line_index + 7])
+        for next_page_lines in ordered_lines_by_page[page_index + 1 : page_index + 3]:
+            if len(following) >= 6:
+                break
+            following.extend(next_page_lines[: 6 - len(following)])
+        return following
+
+    reference_boundary: tuple[int, int] | None = None
+    for page_index, page in enumerate(extraction.pages):
+        lines = ordered_lines_by_page[page_index]
+        is_contents_page = any(
+            line.y0 <= page.height * 0.20
+            and re.search(r"\bcontents\b", line.text, re.IGNORECASE)
+            for line in lines
+        )
+        if is_contents_page:
+            continue
+        positive_sizes = [line.font_size for line in lines if line.font_size > 0]
+        body_font_size = median(positive_sizes) if positive_sizes else 0.0
+        for line_index, line in enumerate(lines):
+            if normalized_section_heading(line.text) not in BIBLIOGRAPHY_HEADINGS:
+                continue
+            if _looks_like_structural_heading(
+                lines,
+                line_index,
+                page.width,
+                page.height,
+                body_font_size,
+                require_entry_signal=True,
+                following_lines=following_lines(page_index, line_index),
+            ):
+                reference_boundary = (page_index, line_index)
+
     for page_index, page in enumerate(extraction.pages):
         lines = ordered_lines_by_page[page_index]
         if not lines:
@@ -251,23 +292,7 @@ def classify_pdf_sections(extraction: PDFExtraction) -> list[PageSegment]:
             active_lines.clear()
 
         for index, line in enumerate(lines):
-            following_lines = list(lines[index + 1 : index + 7])
-            for next_page_lines in ordered_lines_by_page[page_index + 1 : page_index + 3]:
-                if len(following_lines) >= 6:
-                    break
-                following_lines.extend(next_page_lines[: 6 - len(following_lines)])
-            is_reference = (
-                _looks_like_structural_heading(
-                    lines,
-                    index,
-                    page.width,
-                    page.height,
-                    body_font_size,
-                    require_entry_signal=True,
-                    following_lines=following_lines,
-                )
-                and normalized_section_heading(line.text) in BIBLIOGRAPHY_HEADINGS
-            )
+            is_reference = reference_boundary == (page_index, index)
             is_appendix = (
                 current_type == ContentType.BIBLIOGRAPHY
                 and _looks_like_structural_heading(
@@ -277,7 +302,7 @@ def classify_pdf_sections(extraction: PDFExtraction) -> list[PageSegment]:
                     page.height,
                     body_font_size,
                     require_entry_signal=False,
-                    following_lines=following_lines,
+                    following_lines=following_lines(page_index, index),
                 )
                 and bool(_APPENDIX_HEADING.fullmatch(normalized_section_heading(line.text)))
             )

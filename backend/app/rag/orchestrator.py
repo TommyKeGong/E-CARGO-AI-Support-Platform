@@ -15,7 +15,7 @@ from app.embeddings.local import (
 from app.ingestion.sections import is_bibliographic_query
 from app.rag.citations import CitationValidator, ValidCitation
 from app.rag.evidence import Evidence, EvidenceDecision, EvidenceSelector
-from app.rag.providers import LLMProvider
+from app.rag.providers import LLMProvider, ProviderError
 
 RAGStatus = Literal["answered", "evidence_retrieved", "insufficient_evidence", "provider_error"]
 
@@ -41,6 +41,7 @@ class RAGResult:
     invalid_citation_count: int = 0
     selected_evidence: list[Evidence] = field(default_factory=list)
     debug_retrieval: list[EvidenceDecision] = field(default_factory=list)
+    error_category: str | None = None
 
 
 Retriever = Callable[..., list[SemanticResult]]
@@ -97,6 +98,7 @@ class GroundedRAGOrchestrator:
                 citations=[],
                 retrieval=metadata,
                 debug_retrieval=debug_results,
+                error_category="INSUFFICIENT_EVIDENCE",
             )
         try:
             if retrieval_question is not None and retrieval_question != question:
@@ -105,7 +107,7 @@ class GroundedRAGOrchestrator:
                 )
             else:
                 output = self.provider.generate(question, evidence)
-        except Exception:
+        except ProviderError as error:
             return RAGResult(
                 question=question,
                 answer="The configured provider could not produce an answer.",
@@ -115,6 +117,7 @@ class GroundedRAGOrchestrator:
                 retrieval=metadata,
                 selected_evidence=evidence,
                 debug_retrieval=debug_results,
+                error_category=getattr(error, "error_category", "PROVIDER_UNAVAILABLE"),
             )
         if output.status == "insufficient_evidence":
             return RAGResult(
@@ -126,6 +129,7 @@ class GroundedRAGOrchestrator:
                 retrieval=metadata,
                 selected_evidence=evidence,
                 debug_retrieval=debug_results,
+                error_category="INSUFFICIENT_EVIDENCE",
             )
         validation = self.citation_validator.validate(session, evidence, output.citations)
         if validation.invalid_count or not validation.citations:
@@ -139,6 +143,7 @@ class GroundedRAGOrchestrator:
                 invalid_citation_count=validation.invalid_count,
                 selected_evidence=evidence,
                 debug_retrieval=debug_results,
+                error_category="CITATION_VALIDATION_ERROR",
             )
         return RAGResult(
             question=question,

@@ -106,6 +106,54 @@ def test_bibliography_heading_at_page_end_uses_next_page_entry_signal() -> None:
     assert segments[-1].content_type == ContentType.BIBLIOGRAPHY
 
 
+def test_contents_page_reference_row_does_not_start_bibliography() -> None:
+    parsed = extraction(
+        (
+            line("Contents", 40, x0=60, x1=160, size=10),
+            line("Chapter 1", 90, x0=60, x1=150, size=10),
+            line("References", 150, x0=100, x1=170, size=10),
+            line("2021 edition", 175, x0=100, x1=190, size=10),
+            line("Index", 200, x0=60, x1=110, size=10),
+        ),
+        (line("Chapter text begins here.", 100),),
+    )
+
+    segments = classify_pdf_sections(parsed)
+
+    assert segments
+    assert all(segment.content_type == ContentType.MAIN_CONTENT for segment in segments)
+
+
+def test_only_final_book_references_are_excluded() -> None:
+    parsed = extraction(
+        (
+            line("Chapter 1", 60, bold=True, size=14),
+            line("Chapter one body text.", 100),
+            line("References", 350, x0=250, x1=360, bold=True, size=14),
+            line("[1] First chapter source (2020). Journal, 1(2), 1-8.", 380),
+        ),
+        (
+            line("Exercises", 100, x0=250, x1=360, bold=True, size=14),
+            line("Chapter two content.", 130),
+        ),
+        (
+            line("Chapter 2", 60, bold=True, size=14),
+            line("Chapter two body text.", 100),
+            line("References", 350, x0=250, x1=360, bold=True, size=14),
+            line("[2] Final book source (2021). Journal, 2(3), 9-16.", 380),
+        ),
+    )
+
+    segments = classify_pdf_sections(parsed)
+
+    assert [(item.pdf_page_number, item.content_type) for item in segments] == [
+        (1, ContentType.MAIN_CONTENT),
+        (2, ContentType.MAIN_CONTENT),
+        (3, ContentType.MAIN_CONTENT),
+        (3, ContentType.BIBLIOGRAPHY),
+    ]
+
+
 def test_pages_without_layout_metadata_are_preserved_as_unknown() -> None:
     parsed = PDFExtraction(
         source_path=Path("legacy.pdf"),

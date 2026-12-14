@@ -50,7 +50,9 @@ class FakeEncoder:
         return vectors
 
 
-def _document_with_chunks(session: Session, document_id: str) -> None:
+def _document_with_chunks(
+    session: Session, document_id: str, *, retrieval_weight: float = 1.0
+) -> None:
     session.add(
         AcademicDocument(
             document_id=document_id,
@@ -62,6 +64,7 @@ def _document_with_chunks(session: Session, document_id: str) -> None:
             source_filename=f"{document_id}.pdf",
             content_hash=(document_id.lower() * 64)[:64],
             rights_status="unknown",
+            retrieval_weight=retrieval_weight,
             page_count=1,
         )
     )
@@ -155,9 +158,42 @@ def test_semantic_ranking_and_document_filter(database_session: Session) -> None
         f"{document_id}-other",
     ]
     assert results[0].similarity_score > results[1].similarity_score
+    assert all(result.retrieval_weight == 1.0 for result in results)
     with pytest.raises(ValueError, match="top_k"):
         semantic_search(database_session, "roles", FakeEncoder(), top_k=21, model_id="test-search")
 
+
+def test_semantic_search_applies_small_document_weight_without_changing_cosine_score(
+    database_session: Session,
+) -> None:
+    normal_id = "TEST-EMBED-WEIGHT-BASE"
+    boosted_id = "TEST-EMBED-WEIGHT-BOOST"
+    _document_with_chunks(database_session, normal_id)
+    _document_with_chunks(database_session, boosted_id, retrieval_weight=1.05)
+    generate_local_embeddings(
+        database_session,
+        FakeEncoder(),
+        model_id="test-weighted-search",
+        document_id=normal_id,
+    )
+    generate_local_embeddings(
+        database_session,
+        FakeEncoder(),
+        model_id="test-weighted-search",
+        document_id=boosted_id,
+    )
+
+    results = semantic_search(
+        database_session,
+        "role assignment",
+        FakeEncoder(),
+        top_k=2,
+        model_id="test-weighted-search",
+    )
+
+    assert [result.document_id for result in results] == [boosted_id, normal_id]
+    assert results[0].similarity_score == results[1].similarity_score == 1.0
+    assert results[0].weighted_rank_score > results[1].weighted_rank_score
 
 def test_semantic_search_excludes_only_confirmed_bibliography(database_session: Session) -> None:
     document_id = "TEST-EMBED-SECTIONS"

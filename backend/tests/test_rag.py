@@ -434,6 +434,7 @@ def test_orchestrator_handles_no_results_unsupported_and_provider_failures(
     ).answer(database_session, "Question", object(), top_k=5)
     assert timeout.status == "provider_error"
     assert timeout.provider == "timeout-test"
+    assert timeout.error_category == "PROVIDER_TIMEOUT"
 
 
 def test_orchestrator_returns_only_valid_mock_citations(database_session: Session) -> None:
@@ -508,6 +509,31 @@ async def test_ask_api_schema_validation_and_provider_status(
     assert response.json()["debug_retrieval"] is None
     assert empty.status_code == 422
     assert invalid_top_k.status_code == 422
+
+
+async def test_literature_api_does_not_report_provider_initialization_as_database_failure(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        main_module,
+        "get_default_provider",
+        lambda: (_ for _ in ()).throw(ProviderError("test-only provider configuration error")),
+    )
+
+    def override_session() -> Generator[object, None, None]:
+        yield object()
+
+    app.dependency_overrides[get_db_session] = override_session
+    try:
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+            response = await client.post("/api/v1/ask", json={"question": "What is E-CARGO?"})
+    finally:
+        app.dependency_overrides.clear()
+
+    assert response.status_code == 503
+    assert response.headers["x-error-category"] == "PROVIDER_UNAVAILABLE"
+    assert response.headers["x-request-id"]
+    assert response.json()["detail"] != "The local document database is unavailable."
 
 
 async def test_ask_api_exposes_selected_evidence_and_debug_candidates(

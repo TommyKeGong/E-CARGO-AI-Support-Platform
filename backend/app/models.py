@@ -6,6 +6,7 @@ from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     CheckConstraint,
     DateTime,
+    Float,
     ForeignKey,
     Integer,
     String,
@@ -34,11 +35,20 @@ class AcademicDocument(Base):
     source_filename: Mapped[str] = mapped_column(String(1024), nullable=False)
     content_hash: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
     rights_status: Mapped[str] = mapped_column(String(64), nullable=False, default="unknown")
+    retrieval_weight: Mapped[float] = mapped_column(
+        Float, nullable=False, default=1.0, server_default="1.0"
+    )
     page_count: Mapped[int] = mapped_column(Integer, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     sections: Mapped[list["DocumentSection"]] = relationship(back_populates="document")
     chunks: Mapped[list["DocumentChunk"]] = relationship(back_populates="document")
-    __table_args__ = (CheckConstraint("page_count > 0", name="ck_papers_page_count_positive"),)
+    __table_args__ = (
+        CheckConstraint("page_count > 0", name="ck_papers_page_count_positive"),
+        CheckConstraint(
+            "retrieval_weight >= 0.75 AND retrieval_weight <= 1.25",
+            name="ck_papers_retrieval_weight_range",
+        ),
+    )
 
 
 class DocumentSection(Base):

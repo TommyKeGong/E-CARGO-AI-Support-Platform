@@ -5,6 +5,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from app.diagnostics import ErrorCategory
+
 ContentTypeLiteral = Literal["MAIN_CONTENT", "BIBLIOGRAPHY", "UNKNOWN"]
 
 
@@ -259,6 +261,8 @@ class AskResponse(BaseModel):
     debug_retrieval: list[DebugRetrievalResult] | None = None
     retrieval: RetrievalResponse
     invalid_citation_count: int = Field(default=0, ge=0)
+    error_category: ErrorCategory | None = None
+    stage_timings_ms: dict[str, int] = Field(default_factory=dict)
     intent: Literal["greeting", "system_help", "general_chat", "research", "follow_up"] = "research"
     response_mode: Literal["research", "conversation", "help"] = "research"
 
@@ -288,6 +292,10 @@ class AgentAskResponse(BaseModel):
     tool_call_count: int = Field(ge=0, le=5)
     execution_time_ms: int = Field(ge=0)
     invalid_citation_count: int = Field(default=0, ge=0)
+    error_category: ErrorCategory | None = None
+    stage_timings_ms: dict[str, int] = Field(default_factory=dict)
+    provider_completion_reasons: list[str] = Field(default_factory=list)
+    request_id: str | None = None
     debug_trace: list[AgentTraceResponse] | None = None
     intent: Literal["greeting", "system_help", "general_chat", "research", "follow_up"] = "research"
     response_mode: Literal["research", "conversation", "help"] = "research"

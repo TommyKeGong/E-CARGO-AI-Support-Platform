@@ -3,15 +3,28 @@
 import os
 import tempfile
 from pathlib import Path
+from time import monotonic
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, File, HTTPException, Query, Response, UploadFile, status
+from fastapi import (
+    Depends,
+    FastAPI,
+    File,
+    HTTPException,
+    Query,
+    Request,
+    Response,
+    UploadFile,
+    status,
+)
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import delete, func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.db import get_db_session
+from app.diagnostics import backend_build_id, emit_diagnostic
+from app.diagnostics import request_id as make_request_id
 from app.embeddings.local import (
     COSINE_DISTANCE_METRIC,
     LOCAL_MODEL_ID,
@@ -25,6 +38,7 @@ from app.ingestion.sections import is_bibliographic_query
 from app.ingestion.service import ingest_pdf
 from app.models import AcademicDocument, ChunkEmbedding, DocumentChunk, DocumentSection
 from app.rag.agent import AgentLimits, BoundedResearchAgent, get_default_agent_provider
+from app.rag.definition_retrieval import parse_definition_query
 from app.rag.intent import IntentDecision, route_query
 from app.rag.orchestrator import GroundedRAGOrchestrator
 from app.rag.providers import ProviderError, get_default_provider
@@ -79,7 +93,18 @@ app.add_middleware(
     allow_credentials=False,
     allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type"],
+    expose_headers=["X-Request-ID", "X-Error-Category"],
 )
+
+
+@app.middleware("http")
+async def request_correlation(request: Request, call_next):
+    """Attach a bounded, non-secret request ID to every API response."""
+    identifier = make_request_id(request.headers.get("X-Request-ID"))
+    request.state.request_id = identifier
+    response = await call_next(request)
+    response.headers["X-Request-ID"] = identifier
+    return response
 
 
 @app.get("/health", tags=["system"])
@@ -292,6 +317,81 @@ def _database_unavailable() -> HTTPException:
     return HTTPException(
         status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
         detail="The local document database is unavailable.",
+        headers={"X-Error-Category": "DATABASE_UNAVAILABLE"},
+    )
+
+
+def _provider_unavailable(error: ProviderError) -> HTTPException:
+    category = getattr(error, "error_category", "PROVIDER_UNAVAILABLE")
+    allowed = {
+        "PROVIDER_UNAVAILABLE",
+        "PROVIDER_TIMEOUT",
+        "OUTPUT_TRUNCATED",
+        "PROVIDER_OUTPUT_ERROR",
+    }
+    if category not in allowed:
+        category = "PROVIDER_UNAVAILABLE"
+    return HTTPException(
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        detail="The configured model provider could not be initialized.",
+        headers={"X-Error-Category": category},
+    )
+
+
+def _retrieval_unavailable() -> HTTPException:
+    return HTTPException(
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        detail="The local retrieval service is unavailable.",
+        headers={"X-Error-Category": "RETRIEVAL_ERROR"},
+    )
+
+
+def _log_agent_request(
+    *,
+    request_id: str,
+    question: str,
+    intent: str,
+    provider: object,
+    result: object,
+    request_total_ms: int,
+) -> None:
+    """Record only allowlisted orchestration metadata, never user/evidence text."""
+    trace = getattr(result, "trace", [])
+    tool_events = [item for item in trace if item.event == "tool_call"]
+    failed_tool_events = [item for item in trace if item.event == "invalid_action"]
+    citations = getattr(result, "citations", [])
+    error_category = getattr(result, "error_category", None)
+    citation_status = (
+        "valid"
+        if citations and not getattr(result, "invalid_citation_count", 0)
+        else "rejected"
+        if error_category == "CITATION_VALIDATION_ERROR"
+        else "not_applicable"
+    )
+    emit_diagnostic(
+        "research_agent_request",
+        request_id=request_id,
+        application_mode="research_agent",
+        backend_build_id=backend_build_id(),
+        query_category=intent,
+        retrieval_strategy=(
+            "definition_prefetch" if parse_definition_query(question) is not None else "tool_driven"
+        ),
+        retrieved_evidence_count=len(getattr(result, "evidence", [])),
+        tool_call_count=getattr(result, "tool_call_count", 0),
+        tool_names=[item.tool_name for item in tool_events if item.tool_name],
+        tool_success_count=len(tool_events),
+        tool_failure_count=len(failed_tool_events),
+        provider=getattr(provider, "provider_name", "unknown"),
+        provider_status=getattr(result, "status", "unknown"),
+        provider_completion_reasons=getattr(provider, "completion_reasons", []),
+        citation_validation_status=citation_status,
+        valid_citation_count=len(citations),
+        invalid_citation_count=getattr(result, "invalid_citation_count", 0),
+        stage_timings_ms=getattr(result, "stage_timings_ms", {}),
+        request_total_ms=request_total_ms,
+        final_result_status=getattr(result, "status", "unknown"),
+        error_category=error_category,
     )
 
 
@@ -491,6 +591,7 @@ def run_grounded_rag(
             selected_count=result.retrieval.selected_count,
         ),
         invalid_citation_count=result.invalid_citation_count,
+        error_category=result.error_category,
     )
 
 
@@ -649,7 +750,8 @@ def search_papers_semantic(
 
 @app.post("/api/v1/ask", response_model=AskResponse, tags=["rag"])
 def ask_question(
-    request: AskRequest, db: Annotated[Session, Depends(get_db_session)]
+    request: AskRequest,
+    db: Annotated[Session, Depends(get_db_session)],
 ) -> AskResponse:
     """Route deterministic conversation before preserving the existing grounded RAG path."""
     decision = route_query(request.question, request.history)
@@ -668,22 +770,30 @@ def ask_question(
             response = run_grounded_rag(
                 db, request.question, request.top_k, request.debug_retrieval
             )
-        return response.model_copy(
-            update={"intent": decision.intent, "response_mode": decision.response_mode}
-        )
-    except (RuntimeError, SQLAlchemyError) as error:
+    except ProviderError as error:
+        raise _provider_unavailable(error) from error
+    except SQLAlchemyError as error:
         raise _database_unavailable() from error
+    except RuntimeError as error:
+        raise _retrieval_unavailable() from error
+    return response.model_copy(
+        update={"intent": decision.intent, "response_mode": decision.response_mode}
+    )
 
 
 @app.post("/api/v1/agent/ask", response_model=AgentAskResponse, tags=["agent"])
 def ask_research_agent(
-    request: AgentAskRequest, db: Annotated[Session, Depends(get_db_session)]
+    request: AgentAskRequest,
+    db: Annotated[Session, Depends(get_db_session)],
+    http_request: Request,
 ) -> AgentAskResponse:
     """Share intent routing while keeping research inside the fixed-tool agent."""
+    request_started = monotonic()
+    correlation_id = http_request.state.request_id
     decision = route_query(request.question, request.history)
     if decision.response_mode != "research":
         answer, provider = _intent_response_text(request.question, decision)
-        return AgentAskResponse(
+        response = AgentAskResponse(
             question=request.question,
             answer=answer,
             status="answered",
@@ -696,10 +806,37 @@ def ask_research_agent(
             debug_trace=[] if request.debug_trace else None,
             intent=decision.intent,
             response_mode=decision.response_mode,
+            request_id=correlation_id,
         )
+        elapsed_ms = round((monotonic() - request_started) * 1000)
+        emit_diagnostic(
+            "research_agent_request",
+            request_id=correlation_id,
+            application_mode="research_agent",
+            backend_build_id=backend_build_id(),
+            query_category=decision.intent,
+            retrieval_strategy="none",
+            retrieved_evidence_count=0,
+            tool_call_count=0,
+            tool_names=[],
+            tool_success_count=0,
+            tool_failure_count=0,
+            provider=provider,
+            provider_status="not_called",
+            provider_completion_reasons=[],
+            citation_validation_status="not_applicable",
+            valid_citation_count=0,
+            invalid_citation_count=0,
+            stage_timings_ms={"request_total_ms": elapsed_ms},
+            request_total_ms=elapsed_ms,
+            final_result_status="answered",
+            error_category=None,
+        )
+        return response
     try:
         limits = AgentLimits.from_environment(request.max_tool_calls)
-        result = BoundedResearchAgent(provider=get_default_agent_provider()).answer(
+        agent_provider = get_default_agent_provider()
+        result = BoundedResearchAgent(provider=agent_provider).answer(
             db,
             request.question,
             get_local_encoder(),
@@ -715,9 +852,41 @@ def ask_research_agent(
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(error)
         ) from error
-    except (RuntimeError, SQLAlchemyError) as error:
+    except ProviderError as error:
+        category = getattr(error, "error_category", "PROVIDER_UNAVAILABLE")
+        emit_diagnostic(
+            "research_agent_request",
+            request_id=correlation_id,
+            application_mode="research_agent",
+            backend_build_id=backend_build_id(),
+            query_category=decision.intent,
+            retrieval_strategy="provider_initialization",
+            provider_status="provider_error",
+            provider_completion_reasons=[],
+            request_total_ms=round((monotonic() - request_started) * 1000),
+            final_result_status="provider_error",
+            error_category=category,
+            error_type=type(error).__name__,
+        )
+        raise _provider_unavailable(error) from error
+    except SQLAlchemyError as error:
         raise _database_unavailable() from error
-    return AgentAskResponse(
+    except RuntimeError as error:
+        emit_diagnostic(
+            "research_agent_request",
+            request_id=correlation_id,
+            application_mode="research_agent",
+            backend_build_id=backend_build_id(),
+            query_category=decision.intent,
+            retrieval_strategy="initialization_or_retrieval",
+            provider_status="not_completed",
+            request_total_ms=round((monotonic() - request_started) * 1000),
+            final_result_status="provider_error",
+            error_category="RETRIEVAL_ERROR",
+            error_type=type(error).__name__,
+        )
+        raise _retrieval_unavailable() from error
+    response = AgentAskResponse(
         question=request.question,
         answer=result.answer,
         status=result.status,
@@ -746,6 +915,10 @@ def ask_research_agent(
         tool_call_count=result.tool_call_count,
         execution_time_ms=result.execution_time_ms,
         invalid_citation_count=result.invalid_citation_count,
+        error_category=result.error_category,
+        stage_timings_ms=result.stage_timings_ms,
+        provider_completion_reasons=getattr(agent_provider, "completion_reasons", []),
+        request_id=correlation_id,
         debug_trace=(
             [
                 AgentTraceResponse(
@@ -763,6 +936,15 @@ def ask_research_agent(
         intent=decision.intent,
         response_mode=decision.response_mode,
     )
+    _log_agent_request(
+        request_id=correlation_id,
+        question=request.question,
+        intent=decision.intent,
+        provider=agent_provider,
+        result=result,
+        request_total_ms=round((monotonic() - request_started) * 1000),
+    )
+    return response
 
 
 @app.get(

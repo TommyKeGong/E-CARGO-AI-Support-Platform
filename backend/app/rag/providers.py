@@ -14,21 +14,37 @@ from app.rag.evidence import Evidence
 class ProviderError(RuntimeError):
     """Controlled provider failure that is safe to expose as an API status."""
 
+    error_category = "PROVIDER_UNAVAILABLE"
+
 
 class ProviderTimeoutError(ProviderError):
     """Provider execution exceeded its configured deadline."""
+
+    error_category = "PROVIDER_TIMEOUT"
 
 
 class ProviderOutputError(ProviderError):
     """A provider returned a response that does not meet the grounded-output contract."""
 
+    error_category = "PROVIDER_OUTPUT_ERROR"
+
+
+class ProviderOutputTruncatedError(ProviderOutputError):
+    """The provider exhausted its bounded output-token budget."""
+
+    error_category = "OUTPUT_TRUNCATED"
+
 
 class OllamaUnavailableError(ProviderError):
     """The configured local Ollama service cannot be contacted."""
 
+    error_category = "PROVIDER_UNAVAILABLE"
+
 
 class OllamaModelNotFoundError(ProviderError):
     """The configured model is not available in the local Ollama service."""
+
+    error_category = "PROVIDER_UNAVAILABLE"
 
 
 @dataclass(frozen=True)

@@ -1,7 +1,7 @@
 """Local sentence-transformer embeddings and model-scoped semantic retrieval."""
 
 import math
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from functools import lru_cache
 from time import monotonic
@@ -41,6 +41,12 @@ class SemanticResult:
     chunk_text: str
     similarity_score: float
     content_type: ContentType = ContentType.UNKNOWN
+    retrieval_weight: float = 1.0
+
+    @property
+    def weighted_rank_score(self) -> float:
+        """Ranking score only; similarity_score remains the raw cosine similarity."""
+        return self.similarity_score * self.retrieval_weight
 
 
 def validate_embedding(
@@ -146,14 +152,23 @@ def semantic_search(
     model_id: str = LOCAL_MODEL_ID,
     model_revision: str = LOCAL_MODEL_REVISION,
     include_bibliography: bool = False,
+    document_rank_boosts: Mapping[str, float] | None = None,
 ) -> list[SemanticResult]:
-    """Use pgvector cosine distance for one model family; never calculate similarity in Python."""
+    """Use pgvector cosine distance, then rerank a bounded pool by document priority."""
     if not query.strip():
         raise ValueError("query must not be empty")
     if not 1 <= top_k <= 20:
         raise ValueError("top_k must be between 1 and 20")
     if document_id is not None and document_ids is not None:
         raise ValueError("provide document_id or document_ids, not both")
+    rank_boosts = dict(document_rank_boosts or {})
+    if any(
+        not document_key
+        or not math.isfinite(float(multiplier))
+        or not 1.0 <= float(multiplier) <= 2.0
+        for document_key, multiplier in rank_boosts.items()
+    ):
+        raise ValueError("document rank boosts must be finite values between 1.0 and 2.0")
     query_vector = _vectors(encoder, [query])[0]
     distance = ChunkEmbedding.embedding.cosine_distance(query_vector).label("cosine_distance")
     bibliography_labels = bibliography_sql_labels()
@@ -164,15 +179,23 @@ def semantic_search(
         (normalized_heading.in_(bibliography_labels), ContentType.BIBLIOGRAPHY.value),
         else_=ContentType.MAIN_CONTENT.value,
     ).label("content_type")
+    candidate_multiplier = 8 if rank_boosts else 4
+    candidate_limit = min(top_k * candidate_multiplier, 160 if rank_boosts else 80)
     statement = (
-        select(DocumentChunk, AcademicDocument.source_filename, distance, content_type)
+        select(
+            DocumentChunk,
+            AcademicDocument.source_filename,
+            distance,
+            content_type,
+            AcademicDocument.retrieval_weight,
+        )
         .join(ChunkEmbedding, ChunkEmbedding.chunk_id == DocumentChunk.chunk_id)
         .join(AcademicDocument, AcademicDocument.document_id == DocumentChunk.document_id)
         .outerjoin(DocumentSection, DocumentSection.section_id == DocumentChunk.section_id)
         .where(ChunkEmbedding.model_id == model_id)
         .where(ChunkEmbedding.model_revision == model_revision)
         .order_by(distance)
-        .limit(top_k)
+        .limit(candidate_limit)
     )
     if document_id is not None:
         statement = statement.where(DocumentChunk.document_id == document_id)
@@ -187,7 +210,7 @@ def semantic_search(
             )
         )
     rows = session.execute(statement).all()
-    return [
+    results = [
         SemanticResult(
             document_id=chunk.document_id,
             source_filename=source_filename,
@@ -196,6 +219,15 @@ def semantic_search(
             chunk_text=chunk.chunk_text,
             similarity_score=1.0 - float(cosine_distance),
             content_type=ContentType(content_type),
+            retrieval_weight=float(retrieval_weight),
         )
-        for chunk, source_filename, cosine_distance, content_type in rows
+        for chunk, source_filename, cosine_distance, content_type, retrieval_weight in rows
     ]
+    return sorted(
+        results,
+        key=lambda result: (
+            result.weighted_rank_score * rank_boosts.get(result.document_id, 1.0),
+            result.similarity_score,
+        ),
+        reverse=True,
+    )[:top_k]
