@@ -24,6 +24,8 @@ python -m unittest discover -s evaluation/reliability/tests -v
 
 Optional local end-to-end checks are explicit, serial, limited to at most five request jobs, and run each job in a killable subprocess. They use the existing PostgreSQL/pgvector data and local Ollama configuration. The runner caps model output tokens (default 1,024) and sets a per-job timeout. It writes no answer text, evidence passages, prompts, or secrets. It records retrieved document/chunk IDs, scores, selection outcomes, citation IDs/counts, status, error type, and stage timings. Known provider errors are mapped to fixed safe codes; unknown errors are reported only by exception type. If a hard deadline is reached, it stops later inference jobs; server-side Ollama cancellation is reported as unconfirmed.
 
+Answer review capture is off by default. For an explicitly designated Research Agent review run, add `--save-private-results` and set `--modes research_agent`. This writes generated answers, Ollama message-role sequences and raw model responses, citations, and at most four 400-character evidence excerpts per request to a JSONL file under the Git-ignored `evaluation/results/local-private/` directory. The normal console/CSV report remains sanitized. Do not commit or share that private file; a timeout still stops the remaining inference jobs.
+
 Example from the repository root in PowerShell, with the existing API dependencies and local services:
 
 ```powershell
@@ -52,4 +54,4 @@ The canonical API citation is `{document_id, chunk_id, source_filename, pdf_page
 - [Failure analysis](FAILURE_ANALYSIS.md)
 - [Before/after results](BEFORE_AFTER.md)
 - [Cross-mode candidate matrix](cross_mode_matrix.jsonl)
-- The latest three-request Qwen sample returned `ProviderOutputError` in all three requests; no answer or citation validation completed. See [before/after results](BEFORE_AFTER.md) for measured timings and limits.
+- Latest reliability evidence: [execution baseline](AGENT_EXECUTION_BASELINE.md), [timeout and cancellation report](TIMEOUT_AND_CANCELLATION_REPORT.md), and [final report](AGENT_RELIABILITY_FINAL_REPORT.md). On 2026-12-10, fifteen serial local Research Agent attempts produced fourteen answers and one pre-fix empty-filter tool error; the corrected case passed. Semantic answer support and hosted Worker verification remain unverified.

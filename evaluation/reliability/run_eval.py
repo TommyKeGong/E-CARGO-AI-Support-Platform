@@ -13,6 +13,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from time import monotonic
 from typing import Any, Callable
+from uuid import uuid4
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_MATRIX = HERE / "cross_mode_matrix.jsonl"
@@ -50,6 +51,9 @@ SAFE_PROVIDER_ERROR_CODES = {
     "Ollama returned no citations for a generated answer.": "missing_citation",
     "Ollama returned an invalid agent action.": "malformed_agent_action",
     "Ollama cited a source outside the visible request evidence.": "agent_source_ref_out_of_scope",
+    "Ollama exhausted its output token budget before producing an agent action.": (
+        "output_truncated"
+    ),
     "The local Ollama request timed out.": "provider_timeout",
     "The Ollama agent step timed out.": "agent_step_timeout",
     "The local Ollama service is unavailable.": "ollama_unavailable",
@@ -60,6 +64,17 @@ SAFE_PROVIDER_ERROR_CODES = {
 def safe_provider_error_code(error: BaseException) -> str:
     """Map controlled provider errors to safe codes; never emit provider payloads."""
     return SAFE_PROVIDER_ERROR_CODES.get(str(error), "unclassified_provider_error")
+
+
+def extract_ollama_response_text(envelope: Any) -> str | None:
+    """Read content from either Ollama /api/chat or /api/generate response envelopes."""
+    if not isinstance(envelope, dict):
+        return None
+    message = envelope.get("message")
+    if isinstance(message, dict) and isinstance(message.get("content"), str):
+        return message["content"]
+    response = envelope.get("response")
+    return response if isinstance(response, str) else None
 
 
 def load_matrix(path: Path) -> list[dict[str, Any]]:
@@ -146,7 +161,9 @@ def select_cases(
 
 
 def timed_agent_search_wrapper(
-    original_search: Callable[..., Any], record_elapsed_ms: Callable[[float], None]
+    original_search: Callable[..., Any],
+    record_elapsed_ms: Callable[[float], None],
+    record_search: Callable[[dict[str, Any]], None] | None = None,
 ) -> Callable[..., Any]:
     """Wrap the ResearchTools query-named contract while recording retrieval time."""
 
@@ -155,7 +172,34 @@ def timed_agent_search_wrapper(
     ) -> Any:
         started = monotonic()
         try:
-            return original_search(self, query, top_k, document_ids)
+            result = original_search(self, query, top_k, document_ids)
+            if record_search is not None:
+                candidates = getattr(result, "results", [])
+                record_search(
+                    {
+                        "query": query,
+                        "strategy": (
+                            "definition_dense_lexical_rrf"
+                            if getattr(self, "_definition_intent", None) is not None
+                            else "dense_pgvector"
+                        ),
+                        "requested_top_k": top_k,
+                        "document_filter_count": len(document_ids or []),
+                        "candidate_count": len(candidates),
+                        "candidates": [
+                            {
+                                "rank": rank,
+                                "document_id": item.document_id,
+                                "chunk_id": item.chunk_id,
+                                "pdf_page_number": item.pdf_page_number,
+                                "similarity_score": item.similarity_score,
+                                "excerpt": item.chunk_text[:400],
+                            }
+                            for rank, item in enumerate(candidates, start=1)
+                        ],
+                    }
+                )
+            return result
         finally:
             record_elapsed_ms((monotonic() - started) * 1000)
 
@@ -196,7 +240,11 @@ def write_csv_report(path: Path, report: dict[str, Any]) -> None:
 
 
 def _worker_result(
-    mode: str, query: str, timeout_seconds: float, output_tokens: int
+    mode: str,
+    query: str,
+    timeout_seconds: float,
+    output_tokens: int,
+    private_result_file: str | None = None,
 ) -> dict[str, Any]:
     """Run one local pipeline case; only sanitized metrics and source IDs are emitted."""
     from sqlalchemy.orm import Session
@@ -209,6 +257,7 @@ def _worker_result(
         OllamaResearchAgentProvider,
     )
     from app.rag.citations import CitationValidator
+    from app.rag.definition_retrieval import parse_definition_query
     from app.rag.evidence import EvidenceSelector
     from app.rag.intent import route_query
     from app.rag.orchestrator import GroundedRAGOrchestrator
@@ -239,6 +288,61 @@ def _worker_result(
     )
     engine = create_database_engine(database_url)
     provider_ms = 0.0
+    model_exchanges: list[dict[str, Any]] = []
+
+    original_requester = provider.requester
+
+    def capture_ollama_request(url: str, body: bytes, request_timeout: float):
+        try:
+            request_payload = json.loads(body.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            request_payload = {}
+        request_record: dict[str, Any] = {
+            "model": request_payload.get("model") if isinstance(request_payload, dict) else None,
+            "timeout_seconds": round(request_timeout, 3),
+            "request_messages": request_payload.get("messages")
+            if isinstance(request_payload, dict) and "messages" in request_payload
+            else request_payload.get("prompt")
+            if isinstance(request_payload, dict)
+            else None,
+        }
+        request_record["message_roles"] = (
+            [
+                item.get("role")
+                for item in request_payload.get("messages", [])
+                if isinstance(item, dict) and isinstance(item.get("role"), str)
+            ]
+            if isinstance(request_payload, dict)
+            else []
+        )
+        try:
+            status_code, response_body = original_requester(url, body, request_timeout)
+        except Exception as error:
+            request_record["request_error_type"] = type(error).__name__
+            model_exchanges.append(request_record)
+            raise
+        try:
+            envelope = json.loads(response_body.decode("utf-8"))
+            raw_response = extract_ollama_response_text(envelope)
+            completion_reason = envelope.get("done_reason") or (
+                "stop" if envelope.get("done") is True else "unknown"
+            )
+            if completion_reason not in {"stop", "length", "tool_calls"}:
+                completion_reason = "unknown"
+        except (UnicodeDecodeError, json.JSONDecodeError, TypeError):
+            raw_response = None
+            completion_reason = "malformed_response"
+        request_record.update(
+            {
+                "http_status": status_code,
+                "completion_reason": completion_reason,
+                "raw_model_response": raw_response,
+            }
+        )
+        model_exchanges.append(request_record)
+        return status_code, response_body
+
+    provider.requester = capture_ollama_request
     provider_error_type: str | None = None
     provider_error_code: str | None = None
     retrieval_ms = 0.0
@@ -261,6 +365,9 @@ def _worker_result(
                 provider_ms += (monotonic() - t0) * 1000
 
     class TimedAgentProvider(OllamaResearchAgentProvider):
+        def __init__(self, wrapped_provider: OllamaProvider) -> None:
+            super().__init__(wrapped_provider)
+
         def next_step(
             self,
             question: str,
@@ -314,13 +421,17 @@ def _worker_result(
             retrieval_ms += (monotonic() - t0) * 1000
 
     original_agent_search = ResearchTools.search_papers
+    agent_searches: list[dict[str, Any]] = []
 
     def record_agent_retrieval(elapsed_ms: float) -> None:
         nonlocal retrieval_ms
         retrieval_ms += elapsed_ms
 
+    def record_agent_search(record: dict[str, Any]) -> None:
+        agent_searches.append(record)
+
     ResearchTools.search_papers = timed_agent_search_wrapper(
-        original_agent_search, record_agent_retrieval
+        original_agent_search, record_agent_retrieval, record_agent_search
     )
     try:
         with Session(engine) as session:
@@ -349,7 +460,7 @@ def _worker_result(
                     }
                     for item in result.debug_retrieval
                 ]
-                return {
+                sanitized_result = {
                     "status": result.status,
                     "intent": decision.intent,
                     "response_mode": decision.response_mode,
@@ -374,6 +485,47 @@ def _worker_result(
                     "invalid_citation_count": result.invalid_citation_count,
                     "elapsed_ms": round((monotonic() - started) * 1000, 2),
                 }
+                if private_result_file is not None:
+                    sanitized_result["_private_evaluation_record"] = {
+                        "test_id": None,
+                        "mode": mode,
+                        "question": query,
+                        "provider": "ollama",
+                        "status": result.status,
+                        "error_category": result.error_category,
+                        "stage_timings_ms": {
+                            "intent_ms": intent_ms,
+                            "retrieval_ms": round(retrieval_ms, 2),
+                            "selection_ms": round(selection_ms, 2),
+                            "provider_ms": round(provider_ms, 2),
+                            "citation_validation_ms": round(citation_validation_ms, 2),
+                            "total_ms": round((monotonic() - started) * 1000, 2),
+                        },
+                        "provider_error_type": provider_error_type,
+                        "provider_error_code": provider_error_code,
+                        "ollama_exchanges": model_exchanges,
+                        "answer": result.answer,
+                        "retrieval_candidates": candidates,
+                        "selected_evidence": [
+                            {
+                                "document_id": item.document_id,
+                                "chunk_id": item.chunk_id,
+                                "pdf_page_number": item.pdf_page_number,
+                                "excerpt": item.chunk_text[:400],
+                            }
+                            for item in result.selected_evidence
+                        ],
+                        "citations": [
+                            {
+                                "document_id": item.document_id,
+                                "chunk_id": item.chunk_id,
+                                "pdf_page_number": item.pdf_page_number,
+                            }
+                            for item in result.citations
+                        ],
+                        "invalid_citation_count": result.invalid_citation_count,
+                    }
+                return sanitized_result
 
             if mode != "research_agent":
                 return {"status": "skipped", "reason": "mode_not_implemented"}
@@ -398,7 +550,7 @@ def _worker_result(
                     else None
                 ),
             )
-            return {
+            sanitized_result = {
                 "status": result.status,
                 "intent": decision.intent,
                 "response_mode": decision.response_mode,
@@ -408,6 +560,11 @@ def _worker_result(
                 "citation_validation_ms": round(citation_validation_ms, 2),
                 "provider_error_type": provider_error_type,
                 "provider_error_code": provider_error_code,
+                "retrieval_strategy": (
+                    "definition_dense_lexical_rrf"
+                    if parse_definition_query(query) is not None
+                    else "dense_pgvector"
+                ),
                 "retrieved_count": len(result.evidence),
                 "selected_count": len(result.evidence),
                 "evidence_ids": [
@@ -424,13 +581,50 @@ def _worker_result(
                 "invalid_citation_count": result.invalid_citation_count,
                 "elapsed_ms": round((monotonic() - started) * 1000, 2),
             }
+            if private_result_file is not None:
+                sanitized_result["_private_evaluation_record"] = {
+                    "test_id": None,
+                    "mode": mode,
+                    "question": query,
+                    "provider": result.provider,
+                    "execution_time_ms": result.execution_time_ms,
+                    "status": result.status,
+                    "error_category": result.error_category,
+                    "stage_timings_ms": result.stage_timings_ms,
+                    "ollama_exchanges": model_exchanges,
+                    "retrieval_searches": agent_searches,
+                    "answer": result.answer,
+                    "retrieved_evidence": [
+                        {
+                            "document_id": item.document_id,
+                            "chunk_id": item.chunk_id,
+                            "pdf_page_number": item.pdf_page_number,
+                            "excerpt": item.chunk_text[:400],
+                        }
+                        for item in result.evidence[:4]
+                    ],
+                    "citations": [
+                        {
+                            "document_id": item.document_id,
+                            "chunk_id": item.chunk_id,
+                            "pdf_page_number": item.pdf_page_number,
+                        }
+                        for item in result.citations
+                    ],
+                    "invalid_citation_count": result.invalid_citation_count,
+                }
+            return sanitized_result
     finally:
         ResearchTools.search_papers = original_agent_search
         engine.dispose()
 
 
 def _run_live_case(
-    case: dict[str, Any], mode: str, timeout_seconds: float, output_tokens: int
+    case: dict[str, Any],
+    mode: str,
+    timeout_seconds: float,
+    output_tokens: int,
+    private_result_file: Path | None = None,
 ) -> dict[str, Any]:
     """Isolate a single live check so the parent can terminate a hung local worker."""
     environment = os.environ.copy()
@@ -451,6 +645,8 @@ def _run_live_case(
         "--max-output-tokens",
         str(output_tokens),
     ]
+    if private_result_file is not None:
+        command.extend(["--private-result-file", str(private_result_file)])
     started = monotonic()
     try:
         process = subprocess.run(
@@ -476,6 +672,11 @@ def _run_live_case(
         result = json.loads(process.stdout.strip().splitlines()[-1])
     except (IndexError, json.JSONDecodeError):
         result = {"status": "worker_error", "error_type": "no_sanitized_result"}
+    private_record = result.pop("_private_evaluation_record", None)
+    if private_record is not None and private_result_file is not None:
+        private_record["test_id"] = case["test_id"]
+        _append_private_result(private_result_file, private_record)
+        result["private_result_saved"] = True
     result.update(test_id=case["test_id"], category=case["category"], mode=mode)
     if process.returncode != 0 and result.get("status") not in {
         "provider_error",
@@ -483,6 +684,21 @@ def _run_live_case(
     }:
         result["worker_exit_code"] = process.returncode
     return result
+
+
+def _append_private_result(path: Path, result: dict[str, Any]) -> None:
+    """Append explicitly requested answer/evidence artifacts only under the ignored directory."""
+    private_directory = (HERE.parent / "results" / "local-private").resolve()
+    resolved_path = path.resolve()
+    if resolved_path.parent != private_directory or resolved_path.suffix != ".jsonl":
+        raise ValueError(
+            "private result path must be a JSONL file in evaluation/results/local-private"
+        )
+    private_directory.mkdir(parents=True, exist_ok=True)
+    with resolved_path.open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n")
+    if os.name != "nt":
+        resolved_path.chmod(0o600)
 
 
 def _parse_csv(value: str, allowed: set[str], name: str) -> set[str] | None:
@@ -513,6 +729,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--output-csv", type=Path, help="write allowlisted metrics to a CSV file"
     )
+    parser.add_argument(
+        "--save-private-results",
+        action="store_true",
+        help=(
+            "explicitly save generated answers, prompts, and limited evidence excerpts to the "
+            "Git-ignored evaluation/results/local-private directory"
+        ),
+    )
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument(
         "--worker-mode",
@@ -520,6 +744,7 @@ def main(argv: list[str] | None = None) -> int:
         help=argparse.SUPPRESS,
     )
     parser.add_argument("--query", help=argparse.SUPPRESS)
+    parser.add_argument("--private-result-file", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
 
     if args.worker:
@@ -532,6 +757,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.query,
                 args.timeout_seconds,
                 args.max_output_tokens,
+                str(args.private_result_file) if args.private_result_file else None,
             )
         except Exception as error:  # noqa: BLE001 - worker boundary must keep output sanitized
             result = {"status": "worker_error", "error_type": type(error).__name__}
@@ -542,6 +768,14 @@ def main(argv: list[str] | None = None) -> int:
         cases = load_matrix(args.matrix)
         categories = _parse_csv(args.categories, {case["category"] for case in cases}, "categories")
         modes = _parse_csv(args.modes, VALID_MODES, "modes")
+        if args.save_private_results and not args.live:
+            raise ValueError("--save-private-results requires --live")
+        if args.save_private_results and (
+            modes is None or not modes <= {"literature", "research_agent"}
+        ):
+            raise ValueError(
+                "--save-private-results requires explicit --modes literature and/or research_agent"
+            )
         if not 1 <= args.limit_cases <= 80:
             raise ValueError("--limit-cases must be between 1 and 80")
         if not 1 <= args.max_requests <= 5:
@@ -580,9 +814,19 @@ def main(argv: list[str] | None = None) -> int:
             "timeout_seconds": args.timeout_seconds,
             "max_output_tokens": args.max_output_tokens,
             "parallel_requests": False,
-            "raw_answers_or_evidence_saved": False,
+            "raw_answers_or_evidence_saved": args.save_private_results,
+            "private_results_requested": args.save_private_results,
             "results": [],
         }
+        private_result_path: Path | None = None
+        if args.save_private_results:
+            private_directory = HERE.parent / "results" / "local-private"
+            private_directory.mkdir(parents=True, exist_ok=True)
+            timestamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+            private_result_path = private_directory / (
+                f"adaptive-rag-live-{timestamp}-{uuid4().hex[:8]}.jsonl"
+            )
+            report["private_result_artifact"] = private_result_path.name
         stopped_after_timeout = False
         request_count = 0
         for case, mode in pairings:
@@ -624,7 +868,15 @@ def main(argv: list[str] | None = None) -> int:
                     }
                 )
             else:
-                result = _run_live_case(case, mode, args.timeout_seconds, args.max_output_tokens)
+                result = _run_live_case(
+                    case,
+                    mode,
+                    args.timeout_seconds,
+                    args.max_output_tokens,
+                    private_result_path
+                    if mode in {"literature", "research_agent"}
+                    else None,
+                )
                 report["results"].append(result)
                 request_count += 1
                 stopped_after_timeout = result["status"] == "timed_out"

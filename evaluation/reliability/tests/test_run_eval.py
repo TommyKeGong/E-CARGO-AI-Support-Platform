@@ -6,9 +6,12 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 from evaluation.reliability.run_eval import (
     DEFAULT_MATRIX,
+    _append_private_result,
+    extract_ollama_response_text,
     load_matrix,
     safe_provider_error_code,
     select_cases,
@@ -18,6 +21,13 @@ from evaluation.reliability.run_eval import (
 
 
 class ReliabilityMatrixTests(unittest.TestCase):
+    def test_private_capture_rejects_paths_outside_ignored_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            outside = Path(directory) / "private.jsonl"
+            with self.assertRaisesRegex(ValueError, "local-private"):
+                _append_private_result(outside, {"answer": "private"})
+            self.assertFalse(outside.exists())
+
     def test_candidate_matrix_has_reviewable_cases_and_separate_holdout(self) -> None:
         cases = load_matrix(DEFAULT_MATRIX)
 
@@ -117,6 +127,29 @@ class ReliabilityMatrixTests(unittest.TestCase):
         self.assertEqual(len(timings), 1)
         self.assertGreaterEqual(timings[0], 0)
 
+    def test_timed_agent_search_wrapper_records_ranked_candidate_metadata(self) -> None:
+        records = []
+        candidate = SimpleNamespace(
+            document_id="DOC-1",
+            chunk_id="CHUNK-1",
+            pdf_page_number=7,
+            similarity_score=0.81,
+            chunk_text="A bounded evidence passage.",
+        )
+        result = SimpleNamespace(results=[candidate])
+
+        def original(self, query, top_k, document_ids):
+            return result
+
+        wrapper = timed_agent_search_wrapper(original, lambda _elapsed: None, records.append)
+        wrapper(SimpleNamespace(_definition_intent=object()), "What is a sample concept?", 5, None)
+
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["strategy"], "definition_dense_lexical_rrf")
+        self.assertEqual(records[0]["candidate_count"], 1)
+        self.assertEqual(records[0]["candidates"][0]["chunk_id"], "CHUNK-1")
+        self.assertEqual(records[0]["candidates"][0]["excerpt"], "A bounded evidence passage.")
+
     def test_csv_export_contains_allowlisted_metrics_only(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "nested" / "result.csv"
@@ -165,6 +198,25 @@ class ReliabilityMatrixTests(unittest.TestCase):
             safe_provider_error_code(RuntimeError("sensitive raw payload")),
             "unclassified_provider_error",
         )
+        self.assertEqual(
+            safe_provider_error_code(
+                RuntimeError(
+                    "Ollama exhausted its output token budget before producing an agent action."
+                )
+            ),
+            "output_truncated",
+        )
+
+    def test_ollama_private_capture_supports_chat_and_generate_envelopes(self) -> None:
+        self.assertEqual(
+            extract_ollama_response_text({"message": {"content": "chat output"}}),
+            "chat output",
+        )
+        self.assertEqual(
+            extract_ollama_response_text({"response": "generate output"}),
+            "generate output",
+        )
+        self.assertIsNone(extract_ollama_response_text({"message": {"content": None}}))
 
 
 if __name__ == "__main__":
