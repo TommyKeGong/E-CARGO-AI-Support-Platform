@@ -2,13 +2,14 @@
 
 **Snapshot date:** 2026-12-14
 **Purpose:** preserve the locally verified implementation, runtime, corpus, and test state before human-annotated scientific benchmarking.
-**Status:** local baseline verified; GitHub push and `pre-benchmark-v1` tag are pending.
+**Status:** baseline verified and pushed; annotated tag `pre-benchmark-v1` is present on GitHub.
 
 ## Git and runtime identity
 
 - Repository: `TommyKeGong/E-CARGO-AI-Support-Platform`, branch `main`.
 - Before synchronization, local `main` and fetched `origin/main` both pointed to `2260f0794a5f0acd7e08b8137ef36f80ebc3a8a1` with zero divergence.
-- Reviewed source, frontend, evaluation, and documentation changes are committed in the current worktree. The exact baseline commit SHA and remote verification result will be recorded after tag creation and push.
+- The reviewed baseline commit is `3c99e2746d7d5a7a459f9785a68eccc75ed942b9`. At push verification, local `main`, `origin/main`, and the peeled `pre-benchmark-v1` tag all resolved to this SHA.
+- The four baseline commits are `e4af717` (`fix(rag): improve query routing and evidence retrieval`), `11671db` (`fix(ui): surface categorized research failures`), `7602392` (`test(evaluation): prepare benchmark and reliability baseline`), and `3c99e27` (`docs: record adaptive RAG baseline and project status`).
 - Running FastAPI build ID and workspace source build ID both equal `54907cedcfb252a2`. Local `/health` returned HTTP 200. No API rebuild, container restart, deployment, or Cloudflare change was performed for this synchronization task.
 - The active API configuration selects Ollama `qwen3:4b`; provider timeout is 120 seconds, output cap is 1,024 tokens, and the Research Agent deadline is 90 seconds. Agent defaults are five tool calls, eight steps, 15 evidence items, and 20,000 tool-result characters. No secret values are included here.
 
@@ -63,4 +64,4 @@ The commits contain source, tests, aggregate evaluation reports, and documentati
 
 ## Tag and remote verification
 
-The suggested `pre-benchmark-v1` tag is to be created only if both local and remote checks confirm that the name is unused. After the normal push, this section and `PROJECT_STATE.md` will be updated with the exact tag target SHA and verified `origin/main` SHA. The tag will not be overwritten if it already exists.
+The annotated `pre-benchmark-v1` tag was created because local and remote checks confirmed that the name was unused. Its peeled target is `3c99e2746d7d5a7a459f9785a68eccc75ed942b9`; the normal push succeeded, and `git ls-remote` confirmed that GitHub `main` and the tag target matched. This status update is a documentation-only follow-up above the immutable tag; it does not move or replace the tag.
