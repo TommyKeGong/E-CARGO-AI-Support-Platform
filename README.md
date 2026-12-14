@@ -53,22 +53,24 @@ flowchart LR
 
 The diagram shows the current shared knowledge path and the planned Advisor boundary. Availability of PostgreSQL, embeddings, and a local Qwen model does not by itself verify a successful or grounded RAG answer.
 
-## Current development status
+## Pre-benchmark status — 2026-12-14
+
+This snapshot records local verification before human-annotated scientific evaluation. The latest real Qwen sample is from 2026-12-10; no model inference was run on 2026-12-14. HTTP success and structurally valid citation provenance do not establish academic correctness.
 
 Status and evidence below reflect the repository audit on **2026-12-02**. The canonical roadmap contains detailed acceptance criteria and blockers.
 
 | Area | Status | Current evidence and limits |
 |---|---|---|
-| PostgreSQL and pgvector | **VERIFIED — INTEGRATED** | PostgreSQL 16.15, pgvector 0.8.7; 25 indexed papers, 1,012 chunks, and 1,012 pinned 384-dimensional embeddings. |
-| PDF ingestion and local embeddings | **VERIFIED — INTEGRATED** | Ingestion and persisted vectors are present. OCR and populated section extraction are not implemented. Source PDFs remain outside Git. |
-| Ollama / Qwen availability | **VERIFIED — INTEGRATED** | The configured Ollama endpoint responded and listed Qwen3 4B. This verifies endpoint/model availability, not successful RAG generation. |
-| React frontend | **VERIFIED — LOCAL** | Lint and Cloudflare build passed; frontend automated tests passed 14/14 and Worker/config tests passed 10/10 in the audit. |
-| Research Agent | **IMPLEMENTED — UNVERIFIED** | Bounded, read-only tool orchestration exists; it was not fully verified in this audit. |
-| Research RAG answer generation | **IMPLEMENTED — UNVERIFIED** | The code path exists, but the owner-reported request did not complete within the observation window. No root cause is assigned. |
-| Citation support | **IN PROGRESS** | Structural provenance validation is implemented; claim-level semantic support has not been established. |
+| PostgreSQL and pgvector | **VERIFIED — LOCAL** | Read-only snapshot: PostgreSQL 16.15, pgvector 0.8.7; 26 documents, 1,687 chunks, and 1,687 pinned 384-D embeddings. Corpus fingerprint: `26abd9812a08b81efc0d59da75d04880aba03c97a87b48848099c5119c164840`. |
+| PDF coverage | **VERIFIED — LOCAL, coverage only** | The 389-page Zhu book has chunks on every physical page and 675/675 embeddings. Text-overlap metrics do not verify formula, reading-order, or definition fidelity. Source PDFs and rendered pages remain outside Git. |
+| Ollama / Qwen | **VERIFIED — LOCAL SAMPLE** | Active API configuration selects `qwen3:4b`. The latest seven bounded Research Agent calls (Dec 10) had six `answered`, one `insufficient_evidence`, 16 structural citations, and zero structurally invalid citations. Relevance and claim support remain unreviewed. |
+| React frontend | **VERIFIED — LOCAL** | On Dec 14, all 20 Node tests passed; ESLint, Cloudflare-mode build, and 10 Worker/config tests passed. No Worker was deployed in this synchronization task. |
+| Research Agent | **IMPLEMENTED — VERIFIED — LOCAL SAMPLE** | Bounded read-only orchestration was exercised locally. The implementation currently exposes five tool operations while AGENTS.md/Skill specify a two-tool MVP; resolve this governance mismatch before benchmark conclusions. |
+| Research RAG answer generation | **VERIFIED — LOCAL SAMPLE; NOT SCIENTIFICALLY EVALUATED** | Six of seven latest bounded Agent requests answered; one abstained. The owner-reported request exceeding 20 minutes remains **NOT VERIFIED — request did not complete within the observation window**; its cause is unknown. |
+| Citation support | **IN PROGRESS** | Server-side structural provenance validation is active. Claim-level semantic support has not been established by human review. |
 | E-CARGO Solution Advisor | **PLANNED** | No Advisor API, schemas, workflow, or UI were found. |
 
-Backend tests were not rerun in the audit: the host has Python 3.13 while the project requires Python 3.12, and the running Python 3.12 API image does not include pytest. No RAG answer-quality or model-accuracy claim is made here.
+On Dec 14, the full backend suite passed **189 tests** in a disposable Python 3.12 container and isolated temporary pgvector database. The evaluation runner passed **12 tests**; Ruff, Python compilation, frontend tests/lint/build, and Cloudflare preflight passed. The 30-question/two-mode matrix has 60 candidate combinations; they were validation-only (`NOT_RUN`) in this snapshot. Human relevance labels, verified gold answers, and a held-out scientific evaluation are still absent. See the [development roadmap](docs/DEVELOPMENT_ROADMAP.md) and [quality engineering handoff](evaluation/QUALITY_ENGINEERING_HANDOFF.md).
 
 ## Development roadmap
 

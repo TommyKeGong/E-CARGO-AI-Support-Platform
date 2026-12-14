@@ -1,6 +1,58 @@
 # Project State — Update After Every Session
 
-Last updated: 2026-12-03
+Last updated: 2026-12-14
+
+## GitHub synchronization and pre-benchmark baseline (2026-12-14)
+
+- **Repository before synchronization:** branch `main`; local HEAD and fetched `origin/main` both `2260f0794a5f0acd7e08b8137ef36f80ebc3a8a1`; divergence 0/0. Three reviewed commits now contain the backend, frontend, and evaluation changes: `e4af717`, `11671db`, and `7602392`. Documentation/governance updates are the remaining local changes; push and baseline tag are pending final review.
+- **Latest verification:** full backend suite **189 passed** on Python 3.12 in a disposable container with a disposable pgvector database; the temp database was seeded only with synthetic records needed by API-list tests. Evaluation runner: **12 passed**. Ruff, compile checks, 20 frontend tests, ESLint, Cloudflare-mode frontend build, 10 Worker/config tests, preflight, Markdown links/fences, and `git diff --check` passed. No Qwen inference or deployment was performed on Dec 14.
+- **Live runtime:** FastAPI `/health` returned HTTP 200. Running API and workspace source build IDs match: `54907cedcfb252a2`. Runtime config is `RAG_PROVIDER=ollama`, `OLLAMA_MODEL=qwen3:4b`, provider timeout 120 seconds, output cap 1,024 tokens, Agent deadline 90 seconds. API image/container was not rebuilt for this sync.
+- **Read-only data baseline:** PostgreSQL 16.15 / pgvector 0.8.7; 26 documents, 2 sections, 1,687 chunks, 1,687 embeddings; Alembic revision `0005_document_retrieval_weight`. Corpus SHA-256 `26abd9812a08b81efc0d59da75d04880aba03c97a87b48848099c5119c164840`, matching the Dec 10 audit. Embedding model/revision is multilingual MiniLM-L12-v2 / `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`, dimension 384. DB audit ran inside a read-only transaction.
+- **Latest real Qwen evidence:** seven serial local Agent requests on Dec 10, each bounded to 30 seconds / 512 tokens: six answered, one insufficient-evidence; 16 structural citations, zero structurally invalid. No semantic relevance or claim-to-citation review was done. The 30-question/two-mode matrix passed validation only: 60 `NOT_RUN` combinations, zero model requests.
+- **Current gates:** human semantic evaluation and gold answers are absent; the example-of-role-collaboration query remains unresolved; authenticated hosted end-to-end verification remains incomplete; the reported >20-minute request remains **NOT VERIFIED — request did not complete within the observation window**, cause unknown. The Agent's five read-only tool operations differ from the two-tool MVP rule in `AGENTS.md`/Skill; this must remain visible for owner review.
+- **Privacy and scope:** `.env`, private local evaluation outputs, `tmp/` PDF renders, and the machine-specific `evaluation/infrastructure/ENVIRONMENT_AUDIT.md` are ignored/excluded from GitHub commits. No PDFs, source excerpts, answer logs, model weights, database dumps, credentials, Cloudflare changes, or deployments are included.
+- **Next three actions:** (1) finish and review the documentation commit; (2) verify the tag is free, then push `main` and `pre-benchmark-v1` normally; (3) verify GitHub branch/tag and record the baseline SHA before human annotation of query evidence and claim requirements.
+
+## Adaptive RAG optimization mission (2026-12-10)
+
+- **Finding:** baseline source and running local API image matched (`2055e5dd442a807c`), so the reproduced Research Agent failure was not caused by a stale runtime. “What are the drawbacks of RBC?” entered a restrictive direct-definition path and returned a fixed insufficiency before model generation. The new generic task/aspect parser routes it as critical analysis; its post-fix local Qwen request answered with five selected evidence items and one structurally valid citation. The prior goal-of-RBC citation failure was not reproduced. “What is an example of role collaboration?” remains an unresolved insufficiency case.
+- **Implementation:** added deterministic, concept-agnostic query task/aspect parsing; one budgeted dense fallback for direct definitions whose initial results lack target-bearing evidence; regression tests; read-only book coverage and same-section neighbor probes. General dense retrieval remains the default. Citation validation was not weakened.
+- **Verification:** isolated focused backend tests: **100 passed**; Ruff, `compileall`, `git diff --check`, and Markdown link/fence validation passed. Seven post-fix serial local Qwen requests used 30-second deadlines / 512-token caps: six `answered`, one `insufficient_evidence`, none timed out, 16 structural citations, zero invalid. These are local pipeline tests; semantic relevance and claim-to-citation entailment are unverified. Full backend suite and hosted Worker/browser path were not tested.
+- **Runtime/data:** only the local API service was rebuilt/recreated. Final API build ID `54907cedcfb252a2` matches workspace source; `/health` returned HTTP 200. PostgreSQL, cloudflared, and Ollama were not restarted by the API rebuild. Read-only corpus fingerprint unchanged: 26 documents, 1,687 chunks, 1,687 embeddings, two section rows. No migration, ingestion, embedding, volume deletion, Cloudflare change, Worker deployment, or hosted request occurred.
+- **Book audit:** all 389 physical pages have chunks; 675/675 book chunks have embeddings; text-coverage proxy median unique-word overlap 1.00. Bibliography classifier boundary starts at physical page 365 (40 chunks); mapping the owner's printed page 341 remains unverified because printed labels are null. Formula and definition fidelity remain unverified.
+- **Evaluation status:** seven mission reports are linked from `evaluation/adaptive_rag/ADAPTIVE_RAG_FINAL_REPORT.md`. The candidate matrix validation contained 60 `NOT_RUN` mode/case rows and zero inference requests. The owner-reported >20-minute request remains **NOT VERIFIED — request did not complete within the observation window**; cause unknown. No academic accuracy or end-to-end hosted verification is claimed.
+- **Changed for this mission:** `backend/app/rag/query_understanding.py`, `backend/app/rag/agent.py`, focused Agent/query tests, `evaluation/adaptive_rag/*`, `evaluation/corpus/BOOK_DEFINITION_COVERAGE_AUDIT.md`, `evaluation/retrieval/*` new reports, `DECISIONS.md`, `docs/DEVELOPMENT_ROADMAP.md`, and this state file. Pre-existing unrelated dirty files were preserved.
+- **Next three steps:** (1) human-review candidate definitions and source relevance, including the remaining example query; (2) review answer claims against protected source excerpts and label semantic citation support; (3) compare dense, definition retrieval, and bounded context expansion on a reviewed topic-isolated holdout before any further feature promotion or hosted deployment.
+
+See the [adaptive RAG final report](evaluation/adaptive_rag/ADAPTIVE_RAG_FINAL_REPORT.md).
+
+## Research Agent invalid-action report (2026-12-03)
+
+- User reported repeated `invalid action` / `invalid tool` during `search_papers`. The last 30 minutes of API logs contained no matching error entries; raw Ollama action bodies are not persisted.
+- Bounded live local Qwen checks, each with a 60-second client deadline, used “What is E-CARGO?”, “Which papers discuss applications of E-CARGO?”, and “Why is role-based assignment important?” They all returned `answered`; `search_papers` was accepted, with 2, 5, and 3 evidence items respectively. A further request using the frontend's 5-tool-call setting also returned `answered` in 1.76 seconds with 2 evidence items and 0 invalid citations.
+- End-to-end check in the authenticated VS Code integrated browser at `https://ecargoragdev.kegong.dev/`: Research Agent displayed `Answer ready` in 1.9 seconds, returned 2 evidence items and a citation to the Zhu paper, and the trace showed `Step 1: tool_call · search_papers · 2 evidence items`, `Step 2: final`.
+- Outcome: the reported failure was **not reproduced** on the current API/site; no root cause is confirmed, so no speculative action-schema change was made. No database/corpus, Cloudflare Worker, or Access configuration changes were made. If the failure recurs, capture the exact question and expanded Agent trace event/reason; document contents are not needed.
+- Changed for this triage: this state record only. The API runtime rebuild and theory-query ranking change are recorded above.
+
+## Research Agent theory-query reranking (2026-12-03)
+
+- Added a deterministic detector on the original Research Agent question. Broad E-CARGO/RBC definitions and theory questions (including “What is E-CARGO?” and “Why is role-based assignment important?”) receive a query-only ranking boost for the indexed 2021 Zhu paper. Explicit application, case-study, experiment, algorithm, method, performance, and result questions do not receive it.
+- The Agent resolves the target by the persisted source filename, applies a temporary 2.0 ranking multiplier, and expands the pgvector candidate pool from 4x to 8x top-k (maximum 160) before reranking. The stored 1.05 paper weight, vectors, returned raw cosine score, evidence threshold, citations, and non-Agent searches remain unchanged. No academic data was modified.
+- Changed: `backend/app/rag/agent.py`, `backend/app/research_tools.py`, `backend/app/embeddings/local.py`, `backend/tests/test_agent.py`, `DECISIONS.md`, retrieval architecture/contracts references, this file.
+- Verification: targeted backend tests `tests/test_agent.py`, `tests/test_embeddings.py`, and `tests/test_research_tools.py`: **42 passed** in a disposable Compose container with transaction-rollback DB fixtures. Ruff passed for the changed Python files, Python compilation passed, and `git diff --check` passed. No live Qwen inference was run.
+- Runtime: the prior API container used copied image source, so the updated code was activated with `docker compose -f docker-compose.yml -f docker-compose.cloudflare-dev.yml up -d --build --no-deps api`. FastAPI returned HTTP 200 / `healthy`; an in-container detector check passed. PostgreSQL remained healthy and `cloudflared-dev` remained running. No Worker deployment, database migration, vector rewrite, or academic-data change occurred.
+- Next: (1) use bounded domain questions to review retrieval ranking; (2) assess answer relevance and semantic claim support separately from citation provenance; (3) retain the application/empirical-query exclusions unless reviewed evaluations justify changing them.
+
+## User-provided Zhu paper indexed with small retrieval priority (2026-12-03)
+
+- **Document:** imported the user-provided `E‐CARGO and Role‐Based Collaboration - 2021 - Zhu.pdf` through the existing local document API. Content hash produced document ID `DOC-bf5f3ed8a4d9fed760e9`; 389 physical PDF pages, 675 chunks, 675 embeddings, 2 detected section records. The current classifier labels 11 chunks `MAIN_CONTENT` and 664 `BIBLIOGRAPHY`; ordinary research retrieval excludes the latter unless the query explicitly asks about references. This split is based on the existing structural-heading classifier and was not manually audited. `rights_status` remains `unknown`; no license status was inferred from the filename. The PDF itself was not copied into the repository.
+- **pgvector:** all 675 vectors use `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, revision `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`, dimension 384. Final database: 26 papers, 1,687 chunks, 1,687 embeddings, 2 section rows.
+- **Weight:** added bounded `papers.retrieval_weight` (existing/new documents default 1.0; DB range 0.75–1.25). The new paper is set to **1.05**. Search retrieves up to 4x requested top-k (max 80) by pgvector cosine, then orders the bounded pool by raw cosine similarity × document weight. Returned `similarity_score` and the evidence selection threshold remain raw cosine; vectors and citation checks are unchanged.
+- **Preserved corpus:** all previous 25 papers remain at weight 1.0. Previous chunks and vectors remain 1,012 each; the existing chunk-ID digest stayed `04808eb2bba36351416daf3427c45b15` after excluding the new document. No existing record was overwritten or re-ingested.
+- **Local runtime:** applied Alembic revision `0005_document_retrieval_weight`; rebuilt/recreated only the E-CARGO API service. `/health` returned HTTP 200 and the API/database were healthy. Existing E-CARGO Tunnel container remained Up; Personal RAG containers were not modified.
+- **Verification:** full backend suite **135 passed** in a disposable Compose container using `RAG_PROVIDER=mock` and rollback-backed DB fixtures; Ruff passed; Python compilation and `git diff --check` passed. A bounded pgvector semantic search returned HTTP 200 and 5 target-document results. A global top-5 query returned this paper at ranks 1 and 3; only IDs/pages/raw scores were inspected, not chunk text. No Qwen generation was run.
+- **Changed files:** `backend/app/models.py`, `backend/app/embeddings/local.py`, `backend/tests/test_embeddings.py`, Alembic migration `0005_document_retrieval_weight`, `DECISIONS.md`, retrieval architecture/contracts references, this state file, and the roadmap changelog.
+- **Next three actions:** (1) if richer library metadata is desired, verify title/authors/year from the paper itself before recording them; (2) use domain questions to assess retrieval relevance and whether 1.05 remains appropriate; (3) preserve `rights_status=unknown` until rights are reviewed. No Cloudflare deployment, commit, or push was requested or performed for this change.
 
 ## Research Copilot quality engineering and evaluation (2026-12-03)
 
@@ -47,7 +99,7 @@ Last updated: 2026-12-03
 - **Fix:** `backend/app/rag/providers.py` now sends `think: false` for Qwen3 structured Literature QA generation, matching the Agent path. It also classifies Ollama `done_reason=length` as output-token exhaustion instead of an invalid JSON response. Citation validation was not weakened.
 - **Regression checks:** the Qwen thinking-mode, output-token-exhaustion, and existing structured-answer tests passed (**3 passed**) in a disposable test container.
 - **Local runtime verification:** rebuilt only `api` with `docker compose -f docker-compose.yml -f docker-compose.cloudflare-dev.yml up -d --build --no-deps api`. `/health` returned `healthy`. A real local `/api/v1/ask` request for “What is E-CARGO?” returned HTTP 200 / `answered` in 15.3 seconds: 5 retrieved, 2 selected, 1 structurally valid citation, 0 invalid citations.
-- **VS Code website verification:** submitted the same question from the currently open `https://ecargoragdev.kegong.dev/` page. The UI displayed **Answer ready**, the generated answer, a citation to the E-CARGO comparison paper (page 3), and 2 retrieved evidence items. The API log recorded `POST /api/v1/ask` from `172.20.0.4`, which matches the existing `cloudflared-dev` container address, confirming the request traversed the current Worker/Tunnel route to FastAPI. Citation validity remains structural, not semantic.
+- **VS Code website verification:** submitted the same question from the currently open `https://ecargoragdev.kegong.dev/` page. The UI displayed **Answer ready**, the generated answer, a citation to the E-CARGO comparison paper (page 3), and 2 retrieved evidence items. The API log recorded `POST /api/v1/ask` from the existing Cloudflare Tunnel container on the Compose network, confirming the request traversed the current Worker/Tunnel route to FastAPI. Citation validity remains structural, not semantic.
 - **Preserved services/data:** PostgreSQL remained healthy and `cloudflared-dev` remained running; neither was restarted. No documents, chunks, embeddings, volumes, Cloudflare settings, Worker secrets, Personal RAG resources, or production websites were modified. No Worker deployment was needed.
 - **Next:** review claim-level semantic support for the successful answer/citation; retain a bounded output deadline and monitor future Qwen3 outputs for token exhaustion.
 
@@ -865,3 +917,167 @@ verified bibliographic metadata, Titan, Bedrock, and public-deployment security 
 - Next three actions: (1) refresh the signed-in E-CARGO tab and submit Hi, checking for the Conversation label
   and empty evidence; (2) submit a contextual follow-up after an academic answer through the website; (3) obtain
   human relevance and claim-to-evidence review before publishing retrieval-quality claims.
+
+## Zhu book bibliography boundary repair — 2026-12-09
+
+- **Cause:** the PDF contents page (physical PDF page 10) lists `References 341`; the previous classifier treated
+  that table-of-contents row as the start of the bibliography. It then left bibliography classification active
+  through the rest of the book, so ordinary retrieval excluded most of the book. Printed page 341 is physical
+  PDF page 365, where the final References heading actually begins. Earlier chapter-level reference lists are
+  part of the book's searchable content.
+- **Code:** `backend/app/ingestion/sections.py` now ignores contents pages while finding bibliography headings,
+  requires structural heading evidence, and uses the last supported References heading for the document-wide
+  boundary. Regression tests in `backend/tests/test_bibliography_sections.py` cover both TOC and chapter lists.
+- **Data repair:** kept the existing document and all-page coverage (389 pages). Recomputed 636 pinned local
+  embeddings: the 634 existing chunks before the boundary plus two correctly split chunks on physical page 365.
+  Preserved the total 675 chunks/vectors and existing IDs except the two boundary-page chunks, whose IDs retain
+  their chunk indices. Corrected sections now contain 635 `MAIN_CONTENT` chunks and 40 `BIBLIOGRAPHY` chunks;
+  the 1.05 document retrieval weight is unchanged. Database assertions confirmed global paper/chunk/vector
+  totals and the non-target chunk-ID digest stayed unchanged. The PDF was not added to Git.
+- **Verification:** focused bibliography classifier tests: **18 passed**. Updated API image was rebuilt and the
+  API returned HTTP 200 `healthy`; PostgreSQL remained healthy and the existing `cloudflared-dev` container
+  remained running. A document-scoped semantic retrieval for “What is E-CARGO?” returned five results, all
+  from `MAIN_CONTENT`. No Qwen generation was run, so answer relevance/citation quality is not verified here.
+- **Changed for this repair:** `backend/app/ingestion/sections.py`,
+  `backend/tests/test_bibliography_sections.py`, `DECISIONS.md`, the architecture/contracts references, and this
+  state file. The working tree already contained unrelated user changes; they were preserved. No Cloudflare,
+  Personal RAG, production, or database-volume configuration was changed.
+- **Next:** (1) test broad-definition retrieval with live Qwen under a bounded deadline; (2) inspect citations
+  for semantic support; (3) review the existing uncommitted tree before any commit or deployment.
+
+## Generalized definition retrieval investigation — 2026-12-09
+
+- **Original failure trace:** the generic intent detector only recognized selected E-CARGO/RBC terms, so
+  `definition of GMRA` did not enter its intended theory/definition branch. Baseline dense pgvector retrieval
+  did return the Zhu book at rank 3, but the Research Agent passed search results directly as evidence; the
+  Literature Q&A selector was not involved. The original Qwen action used request-local alias `P3` as if it
+  were a persisted document ID and failed with `document_not_found`. In a bounded replay after alias
+  resolution, `read_chunks(page=250)` treated 250 as chunk-list pagination, not physical PDF page 250, and
+  returned a chunk from physical page 147. Further prompt-only trials made unrelated searches/page requests.
+  Thus ranking, action identifier resolution, pagination semantics, and generation drift were distinct
+  failure layers; a source boost alone could not fix the full path.
+- **Local implementation:** added generic English/Chinese direct-definition parsing with dynamic target
+  extraction and no vocabulary whitelist; compound/comparative prompts are excluded. Research Agent direct
+  definitions use a bounded merge of pgvector and PostgreSQL `simple` full-text candidates, target matching,
+  same-sentence generic definition-cue ordering, and reciprocal-rank fusion. The ranker does not infer source
+  authority from filenames or author names, and does not add incomparable raw cosine/text scores. The Agent
+  prefetches up to four target-bearing passages using the original question, passes those passages to Qwen,
+  disables follow-up retrieval actions for that turn, and abstains when it finds no target-bearing passage.
+  Tool alias resolution now accepts request-local aliases; chunk pagination uses `pagination_page` in the
+  model action schema, separate from physical PDF page arguments. No PDF, chunk, vector, database row, or
+  document weight was changed for this retrieval investigation.
+- **Baseline comparison:** on seven queries (GMRA, E-CARGO, GRA, role, qualification, cooperation, conflict),
+  the top-five count containing the exact target and a same-sentence generic definition cue changed from
+  dense baseline `1, 2, 0, 2, 0, 1, 3` to experimental `5, 5, 5, 5, 5, 5, 5`. For GMRA, the Zhu book's
+  top-five count was 1 at baseline and 3 in the experiment; an experimental result included physical page
+  250. These are automatic text-feature proxy counts, not reviewed relevance metrics or proof of semantic
+  improvement. Measured retrieval query times were about 17–49 ms dense and 298–449 ms experimental (query
+  time only, excluding per-process encoder loading); the full-text query has no dedicated GIN index.
+- **Bounded Qwen check:** a one-off container mounted the current workspace source without restarting the
+  API or changing the database. Exact query `definition of GMRA` returned `answered` from local Ollama
+  `qwen3:4b` in 14,073 ms, after one server prefetch with four target-bearing passages. It returned one
+  structurally valid citation (0 invalid) to the Zhu book, physical PDF page 201, and the answer contained
+  the requested term. The answer body and source passage were not retained. This verifies a bounded local
+  request and citation provenance only; a human has not reviewed whether the cited passage entails every
+  answer claim.
+- **Verification:** complete backend test suite: **169 passed** in 4.50 seconds in an ephemeral Python 3.12
+  Compose container; Ruff reported `All checks passed!`. The run used the current workspace source and
+  mounted the repository root so the evaluation fixture was available. No live site test was run.
+- **Runtime and boundaries:** the running API uses source copied into its image; backend source is not
+  bind-mounted. The local workspace changes are therefore not active in the currently running API or website.
+  The running API was not rebuilt/restarted, and no Cloudflare, Worker, Tunnel, Access, database, academic
+  data, Personal RAG, production site, or Cloudflare deployment setting was changed during this investigation.
+  No commit or push was made. Direct definition retrieval is implemented and locally tested but **not deployed**.
+- **Changed for this investigation:** `backend/app/rag/definition_retrieval.py`, `backend/app/research_tools.py`,
+  `backend/app/rag/agent.py`, `backend/tests/test_definition_retrieval.py`, `backend/tests/test_agent.py`,
+  `DECISIONS.md`, `docs/DEVELOPMENT_ROADMAP.md`, the architecture/contracts references, and this state file.
+- **Next:** (1) get human judgments on target relevance and claim-to-citation entailment for the seven-query
+  comparison; (2) check FTS performance with a representative larger corpus and add an index only if justified;
+  (3) review the worktree and separately decide whether to rebuild the local API after relevance review.
+
+### Deployment follow-up — 2026-12-09
+
+- Rebuilt and recreated only the `api` service with `docker compose -f docker-compose.yml -f
+  docker-compose.cloudflare-dev.yml up -d --build --no-deps api`. The prior container did not contain
+  `app/rag/definition_retrieval.py`; the new container imports the module and parses `definition of GMRA`.
+- API `/health` returned `healthy`; `api` and PostgreSQL reported healthy, while the existing `cloudflared-dev`
+  container remained running. No database service/volume, Tunnel connector, Worker, or Cloudflare resource was
+  redeployed or modified. `SITE_ACCESS_READY=false` remains in Wrangler config.
+- A live request to local `POST /api/v1/agent/ask` for `definition of GMRA` returned HTTP 200, `answered`,
+  provider `ollama`, in 14,446 ms. It returned one citation to the Zhu book at physical PDF page 201 and zero
+  invalid citations. Answer length was 392 characters and contained GMRA; answer/source text was not printed.
+  This confirms the rebuilt local API path and structural citation provenance, not claim-level semantic support.
+- Anonymous `https://ecargoragdev.kegong.dev/` returned HTTP 302 to Cloudflare Access; anonymous
+  `https://ecargo-api-dev.kegong.dev/health` returned HTTP 401. This confirms both remain protected. The
+  browser-control host was unavailable during this check, so an authenticated website request through the
+  Worker to FastAPI was not verified.
+- No frontend changes required a Worker release; no Worker deploy, Access-policy change, data/vector change,
+  commit, or push was performed. The working tree continues to include earlier uncommitted retrieval and
+  bibliography changes; none were discarded.
+- **Next:** (1) use the signed-in browser to verify the website route reaches the rebuilt API; (2) review the
+  cited passage and answer claims for semantic support; (3) collect human relevance judgments before claiming
+  retrieval-quality improvement.
+
+### Environment and runtime version audit — 2026-12-09
+
+- Added `evaluation/infrastructure/ENVIRONMENT_AUDIT.md` with Docker/WSL, runtime, data-volume, dependency,
+  Cloudflare deployment, security, and update findings. This section supersedes the earlier runtime uncertainty:
+  all 28 Python files under `backend/app` and `backend/alembic`, plus `pyproject.toml` and `alembic.ini`, match
+  the running API image by SHA-256, including `definition_retrieval.py`.
+- Read-only probes: API `/health` HTTP 200; one bounded Ollama `/api/chat` call HTTP 200 with non-empty output;
+  Qwen3:4b showed 100% GPU use. `pip check` found no broken requirements. PostgreSQL 16.15 and pgvector 0.8.7
+  are healthy; corpus counts are 26 papers, 1,687 chunks, and 1,687 embeddings.
+- Wrangler metadata reports the latest `ecargo-rag-dev` deployment at 2026-12-03 00:51 EST. Local `dist/index.html`
+  is timestamped 00:58 EST; asset identity is unverified. Anonymous frontend/backend checks were 302/401.
+- Docker Desktop 4.98.0 / Engine 29.9.2, Cloudflared 2026.10.7, PostgreSQL 16.15, pgvector 0.8.7, Node 26.13.0,
+  Sentence Transformers 6.2.0, Vite 6.4.6, and Wrangler 4.170.0 have newer checked releases. Docker Compose
+  5.6.1 and Ollama 0.40.21 match checked releases. Cloudflared was Up but supplied zero log lines for 24 hours;
+  current edge connectivity remains unverified. No end-to-end Research Agent request was run in this audit.
+- No image pull, build, restart, deploy, database write/migration, volume operation, or Cloudflare configuration
+  change was performed. Backend tests were not rerun; the prior reported result remains 169 passed.
+- **Next:** (1) verify an authenticated Worker-to-FastAPI request and current Tunnel connection when a signed-in
+  session is available; (2) schedule Docker/Node/PostgreSQL/Cloudflared patch updates with backups and service
+  checks; (3) separately test pgvector 1.0 and Vite 8 compatibility before planning those major upgrades.
+
+## P0 Research Agent end-to-end reliability - 2026-12-10
+
+### Runtime and integration
+
+- At the start of the mission, the running API image matched the current workspace source. The API Dockerfile copies source into the image; no backend source bind mount exists. After the new fixes, only the `api` service was rebuilt/recreated. The final container and workspace source both report build ID `2055e5dd442a807c`.
+- Local `GET /health` returned HTTP 200. A final deterministic `POST /api/v1/agent/ask` greeting returned HTTP 200 without calling Ollama and produced an observable JSON diagnostic log with request ID, build ID, intent, provider status, and result status. The log omitted question content and exception text.
+- Frontend Agent path is `POST /api/v1/agent/ask`; the Worker source allowlists the route and forwards to `API_ORIGIN` using the existing Service Auth secrets. No authenticated hosted browser/Worker/Tunnel request was made.
+- The final Compose view showed API and PostgreSQL healthy and cloudflared running. DB and cloudflared showed recent start times. I issued no restart command targeting either service; the reason for the recent starts is unknown. The last five minutes of cloudflared logs were empty, so current Tunnel connectivity is not verified.
+
+### Confirmed defects and fixes
+
+- Live D04 failed before retrieval with `TOOL_ARGUMENT_ERROR`: Qwen emitted a `search_papers` call with an empty `document_ids` array. The Agent schema accepted it, but `ResearchTools` rejects empty filters. `SearchPapersArguments` now advertises `minItems=1` and normalizes `[]` to `None` (no explicit filter). A regression test passed, and the same bounded real Qwen D04 case then returned `answered`, one evidence item, one structurally valid citation, zero invalid citations.
+- Structured request diagnostics used an INFO logger suppressed by the container's WARNING-level root logger. `backend/app/diagnostics.py` now writes a sanitized JSON line to stdout. The final API container emitted a visible request event.
+- The historical >20-minute request was not reproduced. Its cause remains **NOT VERIFIED - request did not complete within the observation window**. No cause is assigned.
+
+### Real Qwen and service verification
+
+- Fifteen serial local Research Agent attempts were made: fourteen answered and one pre-fix tool-argument failure; the failure was repeated only after its fix and then passed. All runner cases had a 30-second deadline and 512-token cap; the direct API smoke used a 95-second client timeout and completed in 3.3 seconds. No request timed out. Total: 32 structurally valid citations and zero invalid citations.
+- The sample included the two previously problematic relevance queries, basic E-CARGO/RBC concepts, GMRA, GRA/GMRA comparison, multi-paper requests, and D04. `A02` executed two tool calls. Full per-request metrics are in `evaluation/reliability/AGENT_RELIABILITY_FINAL_REPORT.md`; raw answers/limited evidence remain only in Git-ignored `evaluation/results/local-private/`.
+- Answer text was not added to the report. The evaluation cases are all `NEEDS REVIEW`; human relevance, completeness, formula correctness, topic drift, and claim-to-passage support remain unverified. The historical user-reported leakage issue is not declared globally resolved.
+- API `/health` returned HTTP 200. PostgreSQL 16.15 and pgvector 0.8.7 are healthy with 26 papers, 1,687 chunks, and 1,687 embeddings. Ollama 0.40.21 lists `qwen3:4b`; the model was observed on GPU. No re-ingestion, re-embedding, migration, volume deletion, or intentional corpus write occurred.
+
+### Tests and checks
+
+- Backend suite excluding `tests/test_intent_routing.py`: **137 passed**. The excluded module cannot collect because `evaluation/intent-routing/cases.json` is missing.
+- Focused empty-filter regression: **1 passed** and is included in the 137-test run.
+- Ruff: **All checks passed**. `compileall` passed. Reliability runner unit suite: **10 passed**.
+- Frontend `npm.cmd run lint`, `npm.cmd run build:cloudflare`, and `npm.cmd run test:worker` passed earlier in this mission; Worker tests were **10/10**.
+- `git diff --check` had no whitespace errors. Markdown fence and relative-link validation passed for the updated/new reports, roadmap, README index, and state file. `git status --short` is listed in the final report; no commit or push was made.
+
+### Changes and deployment boundary
+
+- Reliability code and test changes: `backend/app/diagnostics.py`, `backend/app/main.py`, `backend/app/rag/agent.py`, `backend/app/rag/orchestrator.py`, `backend/app/rag/providers.py`, `backend/app/schemas.py`, `backend/tests/test_agent.py`, `backend/tests/test_rag.py`, frontend error-contract files, and reliability runner/report files. The full dirty tree also contains pre-existing bibliography, definition retrieval, model/embedding, and ranking changes; these were preserved.
+- New reports: `evaluation/reliability/AGENT_EXECUTION_BASELINE.md`, `TIMEOUT_AND_CANCELLATION_REPORT.md`, and `AGENT_RELIABILITY_FINAL_REPORT.md`. Product milestone summary was added to `docs/DEVELOPMENT_ROADMAP.md`.
+- No Worker deploy, Cloudflare Access/policy/route change, Personal RAG change, production deployment, commit, or push. `SITE_ACCESS_READY=false` remains in local Wrangler config. Local frontend error-handling changes remain undeployed.
+- Branch `main`, HEAD `2260f07`; working tree remains dirty. Private result files are Git-ignored.
+
+### Blockers and next three actions
+
+1. Investigate the unexplained recent DB/Tunnel container start times and verify current Tunnel connectivity using safe read-only diagnostics.
+2. With an authorized browser session, verify the authenticated hosted path through Worker, Service Auth, Tunnel, and FastAPI; do not infer this from local API results.
+3. Have a domain reviewer inspect the private R01/R09/definition/math/comparison answers and cited passages, label the evaluation cases, and separately resolve the missing intent-routing fixture and Literature-route deadline mismatch.

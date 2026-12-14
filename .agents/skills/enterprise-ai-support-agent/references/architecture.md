@@ -57,6 +57,10 @@ Ingest only material the user provides, is authorised to use, or is publicly usa
    removed in all outcomes. Metadata, chunks, and embeddings commit together; an incomplete embedding run rolls
    the document insertion back. Uploaded originals are not retained by this API.
 
+For book-length PDFs, the document-wide bibliography boundary is the last structurally supported References
+heading. Ignore table-of-contents entries, and keep chapter-level reference lists in main content. This prevents
+a contents-page reference to the bibliography page from excluding the rest of the book from retrieval.
+
 ## Retrieval and answer workflow
 
 1. The deterministic intent router handles only explicit standalone social/help phrases and narrowly
@@ -71,10 +75,10 @@ Ingest only material the user provides, is authorised to use, or is publicly usa
    ceiling, at most 128 output tokens, and non-thinking mode for Qwen3 when supported. It receives no paper
    evidence, produces no citations, and is constrained not to make academic claims. If that optional path
    is unavailable, the API returns a deterministic E-CARGO scope response.
-4. Research requests then enter the existing grounded pipeline unchanged. Phase 2A generates a
+4. Research requests enter the grounded pipeline. Phase 2A generates a
    384-dimensional local query embedding matching its stored local-model **and
    revision** configuration.
-5. PostgreSQL pgvector calculates cosine distance and returns top-k chunks with document, section, text, score, and reliable page metadata. Do not calculate corpus similarity in Python and do not compare model families.
+5. Ordinary requests use bounded PostgreSQL pgvector cosine retrieval with document, section, text, raw score, and reliable page metadata. A bounded per-document retrieval weight may rerank that pool, while the returned similarity remains the original cosine similarity. Broad non-definition E-CARGO/RBC theory requests may apply the ADR-019 query-conditioned priority for the indexed 2021 Zhu paper; direct definitions instead use the ADR-020 generic definition path: a bounded dense/lexical candidate merge, normalized target matching, same-sentence generic definition-cue ranking, and reciprocal-rank fusion. Neither path changes stored weights or raw cosine scores. Direct definition generation receives up to four pre-retrieved passages, has no follow-up retrieval tools, and abstains when no target-bearing evidence is found. The local development API was rebuilt with this implementation on 2026-12-09; authenticated browser/Worker routing remains unverified. Its cue is a retrieval heuristic, not entailment or reviewed relevance. Do not calculate corpus similarity in Python or compare model families.
 6. Evidence selection bounds total characters, deduplicates exact chunk text, retains provenance, and may
    abstain when no result clears its retrieval-eligibility threshold. This threshold is not answer confidence.
 7. The Phase 3A default provider is an explicitly labelled, non-generative local Mock provider. It produces no
@@ -95,9 +99,10 @@ Ingest only material the user provides, is authorised to use, or is publicly usa
 
 `ResearchTools` is a route-independent, read-only Python layer over the existing SQLAlchemy models and local
 retriever. It provides bounded `search_papers`, `list_papers`, `get_document`, `read_chunks`, and
-`get_page_context` operations for a future supervised agent integration. Search delegates to the same pinned,
-model/revision-scoped pgvector cosine retrieval; it may restrict results to an explicit bounded set of persisted
-document IDs. All results preserve document, chunk, source filename, and physical-page provenance.
+`get_page_context` operations for the supervised agent integration. Ordinary `search_papers` calls use pinned,
+model/revision-scoped pgvector cosine retrieval; a parsed direct-definition query uses the generic ADR-020
+dense/lexical path. Either path may restrict results to an explicit bounded set of persisted document IDs.
+All results preserve document, chunk, source filename, and physical-page provenance.
 
 The tools do not expose filesystem paths, arbitrary SQL, shell execution, writes, or network capabilities.
 `get_page_context` concatenates only persisted chunks mapped to a physical PDF page. It always labels the result
@@ -120,7 +125,7 @@ Structural citation validation establishes provenance only, not semantic entailm
 
 ## Logical data model
 
-- `papers(document_id PK, title NULL, authors JSONB NULL, publication_year NULL, publication_venue NULL, doi NULL, source_filename, rights_status, content_hash, page_count, created_at)`
+- `papers(document_id PK, title NULL, authors JSONB NULL, publication_year NULL, publication_venue NULL, doi NULL, source_filename, rights_status, retrieval_weight FLOAT DEFAULT 1.0, content_hash, page_count, created_at)`
 - `paper_sections(section_id PK, document_id FK, heading, ordinal, page_start NULL, page_end NULL, content, content_hash)`
 - `paper_chunks(chunk_id PK, document_id FK, section_id FK, chunk_ordinal, content, embedding vector(512) NULL, content_hash)`
 - `chunk_embeddings(embedding_id PK, chunk_id FK, model_id, model_revision, dimension, embedding vector, created_at, UNIQUE(chunk_id, model_id, model_revision))`; legacy vectors whose actual revision was not recorded are explicitly `unknown`; the pinned local rows use `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`. The local Phase 2A partial HNSW index casts only 384-dimensional local rows to `vector(384)` with cosine ops.

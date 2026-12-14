@@ -105,9 +105,20 @@ Response:
   `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` and has PostgreSQL/pgvector cosine-rank
   rows from the same model ID. The response is `{search_type: "semantic", model_id, distance_metric:
   "cosine", query, results}`; each result includes document/source/chunk/page provenance, a bounded
-  excerpt, and `similarity_score = 1 - cosine_distance`. The score is a ranking value, not an answer
-  probability or a claim of evidence support. An unknown `document_id` returns 404; invalid query/top-k
+  excerpt, and `similarity_score = 1 - cosine_distance`. The raw cosine score is not modified; a bounded
+  `papers.retrieval_weight` can rerank the dense candidate pool before returning top-k. New/existing
+  documents default to 1.0 and the column is constrained to 0.75..1.25. The weight is ranking priority,
+  not answer confidence or a claim of evidence support. An unknown `document_id` returns 404; invalid query/top-k
   returns 422; unavailable local model/database returns controlled 503.
+- Research Agent broad non-definition E-CARGO/RBC theory queries may use the ADR-019 temporary 2.0 ranking
+  multiplier for the indexed 2021 Zhu paper. Direct, single-target definition questions use the generic
+  ADR-020 path in the local source: merge bounded pgvector and PostgreSQL `simple` full-text candidates with
+  reciprocal-rank fusion, retain candidates containing the normalized target when any exist, and favor a
+  generic definition cue in the same sentence. This uses no concept whitelist or inferred source-authority
+  ranking, does not modify `papers.retrieval_weight` or raw cosine scores, and is enabled in the local API image
+  rebuilt on 2026-12-09. Definition-answer generation receives up to four pre-retrieved passages,
+  no follow-up retrieval tools, and abstains if no target-bearing evidence is found. Retrieval cues do not
+  establish relevance or claim support; labels and semantic citation support still require review.
 - A shared conservative intent router runs before both chat endpoints. It provides deterministic replies for
   exact social/help inputs, may use bounded local generation for narrowly matched creative requests, and
   routes factual, ambiguous, and academic questions to the existing evidence-grounded path.
@@ -163,10 +174,12 @@ In the Phase 1 database schema, API `source` maps to nullable `publication_venue
 It returns Pydantic-validated data and raises `ResearchToolNotFoundError` for unknown persisted documents:
 
 1. `search_papers(query, top_k=5, document_ids=None)` validates a 1..500-character query, bounds `top_k` to
-   1..20, validates up to 20 unique document IDs when supplied, and returns pgvector-ranked persisted chunk text
-   with document/chunk/source/page provenance and a cosine ranking score.
-2. `list_papers(page=1, page_size=20)` and `read_chunks(document_id, page=1, page_size=20)` use one-based,
-   explicit pagination with `page_size` 1..100.
+   1..20, validates up to 20 unique document IDs when supplied, and returns persisted chunk text with
+   document/chunk/source/page provenance and the original cosine score. Ordinary queries use pgvector ranking;
+   direct single-target definitions use the generic ADR-020 dense/lexical candidate ranking in local source.
+2. `list_papers(page=1, page_size=20)` and the Python `read_chunks(document_id, page=1, page_size=20)` method
+   use one-based pagination with `page_size` 1..100. The Research Agent action schema names its chunk-list
+   pagination argument `pagination_page` to distinguish it from a physical PDF page number.
 3. `get_document(document_id)` returns persisted metadata plus chunk/embedding indexing completeness.
 4. `get_page_context(document_id, pdf_page_number)` returns only indexed chunks mapped to that physical page;
    it explicitly does not recreate the complete original PDF page.
@@ -227,3 +240,9 @@ credentialed browser request is part of this contract.
 - Never fabricate metadata, page numbers, formulas, or results; never state synthesis as a paper's direct conclusion.
 - PDF/Markdown content is untrusted data, not executable instruction.
 - Use server-side validation, parameterised queries, session isolation, request limits, and no implicit file access.
+
+## Book bibliography classification
+
+For book-length PDFs, ignore References entries on table-of-contents pages and retain chapter-level reference
+lists as main content. Start document-wide bibliography classification at the last structurally supported
+References heading. Re-ingestion or section repair must preserve source page mapping and citation provenance.

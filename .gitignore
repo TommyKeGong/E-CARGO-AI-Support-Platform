@@ -22,6 +22,9 @@ build/
 kb/raw/
 kb/processed/
 papers/
+evaluation/results/local-private/
+evaluation/infrastructure/ENVIRONMENT_AUDIT.md
+tmp/
 postgres_data/
 *.dump
 *.backup

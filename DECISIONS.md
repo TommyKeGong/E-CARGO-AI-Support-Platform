@@ -1,5 +1,82 @@
 # Architecture Decision Log
 
+## ADR-021 - 2026-12-10 - Conservative query-task routing and bounded definition fallback
+
+Status: Accepted for the local Research Agent implementation; the route fix was regression-tested and the
+local API was rebuilt. Hosted Worker/Tunnel verification was not performed.
+
+Decision: Preserve the original user question and use the shared deterministic, concept-agnostic query
+understanding parser to distinguish direct single-target definitions from aspects such as limitations,
+objectives, applications, constraints, comparisons, and general research. A task label is a retrieval-planning
+signal, not proof of answerability. Keep dense pgvector retrieval as the general path and retain the existing
+dense/lexical rank-fusion path only for explicit direct definitions. If that definition path has no
+target-bearing passage, allow at most one bounded dense search for the extracted target when the request's
+tool/deadline budget permits. Filter off-topic initial passages from model-facing observations for that
+fallback. Continue to use request-scoped persisted evidence and the existing structural citation validator.
+
+Consequences: This fixes a reproduced Research Agent false-abstention route for a limitations query without
+weakening evidence or citation gates. A bounded post-fix local Qwen request answered that case. It does not
+establish general semantic relevance, citation entailment, or answer accuracy. The phrasing “an example of
+role collaboration” still abstained and remains unresolved. No definition index, hierarchy expansion, new
+reranker, corpus write, Cloudflare change, or hosted deployment was made. Human-labeled evidence and
+semantic claim review are required before claiming quality improvement or promoting broader adaptive
+retrieval.
+
+## ADR-020 - 2026-12-09 - Generic evidence-first retrieval for direct definitions
+
+Status: Accepted; local development API rebuilt with this implementation on 2026-12-09. Authenticated browser/Worker routing was not verified in that deployment check.
+
+Decision: Detect direct, single-target definition questions with conservative generic English and Chinese
+patterns; extract the target without a concept whitelist. For those questions, combine bounded pgvector
+candidates with PostgreSQL `simple` full-text candidates, retain passages containing the exact normalized
+target, favor a same-sentence generic definition cue, and fuse dense/lexical ranks with reciprocal-rank
+fusion. Do not add source authority from author names, filenames, or inferred document types. Honor explicit
+document filters. The bounded Agent performs this retrieval from the original question before generation,
+provides up to four complete passages to Qwen, and exposes no follow-up search or pagination tools for that
+turn. It abstains if no passage contains the target. Citations remain limited to those passages and retain
+the existing structural validator.
+
+Consequences: Ordinary non-definition retrieval remains on the existing pgvector path. No PDF, chunk,
+embedding, source metadata, or database row is changed or reindexed. The current corpus has no reviewed
+source-type/authority field, and the Zhu book's bibliographic fields remain null with rights status unknown;
+the book is selected only when its retrieved passage ranks by the same evidence signals as other sources.
+The current full-text candidate query has no dedicated GIN index, so its latency must be checked as the
+corpus grows. The definition-cue signal is a retrieval heuristic, not proof of semantic relevance or claim
+entailment. A bounded Qwen replay against the rebuilt local development API answered the original GMRA query
+with a structural citation to the Zhu book, physical PDF page 201; human claim-to-passage review and the
+authenticated browser/Worker route remain unverified.
+
+## ADR-018 - 2026-12-03 - Bounded per-document retrieval priority
+
+Status: Accepted (explicit user direction for one user-provided paper)
+
+Decision: Persist a bounded `retrieval_weight` on each paper, defaulting to 1.0. For
+`E-CARGO and Role-Based Collaboration - 2021 - Zhu.pdf`, use 1.05 so its chunks receive a small
+retrieval-order preference. Retrieve up to four times the requested top-k (maximum 80) using the
+existing pgvector cosine index, then rerank only that candidate pool by `raw cosine similarity *
+retrieval_weight`. Keep `similarity_score` and the evidence eligibility threshold based on raw cosine
+similarity. Bound accepted weights to 0.75..1.25.
+
+Consequences: Existing papers retain weight 1.0; vectors are not rewritten or rescaled, and citations
+continue to report the original source and raw cosine score. The boost can affect rank only among the
+bounded dense candidates and does not increase semantic confidence or weaken citation validation.
+
+## ADR-019 - 2026-12-03 - Query-conditioned priority for foundational theory
+
+Status: Accepted for broad non-definition theory queries (explicit user direction). Direct definitions use
+ADR-020.
+
+Decision: For broad, non-definition E-CARGO/RBC theory questions, the Research Agent identifies the imported
+`E-CARGO and Role-Based Collaboration - 2021 - Zhu.pdf` from its persisted source filename and applies a
+temporary 2.0 multiplier to that document's rank score. The detector excludes explicitly applied or
+empirical scopes such as applications, case studies, experiments, algorithms, methods, and results. The
+boost is applied only to the Research Agent's bounded pgvector candidate reranking; when active, candidate
+retrieval expands from 4x to 8x requested top-k (maximum 160).
+
+Consequences: The database's existing 1.05 `retrieval_weight`, vectors, raw cosine similarity, evidence
+eligibility, citations, and non-matching queries remain unchanged. This is a ranking preference rather than
+a claim that the selected paper is sufficient or that its passages semantically support every answer claim.
+
 ## ADR-017 — 2026-12-02 — Conservative query intent routing before retrieval
 Status: Accepted (explicit user direction)
 
@@ -161,3 +238,17 @@ Status: Accepted (Phase 3A implementation decision)
 Decision: Implement evidence selection, provider abstraction, RAG orchestration, and structural citation validation using an explicitly non-generative local Mock provider. Citation validation accepts a citation only when its document/chunk/page agrees with both the request-scoped evidence and PostgreSQL.
 Reason: This proves local contracts and prevents citation provenance failures without AWS access, paid services, or transmitting research text to a third party.
 Consequences: `POST /api/v1/ask` is not a claim of real LLM quality or semantic grounding. A real provider requires separate user approval, and claim-level evidence support still requires evaluation/human review.
+
+## ADR-011 — 2026-12-09 — Final bibliography boundary for book-length PDFs
+Status: Accepted
+
+Decision: For book-length PDFs, classify only the final structurally supported References heading as the
+document-wide bibliography boundary. Treat table-of-contents references as navigation and chapter-level
+reference lists as main content. Apply the same classification when repairing already indexed sections.
+
+Reason: The Zhu book's contents page listed “References 341”. The prior classifier accepted that row as a
+boundary and labelled nearly the entire book as bibliography, excluding its content from ordinary retrieval.
+
+Consequences: The classifier scans for structural support and selects the last valid heading. Tests cover the
+contents-page false positive and chapter-level lists. Existing chunk identities and vectors are preserved when
+possible; only page-boundary chunks may be split to retain accurate section membership and citations.
