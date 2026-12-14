@@ -11,6 +11,7 @@ import type {
   DocumentDetail,
   DocumentListItem,
   Evidence,
+  ErrorCategory,
   PageContext,
 } from './types'
 
@@ -65,18 +66,45 @@ function isAgentResponse(response: ResearchResponse): response is AgentAskRespon
 }
 
 function errorMessage(error: unknown): string {
-  if (error instanceof ApiError) return error.message
+  if (error instanceof ApiError) {
+    const categoryMessage = categoryLabel(error.errorCategory)
+    return categoryMessage ?? error.message
+  }
   return 'The E-CARGO RAG service is temporarily unavailable. Please try again later.'
 }
 
-function statusLabel(status: ResearchResponse['status']): string {
+function categoryLabel(category: ErrorCategory | null | undefined): string | undefined {
+  if (!category) return undefined
+  const labels: Record<ErrorCategory, string> = {
+    RETRIEVAL_ERROR: 'Retrieval unavailable',
+    TOOL_ARGUMENT_ERROR: 'Research tool request was invalid',
+    DOCUMENT_RESOLUTION_ERROR: 'A referenced paper could not be resolved',
+    PROVIDER_UNAVAILABLE: 'Local model unavailable',
+    PROVIDER_TIMEOUT: 'Local model timed out',
+    AGENT_DEADLINE_EXCEEDED: 'Research request timed out',
+    AGENT_LIMIT_EXCEEDED: 'Research Agent limit reached',
+    OUTPUT_TRUNCATED: 'Model output was incomplete',
+    PROVIDER_OUTPUT_ERROR: 'Model returned an invalid response',
+    CITATION_VALIDATION_ERROR: 'Citation validation failed',
+    INSUFFICIENT_EVIDENCE: 'Insufficient evidence',
+    DATABASE_UNAVAILABLE: 'Research database unavailable',
+    INTERNAL_ERROR: 'Internal service error',
+  }
+  return labels[category]
+}
+
+function statusLabel(response: ResearchResponse): string {
+  if (response.status === 'provider_error') {
+    return categoryLabel(response.error_category) ?? 'Research request failed'
+  }
+  if (response.error_category) return categoryLabel(response.error_category) ?? 'Research response'
   const labels: Record<ResearchResponse['status'], string> = {
     answered: 'Answer ready',
     evidence_retrieved: 'Evidence retrieved',
     insufficient_evidence: 'Insufficient evidence',
-    provider_error: 'Model unavailable',
+    provider_error: 'Research request failed',
   }
-  return labels[status]
+  return labels[response.status]
 }
 
 function responseModeLabel(response: ResearchResponse): string {
@@ -376,7 +404,7 @@ function ConversationItem({ turn, onOpenSource }: { turn: ChatTurn; onOpenSource
                 <span className="answer-author">E-CARGO</span>
                 <span className="provider-label">{turn.response.provider === 'ollama' ? 'Local model' : turn.response.provider === 'intent-router' ? 'Quick response' : turn.response.provider}</span>
                 <span className="response-mode-label">{responseModeLabel(turn.response)}</span>
-                <span className={'status-label status-' + turn.response.status}>{statusLabel(turn.response.status)}</span>
+                <span className={'status-label status-' + turn.response.status}>{statusLabel(turn.response)}</span>
                 {isAgentResponse(turn.response) && <span className="agent-meta">{turn.response.tool_call_count} tool calls · {(turn.response.execution_time_ms / 1000).toFixed(1)} sec</span>}
               </div>
               <div className="answer-text">{turn.response.answer ?? 'Evidence was retrieved, but this mode did not generate an answer. Expand the evidence below or revise your question and try again.'}</div>

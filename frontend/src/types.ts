@@ -6,6 +6,20 @@ export type AnswerStatus =
 
 export type QueryIntent = 'greeting' | 'system_help' | 'general_chat' | 'research' | 'follow_up'
 export type ResponseMode = 'research' | 'conversation' | 'help'
+export type ErrorCategory =
+  | 'RETRIEVAL_ERROR'
+  | 'TOOL_ARGUMENT_ERROR'
+  | 'DOCUMENT_RESOLUTION_ERROR'
+  | 'PROVIDER_UNAVAILABLE'
+  | 'PROVIDER_TIMEOUT'
+  | 'AGENT_DEADLINE_EXCEEDED'
+  | 'AGENT_LIMIT_EXCEEDED'
+  | 'OUTPUT_TRUNCATED'
+  | 'PROVIDER_OUTPUT_ERROR'
+  | 'CITATION_VALIDATION_ERROR'
+  | 'INSUFFICIENT_EVIDENCE'
+  | 'DATABASE_UNAVAILABLE'
+  | 'INTERNAL_ERROR'
 
 export interface ConversationMessage {
   role: 'user' | 'assistant'
@@ -48,6 +62,8 @@ export interface AskResponse {
   debug_retrieval: (Evidence & { rank: number; selection_reason: string })[] | null
   retrieval: Retrieval
   invalid_citation_count: number
+  error_category?: ErrorCategory | null
+  stage_timings_ms?: Record<string, number>
   intent?: QueryIntent
   response_mode?: ResponseMode
 }
@@ -70,6 +86,10 @@ export interface AgentAskResponse {
   tool_call_count: number
   execution_time_ms: number
   invalid_citation_count: number
+  error_category?: ErrorCategory | null
+  stage_timings_ms?: Record<string, number>
+  provider_completion_reasons?: string[]
+  request_id?: string | null
   debug_trace: AgentTraceEntry[] | null
   intent?: QueryIntent
   response_mode?: ResponseMode

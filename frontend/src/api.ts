@@ -5,35 +5,83 @@ import type {
   DocumentChunkPage,
   DocumentDetail,
   DocumentListResponse,
+  ErrorCategory,
   PageContext,
 } from './types'
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:8000').replace(/\/$/, '')
+const RESEARCH_REQUEST_TIMEOUT_MS = 100_000
 
 export class ApiError extends Error {
   constructor(
     message: string,
     readonly status: number,
+    readonly errorCategory?: ErrorCategory,
+    readonly requestId?: string,
   ) {
     super(message)
   }
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, init)
-  if (!response.ok) {
-    let message = `Request failed (${response.status})`
-    try {
-      const body: unknown = await response.json()
-      if (typeof body === 'object' && body !== null && 'detail' in body && typeof body.detail === 'string') {
-        message = body.detail
+const errorCategories = new Set<ErrorCategory>([
+  'RETRIEVAL_ERROR',
+  'TOOL_ARGUMENT_ERROR',
+  'DOCUMENT_RESOLUTION_ERROR',
+  'PROVIDER_UNAVAILABLE',
+  'PROVIDER_TIMEOUT',
+  'AGENT_DEADLINE_EXCEEDED',
+  'AGENT_LIMIT_EXCEEDED',
+  'OUTPUT_TRUNCATED',
+  'PROVIDER_OUTPUT_ERROR',
+  'CITATION_VALIDATION_ERROR',
+  'INSUFFICIENT_EVIDENCE',
+  'DATABASE_UNAVAILABLE',
+  'INTERNAL_ERROR',
+])
+
+async function request<T>(path: string, init?: RequestInit, timeoutMs?: number): Promise<T> {
+  const controller = timeoutMs === undefined ? undefined : new AbortController()
+  const timeoutId = controller && timeoutMs !== undefined
+    ? window.setTimeout(() => controller.abort(), timeoutMs)
+    : undefined
+  try {
+    const response = await fetch(`${API_BASE_URL}${path}`, {
+      ...init,
+      ...(controller ? { signal: controller.signal } : {}),
+    })
+    if (!response.ok) {
+      let message = `Request failed (${response.status})`
+      try {
+        const body: unknown = await response.json()
+        if (typeof body === 'object' && body !== null && 'detail' in body && typeof body.detail === 'string') {
+          message = body.detail
+        }
+      } catch {
+        // The API may return an empty proxy or network error body.
       }
-    } catch {
-      // The API may return an empty proxy or network error body.
+      const category = response.headers.get('X-Error-Category')
+      throw new ApiError(
+        message,
+        response.status,
+        category && errorCategories.has(category as ErrorCategory)
+          ? (category as ErrorCategory)
+          : undefined,
+        response.headers.get('X-Request-ID') ?? undefined,
+      )
     }
-    throw new ApiError(message, response.status)
+    return response.json() as Promise<T>
+  } catch (error) {
+    if (controller?.signal.aborted) {
+      throw new ApiError(
+        'The browser stopped waiting for this research request; server-side cancellation is unconfirmed.',
+        408,
+        'AGENT_DEADLINE_EXCEEDED',
+      )
+    }
+    throw error
+  } finally {
+    if (timeoutId !== undefined) window.clearTimeout(timeoutId)
   }
-  return response.json() as Promise<T>
 }
 
 export const api = {
@@ -56,6 +104,7 @@ export const api = {
             : { question, top_k: 5, debug_retrieval: false, history },
         ),
       },
+      RESEARCH_REQUEST_TIMEOUT_MS,
     )
   },
   listDocuments(offset = 0, limit = 20): Promise<DocumentListResponse> {
