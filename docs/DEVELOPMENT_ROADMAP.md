@@ -8,6 +8,43 @@
 
 This roadmap records what exists, what was verified, and what remains planned. A source file or an earlier status report is not, by itself, proof that a feature works. Current-session checks and historical evidence are distinguished below.
 
+## Latest engineering follow-up — 2026-12-15
+
+This follow-up supersedes prior snapshots below where they call evaluation Ruff unresolved, the 2021/2022 metadata discrepancy unresolved, or Solution Advisor entirely unimplemented.
+
+- **Phase 2 lint — VERIFIED — LOCAL:** isolated Ruff 0.17.7 passed `ruff check --config backend/pyproject.toml evaluation`; `ruff format --check --config backend/pyproject.toml evaluation` reported 72 files already formatted. No project dependency was added. The final broader lint result is recorded in `PROJECT_STATE.md`.
+- **Human review — READY FOR REVIEW, NOT REVIEWED:** the 30-question/39-reference candidate package has a Git-ignored local index with exact paths, priorities, unresolved references, and annotation import commands. Candidate answers and sources remain unverified; no human labels were fabricated.
+- **Book metadata — VERIFIED — PUBLISHER:** first publication is 2021 and copyright is 2022; they are distinct fields. The inspected PDF front matter has no distinct edition statement. Mapping physical PDF pages to printed pages and all claim support remain pending review. See the [source-resolution report](../evaluation/benchmark_v1/SOURCE_RESOLUTION_REPORT.md).
+- **Research Agent governance — OWNER DECISION PENDING:** five bounded read-only operations exist while `AGENTS.md`/Skill specify a two-tool MVP. Options A/B/C are compared; no tool permissions changed.
+- **Solution Advisor — IMPLEMENTED — LOCAL CLI / QUALITY UNVERIFIED:** an isolated typed extraction-to-readiness slice, exact-quote gate, clarification records, synthetic fixture, evaluator, and tests now exist. It is not connected to FastAPI, UI, PostgreSQL, academic retrieval, or hosted infrastructure. One 6.442-second local Qwen smoke returned `INCOMPLETE`, extracted 0/3 expected agents and 0/3 expected roles, and did not establish a usable answer. See the [domain contract](solution-advisor/DOMAIN_CONTRACT.md), [MVP guide](solution-advisor/MVP_GUIDE.md), and [smoke report](../evaluation/solution_advisor/PHASE_3_SYNTHETIC_SMOKE_REPORT.md).
+- **Current verification:** the full backend suite passed 218 tests on a disposable pgvector database; benchmark tooling passed 24 tests; Solution Advisor evaluation/demo tests passed 4 tests; frontend ESLint, 10 Worker/config tests, and the Cloudflare-mode build passed. Ruff lint passed across backend and evaluation code, and all changed Python files passed format checks. The offline state-transition demo completed only with synthetic fixtures. No corpus write, persistent service restart, Cloudflare operation, deployment, online inference, or held-out run occurred. Phase 2 and Phase 3.0 source changes were synchronized to GitHub; exact commits are recorded in `PROJECT_STATE.md`. The owner-reported >20-minute RAG request remains **NOT VERIFIED — request did not complete within the observation window**; cause unknown.
+
+No overall completion percentage is assigned. The proposed architecture, output quality, E-CARGO formal mapping, and user-facing utility remain unverified.
+
+**Release-blocking evaluation and security findings:** the five-question pilot overlaps five historical regression questions and is not independent confirmatory evidence. Candidate source identity is only a filename-based match to a database record without bibliographic metadata; claim support and answer labels remain unreviewed. The online adapter is mock-tested only: it does not classify/redact sensitive user prompts, enforce network-layer egress restrictions, or verify a provider's privacy/retention terms. Keep both online-inference gates disabled until those controls and reviews are completed. These limits do not change the failed Qwen extraction smoke above.
+
+## Latest Phase 2.1 benchmark integration — 2026-12-15
+
+**Milestone:** Phase 2 provider-neutral implementation is integrated into the local API and the five-question/two-mode execution pilot is complete. This is engineering acceptance and technical pilot evidence, not scientific validation.
+
+- **Runtime — VERIFIED — INTEGRATED LOCAL:** active API build ID efe7f6baf2f66260; app.llm exists in the container; /health returned HTTP 200. API-only integration used the existing Compose configuration. PostgreSQL, cloudflared, and Ollama were not restarted.
+- **Provider architecture — VERIFIED — LOCAL:** normalized generation contracts, server-controlled model profiles, Ollama adapter, grounded generation parser, and Research Agent wrapper are covered by the full backend suite. The OpenAI-compatible adapter has mocked transport coverage only. Online inference and external evidence transfer remain false.
+- **Pilot — VERIFIED — TECHNICAL ONLY:** five pilot questions × Literature RAG and Research Agent; 10/10 HTTP completions and 10/10 answered; local ollama/qwen3:4b. Mean latency 4.19 s, maximum 15.43 s; 14 structurally valid citations and 0 structurally invalid. No claim-level support, correctness, or answer quality was reviewed.
+- **Dataset — CANDIDATE ONLY:** 30/30 records passed structural validation; 30/30 candidate answers remain unverified. Original split is 15 development, 5 pilot, and 10 heldout_test; normalized runner label is held_out. Five historical regression questions are in the pilot. No held-out inference ran.
+- **Sources — HUMAN REVIEW REQUIRED:** 39 candidate references map to one local book-file record; 38 physical pages have indexed chunks (70 page-level chunk IDs), one has no physical page. No candidate reference supplied a passage. Publisher metadata resolves first publication as 2021 and copyright as 2022; physical-to-printed page mapping and claim support remain pending.
+- **Review and metrics — IMPLEMENTED — LOCAL:** 11-table CSV review equivalent is populated privately because openpyxl is unavailable. Human metrics count only explicit verified labels; current annotation coverage is zero, so academic metrics remain pending. Oracle preparation correctly blocks without verified passages. Closed-book input was prepared but not executed.
+- **Retrieval measurement limit:** Literature returned 25 candidates and selected 14 evidence items. Research Agent returned 24 model-visible selected items; the API does not expose its complete underlying candidate ranking, so this is not full pgvector Recall@K.
+- **Regression checks:** full backend suite 218 passed in an isolated disposable pgvector test environment; benchmark tooling 24 passed; Solution Advisor evaluation/demo tests 4 passed. Frontend Worker/config 10 tests, ESLint, and the Cloudflare-mode build passed. Ruff lint passed across backend and evaluation code; changed Python files passed formatting checks. A repository-wide format check still identifies one formatting issue in unchanged `backend/app/ingestion/sections.py`.
+- **Data and deployment boundary:** post-integration read-only corpus fingerprint unchanged at 5b975f4c3ea94c0524b2881d978d224df76c181ea8362851e61c441fc33c3093; 26 documents, 2 sections, 1,687 chunks, 1,687 embeddings. No ingestion, embedding generation, source PDF publication, Cloudflare Worker deployment, Access change, online model call, or held-out request occurred.
+- **Agent governance:** current runtime exposes five bounded read-only tools while AGENTS.md and the Skill specify two. No tool was added or removed; owner decision remains pending.
+- **Reliability:** the previously reported request exceeding 20 minutes remains NOT VERIFIED — request did not complete within the observation window. Its cause is unknown and is not attributed to any component.
+
+See the [Phase 2.1 integration report](../evaluation/benchmark_v1/PHASE_2_1_BENCHMARK_INTEGRATION_REPORT.md), [benchmark review index](../evaluation/benchmark_v1/README.md), and [tool-scope decision proposal](architecture/RESEARCH_AGENT_TOOL_SCOPE_DECISION.md).
+
+## Historical model-agnostic architecture preparation — 2026-12-14
+
+The earlier Phase 2 report described the state before controlled local API integration. Its statement that the persistent API did not contain app.llm was superseded by the Phase 2.1 runtime acceptance above. Provider architecture, mock-only online adapter status, and the owner-pending tool-governance decision remain applicable.
+
 ## Latest pre-benchmark baseline — 2026-12-14
 
 **Milestone:** local implementation synchronized for the planned human-annotated scientific benchmark; no product-completion percentage is assigned. This dated snapshot supersedes earlier test counts and runtime/corpus figures below when they conflict.
@@ -111,7 +148,7 @@ E-CARGO AI Platform is intended to help two different user groups work with E-CA
 
 The product's intended distinction is domain-guided, constraint-aware, evidence-supported, and verifiable assistance. The platform should be able to say that E-CARGO is unsuitable or that evidence is insufficient. It must distinguish user-confirmed facts, AI-inferred assumptions, missing information, domain-model requirements, and independently verified conditions.
 
-The current user-facing application is named **E-CARGO Research Copilot**. Some internal identifiers and historical records retain the legacy Knowledge Agent wording. The **Solution Advisor** is a future product direction, not an implemented feature set. Most existing development is shared knowledge infrastructure and Research Copilot work.
+The current user-facing application is named **E-CARGO Research Copilot**. Some internal identifiers and historical records retain the legacy Knowledge Agent wording. The **Solution Advisor** has an isolated, local-only CLI prototype for problem understanding through a readiness assessment; it remains disconnected from the product UI/API and its one Qwen extraction smoke failed expected entity/role coverage. Most existing development remains shared knowledge infrastructure and Research Copilot work.
 
 ## 2. Product Modules and Shared Infrastructure
 
@@ -123,7 +160,7 @@ The current user-facing application is named **E-CARGO Research Copilot**. Some 
 
 The intended capabilities are business problem understanding; applicability assessment; requirement and constraint discovery; completeness and consistency checking; model selection; mathematical formulation; solver integration; independent solution verification; explainable proposals; and persistent, versioned workspaces. The first strategic priority is the **E-CARGO Constraint Discovery Engine**. Candidate categories such as agents, roles, qualifications, role demand, capacity, cooperation, conflict, availability, dependencies, and objectives must be selected based on the problem and reviewed domain evidence. They are not universal assumptions.
 
-**Current status:** no Solution Advisor API, schema, workflow, or UI was found in the current repository. This module is planned work.
+**Current status:** local typed schemas and a CLI-only intake-to-readiness prototype exist. There is no Advisor API, UI, persistence, formal formulation, or solver. The Constraint Discovery Engine is an early prototype rather than a verified capability; see Stage 6 and the smoke report.
 
 ### Module 2 — E-CARGO Research Copilot
 
@@ -143,96 +180,59 @@ The existing Research Copilot MVP constraints remain in force unless the owner a
 
 ### Repository and audit boundary
 
-- Canonical repository: [`TommyKeGong/E-CARGO-AI-Support-Platform`](https://github.com/TommyKeGong/E-CARGO-AI-Support-Platform); the requested `E-CARGOEnterpriseAISupportAgent` URL now redirects to it. Branch `main`.
-- Audit baseline: `b6f78157ad71517f3641830ed5468f36eb5738e5`.
-- The working tree was clean at the beginning of this audit. The audit changed documentation only.
-- Source PDFs remain local and ignored; no PDF was staged or read into this roadmap.
-- The current code and read-only environment checks were inspected. Historical `PROJECT_STATE.md`, evaluation documents, and README statements were treated as historical evidence, not automatic proof of current operation.
+- Branch main; workspace HEAD 67eb5752decfa27cd3bfd2a84801bae1c0a8c845.
+- The pre-benchmark-v1 tag remains at c5c7cc5051999e492d579c90dc2ab16cf3811dae.
+- This Phase 2.1 work is local and uncommitted. The working tree also contains earlier Phase 2/backend/frontend changes; they have not been staged.
+- Candidate data, populated review tables, raw pilot records, retrieved passages, source/chunk mappings, and the system map remain in the Git-ignored evaluation/results/local-private/ directory.
+- No source PDF, credential, database export, or raw local answer is included in the public report.
 
-### Current environment observations
+### Current environment and runtime evidence
 
 | Area | Current observation | Evidence and limit |
 |---|---|---|
-| Windows Python | Python 3.13.5 is installed; Python 3.12 is not available through the launcher. | The backend declares `requires-python = ">=3.12,<3.13"`, so the host Python is outside the supported range. No package was installed. |
-| Backend container | Python 3.12.16; active API image copies source and is healthy. Final build ID `2055e5dd442a807c` matches workspace source. | `GET /health` returned HTTP 200 after the final API-only rebuild. No backend source bind mount is configured. |
-| Frontend runtime | Node.js 26.13.0; npm 11.20.0 via `npm.cmd`. | PowerShell blocked the `npm.ps1` shim under the active execution policy; the existing `.cmd` shim worked. No policy was changed. |
-| Docker | Docker client/server 29.9.2; Compose v5.6.1. | Current Compose status showed API and PostgreSQL healthy. The dedicated `cloudflared-dev` container was running when checked with both project Compose files. |
-| PostgreSQL | PostgreSQL 16.15; pgvector 0.8.7. | Read-only SQL. Alembic version table reported `0004_embedding_revision`. |
-| Academic corpus | 26 papers, 1,687 chunks, 1,687 model-scoped embeddings. | Read-only counts after bounded inference; no paper text or PDF content is included here. |
-| Embeddings | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, revision `e8f8c211226b894fcb81acc59f3b34ba3efd5f42`, 384 dimensions. | Confirmed from database rows and source configuration. The legacy `paper_chunks.embedding vector(512)` remains separate/reserved. |
-| Ollama | Ollama 0.40.21; `qwen3:4b` and `qwen3:8b` listed; `qwen3:4b` observed on GPU. | Fifteen serial local Research Agent attempts used Qwen3:4b; see the reliability report. This is local functional evidence, not a quality benchmark. |
-| Frontend checks | ESLint passed; Cloudflare-mode TypeScript/Vite build passed; 20 Node tests passed in the latest quality audit. | Latest commands/results are recorded in `PROJECT_STATE.md`; these verify local code/build contracts, not a deployed signed-in browser session. |
-| Backend tests | 137 passed after the final code change; Ruff and Python compilation passed. | `tests/test_intent_routing.py` was excluded because `evaluation/intent-routing/cases.json` is missing. See the latest reliability report. |
-| CI | No `.github/workflows` directory was found. | Automated GitHub Actions verification was not observed. |
-| Private Worker | Wrangler read-only deployment listing showed `ecargo-rag-dev` version `a61771ca-03d2-4b4a-8452-4ce462fc71fa` at 100%. A read-only secret listing showed both required secret names; no values were read. | Deployment and secret presence verified via Wrangler. An authenticated browser chat was not repeated in this audit. |
-| Access edge | Anonymous frontend request returned HTTP 302; anonymous API-host request returned HTTP 401. | These checks verify unauthenticated denial/redirect, not the authenticated user experience. Earlier authenticated checks are recorded in `PROJECT_STATE.md`. |
-| Cloudflare Tunnel | Connector container was running. Its logs contained seven successful connection registrations and five remote QUIC stream-closure warnings; the affected connections were followed by new registrations. | The warning cause is not established. A current signed-in Worker-to-FastAPI request was not repeated. Do not infer a root cause from these logs alone. |
+| Local API | Running e-cargorag-api-1 with build ID efe7f6baf2f66260; app.llm exists; /health returned HTTP 200. | API-only integration. PostgreSQL, Ollama, and cloudflared were not restarted. |
+| PostgreSQL and pgvector | Healthy local service; pgvector 0.8.7. | Read-only checks; no database writes. |
+| Academic corpus | 26 documents, 2 sections, 1,687 chunks, 1,687 embeddings. | Fingerprint unchanged before and after API integration: 5b975f4c3ea94c0524b2881d978d224df76c181ea8362851e61c441fc33c3093. |
+| Embeddings | Pinned multilingual MiniLM-L12-v2, 384 dimensions. | Existing rows and source configuration; no embedding generation occurred. |
+| Ollama | Local qwen3:4b available and used in the five-question pilot. | 10 serial requests completed. This is technical pipeline evidence, not academic quality evidence. |
+| Agent API | Literature RAG and Research Agent are the only benchmark modes. | There is no distinct E-CARGO API mode. The E-CARGO question was included under both existing modes. |
+| Cloudflare | No Worker deploy, Access change, or hosted request in this mission. | Existing private development resources were left untouched. |
+| Online provider | OpenAI-compatible adapter has mock transport tests. | No external model call or credential was used; online inference and evidence transfer remain disabled. |
 
-### Current source inventory
+### Current source and evaluation inventory
 
-| Component | What the source implements | Current status |
-|---|---|---|
-| API and health | FastAPI routes for liveness, papers, document management, RAG, and Research Agent. `/health` is liveness-only; it does not query PostgreSQL or Ollama. | **VERIFIED — LOCAL** for the liveness route; API container is healthy. |
-| Data model | `papers`, `paper_sections`, `paper_chunks`, and model/revision-scoped `chunk_embeddings`; four Alembic migrations. No session, user, or workspace tables. | **VERIFIED — INTEGRATED** for the existing schema/data snapshot. The legacy corpus has 0 section rows and 0 linked chunks; new-ingestion section recording is now locally verified by deterministic fixtures. |
-| PDF ingestion | PyMuPDF text extraction; physical PDF page mapping; SHA-256 identity; deterministic page-bounded word chunking (350 target / 50 overlap); duplicate skip. Upload validation and transactional deletion are present. | **VERIFIED — INTEGRATED** by existing corpus and historical test records; current backend tests were not rerun. Scanned-document OCR is not implemented. |
-| Embedding storage | Pinned 384-dimensional Sentence Transformers model; model/revision filtering; 1,012 persisted embeddings. | **VERIFIED — INTEGRATED** for the current corpus and schema. |
-| Semantic retrieval path | pgvector cosine search remains the ordinary-query path; definition queries use the specialized dense/FTS path. | **VERIFIED - LOCAL** for bounded Qwen retrieval and generation. Relevance labels and semantic support remain unreviewed. |
-| Keyword search | Bounded PostgreSQL `ILIKE` search. | **IMPLEMENTED — UNVERIFIED** in this audit; it is not full-text search. |
-| Hybrid retrieval | Phase 3 evaluation has general candidates; direct single-target definition retrieval in the local Research Agent source merges bounded dense and PostgreSQL full-text ranks with RRF. | **IN PROGRESS**; definition route is deployed to the local API and tested, but labels are unreviewed and no quality improvement is claimed. |
-| RAG generation | Evidence selection, Ollama structured output, request-scoped citation mapping, strict persisted provenance validation, and request diagnostics. | **VERIFIED ? LOCAL** for bounded Research Agent inference. Fourteen of fifteen attempts answered; one pre-fix tool argument failure was corrected and live-retested. Semantic answer quality remains **NEEDS HUMAN REVIEW**. |
-| Ollama | **VERIFIED ? LOCAL** | The configured `qwen3:4b` model produced real local Research Agent responses. Model quality remains human-unreviewed. |
-| Intent routing | Shared deterministic routing for standalone conversation/help, narrow optional general generation, research, and contextual follow-up. | **VERIFIED — LOCAL** by the historical 102-test run and frontend tests; a current backend test rerun was blocked by the missing test runner. |
-| Research Agent | Request-scoped, bounded, read-only tool agent. Source exposes five tools: `search_papers`, `list_papers`, `get_document`, `read_chunks`, and `get_page_context`. | **VERIFIED - LOCAL** for one bounded pipeline completion and structural citation provenance. Live answer relevance/semantic support is **UNVERIFIED**. Tool count conflicts with the two-tool MVP rule in `AGENTS.md` and the Skill. |
-| Frontend | React/Vite/Tailwind single-page UI with Research Chat, Document Library, Source Chunks, Literature QA and Research Agent modes, responsive layout, citations/evidence, loading/error states, and supplied avatar assets. | **VERIFIED — LOCAL** for lint, build, and 14 frontend tests. Full authenticated browser flow was not reverified in this audit. |
-| Cloudflare Worker | Static Assets plus an explicit API route/method allowlist, Service Token injection from Worker Secrets, bounded request/response handling, time limit, and rate limiting. | **DEPLOYED — VERIFIED** for the deployed version listing and anonymous Access redirect; authenticated chat behavior was not repeated here. |
-| Access and backend authorization | Cloudflare Access protects the development host; Worker-to-backend Service Auth protects the API hostname. FastAPI itself has no user authentication or per-user document authorization. | **IN PROGRESS**; appropriate only for the current private development boundary, not general enterprise multi-user release. |
-
-### Repository evidence index
-
-Links below identify the implementation surface. Test files are evidence of available coverage, not proof that every test passed in this audit.
-
-| Area | Source and test evidence |
+| Component | Implementation and current status |
 |---|---|
-| FastAPI, health, request/response contracts | [`backend/app/main.py`](../backend/app/main.py), [`backend/app/schemas.py`](../backend/app/schemas.py), [`backend/tests/test_health.py`](../backend/tests/test_health.py) |
-| Database models and schema | [`backend/app/models.py`](../backend/app/models.py), [`backend/app/db.py`](../backend/app/db.py), [`backend/alembic/versions/0001_academic_corpus.py`](../backend/alembic/versions/0001_academic_corpus.py), [`backend/alembic/versions/0003_chunk_embeddings.py`](../backend/alembic/versions/0003_chunk_embeddings.py), [`backend/alembic/versions/0004_embedding_revision.py`](../backend/alembic/versions/0004_embedding_revision.py) |
-| PDF ingestion and batch entry point | [`backend/app/ingestion/pdf.py`](../backend/app/ingestion/pdf.py), [`backend/app/ingestion/service.py`](../backend/app/ingestion/service.py), [`backend/app/ingestion/cli.py`](../backend/app/ingestion/cli.py), [`backend/tests/test_pdf_ingestion.py`](../backend/tests/test_pdf_ingestion.py), [`backend/tests/test_database_ingestion.py`](../backend/tests/test_database_ingestion.py) |
-| Embedding and semantic retrieval | [`backend/app/embeddings/local.py`](../backend/app/embeddings/local.py), [`backend/tests/test_embeddings.py`](../backend/tests/test_embeddings.py), [`backend/tests/test_papers_api.py`](../backend/tests/test_papers_api.py) |
-| RAG, evidence, citation validation, and providers | [`backend/app/rag/orchestrator.py`](../backend/app/rag/orchestrator.py), [`backend/app/rag/evidence.py`](../backend/app/rag/evidence.py), [`backend/app/rag/citations.py`](../backend/app/rag/citations.py), [`backend/app/rag/providers.py`](../backend/app/rag/providers.py), [`backend/tests/test_rag.py`](../backend/tests/test_rag.py) |
-| Agent tools and policy | [`backend/app/rag/agent.py`](../backend/app/rag/agent.py), [`backend/app/research_tools.py`](../backend/app/research_tools.py), [`backend/tests/test_agent.py`](../backend/tests/test_agent.py), [`backend/tests/test_research_tools.py`](../backend/tests/test_research_tools.py) |
-| Intent routing | [`backend/app/rag/intent.py`](../backend/app/rag/intent.py), [`backend/tests/test_intent_routing.py`](../backend/tests/test_intent_routing.py) |
-| Frontend and Worker | [`frontend/src/App.tsx`](../frontend/src/App.tsx), [`frontend/src/api.ts`](../frontend/src/api.ts), [`frontend/src/worker.ts`](../frontend/src/worker.ts), [`frontend/wrangler.dev.jsonc`](../frontend/wrangler.dev.jsonc), [`frontend/tests/assistant-avatar.test.mjs`](../frontend/tests/assistant-avatar.test.mjs), [`frontend/tests/cloudflare-config.test.mjs`](../frontend/tests/cloudflare-config.test.mjs), [`frontend/tests/worker.test.mjs`](../frontend/tests/worker.test.mjs) |
-| Compose and private deployment | [`docker-compose.yml`](../docker-compose.yml), [`docker-compose.cloudflare-dev.yml`](../docker-compose.cloudflare-dev.yml), [`docs/cloudflare-dev.md`](cloudflare-dev.md) |
-| Evaluation artifacts | [`evaluation/phase3/FINAL_REPORT.md`](../evaluation/phase3/FINAL_REPORT.md), [`evaluation/phase3/RETRIEVAL_COMPARISON.md`](../evaluation/phase3/RETRIEVAL_COMPARISON.md), [`evaluation/phase3/CITATION_EVALUATION.md`](../evaluation/phase3/CITATION_EVALUATION.md), [`evaluation/phase3/benchmark.jsonl`](../evaluation/phase3/benchmark.jsonl) |
+| FastAPI and data model | Existing papers, sections, chunks, and model/revision-scoped embeddings are integrated locally. Current API health was checked. No user/project tables or per-user corpus authorization were introduced. |
+| PDF ingestion and embeddings | Existing deterministic, page-bounded extraction and pinned local embedding implementation remain in place. No ingestion, backfill, or vector generation occurred in Phase 2.1. |
+| Retrieval and RAG | Literature RAG and Research Agent completed the bounded pilot. The run establishes completion and structural citation provenance only; human relevance, answer correctness, and semantic citation support remain pending. |
+| Model-agnostic generation | Unified generation contracts and Ollama adapter are locally integrated. OpenAI-compatible adapter is mock-tested only. Online use remains gated off. |
+| Benchmark engine | Local runner supports validate, plan, execute, resume, named retry, export, and summarize; pilot executed. Human metrics are implemented with explicit denominators and verified-label gates. |
+| Reviewer materials | An 11-table CSV package is available privately. No human labels have been entered. The candidate source reference set is not gold evidence. |
+| Research Agent tools | Runtime exposes five bounded read-only operations; governing AGENTS.md and Skill specify two. Owner decision remains pending. |
+| Frontend | Existing React/Worker source and configuration tests passed during Phase 2.1 integration work. No Worker deploy or authenticated browser test was performed. |
+| Solution Advisor | Isolated CLI prototype through readiness. No API/UI/persistence/formal formulation/solver; the single Qwen quality smoke missed expected entities and roles. |
 
-### RAG request disposition (2026-12-02 baseline; see latest quality engineering update above)
-
-The owner-reported request that exceeded 20 minutes remains **NOT VERIFIED ? request did not complete within the observation window**. On 2026-12-02, two separate bounded diagnostics were run; they did not retry that owner-reported request:
-
-- Literature Q&A: same dense pgvector path as `/api/v1/ask`; 5 retrieved, 2 selected (cosine 0.5516 and 0.4755), three below the existing 0.45 selector floor. The selected texts did not show literal E-CARGO or simple definition/role/collaboration terms in a privacy-preserving diagnostic. The Qwen provider hit a 25-second hard deadline and returned `ProviderTimeoutError`; no answer, citation parsing, or validation occurred. The earlier user-observed "Insufficient" response was not reproduced.
-- Research Agent: first Qwen planning step hit a 12-second deadline; 0 tool calls, 0 retrieved evidence, and no citation generation or validation. The earlier user-observed invalid citation was not reproduced.
-- Read-only corpus counts found exact `E-CARGO` mentions in 163 chunks across 19 papers. The dense top five therefore missed a potentially relevant part of the corpus. This establishes a query-specific relevance gap, not that every matching chunk supports the definition.
-- A more specific dense query changed the top results but did not put the benchmark's proposed E-CARGO definition chunk in the top ten. The Phase 3 hybrid/phrase ranking remains an experimental candidate: its labels are automatic, not human-reviewed, and its lexical stage used sequential scans. No production retrieval strategy was changed.
-
-The source currently exposes Literature Q&A and Research Agent only; it does not contain a distinct E-CARGO mode. The owner's reported successful E-CARGO mode could not be traced or tested in this checkout and is not treated as a verified grounded answer.
+See the [Phase 2.1 acceptance report](../evaluation/benchmark_v1/PHASE_2_1_BENCHMARK_INTEGRATION_REPORT.md), [dataset audit](../evaluation/benchmark_v1/DATASET_IMPORT_AUDIT.md), and [source-resolution report](../evaluation/benchmark_v1/SOURCE_RESOLUTION_REPORT.md).
 
 ## 4. Development Milestone Overview
 
-The dashboard contains 12 stages. Statuses describe the stage as a whole, not every task within it. “Planned” means the roadmap defines future work; it does not mean code exists.
+Stage labels describe evidence status, not a percentage of overall product completion. Stages 5 and 6 now have a limited local prototype slice; no aggregate completion percentage is assigned.
 
 | Stage | Module | Objective | Status | Evidence | Dependencies | Priority |
 |---|---|---|---|---|---|---|
-| 0 | Shared governance | Maintain an evidence-based product and engineering baseline. | **VERIFIED — LOCAL** | This audit, current runtime checks, and this reviewed roadmap. | Ongoing state updates. | P0 |
-| 1 | Shared infrastructure | Preserve and operate authorized paper ingestion and pgvector knowledge storage. | **VERIFIED ? INTEGRATED** | 26 papers, 1,687 chunks, 1,687 vectors; PostgreSQL/pgvector healthy. | Rights metadata and repeatable backend tests. | P0 |
-| 2 | Shared / Research Copilot | Retrieve evidence and produce cited research answers with measured quality. | **IN PROGRESS** | Fifteen bounded local Agent attempts: fourteen answered, one pre-fix empty-filter tool error corrected; all citations structurally valid. Semantic support, human labels, the historical long request, and hosted path remain unverified. | Human-reviewed labels, semantic citation review, hosted route verification. | P0 |
-| 3 | Research Copilot | Deliver a usable literature chat, paper library, source inspection, and bounded agent. | **IN PROGRESS** | Frontend checks pass; routes and components exist; user/session persistence and current authenticated end-to-end flow remain incomplete/unverified. | Stage 2 quality, tool-policy decision, identity/security boundary. | P1 |
-| 4 | Research Copilot | Add persistent research workspaces, comparison, gap exploration, writing, and manuscript review. | **PLANNED** | No corresponding workspace or writing pipeline found. | Stage 3; evidence and citation evaluation. | P2 |
-| 5 | Solution Advisor | Intake business problems and assess E-CARGO applicability. | **PLANNED** | No Advisor endpoints, schemas, or UI found. | Approved domain ontology and structured problem contract. | P1 |
-| 6 | Solution Advisor | Discover relevant E-CARGO constraints and missing/contradictory requirements. | **PLANNED** | Strategic direction defined in the owner brief; no code found. | Stage 5; domain-reviewed constraint taxonomy. | P1 — strategic |
-| 7 | Solution Advisor | Select a suitable E-CARGO model and generate a reviewable formulation. | **PLANNED** | No model catalog or formulation implementation found. | Stages 5–6; expert-reviewed formal rules. | P2 |
-| 8 | Solution Advisor | Integrate bounded solvers and independently verify feasibility/results. | **PLANNED** | No solver implementation or solver dependency found. | Stage 7; sandbox, resource policy, independent validators. | P2 |
-| 9 | Solution Advisor | Provide guided UX and versioned project workspaces. | **PLANNED** | No Advisor workflow/workspace found. | Stages 5–8; identity and data isolation. | P2 |
-| 10 | Cross-module evaluation | Measure research quality and Advisor value against comparable baselines. | **IN PROGRESS** | Research retrieval benchmark exists but labels are automatic/provisional; no Advisor comparison exists. | Human-reviewed sets, baselines, evaluation protocols. | P1 |
-| 11 | Security / deployment | Protect users, documents, projects, services, and operational data. | **IN PROGRESS** | Private Access/Service Auth Worker deployment; local-only API/DB ports; no app-level tenancy or recovery evidence. | Data classification, authorization design, backup/restore, monitoring. | P0 before broader access |
+| 0 | Shared governance | Maintain an evidence-based product and engineering baseline. | VERIFIED — LOCAL | Phase 2.1 report, roadmap, test and runtime records. | Ongoing state updates. | P0 |
+| 1 | Shared infrastructure | Preserve authorized ingestion and pgvector knowledge storage. | VERIFIED — INTEGRATED LOCAL | 26 documents, 1,687 chunks and embeddings; corpus fingerprint unchanged across API integration. | Rights metadata and repeatable tests. | P0 |
+| 2 | Shared / Research Copilot | Retrieve evidence and produce measured grounded research answers. | IN PROGRESS | Five-question/two-mode local Qwen pilot completed; semantic review and gold evidence are absent. | Human-reviewed labels and answer/evidence evaluation. | P0 |
+| 3 | Research Copilot | Deliver literature chat, paper library, source inspection, and bounded agent. | IN PROGRESS | Local frontend/Worker tests and build passed; hosted authenticated flow not checked in this mission; tool scope decision pending. | Stage 2 quality, governance, identity/security. | P1 |
+| 4 | Research Copilot | Add persistent research workspaces, comparison, gap exploration, writing, and review. | PLANNED | No corresponding persisted workspace or writing pipeline verified. | Stage 3 and evidence/citation evaluation. | P2 |
+| 5 | Solution Advisor | Intake problems and assess E-CARGO applicability. | PARTIAL — LOCAL CLI; QUALITY UNVERIFIED | Typed candidates, exact source-span checks, deterministic readiness and clarifications exist; one local Qwen smoke missed expected agents and roles. Applicability classification is not expert-validated. | Approved domain contract, reviewed synthetic/human cases, UI/API design. | P1 |
+| 6 | Solution Advisor | Discover relevant, missing, and conflicting constraints. | PARTIAL PROTOTYPE — NOT DOMAIN-VERIFIED | Synthetic fixture covers capacity and conflict examples; one local Qwen smoke recovered only one of two expected constraints. No complete discovery taxonomy or formal E-CARGO mapping. | Stage 5 and expert-reviewed constraint taxonomy. | P1 — strategic |
+| 7 | Solution Advisor | Select a model and generate a reviewable mathematical formulation. | PLANNED | No model catalog or formulation implementation verified. | Stages 5–6 and expert-reviewed rules. | P2 |
+| 8 | Solution Advisor | Integrate bounded solvers and independently verify results. | PLANNED | No solver implementation or dependency verified. | Stage 7, sandbox, resource policy, validators. | P2 |
+| 9 | Solution Advisor | Provide guided UX and versioned project workspaces. | PLANNED | No Advisor workspace verified. | Stages 5–8 and identity/data isolation. | P2 |
+| 10 | Cross-module evaluation | Measure research and Advisor outcomes against baselines. | IN PROGRESS | Benchmark runner, metrics, review CSVs, and technical pilot exist; human labels and Advisor comparison do not. | Reviewed sets, baselines, protocols. | P1 |
+| 11 | Security / deployment | Protect data, users, and operations. | IN PROGRESS | Private Access/Service Auth deployment exists; no Worker change in this mission; tenant authorization and recovery evidence remain open. | Identity design, rights review, backup/monitoring. | P0 before broader access |
 
 ## 5. Detailed Development Roadmap
 
@@ -339,9 +339,9 @@ The dashboard contains 12 stages. Statuses describe the stage as a whole, not ev
   - [ ] Define a safe alternative/refer-out response for non-E-CARGO problems.
 - **Dependencies:** A reviewed domain source set; Stage 6 taxonomy design; identity/workspace decision for saved problems.
 - **Acceptance criteria:** For a reviewed problem set, the system identifies missing inputs and explains applicability with traceable domain support; it can abstain or recommend another method; no AI-inferred assumption is silently presented as user-confirmed.
-- **Current status / verification evidence:** **PLANNED**. No Advisor route, problem schema, or intake UI was found.
+- **Current status / verification evidence:** **PARTIAL — IMPLEMENTED LOCAL CLI; QUALITY UNVERIFIED.** Typed candidate schemas, exact source checking, validation/readiness, clarification records, and review-event functions exist. No API, UI, persistence, or validated E-CARGO applicability classifier exists. One bounded Qwen smoke completed but extracted 0/3 expected agents and 0/3 expected roles.
 - **Risks:** Generic LLM problem parsing may silently normalize away critical requirements.
-- **Next tasks:** Specify the problem schema and create a small expert-reviewed intake set before implementing an agent.
+- **Next tasks:** Improve and evaluate extraction with field-level synthetic cases; obtain domain review for applicability criteria; keep the CLI outside the Research Copilot API until integration is separately approved.
 
 ### Stage 6 — E-CARGO Constraint Discovery Engine
 
@@ -356,9 +356,9 @@ The dashboard contains 12 stages. Statuses describe the stage as a whole, not ev
   - [ ] Compare against a general-purpose LLM baseline using the same problem statements and tool/model budget.
 - **Dependencies:** Stage 5; reviewed domain experts and source material; safe project-data model.
 - **Acceptance criteria:** On a human-adjudicated problem set, report per-category precision/recall and exact denominators for required, irrelevant, missing, and contradictory constraints; 100% of unconfirmed assumptions remain explicitly labelled; reviewers can trace each domain rule to an approved source; numeric pass thresholds are approved after baseline measurement.
-- **Current status / verification evidence:** **PLANNED**. The taxonomy is a product direction in the owner brief only; no constraint engine was found.
+- **Current status / verification evidence:** **EARLY PROTOTYPE — NOT DOMAIN-VERIFIED.** The synthetic fixture covers role capacity and same-role conflict, while the local Qwen smoke retained one constraint and missed one expected category. This is not a complete E-CARGO constraint engine or evidence of domain accuracy.
 - **Risks:** Treating a candidate constraint category as universal would overconstrain or misrepresent a problem.
-- **Next tasks:** Start with taxonomy and annotation protocol, not solver integration.
+- **Next tasks:** Expand synthetic constraint cases, measure category precision/recall and source-span integrity, and have an E-CARGO expert review the taxonomy, scope, and hard/soft semantics before adding formal mapping.
 
 ### Stage 7 — E-CARGO model selection and formulation
 
@@ -482,10 +482,10 @@ The dashboard contains 12 stages. Statuses describe the stage as a whole, not ev
 
 | Feature | Status | Evidence / limitation |
 |---|---|---|
-| Business Problem Understanding | **PLANNED** | No intake route/schema/UI. |
-| E-CARGO Applicability Assessment | **PLANNED** | No applicability rules or evaluated outcomes. |
-| Constraint Discovery Engine | **PLANNED** | First strategic priority; no taxonomy/engine exists and candidate categories require domain review. |
-| Requirement Completeness Checking | **PLANNED** | No completeness or contradiction validator. |
+| Business Problem Understanding | **IMPLEMENTED — LOCAL CLI; QUALITY UNVERIFIED** | Typed candidate extraction, source-span checks, state revision, and clarification response are implemented; no API/UI. One Qwen sample missed expected entities and roles. |
+| E-CARGO Applicability Assessment | **PLANNED** | No expert-reviewed applicability rules or evaluated outcomes. |
+| Constraint Discovery Engine | **EARLY PROTOTYPE — NOT DOMAIN-VERIFIED** | Synthetic fixture covers two categories; local Qwen smoke extracted only one expected constraint category. |
+| Requirement Completeness Checking | **PARTIAL — LOCAL STRUCTURAL CHECKS** | Required intake blockers, unknown values, and selected reference errors are surfaced; no complete taxonomy or semantic contradiction coverage. |
 | E-CARGO Model Selection | **PLANNED** | No model catalog or rules. |
 | Mathematical Formulation | **PLANNED** | No formulation generator/validator; explicitly outside current MVP. |
 | Solver Integration | **PLANNED** | No solver dependency or bounded execution service. |
@@ -494,34 +494,37 @@ The dashboard contains 12 stages. Statuses describe the stage as a whole, not ev
 
 ## 7. Development Progress Dashboard
 
-The stage denominator is the 12 stages in Section 4. Counts describe stage status only; they are not a percentage of product completion.
+Stage counts describe milestone status; they are not product-completion percentages.
 
 | Area | Current status |
 |---|---|
-| Overall platform | 2 of 12 stages verified; 4 in progress; 6 planned. No completion percentage is assigned. |
-| Shared infrastructure | Database, current corpus, and pinned vectors are integrated locally. Backend test reproducibility, user isolation, and recovery remain open. |
-| Research Copilot | Functional UI/data infrastructure exists; current live RAG request is not verified; semantic answer quality is unmeasured. |
-| Solution Advisor | Planned; no implementation verified. Constraint Discovery Engine is the first strategic milestone. |
-| Testing | **VERIFIED — LOCAL (2026-12-14):** backend 189 passed in isolated Python 3.12/PostgreSQL; runner 12 passed; Ruff/compile passed; frontend 20 Node tests, lint, Cloudflare build, 10 Worker tests, and preflight passed. |
-| Deployment | Private Cloudflare Worker is deployed and Access-protected at the edge. It is not a public multi-user or production-ready platform. |
-| RAG reliability | **IN PROGRESS**. Local bounded Qwen path is verified for this sample; the owner-reported >20-minute request remains **NOT VERIFIED ? request did not complete within the observation window**. One empty-list tool argument defect was reproduced, corrected, regression-tested, and live-retested. Hosted route and semantic quality are unverified. |
+| Overall platform | Stage statuses are tracked individually; no aggregate completion percentage is assigned. |
+| Shared infrastructure | PostgreSQL/pgvector corpus is integrated locally. API build efe7f6baf2f66260 contains the model-agnostic implementation; corpus fingerprint remained unchanged. |
+| Research Copilot | Local Literature RAG and Research Agent pilot completed 10/10 technical requests. Human assessment of answer quality and citations remains pending. |
+| Solution Advisor | Local CLI prototype through readiness; single Qwen quality smoke failed expected entity/role coverage. No API/UI/persistence or formal modeling. |
+| Benchmark and evaluation | Runner, resumable outputs, reviewer CSV package, and technical/human metric paths are implemented. Only the five-question technical pilot ran; no scientific score is established. |
+| Testing | Backend suite 203 passed in the preceding integration checkpoint; benchmark suite 24 passed. Current Solution Advisor tests: 15 core + 4 evaluation/demo. Full Ruff check passed; evaluation Ruff format check passed for 76 files. |
+| Deployment | Private Cloudflare Worker remains an existing protected development deployment. No deployment or hosted verification was performed in Phase 2.1. |
+| Reliability | Historical >20-minute request remains NOT VERIFIED — request did not complete within the observation window. Cause is unknown. |
 
 ## 8. Current Blockers
 
 | Blocker | Status | Impact | Owner / action |
 |---|---|---|---|
-| Backend test environment | **VERIFIED — LOCAL; reproducibility work remains** | Full 189-test suite passed in a disposable Python 3.12 container with an isolated temporary pgvector database. Host Python is 3.13 and the test container installs dev tools ephemerally; no pinned test image/lockfile exists. | Add a documented, version-pinned test environment in a separate maintenance task. |
-| Long-running RAG request | **BLOCKED**; current bounded path works | The owner-reported request did not complete within the observation window. Fifteen separate bounded attempts completed without timeout, but do not establish the historical cause. | Preserve as unresolved; investigate later with request correlation and a strict bounded test, without assigning an unsupported cause. |
-| Agent answer relevance and state leakage | **IN PROGRESS**; one tool-argument defect fixed locally | R01 and R09 returned answers and structurally valid citations, but answer relevance/topic drift has not been human-reviewed. The historical user report lacks a matching retained trace. | Human-review the private answer/evidence samples and collect reviewed benchmark labels; do not claim the leakage issue is globally resolved. |
-| Legacy bibliography metadata | **IN PROGRESS**; corpus now 26 papers / 1,687 chunks | The older 25-paper/1,012-chunk estimate is historical; newer Zhu-book section coverage was repaired. A full human-reviewed audit of remaining legacy section metadata is still open. | Review remaining documents and plan any backfill separately; no data backfill in this mission. |
-| Human-verified research benchmark | **BLOCKED** | Existing retrieval metrics are proxy-only and cannot establish relevance or answer quality. | Research/domain reviewers (not individually assigned): label relevance, required claims, and evidence sufficiency; adjudicate and hold out cases. |
-| Agent tool policy mismatch | **BLOCKED** | `AGENTS.md`/Skill specify a two-tool MVP; current Agent source exposes five tools. | Project owner: decide whether to reduce tools or approve and document the extension before additional Agent features. |
-| Per-user/project authorization | **BLOCKED** | Cloudflare Access currently protects a small private site, but FastAPI has no user-level document or project authorization. | Project owner/security design: define identity propagation, document ownership, tenant boundaries, and deletion rights. |
-| Rights and corpus scope | **IN PROGRESS** | `rights_status` defaults to `unknown`; publication/reuse rights are not encoded as verified for all 26 documents. | Corpus owner/research reviewer: confirm source rights and record provenance before sharing or exporting content. |
-| Current deployment documentation | **IN PROGRESS** | README and Cloudflare runbook contain stale 503/`API_ACCESS_READY` claims relative to current Worker source and deployment. | This audit corrects the user-facing current-state passages; retain dated historical entries as history. |
-| CI and recovery evidence | **NOT STARTED** | No GitHub Actions workflow, backup/restore drill, or service SLO evidence was found. | Project maintainer: establish CI and operational ownership before broader release. |
+| Human-verified research benchmark | BLOCKED ON REVIEW | Candidate answers and evidence do not establish academic accuracy. | Project owner/domain expert and research assistant: verify questions, source passages, facts, answerability, citations, and split. |
+| Oracle-evidence condition | BLOCKED ON VERIFIED PASSAGES | The oracle harness rejects generated candidate evidence; ECARGO-Q001 has no human-verified passage. | Complete source and passage review before preparing oracle inputs. |
+| Held-out evaluation | NOT RUN — AUTHORIZATION GATE | Ten held-out cases and twenty requests are planned only. Iterative use would contaminate evaluation. | Review topic leakage and protocol; run only with separate project-owner authorization. |
+| Research Agent tool policy mismatch | BLOCKED ON OWNER DECISION | Runtime has five operations; AGENTS.md and Skill specify two. | Owner chooses retain five, restore two, or capability-controlled subset; then update governing docs. |
+| Agent retrieval visibility | IMPLEMENTED WITH MEASUREMENT LIMIT | API returns selected Agent evidence, not complete vector candidate rankings; full candidate Recall@K cannot be calculated from current API artifacts. | Expose a safe, private benchmark diagnostic in a separate approved task or report model-visible retrieval only. |
+| Source identity and page mapping | PARTIALLY RESOLVED; CLAIMS STILL NEED REVIEW | Wiley distinguishes first publication 2021 from copyright 2022; printed pages are not mapped; one reference has no physical page; none of the 39 candidate references includes a supporting passage. | Review source identity/edition and map printed and physical pages against the original authorized PDF; verify claims and passages. |
+| Long-running RAG request | UNRESOLVED | The owner-reported request did not complete within the observation window; cause unknown. | Preserve as a performance/reliability investigation; use correlation IDs and strict deadlines in a later bounded task. |
+| Evaluation Ruff findings | RESOLVED — LOCAL | Isolated Ruff 0.17.7 passed evaluation lint and formatting checks; no project dependency was added. | Keep Ruff in the project's documented verification environment. |
+| Hosted end-to-end path | NOT VERIFIED IN THIS MISSION | Local API pilot does not prove current authenticated Worker/browser behavior. | Perform a separately authorized, bounded hosted verification when required. |
+| User and project authorization | BLOCKED BEFORE BROADER ACCESS | FastAPI has no per-user document/project ACL. | Define identity propagation, tenant boundaries, and deletion rights. |
+| Rights and corpus scope | IN PROGRESS | rights_status is not verified for every source. | Confirm corpus use and export rights before sharing passages or results. |
+| CI and recovery evidence | NOT STARTED | No GitHub Actions workflow or backup/restore drill is verified. | Establish CI and operational ownership before wider release. |
 
-No missing external approval was inferred for AWS: Bedrock/Titan/Strands are not part of the verified local path and were not called.
+No AWS approval was needed or used; Bedrock, Titan, and Strands are not in the verified local path.
 
 ## 9. Technical Debt and Known Risks
 
@@ -544,18 +547,19 @@ No missing external approval was inferred for AWS: Bedrock/Titan/Strands are not
 
 ### Immediate — next three tasks
 
-1. **Review the answer-relevance and bibliography audit artifacts.** Label source relevance and claim support; review the estimated legacy bibliography/mixed chunks before proposing any data update.
-2. **Reproduce the Agent prompt change in a bounded development run.** Use an explicit request timeout and capture only sanitized stage counts; do not use a live answer as proof of claim support.
-3. **Resolve evidence and architecture gates.** Have reviewers label the current benchmark and decide the two-tool/five-tool policy. Until then, do not publish retrieval-quality claims or expand Agent permissions.
+1. **Human-review the candidate benchmark.** Verify source identity/year/pages, supporting passages, required facts, answerability, citations, and the split using the private review CSV package; do not treat generated answers as gold.
+2. **Resolve the Research Agent tool policy.** The owner chooses between two tools, five approved tools, or a capability-controlled subset before the governing AGENTS.md and Skill are updated.
+3. **Review release boundaries.** Resolve the pending Agent tool-policy decision and complete the documented Git privacy review before preparing separately authorized commits.
 
 ### Medium-term — next three milestones
 
-1. **Research Copilot quality gate:** create a reviewed, held-out retrieval/answer evaluation set and report retrieval, citation provenance, semantic support, abstention, and latency separately.
-2. **Research Copilot product gap:** decide/pilot persistent sessions and multi-paper comparison with source-linked claims; keep research-gap drafting and academic writing behind the evaluation gate.
-3. **Solution Advisor foundation:** specify the business problem schema and applicability assessment, then prototype the Constraint Discovery Engine taxonomy with domain review before any solver work.
+1. **Reviewed Research Copilot evaluation:** import approved annotations, calculate human-dependent metrics, and separately authorize a held-out run after topic/split review.
+2. **Retrieval observability:** decide how to capture benchmark-only candidate rankings so Agent retrieval metrics can distinguish model-visible selected evidence from the broader pgvector candidate pool.
+3. **Solution Advisor quality and domain review:** evaluate field-level extraction on reviewed synthetic cases, review applicability/constraint mappings with an E-CARGO expert, and retain the isolated CLI boundary until product integration is approved.
 
 ### Long-term priorities
 
+- Compare retrieval and answer quality against a general-purpose LLM baseline using reviewed, held-out questions.
 - Validate the Constraint Discovery Engine against a general-purpose LLM baseline.
 - Add formal model selection/formulation only with expert-reviewed definitions and independent validators.
 - Add solver execution only after a separate bounded-execution, license, and safety decision.
@@ -601,6 +605,47 @@ Numeric release thresholds for quality should be set after the first human-revie
 9. Add one dated changelog entry per meaningful roadmap milestone. Add or update a DECISIONS entry only after an architecture decision is approved.
 
 ## 13. Progress Changelog
+
+### 2026-12-15 — Phase 2.1 benchmark integration and local pilot
+
+**Completed**
+- Integrated the provider-neutral Phase 2 implementation into the local API and verified the running build identity and health route.
+- Imported and structurally validated the 30-question candidate dataset; preserved original candidate answers and source files.
+- Added source-resolution, human-review, benchmark execution, resumable artifact, and technical/human metrics workflows.
+- Executed the five-question local Qwen pilot in Literature RAG and Research Agent with serial bounded requests; published only aggregate results.
+
+**Verified**
+- 10/10 pilot HTTP requests completed with answered outcomes; mean 4.19 seconds, maximum 15.43 seconds.
+- 14 structural citations valid and 0 invalid; no claim-support or academic accuracy conclusion was drawn.
+- Backend suite 203 passed in an isolated disposable pgvector test environment; benchmark suite 24 passed; compile/schema checks passed.
+- Corpus fingerprint and counts remained unchanged; no Worker deployment, online provider request, or held-out execution occurred.
+
+**Pending**
+- Human verification of all candidate answers, facts, source identity/pages, supporting passages, and pilot responses.
+- Owner decision on the two-tool/five-tool policy; hosted authenticated verification.
+- The owner-reported long-running request remains NOT VERIFIED and its cause is unknown.
+
+See the [Phase 2.1 integration report](../evaluation/benchmark_v1/PHASE_2_1_BENCHMARK_INTEGRATION_REPORT.md).
+
+### 2026-12-15 — Phase 2 closure and Solution Advisor local prototype
+
+**Completed**
+- Cleared the evaluation Ruff findings using isolated Ruff 0.17.7; built a local review index for the private benchmark package; verified publisher first-publication and copyright years separately; documented the still-pending two-tool/five-tool governance choice.
+- Added an isolated Solution Advisor CLI slice for schema-constrained extraction, provenance, unknown-value preservation, validation/readiness, clarifications, incremental revisions, synthetic review events, and JSON export.
+- Added a full deterministic synthetic state-transition demonstration and synthetic evaluation coverage. Added domain-contract and prototype-boundary documentation.
+
+**Verified**
+- Ruff check passed for `backend/app`, `backend/tests`, and `evaluation`; all 76 evaluation files pass format check, and all 10 focused Solution Advisor files pass format check.
+- Solution Advisor module tests: 15 passed; evaluation/demo tests: 4 passed. The local synthetic demo resolved one blocking clarification, retained 3 agents / 3 roles / 3 qualifications / 2 constraints, reached `READY_FOR_HUMAN_REVIEW`, and left mathematical feasibility `NOT_ESTABLISHED`.
+- Read-only local runtime check: FastAPI health `healthy`; no Solution Advisor route in OpenAPI; online inference and external evidence transfer both false. Corpus fingerprint stayed `5b975f4c3ea94c0524b2881d978d224df76c181ea8362851e61c441fc33c3093` with 26 documents, 2 sections, 1,687 chunks, and 1,687 embeddings.
+
+**Unresolved**
+- One bounded local Qwen extraction smoke completed but extracted 0/3 expected agents and 0/3 roles; it is a failed quality sample, not verified functionality. The other 11 synthetic cases remain `NOT_RUN`.
+- Formal E-CARGO mapping, applicability criteria, semantic contradiction coverage, user-facing UI/API, persistence, mathematical formulation, and solver integration remain pending. Research Agent tool-scope approval remains pending.
+- No service was restarted, no database write or embedding operation occurred, and no Cloudflare action, deployment, commit, push, or tag movement occurred. The reported long-running RAG request remains unverified with unknown cause.
+
+See the [Phase 2 closure report](../evaluation/benchmark_v1/PHASE_2_ENGINEERING_CLOSURE_REPORT.md), [Solution Advisor domain contract](solution-advisor/DOMAIN_CONTRACT.md), [local MVP guide](solution-advisor/MVP_GUIDE.md), and [synthetic smoke report](../evaluation/solution_advisor/PHASE_3_SYNTHETIC_SMOKE_REPORT.md).
+
 
 ### 2026-12-02 — Comprehensive platform audit and roadmap
 

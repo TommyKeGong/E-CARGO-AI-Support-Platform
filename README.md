@@ -2,7 +2,7 @@
 
 **Evidence-grounded AI for E-CARGO research and real-world problem solving.**
 
-The E-CARGO AI Platform aims to connect E-CARGO and Role-Based Collaboration (RBC) knowledge with language-model assistance and, over time, verifiable problem-solving workflows. This repository currently develops the **E-CARGO Research Copilot**. The **E-CARGO Solution Advisor** is a planned product module.
+The E-CARGO AI Platform aims to connect E-CARGO and Role-Based Collaboration (RBC) knowledge with language-model assistance and, over time, verifiable problem-solving workflows. This repository currently develops the **E-CARGO Research Copilot** and an isolated, local-only **Solution Advisor foundation prototype**.
 
 ## Project vision
 
@@ -10,7 +10,7 @@ The platform is intended to support E-CARGO learning and academic research, help
 
 ## Product modules
 
-### E-CARGO Solution Advisor — PLANNED
+### E-CARGO Solution Advisor — FOUNDATION PROTOTYPE (LOCAL CLI ONLY)
 
 For enterprise users, developers, and researchers who may not have prior E-CARGO knowledge. The Advisor is intended to guide users from a business problem toward a structured, reviewable solution when E-CARGO is applicable.
 
@@ -22,7 +22,7 @@ Planned capabilities include:
 - Solver integration and independent solution verification
 - Explainable solution proposals and project workspaces
 
-The **Constraint Discovery Engine** is the first strategic priority. Its design must distinguish user-confirmed facts, inferred assumptions, missing information, and validated constraints. No Solution Advisor implementation was found in this repository.
+The **Constraint Discovery Engine** is the first strategic priority. The current CLI prototype explores problem intake, typed candidate extraction, source-span provenance, unknown-value preservation, deterministic readiness checks, and clarification prompts. It has no web/API route, database persistence, formal E-CARGO formulation, solver, or project workspace. The one bounded Qwen smoke completed but extracted none of the expected agents or roles; useful model quality is **not verified**. See the [MVP guide](docs/solution-advisor/MVP_GUIDE.md) and [synthetic smoke report](evaluation/solution_advisor/PHASE_3_SYNTHETIC_SMOKE_REPORT.md).
 
 ### E-CARGO Research Copilot — IN PROGRESS
 
@@ -48,29 +48,31 @@ flowchart LR
         API --> LLM[Ollama local LLM<br/>Qwen configured; live RAG reliability under investigation]
     end
 
-    Advisor[E-CARGO Solution Advisor<br/>PLANNED] -. future module .-> API
+    Advisor[E-CARGO Solution Advisor<br/>isolated CLI prototype] -. not connected to API .-> API
 ```
 
-The diagram shows the current shared knowledge path and the planned Advisor boundary. Availability of PostgreSQL, embeddings, and a local Qwen model does not by itself verify a successful or grounded RAG answer.
+The diagram shows the current shared knowledge path and isolated Advisor boundary. Availability of PostgreSQL, embeddings, or local Qwen does not by itself verify a successful or grounded RAG answer.
 
-## Pre-benchmark status — 2026-12-14
+## Phase 2.1 benchmark and runtime status — 2026-12-15
 
-This snapshot records local verification before human-annotated scientific evaluation. The latest real Qwen sample is from 2026-12-10; no model inference was run on 2026-12-14. HTTP success and structurally valid citation provenance do not establish academic correctness.
-
-Status and evidence below reflect the repository audit on **2026-12-02**. The canonical roadmap contains detailed acceptance criteria and blockers.
+The model-agnostic Phase 2 implementation is integrated into the local development API. The five-question pilot verifies bounded execution through the local Literature RAG and Research Agent paths; it does not establish academic accuracy or semantic citation support.
 
 | Area | Status | Current evidence and limits |
 |---|---|---|
-| PostgreSQL and pgvector | **VERIFIED — LOCAL** | Read-only snapshot: PostgreSQL 16.15, pgvector 0.8.7; 26 documents, 1,687 chunks, and 1,687 pinned 384-D embeddings. Corpus fingerprint: `26abd9812a08b81efc0d59da75d04880aba03c97a87b48848099c5119c164840`. |
-| PDF coverage | **VERIFIED — LOCAL, coverage only** | The 389-page Zhu book has chunks on every physical page and 675/675 embeddings. Text-overlap metrics do not verify formula, reading-order, or definition fidelity. Source PDFs and rendered pages remain outside Git. |
-| Ollama / Qwen | **VERIFIED — LOCAL SAMPLE** | Active API configuration selects `qwen3:4b`. The latest seven bounded Research Agent calls (Dec 10) had six `answered`, one `insufficient_evidence`, 16 structural citations, and zero structurally invalid citations. Relevance and claim support remain unreviewed. |
-| React frontend | **VERIFIED — LOCAL** | On Dec 14, all 20 Node tests passed; ESLint, Cloudflare-mode build, and 10 Worker/config tests passed. No Worker was deployed in this synchronization task. |
-| Research Agent | **IMPLEMENTED — VERIFIED — LOCAL SAMPLE** | Bounded read-only orchestration was exercised locally. The implementation currently exposes five tool operations while AGENTS.md/Skill specify a two-tool MVP; resolve this governance mismatch before benchmark conclusions. |
-| Research RAG answer generation | **VERIFIED — LOCAL SAMPLE; NOT SCIENTIFICALLY EVALUATED** | Six of seven latest bounded Agent requests answered; one abstained. The owner-reported request exceeding 20 minutes remains **NOT VERIFIED — request did not complete within the observation window**; its cause is unknown. |
-| Citation support | **IN PROGRESS** | Server-side structural provenance validation is active. Claim-level semantic support has not been established by human review. |
-| E-CARGO Solution Advisor | **PLANNED** | No Advisor API, schemas, workflow, or UI were found. |
+| Candidate benchmark | VERIFIED — LOCAL STRUCTURE | 30/30 records passed structural validation. All 30 generated reference answers remain unverified candidate data. |
+| Source resolution | CANDIDATE MATCH — HUMAN REVIEW REQUIRED | 39 references map to one local book-file record; 38 physical pages have indexed chunks and one has no physical page. No supplied passage was verified as supporting a claim. |
+| Local API / provider architecture | VERIFIED — INTEGRATED LOCAL | Running API build ID efe7f6baf2f66260 includes app.llm; /health returned HTTP 200. Local Ollama qwen3:4b completed the bounded pilot. |
+| Pilot execution | VERIFIED — TECHNICAL ONLY | 10/10 requests completed and returned answered. Mean latency 4.19 seconds; maximum 15.43 seconds; 14 structurally valid and 0 structurally invalid citations. Human quality review is pending. |
+| Human evaluation | BLOCKED ON REVIEW | No answer, evidence, fact, citation-support, or relevance labels have been verified. Academic metrics remain pending. |
+| Online providers | MOCK-TESTED ONLY — SECURITY REVIEW REQUIRED | OpenAI-compatible adapter has mock transport coverage. The current policy does not classify/redact sensitive user prompts or enforce network-layer egress restrictions, and provider privacy/retention terms are unreviewed. Online inference and external evidence transfer remain disabled. |
+| Research Agent tools | IMPLEMENTED — OWNER DECISION PENDING | Runtime has five bounded read-only operations; AGENTS.md and the project Skill still specify a two-tool MVP. No tool scope was changed. |
+| Hosted development site | NOT VERIFIED IN THIS MISSION | No Worker deployment or authenticated browser request was performed. |
 
-On Dec 14, the full backend suite passed **189 tests** in a disposable Python 3.12 container and isolated temporary pgvector database. The evaluation runner passed **12 tests**; Ruff, Python compilation, frontend tests/lint/build, and Cloudflare preflight passed. The 30-question/two-mode matrix has 60 candidate combinations; they were validation-only (`NOT_RUN`) in this snapshot. Human relevance labels, verified gold answers, and a held-out scientific evaluation are still absent. See the [development roadmap](docs/DEVELOPMENT_ROADMAP.md) and [quality engineering handoff](evaluation/QUALITY_ENGINEERING_HANDOFF.md).
+Post-integration checks: the full backend suite passed **218 tests** against an isolated disposable pgvector database; benchmark tooling passed **24 tests**; Solution Advisor evaluation/demo tests passed **4 tests**. Frontend ESLint passed, Worker/config tests passed **10/10**, and the Cloudflare-mode build passed. Ruff lint passed for all backend and evaluation code, and all changed Python files passed Ruff formatting checks. No live provider call or deployment was part of this synchronization. These checks do not establish academic answer quality or real external-provider security.
+
+The original benchmark files, populated review tables, raw pilot answers, retrieved passages, full source/chunk mappings, and system-ID mapping remain in the Git-ignored local-private workspace. See the [Phase 2.1 integration report](evaluation/benchmark_v1/PHASE_2_1_BENCHMARK_INTEGRATION_REPORT.md), [benchmark review index](evaluation/benchmark_v1/README.md), and [canonical roadmap](docs/DEVELOPMENT_ROADMAP.md).
+
+**Evaluation limitations:** five pilot questions overlap historical regression cases, so pilot results are not independent confirmatory evidence. Candidate book identity and claim support remain human-review items; all candidate answers are unverified. The blinded system mapping is kept outside the reviewer package, but the identity/split review is not complete.
 
 ## Development roadmap
 
@@ -79,8 +81,8 @@ On Dec 14, the full backend suite passed **189 tests** in a disposable Python 3.
 | Shared knowledge infrastructure | **VERIFIED — INTEGRATED** |
 | Reliable RAG and Research Copilot | **IN PROGRESS** |
 | Advanced research features | **PLANNED** |
-| Solution Advisor foundation | **PLANNED** |
-| Constraint Discovery Engine | **PLANNED — STRATEGIC PRIORITY** |
+| Solution Advisor intake/readiness foundation | **IMPLEMENTED — UNVERIFIED QUALITY; LOCAL CLI ONLY** |
+| Constraint Discovery Engine | **PARTIAL PROTOTYPE — SYNTHETIC FIXTURE VERIFIED; QWEN EXTRACTION QUALITY FAILED SMOKE** |
 | Mathematical modeling and solution verification | **PLANNED** |
 | Evaluation, security, and deployment | **IN PROGRESS** |
 
@@ -145,4 +147,4 @@ The default RAG provider is `mock`, which exercises retrieval/evidence contracts
 
 ## Project status and limitations
 
-E-CARGO AI Platform is an active research and development project, not an enterprise production-ready product. The Research Copilot is the current development focus; answer reliability, semantic citation support, and evaluation remain active work. The Solution Advisor is a future direction, with constraint discovery as its first strategic priority. Broader access requires stronger application-level authorization, data isolation, backup/recovery, and operational verification.
+E-CARGO AI Platform is an active research and development project, not an enterprise production-ready product. The Research Copilot is the current hosted development focus; answer reliability, semantic citation support, and evaluation remain active work. The Solution Advisor exists only as an isolated local CLI prototype; its one bounded Qwen smoke failed expected entity/role extraction, and it is not exposed through the product API or UI. Constraint discovery remains its first strategic priority. Broader access requires stronger application-level authorization, data isolation, backup/recovery, and operational verification.

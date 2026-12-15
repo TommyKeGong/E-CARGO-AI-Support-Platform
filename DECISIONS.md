@@ -1,5 +1,48 @@
 # Architecture Decision Log
 
+## ADR-024 - 2026-12-15 - Isolated local Solution Advisor prototype boundary
+
+Status: Accepted for local experimentation only; product integration and domain mapping remain pending review.
+
+Decision: Implement the first problem-understanding-to-readiness slice as a separate backend package and CLI using the shared provider contract. Keep extraction candidates typed, preserve unknown values, require exact user-source spans for explicit claims, and retain unconfirmed human review status. Use only bundled synthetic examples and a bounded local Ollama option. Do not add an API route, UI, database persistence, academic-corpus access, formal E-CARGO/GRA/GMRA formulation, solver, automatic decisions, or hosted deployment in this phase.
+
+Consequences: Synthetic fixture tests establish schema and fail-closed behavior only. The one Qwen smoke completed technically but missed all expected agents and roles, so extraction quality is not verified. Formal E-CARGO mappings require domain-expert review. Research Copilot behavior and corpus remain separate. See `docs/solution-advisor/DOMAIN_CONTRACT.md` and `evaluation/solution_advisor/PHASE_3_SYNTHETIC_SMOKE_REPORT.md`.
+
+## ADR-023 - 2026-12-15 - Candidate benchmark data and evidence-gated evaluation
+
+Status: Accepted for local benchmark v1.
+
+Decision: Preserve the externally generated benchmark source files byte-for-byte with recorded hashes. Treat all imported answers, evidence references, source labels, fact essentiality, and answerability as candidate claims until independent human review. Do not send candidate answers to any model, do not insert benchmark answers into the production corpus, and do not treat title/page/chunk matches as proof of claim support. Keep populated review artifacts, source passages, aliases, and model outputs in Git-ignored local storage. Permit an initial serial local Qwen pilot only for execution-pipeline validation; keep closed-book and retrieved-evidence conditions separate, require human-verified persisted passages for oracle evidence, and hold out questions from iterative execution until separately reviewed and authorized.
+
+Consequences: Pilot completion, retrieval counts, structural citations, and latency are technical metrics, not academic accuracy. Human metrics use only explicit judgments and exclude missing labels from their denominators. Online inference remains disabled; no model fine-tuning, held-out run, corpus write, or hosted Worker deployment is part of this benchmark integration.
+
+## ADR-022 - 2026-12-14 - Provider-neutral generation and fail-closed external inference
+
+Status: Accepted; integrated into the local development API on 2026-12-15. The Cloudflare Worker was not deployed or changed.
+
+Decision: Define a synchronous normalized `GenerationRequest` / `GenerationResult` protocol used by shared
+grounded RAG and Research Agent orchestration. Resolve provider/model choices only from server-side profiles.
+Keep the existing Ollama path as the local reference adapter and confine Ollama request/response details and
+Qwen reasoning controls to that adapter. Expose an optional OpenAI-compatible Chat Completions adapter only
+for an operator-allowlisted HTTPS URL; do not claim compatibility with native Responses API or every service
+that calls itself OpenAI-compatible.
+
+Disable online inference and external evidence transfer by default. External requests require both explicit
+gates, an allowlisted provider and exact base URL, server-side credentials, an explicitly allowed persisted
+rights status for every passage, and evidence/item/request character bounds. Unknown rights are denied. Include
+tool schemas, tool-call history, and structured response schema in the prompt-character budget; separately
+bound output tokens and never present character counts as tokenizer usage.
+
+Keep citation parsing and validation provider-independent and request-scoped. Structural provenance remains
+separate from human-reviewed semantic claim support. Do not add automatic paid fallback or send academic
+content externally without a separately reviewed provider/data policy.
+
+Consequences: Mock tests can verify protocol normalization and egress guards but cannot establish real remote
+service compatibility or academic answer quality. Model context limits are not inferred from model names;
+the current prompt budget uses characters, not tokens. The local development API now runs this implementation;
+the Worker and authenticated hosted route were not deployed or verified. Online provider integration remains
+mock-tested and benchmark labels remain pending human review.
+
 ## ADR-021 - 2026-12-10 - Conservative query-task routing and bounded definition fallback
 
 Status: Accepted for the local Research Agent implementation; the route fix was regression-tested and the

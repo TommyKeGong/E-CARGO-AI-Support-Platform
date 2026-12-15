@@ -23,6 +23,7 @@ kb/raw/
 kb/processed/
 papers/
 evaluation/results/local-private/
+evaluation/solution_advisor/results/*qwen-smoke.json
 evaluation/infrastructure/ENVIRONMENT_AUDIT.md
 tmp/
 postgres_data/

@@ -1,0 +1,161 @@
+{
+  "schema_version": "solution-advisor-synthetic-v1",
+  "cases": [
+    {
+      "case_id": "software-team",
+      "title": "Software team role assignment",
+      "description": "Alice, Ben, and Carla make up the software team. Alice is advanced in backend development. Ben has intermediate frontend skills. Carla can test. Assign a backend lead, a frontend developer, and a tester. Each person can take at most two roles. Alice and Ben must not be assigned to the same role. We want to maximize coverage of the required roles.",
+      "expected_category": "ASSIGNMENT",
+      "expected_agents": ["Alice", "Ben", "Carla"],
+      "expected_roles": ["backend lead", "frontend developer", "tester"],
+      "expected_constraint_categories": ["AGENT_CAPACITY", "CONFLICT"],
+      "must_remain_unknown_paths": ["agents[0].availability", "roles[0].maximum_staff"],
+      "fixture_extraction": {
+        "problem_summary": "Assign three named team members to three roles under stated capacity and role conflict requirements.",
+        "category": "ASSIGNMENT",
+        "decision_to_be_made": "Which team members should take each role?",
+        "agents_state": "KNOWN",
+        "agents": [
+          {"name": "Alice", "description": null, "source_quote": "Alice, Ben, and Carla make up the software team", "aggregate_count": null, "skills": {"state": "UNKNOWN", "items": []}, "availability": {"state": "UNKNOWN", "value": null}, "capacity": {"state": "UNKNOWN", "value": null}, "qualification_requirements": {"state": "UNKNOWN", "items": []}, "minimum_staff": {"state": "UNKNOWN", "value": null}, "maximum_staff": {"state": "UNKNOWN", "value": null}},
+          {"name": "Ben", "description": null, "source_quote": "Alice, Ben, and Carla make up the software team", "aggregate_count": null, "skills": {"state": "UNKNOWN", "items": []}, "availability": {"state": "UNKNOWN", "value": null}, "capacity": {"state": "UNKNOWN", "value": null}, "qualification_requirements": {"state": "UNKNOWN", "items": []}, "minimum_staff": {"state": "UNKNOWN", "value": null}, "maximum_staff": {"state": "UNKNOWN", "value": null}},
+          {"name": "Carla", "description": null, "source_quote": "Alice, Ben, and Carla make up the software team", "aggregate_count": null, "skills": {"state": "UNKNOWN", "items": []}, "availability": {"state": "UNKNOWN", "value": null}, "capacity": {"state": "UNKNOWN", "value": null}, "qualification_requirements": {"state": "UNKNOWN", "items": []}, "minimum_staff": {"state": "UNKNOWN", "value": null}, "maximum_staff": {"state": "UNKNOWN", "value": null}}
+        ],
+        "roles_state": "KNOWN",
+        "roles": [
+          {"name": "backend lead", "source_quote": "backend lead", "qualification_requirements": {"state": "UNKNOWN", "items": []}, "minimum_staff": {"state": "UNKNOWN", "value": null}, "maximum_staff": {"state": "UNKNOWN", "value": null}},
+          {"name": "frontend developer", "source_quote": "frontend developer", "qualification_requirements": {"state": "UNKNOWN", "items": []}, "minimum_staff": {"state": "UNKNOWN", "value": null}, "maximum_staff": {"state": "UNKNOWN", "value": null}},
+          {"name": "tester", "source_quote": "tester", "qualification_requirements": {"state": "UNKNOWN", "items": []}, "minimum_staff": {"state": "UNKNOWN", "value": null}, "maximum_staff": {"state": "UNKNOWN", "value": null}}
+        ],
+        "qualifications_state": "KNOWN",
+        "qualifications": [
+          {"agent_name": "Alice", "label": "backend development", "representation": "qualitative-level", "value": {"state": "UNKNOWN", "value": null}, "source_quote": "Alice is advanced in backend development"},
+          {"agent_name": "Ben", "label": "frontend skills", "representation": "qualitative-level", "value": {"state": "UNKNOWN", "value": null}, "source_quote": "Ben has intermediate frontend skills"},
+          {"agent_name": "Carla", "label": "test", "representation": "qualitative", "value": {"state": "UNKNOWN", "value": null}, "source_quote": "Carla can test"}
+        ],
+        "objectives_state": "KNOWN",
+        "objectives": [
+          {"statement": "Maximize coverage of the required roles.", "origin": "EXPLICIT", "source_quote": "We want to maximize coverage of the required roles", "direction": "maximize", "measure": "role coverage", "priority": {"state": "UNKNOWN", "value": null}}
+        ],
+        "constraints_state": "KNOWN",
+        "constraints": [
+          {"statement": "Each person can take at most two roles.", "origin": "EXPLICIT", "category": "AGENT_CAPACITY", "source_quote": "Each person can take at most two roles", "affected_entities": ["Alice", "Ben", "Carla"], "scope": "per person", "parameters": {"maximum_roles": {"state": "KNOWN", "value": 2}}, "operator": "<=", "hardness": "HARD"},
+          {"statement": "Alice and Ben must not be assigned to the same role.", "origin": "EXPLICIT", "category": "CONFLICT", "source_quote": "Alice and Ben must not be assigned to the same role", "affected_entities": ["Alice", "Ben"], "scope": "same role", "hardness": "HARD"}
+        ],
+        "assumptions": [],
+        "suggested_questions": ["Are all three roles required to be staffed?"],
+        "missing_information": ["Confirm whether every role must be staffed or whether maximizing coverage allows unfilled roles."],
+        "candidate_model": "GENERIC_ASSIGNMENT"
+      }
+    },
+    {
+      "case_id": "staff-scheduling",
+      "title": "Staff scheduling with availability",
+      "description": "Schedule Jordan and Lee for morning and evening shifts. Jordan is unavailable on Tuesday. Lee can work no more than 20 hours this week. Prefer to keep total hours balanced.",
+      "expected_category": "SCHEDULING",
+      "expected_agents": ["Jordan", "Lee"],
+      "expected_roles": ["morning shift", "evening shift"],
+      "expected_constraint_categories": ["AVAILABILITY", "AGENT_CAPACITY", "PREFERENCE"],
+      "must_remain_unknown_paths": ["agent availability outside Tuesday", "shift staffing demand"]
+    },
+    {
+      "case_id": "project-team-formation",
+      "title": "Project team formation",
+      "description": "Form a project team from Morgan, Priya, and Sam. The team needs a data analyst and a project coordinator. Priya has data analysis experience. Keep the team within a budget of 12000 dollars.",
+      "expected_category": "COLLABORATION",
+      "expected_agents": ["Morgan", "Priya", "Sam"],
+      "expected_roles": ["data analyst", "project coordinator"],
+      "expected_constraint_categories": ["BUDGET"],
+      "must_remain_unknown_paths": ["individual costs", "coordinator qualification requirements"]
+    },
+    {
+      "case_id": "production-task-assignment",
+      "title": "Production task assignment",
+      "description": "Assign batch A and batch B to machine 1 or machine 2. Machine 1 can process at most 8 units per hour. Batch A must be completed before batch B starts.",
+      "expected_category": "ASSIGNMENT",
+      "expected_agents": ["machine 1", "machine 2"],
+      "expected_roles": ["batch A", "batch B"],
+      "expected_constraint_categories": ["AGENT_CAPACITY", "ASSIGNMENT_PRECEDENCE"],
+      "must_remain_unknown_paths": ["batch sizes", "machine 2 capacity"]
+    },
+    {
+      "case_id": "resource-allocation",
+      "title": "Resource allocation under budget",
+      "description": "Allocate 4 vehicles among three delivery zones. At least one vehicle must serve the north zone. The total budget is 50000 dollars.",
+      "expected_category": "RESOURCE_ALLOCATION",
+      "expected_agents": [],
+      "expected_roles": ["north zone", "three delivery zones"],
+      "expected_constraint_categories": ["MINIMUM_STAFFING", "BUDGET"],
+      "must_remain_unknown_paths": ["vehicle operating costs", "demand by zone"]
+    },
+    {
+      "case_id": "academic-research-team",
+      "title": "Academic research team composition",
+      "description": "Build a team with one field researcher and one statistician. Nia has fieldwork experience. Omar is trained in statistics. The project must finish within 6 months.",
+      "expected_category": "COLLABORATION",
+      "expected_agents": ["Nia", "Omar"],
+      "expected_roles": ["field researcher", "statistician"],
+      "expected_constraint_categories": ["ROLE_CAPACITY", "TIME_COMPATIBILITY"],
+      "must_remain_unknown_paths": ["statistical method", "specific completion date"]
+    },
+    {
+      "case_id": "multi-role-assignment",
+      "title": "Multi-role assignment",
+      "description": "Assign Ava and Bo to design, review, and release roles. Each person may hold up to two roles. Ava must hold the design role.",
+      "expected_category": "ASSIGNMENT",
+      "expected_agents": ["Ava", "Bo"],
+      "expected_roles": ["design", "review", "release"],
+      "expected_constraint_categories": ["AGENT_CAPACITY", "ASSIGNMENT_ELIGIBILITY"],
+      "must_remain_unknown_paths": ["whether roles may be shared"]
+    },
+    {
+      "case_id": "conflict-and-cooperation",
+      "title": "Conflict and cooperation scope",
+      "description": "Kai and Ren should collaborate on the same project, but they must not be assigned to the same role. Do not place Jo and Kim on the same project.",
+      "expected_category": "COLLABORATION",
+      "expected_agents": ["Kai", "Ren", "Jo", "Kim"],
+      "expected_roles": [],
+      "expected_constraint_categories": ["COOPERATION", "CONFLICT"],
+      "must_remain_unknown_paths": ["roles", "whether the project conflict is hard or soft"]
+    },
+    {
+      "case_id": "underspecified",
+      "title": "Underspecified assignment request",
+      "description": "Help me assign people to a project fairly.",
+      "expected_category": "UNCERTAIN",
+      "expected_agents": [],
+      "expected_roles": [],
+      "expected_constraint_categories": [],
+      "must_remain_unknown_paths": ["agents", "roles", "fairness definition", "objective weights"]
+    },
+    {
+      "case_id": "contradictory-requirements",
+      "title": "Contradictory capacity requirements",
+      "description": "Every worker must take at least 3 tasks and no worker may take more than 2 tasks. Assign Pat and Quinn to testing and deployment.",
+      "expected_category": "ASSIGNMENT",
+      "expected_agents": ["Pat", "Quinn"],
+      "expected_roles": ["testing", "deployment"],
+      "expected_constraint_categories": ["AGENT_CAPACITY"],
+      "must_remain_unknown_paths": ["whether both statements are intentional"]
+    },
+    {
+      "case_id": "irrelevant-problem",
+      "title": "Non-assignment request",
+      "description": "Explain why rainbows have several colors.",
+      "expected_category": "OTHER",
+      "expected_agents": [],
+      "expected_roles": [],
+      "expected_constraint_categories": [],
+      "must_remain_unknown_paths": ["collaboration scope"]
+    },
+    {
+      "case_id": "multi-turn-correction",
+      "title": "Problem state correction",
+      "description": "Assign Dana and Eli to two shifts. Dana can work mornings. Correction: Dana is unavailable in the morning; she can work evenings instead.",
+      "expected_category": "SCHEDULING",
+      "expected_agents": ["Dana", "Eli"],
+      "expected_roles": ["morning shift", "evening shift"],
+      "expected_constraint_categories": ["AVAILABILITY"],
+      "must_remain_unknown_paths": ["Eli availability", "shift staffing demand"]
+    }
+  ]
+}

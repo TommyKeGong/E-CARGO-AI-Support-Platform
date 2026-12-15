@@ -1,0 +1,1137 @@
+{
+  "demo_kind": "SYNTHETIC_FIXTURE_ONLY",
+  "case_id": "software-team",
+  "provider": "synthetic-demo-fixture",
+  "synthetic_responses": [
+    {
+      "answer": "Each of the three listed roles must be staffed by exactly one person.",
+      "actor": "synthetic-demo-user",
+      "applied_to": "minimum_staff and maximum_staff for each candidate role"
+    }
+  ],
+  "summary": {
+    "revision": 17,
+    "agent_count": 3,
+    "role_count": 3,
+    "qualification_count": 3,
+    "constraint_count": 2,
+    "resolved_blocking_clarifications": 1,
+    "unresolved_blocking_clarifications": 0,
+    "explicit_source_spans_exact": 9,
+    "correction_source_spans_exact": 4,
+    "validation_error_count": 0,
+    "readiness": "READY_FOR_HUMAN_REVIEW",
+    "mathematical_feasibility": "NOT_ESTABLISHED",
+    "mathematical_model_ready": false,
+    "solver_ready": false,
+    "events_all_synthetic": true
+  },
+  "state": {
+    "specification": {
+      "problem_id": "synthetic-complete-software-team-demo",
+      "title": "Software team role assignment",
+      "original_description": "Alice, Ben, and Carla make up the software team. Alice is advanced in backend development. Ben has intermediate frontend skills. Carla can test. Assign a backend lead, a frontend developer, and a tester. Each person can take at most two roles. Alice and Ben must not be assigned to the same role. We want to maximize coverage of the required roles.",
+      "domain": null,
+      "modeling_scope": null,
+      "category": "ASSIGNMENT",
+      "decision_to_be_made": "Which team members should take each role?",
+      "interpretation_provenance": {
+        "kind": "DERIVED_FROM_USER_INFORMATION",
+        "source_span": null,
+        "message_id": null,
+        "parent_record_ids": [
+          "user-description"
+        ],
+        "reasoning_rule": "LLM-generated structured interpretation; pending human review.",
+        "source_document_id": null,
+        "evidence_id": null,
+        "review_status": "PENDING"
+      },
+      "agents_state": "KNOWN",
+      "agents": [
+        {
+          "entity_id": "agent-001",
+          "name": "Alice",
+          "description": null,
+          "aggregate_count": {
+            "state": "UNKNOWN",
+            "value": null,
+            "unit": null,
+            "scale": null,
+            "original_representation": null
+          },
+          "skills": {
+            "state": "UNKNOWN",
+            "items": []
+          },
+          "availability": {
+            "state": "UNKNOWN",
+            "value": null,
+            "unit": null,
+            "scale": null,
+            "original_representation": null
+          },
+          "capacity": {
+            "state": "UNKNOWN",
+            "value": null,
+            "unit": null,
+            "scale": null,
+            "original_representation": null
+          },
+          "existing_assignments": {
+            "state": "UNKNOWN",
+            "items": []
+          },
+          "restrictions": {
+            "state": "UNKNOWN",
+            "items": []
+          },
+          "provenance": {
+            "kind": "EXPLICIT_USER_STATEMENT",
+            "source_span": {
+              "start": 0,
+              "end": 47,
+              "quote": "Alice, Ben, and Carla make up the software team"
+            },
+            "message_id": "user-description",
+            "parent_record_ids": [],
+            "reasoning_rule": null,
+            "source_document_id": null,
+            "evidence_id": null,
+            "review_status": "PENDING"
+          },
+          "review_status": "CONFIRMED"
+        },
+        {
+          "entity_id": "agent-002",
+          "name": "Ben",
+          "description": null,
+          "aggregate_count": {
+            "state": "UNKNOWN",
+            "value": null,
+            "unit": null,
+            "scale": null,
+            "original_representation": null
+          },
+          "skills": {
+            "state": "UNKNOWN",
+            "items": []
+          },
+          "availability": {
+            "state": "UNKNOWN",
+            "value": null,
+            "unit": null,
+            "scale": null,
+            "original_representation": null
+          },
+          "capacity": {
+            "state": "UNKNOWN",
+            "value": null,
+            "unit": null,
+            "scale": null,
+            "original_representation": null
+          },
+          "existing_assignments": {
+            "state": "UNKNOWN",
+            "items": []
+          },
+          "restrictions": {
+            "state": "UNKNOWN",
+            "items": []
+          },
+          "provenance": {
+            "kind": "EXPLICIT_USER_STATEMENT",
+            "source_span": {
+              "start": 0,
+              "end": 47,
+              "quote": "Alice, Ben, and Carla make up the software team"
+            },
+            "message_id": "user-description",
+            "parent_record_ids": [],
+            "reasoning_rule": null,
+            "source_document_id": null,
+            "evidence_id": null,
+            "review_status": "PENDING"
+          },
+          "review_status": "CONFIRMED"
+        },
+        {
+          "entity_id": "agent-003",
+          "name": "Carla",
+          "description": null,
+          "aggregate_count": {
+            "state": "UNKNOWN",
+            "value": null,
+            "unit": null,
+            "scale": null,
+            "original_representation": null
+          },
+          "skills": {
+            "state": "UNKNOWN",
+            "items": []
+          },
+          "availability": {
+            "state": "UNKNOWN",
+            "value": null,
+            "unit": null,
+            "scale": null,
+            "original_representation": null
+          },
+          "capacity": {
+            "state": "UNKNOWN",
+            "value": null,
+            "unit": null,
+            "scale": null,
+            "original_representation": null
+          },
+          "existing_assignments": {
+            "state": "UNKNOWN",
+            "items": []
+          },
+          "restrictions": {
+            "state": "UNKNOWN",
+            "items": []
+          },
+          "provenance": {
+            "kind": "EXPLICIT_USER_STATEMENT",
+            "source_span": {
+              "start": 0,
+              "end": 47,
+              "quote": "Alice, Ben, and Carla make up the software team"
+            },
+            "message_id": "user-description",
+            "parent_record_ids": [],
+            "reasoning_rule": null,
+            "source_document_id": null,
+            "evidence_id": null,
+            "review_status": "PENDING"
+          },
+          "review_status": "CONFIRMED"
+        }
+      ],
+      "roles_state": "KNOWN",
+      "roles": [
+        {
+          "entity_id": "role-001",
+          "name": "backend lead",
+          "description": null,
+          "qualification_requirements": {
+            "state": "UNKNOWN",
+            "items": []
+          },
+          "minimum_staff": {
+            "state": "KNOWN",
+            "value": 1,
+            "unit": null,
+            "scale": null,
+            "original_representation": null
+          },
+          "maximum_staff": {
+            "state": "KNOWN",
+            "value": 1,
+            "unit": null,
+            "scale": null,
+            "original_representation": null
+          },
+          "time_requirements": {
+            "state": "UNKNOWN",
+            "items": []
+          },
+          "resource_requirements": {
+            "state": "UNKNOWN",
+            "items": []
+          },
+          "provenance": {
+            "kind": "EXPLICIT_USER_STATEMENT",
+            "source_span": {
+              "start": 0,
+              "end": 69,
+              "quote": "Each of the three listed roles must be staffed by exactly one person."
+            },
+            "message_id": "event-229cc8f37e03",
+            "parent_record_ids": [],
+            "reasoning_rule": null,
+            "source_document_id": null,
+            "evidence_id": null,
+            "review_status": "PENDING"
+          },
+          "review_status": "CONFIRMED"
+        },
+        {
+          "entity_id": "role-002",
+          "name": "frontend developer",
+          "description": null,
+          "qualification_requirements": {
+            "state": "UNKNOWN",
+            "items": []
+          },
+          "minimum_staff": {
+            "state": "KNOWN",
+            "value": 1,
+            "unit": null,
+            "scale": null,
+            "original_representation": null
+          },
+          "maximum_staff": {
+            "state": "KNOWN",
+            "value": 1,
+            "unit": null,
+            "scale": null,
+            "original_representation": null
+          },
+          "time_requirements": {
+            "state": "UNKNOWN",
+            "items": []
+          },
+          "resource_requirements": {
+            "state": "UNKNOWN",
+            "items": []
+          },
+          "provenance": {
+            "kind": "EXPLICIT_USER_STATEMENT",
+            "source_span": {
+              "start": 0,
+              "end": 69,
+              "quote": "Each of the three listed roles must be staffed by exactly one person."
+            },
+            "message_id": "event-9dd9ff18283a",
+            "parent_record_ids": [],
+            "reasoning_rule": null,
+            "source_document_id": null,
+            "evidence_id": null,
+            "review_status": "PENDING"
+          },
+          "review_status": "CONFIRMED"
+        },
+        {
+          "entity_id": "role-003",
+          "name": "tester",
+          "description": null,
+          "qualification_requirements": {
+            "state": "UNKNOWN",
+            "items": []
+          },
+          "minimum_staff": {
+            "state": "KNOWN",
+            "value": 1,
+            "unit": null,
+            "scale": null,
+            "original_representation": null
+          },
+          "maximum_staff": {
+            "state": "KNOWN",
+            "value": 1,
+            "unit": null,
+            "scale": null,
+            "original_representation": null
+          },
+          "time_requirements": {
+            "state": "UNKNOWN",
+            "items": []
+          },
+          "resource_requirements": {
+            "state": "UNKNOWN",
+            "items": []
+          },
+          "provenance": {
+            "kind": "EXPLICIT_USER_STATEMENT",
+            "source_span": {
+              "start": 0,
+              "end": 69,
+              "quote": "Each of the three listed roles must be staffed by exactly one person."
+            },
+            "message_id": "event-46182dd9b013",
+            "parent_record_ids": [],
+            "reasoning_rule": null,
+            "source_document_id": null,
+            "evidence_id": null,
+            "review_status": "PENDING"
+          },
+          "review_status": "CONFIRMED"
+        }
+      ],
+      "groups_state": "UNKNOWN",
+      "groups": [],
+      "resources_state": "UNKNOWN",
+      "resources": [],
+      "qualifications_state": "KNOWN",
+      "qualifications": [
+        {
+          "qualification_id": "qualification-001",
+          "agent_id": "agent-001",
+          "role_id": null,
+          "label": "backend development",
+          "representation": "qualitative-level",
+          "value": {
+            "state": "UNKNOWN",
+            "value": null,
+            "unit": null,
+            "scale": null,
+            "original_representation": null
+          },
+          "provenance": {
+            "kind": "EXPLICIT_USER_STATEMENT",
+            "source_span": {
+              "start": 49,
+              "end": 89,
+              "quote": "Alice is advanced in backend development"
+            },
+            "message_id": "user-description",
+            "parent_record_ids": [],
+            "reasoning_rule": null,
+            "source_document_id": null,
+            "evidence_id": null,
+            "review_status": "PENDING"
+          },
+          "review_status": "CONFIRMED"
+        },
+        {
+          "qualification_id": "qualification-002",
+          "agent_id": "agent-002",
+          "role_id": null,
+          "label": "frontend skills",
+          "representation": "qualitative-level",
+          "value": {
+            "state": "UNKNOWN",
+            "value": null,
+            "unit": null,
+            "scale": null,
+            "original_representation": null
+          },
+          "provenance": {
+            "kind": "EXPLICIT_USER_STATEMENT",
+            "source_span": {
+              "start": 91,
+              "end": 127,
+              "quote": "Ben has intermediate frontend skills"
+            },
+            "message_id": "user-description",
+            "parent_record_ids": [],
+            "reasoning_rule": null,
+            "source_document_id": null,
+            "evidence_id": null,
+            "review_status": "PENDING"
+          },
+          "review_status": "CONFIRMED"
+        },
+        {
+          "qualification_id": "qualification-003",
+          "agent_id": "agent-003",
+          "role_id": null,
+          "label": "test",
+          "representation": "qualitative",
+          "value": {
+            "state": "UNKNOWN",
+            "value": null,
+            "unit": null,
+            "scale": null,
+            "original_representation": null
+          },
+          "provenance": {
+            "kind": "EXPLICIT_USER_STATEMENT",
+            "source_span": {
+              "start": 129,
+              "end": 143,
+              "quote": "Carla can test"
+            },
+            "message_id": "user-description",
+            "parent_record_ids": [],
+            "reasoning_rule": null,
+            "source_document_id": null,
+            "evidence_id": null,
+            "review_status": "PENDING"
+          },
+          "review_status": "CONFIRMED"
+        }
+      ],
+      "assignment_requirements_state": "UNKNOWN",
+      "objectives_state": "KNOWN",
+      "objectives": [
+        {
+          "objective_id": "objective-001",
+          "statement": "Maximize coverage of the required roles.",
+          "origin": "EXPLICIT",
+          "direction": "maximize",
+          "measure": "role coverage",
+          "unit": null,
+          "priority": {
+            "state": "UNKNOWN",
+            "value": null,
+            "unit": null,
+            "scale": null,
+            "original_representation": null
+          },
+          "provenance": {
+            "kind": "EXPLICIT_USER_STATEMENT",
+            "source_span": {
+              "start": 297,
+              "end": 347,
+              "quote": "We want to maximize coverage of the required roles"
+            },
+            "message_id": "user-description",
+            "parent_record_ids": [],
+            "reasoning_rule": null,
+            "source_document_id": null,
+            "evidence_id": null,
+            "review_status": "PENDING"
+          },
+          "review_status": "CONFIRMED"
+        }
+      ],
+      "constraints_state": "KNOWN",
+      "constraints": [
+        {
+          "constraint_id": "constraint-001",
+          "statement": "Each person can take at most two roles.",
+          "origin": "EXPLICIT",
+          "category": "AGENT_CAPACITY",
+          "affected_entity_ids": [],
+          "unresolved_entity_names": [
+            "Alice",
+            "Ben",
+            "Carla"
+          ],
+          "scope": "per person",
+          "parameters": {
+            "maximum_roles": {
+              "state": "KNOWN",
+              "value": 2,
+              "unit": null,
+              "scale": null,
+              "original_representation": null
+            }
+          },
+          "operator": "<=",
+          "hardness": "HARD",
+          "provenance": {
+            "kind": "EXPLICIT_USER_STATEMENT",
+            "source_span": {
+              "start": 204,
+              "end": 242,
+              "quote": "Each person can take at most two roles"
+            },
+            "message_id": "user-description",
+            "parent_record_ids": [],
+            "reasoning_rule": null,
+            "source_document_id": null,
+            "evidence_id": null,
+            "review_status": "PENDING"
+          },
+          "review_status": "CONFIRMED",
+          "active": true,
+          "normalized_representation": null
+        },
+        {
+          "constraint_id": "constraint-002",
+          "statement": "Alice and Ben must not be assigned to the same role.",
+          "origin": "EXPLICIT",
+          "category": "CONFLICT",
+          "affected_entity_ids": [
+            "agent-001",
+            "agent-002"
+          ],
+          "unresolved_entity_names": [],
+          "scope": "same role",
+          "parameters": {},
+          "operator": null,
+          "hardness": "HARD",
+          "provenance": {
+            "kind": "EXPLICIT_USER_STATEMENT",
+            "source_span": {
+              "start": 244,
+              "end": 295,
+              "quote": "Alice and Ben must not be assigned to the same role"
+            },
+            "message_id": "user-description",
+            "parent_record_ids": [],
+            "reasoning_rule": null,
+            "source_document_id": null,
+            "evidence_id": null,
+            "review_status": "PENDING"
+          },
+          "review_status": "CONFIRMED",
+          "active": true,
+          "normalized_representation": null
+        }
+      ],
+      "assumptions": [],
+      "missing_information": [
+        {
+          "item_id": "clarification-001",
+          "code": "MODEL_SUGGESTED_CLARIFICATION",
+          "field_path": "clarification",
+          "reason": "Clarification suggested by the extraction model; review relevance.",
+          "question": "Are all three roles required to be staffed?",
+          "priority": "OPTIONAL",
+          "blocking": false,
+          "resolved": false,
+          "resolution_statement": null,
+          "resolution_event_id": null
+        },
+        {
+          "item_id": "missing-001",
+          "code": "MODEL_REPORTED_MISSING_INFORMATION",
+          "field_path": "problem",
+          "reason": "Missing information identified by the extraction model.",
+          "question": "Confirm whether every role must be staffed or whether maximizing coverage allows unfilled roles.",
+          "priority": "IMPORTANT",
+          "blocking": true,
+          "resolved": true,
+          "resolution_statement": "Each of the three listed roles must be staffed by exactly one person.",
+          "resolution_event_id": "event-acfa7d5a3388"
+        }
+      ],
+      "academic_references": [],
+      "candidate_model": {
+        "status": "ACADEMIC_REVIEW_REQUIRED",
+        "candidate_models": [
+          "GENERIC_ASSIGNMENT"
+        ],
+        "selected_model": null,
+        "reasons": [
+          "Model candidate is a routing suggestion, not a formal model selection."
+        ],
+        "missing_information": [],
+        "academic_references": [],
+        "academic_review_required": true
+      },
+      "review_status": "DRAFT",
+      "specification_version": 1,
+      "validation": {
+        "schema_validity": "PASS",
+        "referential_integrity": "PASS",
+        "information_completeness": "INCOMPLETE",
+        "basic_consistency": "PASS",
+        "mathematical_feasibility": "NOT_ESTABLISHED",
+        "errors": [],
+        "warnings": [
+          {
+            "code": "UNRESOLVED_CONSTRAINT_ENTITY",
+            "message": "A constraint includes entity names that were not resolved.",
+            "severity": "WARNING",
+            "record_ids": [
+              "constraint-001"
+            ],
+            "field_path": "constraints.affected_entities"
+          }
+        ],
+        "missing_information": [
+          {
+            "item_id": "clarification-001",
+            "code": "MODEL_SUGGESTED_CLARIFICATION",
+            "field_path": "clarification",
+            "reason": "Clarification suggested by the extraction model; review relevance.",
+            "question": "Are all three roles required to be staffed?",
+            "priority": "OPTIONAL",
+            "blocking": false,
+            "resolved": false,
+            "resolution_statement": null,
+            "resolution_event_id": null
+          },
+          {
+            "item_id": "missing-001",
+            "code": "MODEL_REPORTED_MISSING_INFORMATION",
+            "field_path": "problem",
+            "reason": "Missing information identified by the extraction model.",
+            "question": "Confirm whether every role must be staffed or whether maximizing coverage allows unfilled roles.",
+            "priority": "IMPORTANT",
+            "blocking": true,
+            "resolved": true,
+            "resolution_statement": "Each of the three listed roles must be staffed by exactly one person.",
+            "resolution_event_id": "event-acfa7d5a3388"
+          }
+        ]
+      },
+      "readiness": {
+        "status": "READY_FOR_HUMAN_REVIEW",
+        "blocking_issues": [],
+        "missing_parameters": [
+          "problem"
+        ],
+        "unconfirmed_information": [
+          "Extracted records remain pending human review; no candidate has been confirmed."
+        ],
+        "unsupported_constraint_types": [],
+        "academic_verification_requirements": [
+          "No formal GRA/GMRA equivalence or mathematical formulation has been established."
+        ],
+        "recommended_next_action": "Review and confirm the draft specification; mathematical feasibility remains untested.",
+        "readiness_score": null,
+        "mathematical_model_ready": false,
+        "solver_ready": false
+      },
+      "future_model": {
+        "status": "NOT_IMPLEMENTED",
+        "sets": [],
+        "parameters": [],
+        "decision_variables": [],
+        "objective": null,
+        "constraints": [],
+        "solver": {
+          "adapter": null,
+          "solver_name": null,
+          "solver_version": null,
+          "status": "NOT_IMPLEMENTED"
+        },
+        "verification": {
+          "status": "NOT_IMPLEMENTED",
+          "checks": [],
+          "artifact_hash": null
+        }
+      }
+    },
+    "events": [
+      {
+        "event_id": "event-cabc85d82a81",
+        "revision": 1,
+        "kind": "DRAFT_EXTRACTED",
+        "actor": "solution-advisor",
+        "target_record_id": null,
+        "field_path": "specification",
+        "source_statement": null,
+        "changed_fields": [],
+        "provenance": null,
+        "occurred_at": "2026-12-15T08:40:57.663199+00:00",
+        "synthetic_fixture": true
+      },
+      {
+        "event_id": "event-229cc8f37e03",
+        "revision": 2,
+        "kind": "RECORD_REVISED",
+        "actor": "synthetic-demo-user",
+        "target_record_id": "role-001",
+        "field_path": null,
+        "source_statement": "Each of the three listed roles must be staffed by exactly one person.",
+        "changed_fields": [
+          "maximum_staff",
+          "minimum_staff"
+        ],
+        "provenance": {
+          "kind": "EXPLICIT_USER_STATEMENT",
+          "source_span": {
+            "start": 0,
+            "end": 69,
+            "quote": "Each of the three listed roles must be staffed by exactly one person."
+          },
+          "message_id": "event-229cc8f37e03",
+          "parent_record_ids": [],
+          "reasoning_rule": null,
+          "source_document_id": null,
+          "evidence_id": null,
+          "review_status": "PENDING"
+        },
+        "occurred_at": "2026-12-15T08:40:57.663530+00:00",
+        "synthetic_fixture": true
+      },
+      {
+        "event_id": "event-9dd9ff18283a",
+        "revision": 3,
+        "kind": "RECORD_REVISED",
+        "actor": "synthetic-demo-user",
+        "target_record_id": "role-002",
+        "field_path": null,
+        "source_statement": "Each of the three listed roles must be staffed by exactly one person.",
+        "changed_fields": [
+          "maximum_staff",
+          "minimum_staff"
+        ],
+        "provenance": {
+          "kind": "EXPLICIT_USER_STATEMENT",
+          "source_span": {
+            "start": 0,
+            "end": 69,
+            "quote": "Each of the three listed roles must be staffed by exactly one person."
+          },
+          "message_id": "event-9dd9ff18283a",
+          "parent_record_ids": [],
+          "reasoning_rule": null,
+          "source_document_id": null,
+          "evidence_id": null,
+          "review_status": "PENDING"
+        },
+        "occurred_at": "2026-12-15T08:40:57.663776+00:00",
+        "synthetic_fixture": true
+      },
+      {
+        "event_id": "event-46182dd9b013",
+        "revision": 4,
+        "kind": "RECORD_REVISED",
+        "actor": "synthetic-demo-user",
+        "target_record_id": "role-003",
+        "field_path": null,
+        "source_statement": "Each of the three listed roles must be staffed by exactly one person.",
+        "changed_fields": [
+          "maximum_staff",
+          "minimum_staff"
+        ],
+        "provenance": {
+          "kind": "EXPLICIT_USER_STATEMENT",
+          "source_span": {
+            "start": 0,
+            "end": 69,
+            "quote": "Each of the three listed roles must be staffed by exactly one person."
+          },
+          "message_id": "event-46182dd9b013",
+          "parent_record_ids": [],
+          "reasoning_rule": null,
+          "source_document_id": null,
+          "evidence_id": null,
+          "review_status": "PENDING"
+        },
+        "occurred_at": "2026-12-15T08:40:57.664025+00:00",
+        "synthetic_fixture": true
+      },
+      {
+        "event_id": "event-acfa7d5a3388",
+        "revision": 5,
+        "kind": "CLARIFICATION_RESOLVED",
+        "actor": "synthetic-demo-user",
+        "target_record_id": "missing-001",
+        "field_path": "problem",
+        "source_statement": "Each of the three listed roles must be staffed by exactly one person.",
+        "changed_fields": [
+          "resolved"
+        ],
+        "provenance": {
+          "kind": "EXPLICIT_USER_STATEMENT",
+          "source_span": {
+            "start": 0,
+            "end": 69,
+            "quote": "Each of the three listed roles must be staffed by exactly one person."
+          },
+          "message_id": "event-acfa7d5a3388",
+          "parent_record_ids": [],
+          "reasoning_rule": null,
+          "source_document_id": null,
+          "evidence_id": null,
+          "review_status": "PENDING"
+        },
+        "occurred_at": "2026-12-15T08:40:57.664252+00:00",
+        "synthetic_fixture": true
+      },
+      {
+        "event_id": "event-82186153456f",
+        "revision": 6,
+        "kind": "RECORD_CONFIRMED",
+        "actor": "synthetic-demo-reviewer",
+        "target_record_id": "agent-001",
+        "field_path": null,
+        "source_statement": null,
+        "changed_fields": [],
+        "provenance": {
+          "kind": "EXPLICIT_USER_STATEMENT",
+          "source_span": {
+            "start": 0,
+            "end": 47,
+            "quote": "Alice, Ben, and Carla make up the software team"
+          },
+          "message_id": "user-description",
+          "parent_record_ids": [],
+          "reasoning_rule": null,
+          "source_document_id": null,
+          "evidence_id": null,
+          "review_status": "PENDING"
+        },
+        "occurred_at": "2026-12-15T08:40:57.664789+00:00",
+        "synthetic_fixture": true
+      },
+      {
+        "event_id": "event-bf48aa6589ce",
+        "revision": 7,
+        "kind": "RECORD_CONFIRMED",
+        "actor": "synthetic-demo-reviewer",
+        "target_record_id": "agent-002",
+        "field_path": null,
+        "source_statement": null,
+        "changed_fields": [],
+        "provenance": {
+          "kind": "EXPLICIT_USER_STATEMENT",
+          "source_span": {
+            "start": 0,
+            "end": 47,
+            "quote": "Alice, Ben, and Carla make up the software team"
+          },
+          "message_id": "user-description",
+          "parent_record_ids": [],
+          "reasoning_rule": null,
+          "source_document_id": null,
+          "evidence_id": null,
+          "review_status": "PENDING"
+        },
+        "occurred_at": "2026-12-15T08:40:57.665403+00:00",
+        "synthetic_fixture": true
+      },
+      {
+        "event_id": "event-7163386ac286",
+        "revision": 8,
+        "kind": "RECORD_CONFIRMED",
+        "actor": "synthetic-demo-reviewer",
+        "target_record_id": "agent-003",
+        "field_path": null,
+        "source_statement": null,
+        "changed_fields": [],
+        "provenance": {
+          "kind": "EXPLICIT_USER_STATEMENT",
+          "source_span": {
+            "start": 0,
+            "end": 47,
+            "quote": "Alice, Ben, and Carla make up the software team"
+          },
+          "message_id": "user-description",
+          "parent_record_ids": [],
+          "reasoning_rule": null,
+          "source_document_id": null,
+          "evidence_id": null,
+          "review_status": "PENDING"
+        },
+        "occurred_at": "2026-12-15T08:40:57.666016+00:00",
+        "synthetic_fixture": true
+      },
+      {
+        "event_id": "event-0398fb306749",
+        "revision": 9,
+        "kind": "RECORD_CONFIRMED",
+        "actor": "synthetic-demo-reviewer",
+        "target_record_id": "role-001",
+        "field_path": null,
+        "source_statement": null,
+        "changed_fields": [],
+        "provenance": {
+          "kind": "EXPLICIT_USER_STATEMENT",
+          "source_span": {
+            "start": 0,
+            "end": 69,
+            "quote": "Each of the three listed roles must be staffed by exactly one person."
+          },
+          "message_id": "event-229cc8f37e03",
+          "parent_record_ids": [],
+          "reasoning_rule": null,
+          "source_document_id": null,
+          "evidence_id": null,
+          "review_status": "PENDING"
+        },
+        "occurred_at": "2026-12-15T08:40:57.666313+00:00",
+        "synthetic_fixture": true
+      },
+      {
+        "event_id": "event-4c681f3ec507",
+        "revision": 10,
+        "kind": "RECORD_CONFIRMED",
+        "actor": "synthetic-demo-reviewer",
+        "target_record_id": "role-002",
+        "field_path": null,
+        "source_statement": null,
+        "changed_fields": [],
+        "provenance": {
+          "kind": "EXPLICIT_USER_STATEMENT",
+          "source_span": {
+            "start": 0,
+            "end": 69,
+            "quote": "Each of the three listed roles must be staffed by exactly one person."
+          },
+          "message_id": "event-9dd9ff18283a",
+          "parent_record_ids": [],
+          "reasoning_rule": null,
+          "source_document_id": null,
+          "evidence_id": null,
+          "review_status": "PENDING"
+        },
+        "occurred_at": "2026-12-15T08:40:57.666559+00:00",
+        "synthetic_fixture": true
+      },
+      {
+        "event_id": "event-198c8f6984e1",
+        "revision": 11,
+        "kind": "RECORD_CONFIRMED",
+        "actor": "synthetic-demo-reviewer",
+        "target_record_id": "role-003",
+        "field_path": null,
+        "source_statement": null,
+        "changed_fields": [],
+        "provenance": {
+          "kind": "EXPLICIT_USER_STATEMENT",
+          "source_span": {
+            "start": 0,
+            "end": 69,
+            "quote": "Each of the three listed roles must be staffed by exactly one person."
+          },
+          "message_id": "event-46182dd9b013",
+          "parent_record_ids": [],
+          "reasoning_rule": null,
+          "source_document_id": null,
+          "evidence_id": null,
+          "review_status": "PENDING"
+        },
+        "occurred_at": "2026-12-15T08:40:57.666809+00:00",
+        "synthetic_fixture": true
+      },
+      {
+        "event_id": "event-cb6197738102",
+        "revision": 12,
+        "kind": "RECORD_CONFIRMED",
+        "actor": "synthetic-demo-reviewer",
+        "target_record_id": "qualification-001",
+        "field_path": null,
+        "source_statement": null,
+        "changed_fields": [],
+        "provenance": {
+          "kind": "EXPLICIT_USER_STATEMENT",
+          "source_span": {
+            "start": 49,
+            "end": 89,
+            "quote": "Alice is advanced in backend development"
+          },
+          "message_id": "user-description",
+          "parent_record_ids": [],
+          "reasoning_rule": null,
+          "source_document_id": null,
+          "evidence_id": null,
+          "review_status": "PENDING"
+        },
+        "occurred_at": "2026-12-15T08:40:57.667057+00:00",
+        "synthetic_fixture": true
+      },
+      {
+        "event_id": "event-0b6fe262e7d2",
+        "revision": 13,
+        "kind": "RECORD_CONFIRMED",
+        "actor": "synthetic-demo-reviewer",
+        "target_record_id": "qualification-002",
+        "field_path": null,
+        "source_statement": null,
+        "changed_fields": [],
+        "provenance": {
+          "kind": "EXPLICIT_USER_STATEMENT",
+          "source_span": {
+            "start": 91,
+            "end": 127,
+            "quote": "Ben has intermediate frontend skills"
+          },
+          "message_id": "user-description",
+          "parent_record_ids": [],
+          "reasoning_rule": null,
+          "source_document_id": null,
+          "evidence_id": null,
+          "review_status": "PENDING"
+        },
+        "occurred_at": "2026-12-15T08:40:57.667314+00:00",
+        "synthetic_fixture": true
+      },
+      {
+        "event_id": "event-42af91a5a059",
+        "revision": 14,
+        "kind": "RECORD_CONFIRMED",
+        "actor": "synthetic-demo-reviewer",
+        "target_record_id": "qualification-003",
+        "field_path": null,
+        "source_statement": null,
+        "changed_fields": [],
+        "provenance": {
+          "kind": "EXPLICIT_USER_STATEMENT",
+          "source_span": {
+            "start": 129,
+            "end": 143,
+            "quote": "Carla can test"
+          },
+          "message_id": "user-description",
+          "parent_record_ids": [],
+          "reasoning_rule": null,
+          "source_document_id": null,
+          "evidence_id": null,
+          "review_status": "PENDING"
+        },
+        "occurred_at": "2026-12-15T08:40:57.667629+00:00",
+        "synthetic_fixture": true
+      },
+      {
+        "event_id": "event-1be571f1ee39",
+        "revision": 15,
+        "kind": "RECORD_CONFIRMED",
+        "actor": "synthetic-demo-reviewer",
+        "target_record_id": "objective-001",
+        "field_path": null,
+        "source_statement": null,
+        "changed_fields": [],
+        "provenance": {
+          "kind": "EXPLICIT_USER_STATEMENT",
+          "source_span": {
+            "start": 297,
+            "end": 347,
+            "quote": "We want to maximize coverage of the required roles"
+          },
+          "message_id": "user-description",
+          "parent_record_ids": [],
+          "reasoning_rule": null,
+          "source_document_id": null,
+          "evidence_id": null,
+          "review_status": "PENDING"
+        },
+        "occurred_at": "2026-12-15T08:40:57.667968+00:00",
+        "synthetic_fixture": true
+      },
+      {
+        "event_id": "event-2d1337ce2068",
+        "revision": 16,
+        "kind": "RECORD_CONFIRMED",
+        "actor": "synthetic-demo-reviewer",
+        "target_record_id": "constraint-001",
+        "field_path": null,
+        "source_statement": null,
+        "changed_fields": [],
+        "provenance": {
+          "kind": "EXPLICIT_USER_STATEMENT",
+          "source_span": {
+            "start": 204,
+            "end": 242,
+            "quote": "Each person can take at most two roles"
+          },
+          "message_id": "user-description",
+          "parent_record_ids": [],
+          "reasoning_rule": null,
+          "source_document_id": null,
+          "evidence_id": null,
+          "review_status": "PENDING"
+        },
+        "occurred_at": "2026-12-15T08:40:57.668342+00:00",
+        "synthetic_fixture": true
+      },
+      {
+        "event_id": "event-d4bbc5a29792",
+        "revision": 17,
+        "kind": "RECORD_CONFIRMED",
+        "actor": "synthetic-demo-reviewer",
+        "target_record_id": "constraint-002",
+        "field_path": null,
+        "source_statement": null,
+        "changed_fields": [],
+        "provenance": {
+          "kind": "EXPLICIT_USER_STATEMENT",
+          "source_span": {
+            "start": 244,
+            "end": 295,
+            "quote": "Alice and Ben must not be assigned to the same role"
+          },
+          "message_id": "user-description",
+          "parent_record_ids": [],
+          "reasoning_rule": null,
+          "source_document_id": null,
+          "evidence_id": null,
+          "review_status": "PENDING"
+        },
+        "occurred_at": "2026-12-15T08:40:57.668582+00:00",
+        "synthetic_fixture": true
+      }
+    ],
+    "revision": 17,
+    "inference": {
+      "provider": "synthetic-demo-fixture",
+      "model_id": "software-team-fixture-v1",
+      "execution_location": "local",
+      "latency_ms": 0,
+      "completion_reason": "stop",
+      "output_tokens": null,
+      "request_id": null,
+      "response_sha256": "e785022ec7104864a55da227ce88fdc6ff8b6c37922b9d07a42f4e950095ac2a"
+    }
+  }
+}
