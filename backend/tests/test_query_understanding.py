@@ -1,7 +1,6 @@
 """General task interpretation without a domain concept vocabulary."""
 
 import pytest
-
 from app.rag.definition_retrieval import parse_definition_query
 from app.rag.query_understanding import understand_query
 

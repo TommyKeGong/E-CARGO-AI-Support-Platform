@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ecargo.local/schemas/experiment-manifest.schema.json",
+  "title": "E-CARGO controlled experiment manifest",
+  "type": "object",
+  "required": [
+    "experiment_id",
+    "experiment_type",
+    "dataset_version",
+    "corpus_fingerprint",
+    "git_commit",
+    "systems",
+    "controls"
+  ],
+  "properties": {
+    "experiment_id": {"type": "string", "minLength": 1},
+    "experiment_type": {"enum": ["architecture_comparison", "model_comparison"]},
+    "dataset_version": {"type": "string", "minLength": 1},
+    "dataset_hash": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+    "dataset_split": {"enum": ["pilot", "development", "held_out", "heldout_test"]},
+    "corpus_fingerprint": {"type": "string"},
+    "git_commit": {"type": "string"},
+    "working_tree_dirty": {"type": "boolean"},
+    "runtime_build_id": {"type": "string"},
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "api_base_url": {"type": "string"},
+        "online_inference_enabled": {"const": false},
+        "external_evidence_transfer_enabled": {"const": false}
+      },
+      "additionalProperties": true
+    },
+    "systems": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["system_id", "mode", "model_profile", "retrieval_strategy", "prompt_version", "context_budget_characters"],
+        "properties": {
+          "system_id": {"type": "string", "minLength": 1},
+          "mode": {"enum": ["literature", "research_agent"]},
+          "model_profile": {"type": "string", "minLength": 1},
+          "retrieval_strategy": {"type": "string", "minLength": 1},
+          "prompt_version": {"type": "string", "minLength": 1},
+          "context_budget_characters": {"type": "integer", "minimum": 1},
+          "agent_configuration": {"type": ["string", "null"]},
+          "condition": {"enum": ["closed_book", "retrieved_evidence", "oracle_evidence"]},
+          "top_k": {"type": "integer", "minimum": 1, "maximum": 20},
+          "max_tool_calls": {"type": "integer", "minimum": 1, "maximum": 5},
+          "output_token_budget": {"type": "integer", "minimum": 1},
+          "provider_config": {"type": "object"},
+          "generation_settings": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "controls": {
+      "type": "object",
+      "required": ["max_concurrency", "per_case_deadline_seconds", "request_budget", "max_cost_estimate"],
+      "properties": {
+        "max_concurrency": {"type": "integer", "minimum": 1, "maximum": 8},
+        "per_case_deadline_seconds": {"type": "number", "exclusiveMinimum": 0, "maximum": 300},
+        "request_budget": {"type": "integer", "minimum": 1},
+        "max_cost_estimate": {"type": ["number", "null"], "minimum": 0},
+        "currency": {"type": "string", "minLength": 3, "maxLength": 3},
+        "total_budget_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "planned_output_token_budget": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "dataset_path": {"type": "string"},
+    "prior_results_path": {"type": "string"},
+    "immutable_notes": {"type": "string"},
+    "retrieval_configuration": {"type": "object"},
+    "prompt_configuration": {"type": "object"},
+    "tool_limits": {"type": "object"},
+    "external_inference_enabled": {"const": false}
+  },
+  "additionalProperties": false
+}

@@ -8,12 +8,11 @@ import os
 from collections import defaultdict
 from pathlib import Path
 
-from sqlalchemy import func, select
-from sqlalchemy.orm import Session
-
 from app.db import create_database_engine
 from app.ingestion.sections import ContentType
 from app.models import DocumentChunk, DocumentSection
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
 
 
 def probe(metrics_paths: list[Path]) -> dict[str, object]:
@@ -86,9 +85,7 @@ def probe(metrics_paths: list[Path]) -> dict[str, object]:
                     "manual_relevance_review": "UNVERIFIED",
                 }
             )
-        corpus_chunk_count = session.scalar(
-            select(func.count()).select_from(DocumentChunk)
-        )
+        corpus_chunk_count = session.scalar(select(func.count()).select_from(DocumentChunk))
         linked_chunk_count = session.scalar(
             select(func.count())
             .select_from(DocumentChunk)

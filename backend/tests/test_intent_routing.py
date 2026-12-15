@@ -4,15 +4,14 @@ import json
 from collections.abc import Generator
 from pathlib import Path
 
-import pytest
-from httpx import ASGITransport, AsyncClient
-
 import app.main as main_module
+import pytest
 from app.db import get_db_session
 from app.main import app
 from app.rag.intent import route_query
 from app.rag.providers import OllamaProvider
 from app.schemas import ConversationMessage
+from httpx import ASGITransport, AsyncClient
 
 CASES_PATH = next(
     parent / "evaluation" / "intent-routing" / "cases.json"

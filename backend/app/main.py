@@ -65,6 +65,7 @@ from app.schemas import (
     PaperDetailResponse,
     PaperListItem,
     PaperListResponse,
+    ProviderUsageResponse,
     ResearchPageContext,
     RetrievalResponse,
     SemanticSearchResponse,
@@ -325,7 +326,15 @@ def _provider_unavailable(error: ProviderError) -> HTTPException:
     category = getattr(error, "error_category", "PROVIDER_UNAVAILABLE")
     allowed = {
         "PROVIDER_UNAVAILABLE",
+        "PROVIDER_AUTHENTICATION_ERROR",
+        "PROVIDER_RATE_LIMITED",
         "PROVIDER_TIMEOUT",
+        "CONTEXT_LIMIT_EXCEEDED",
+        "UNSUPPORTED_CAPABILITY",
+        "INVALID_PROVIDER_REQUEST",
+        "SAFETY_REFUSAL",
+        "EXTERNAL_DATA_BLOCKED",
+        "UNKNOWN_PROVIDER_ERROR",
         "OUTPUT_TRUNCATED",
         "PROVIDER_OUTPUT_ERROR",
     }
@@ -383,6 +392,15 @@ def _log_agent_request(
         tool_success_count=len(tool_events),
         tool_failure_count=len(failed_tool_events),
         provider=getattr(provider, "provider_name", "unknown"),
+        model_id=getattr(provider, "model_id", None),
+        execution_location=getattr(provider, "execution_location", "unknown"),
+        provider_call_count=len(getattr(provider, "completion_reasons", [])),
+        provider_latency_ms=getattr(provider, "latency_ms", 0),
+        usage=(
+            getattr(provider, "usage", None).source
+            if getattr(provider, "usage", None) is not None
+            else "unavailable"
+        ),
         provider_status=getattr(result, "status", "unknown"),
         provider_completion_reasons=getattr(provider, "completion_reasons", []),
         citation_validation_status=citation_status,
@@ -526,6 +544,7 @@ def run_grounded_rag(
     debug_retrieval: bool = False,
     *,
     retrieval_question: str | None = None,
+    request_id: str | None = None,
 ) -> AskResponse:
     """Run the offline mock-backed grounded RAG path; no remote provider is contacted."""
     result = GroundedRAGOrchestrator(provider=get_default_provider()).answer(
@@ -535,6 +554,7 @@ def run_grounded_rag(
         top_k=top_k,
         debug_retrieval=debug_retrieval,
         retrieval_question=retrieval_question,
+        request_id=request_id,
     )
     return AskResponse(
         question=question,
@@ -592,6 +612,17 @@ def run_grounded_rag(
         ),
         invalid_citation_count=result.invalid_citation_count,
         error_category=result.error_category,
+        model_id=result.model_id,
+        execution_location=result.execution_location,
+        usage=ProviderUsageResponse(
+            input_tokens=result.usage.input_tokens,
+            output_tokens=result.usage.output_tokens,
+            cached_input_tokens=result.usage.cached_input_tokens,
+            source=result.usage.source,
+        ),
+        provider_latency_ms=result.model_latency_ms,
+        provider_request_id=result.provider_request_id,
+        request_id=request_id,
     )
 
 
@@ -752,11 +783,14 @@ def search_papers_semantic(
 def ask_question(
     request: AskRequest,
     db: Annotated[Session, Depends(get_db_session)],
+    http_request: Request,
 ) -> AskResponse:
     """Route deterministic conversation before preserving the existing grounded RAG path."""
     decision = route_query(request.question, request.history)
     if decision.response_mode != "research":
-        return _ask_intent_response(request.question, decision)
+        return _ask_intent_response(request.question, decision).model_copy(
+            update={"request_id": http_request.state.request_id}
+        )
     try:
         if decision.intent == "follow_up":
             response = run_grounded_rag(
@@ -768,7 +802,10 @@ def ask_question(
             )
         else:
             response = run_grounded_rag(
-                db, request.question, request.top_k, request.debug_retrieval
+                db,
+                request.question,
+                request.top_k,
+                request.debug_retrieval,
             )
     except ProviderError as error:
         raise _provider_unavailable(error) from error
@@ -776,9 +813,30 @@ def ask_question(
         raise _database_unavailable() from error
     except RuntimeError as error:
         raise _retrieval_unavailable() from error
-    return response.model_copy(
-        update={"intent": decision.intent, "response_mode": decision.response_mode}
+    response = response.model_copy(
+        update={
+            "intent": decision.intent,
+            "response_mode": decision.response_mode,
+            "request_id": http_request.state.request_id,
+        }
     )
+    emit_diagnostic(
+        "research_qa_request",
+        request_id=response.request_id,
+        application_mode="literature",
+        backend_build_id=backend_build_id(),
+        provider=response.provider,
+        model_id=response.model_id,
+        execution_location=response.execution_location,
+        retrieval_strategy="dense_pgvector",
+        retrieved_evidence_count=response.retrieval.retrieved_count,
+        selected_evidence_count=response.retrieval.selected_count,
+        usage=response.usage.model_dump(mode="json"),
+        provider_latency_ms=response.provider_latency_ms,
+        final_result_status=response.status,
+        error_category=response.error_category,
+    )
+    return response
 
 
 @app.post("/api/v1/agent/ask", response_model=AgentAskResponse, tags=["agent"])
@@ -935,6 +993,18 @@ def ask_research_agent(
         ),
         intent=decision.intent,
         response_mode=decision.response_mode,
+        model_id=getattr(agent_provider, "model_id", None),
+        execution_location=getattr(agent_provider, "execution_location", "unknown"),
+        usage=ProviderUsageResponse(
+            input_tokens=getattr(getattr(agent_provider, "usage", None), "input_tokens", None),
+            output_tokens=getattr(getattr(agent_provider, "usage", None), "output_tokens", None),
+            cached_input_tokens=getattr(
+                getattr(agent_provider, "usage", None), "cached_input_tokens", None
+            ),
+            source=getattr(getattr(agent_provider, "usage", None), "source", "unavailable"),
+        ),
+        provider_latency_ms=getattr(agent_provider, "latency_ms", 0),
+        provider_call_count=len(getattr(agent_provider, "completion_reasons", [])),
     )
     _log_agent_request(
         request_id=correlation_id,

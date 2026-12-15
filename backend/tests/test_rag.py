@@ -5,11 +5,8 @@ import os
 from collections.abc import Generator
 from urllib.error import URLError
 
-import pytest
-from httpx import ASGITransport, AsyncClient
-from sqlalchemy.orm import Session
-
 import app.main as main_module
+import pytest
 from app.db import get_db_session
 from app.embeddings.local import SemanticResult
 from app.main import app
@@ -30,6 +27,8 @@ from app.rag.providers import (
     get_default_provider,
 )
 from app.schemas import AskResponse, DebugRetrievalResult, EvidenceResponse, RetrievalResponse
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy.orm import Session
 
 
 @pytest.fixture()

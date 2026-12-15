@@ -11,7 +11,15 @@ export type ErrorCategory =
   | 'TOOL_ARGUMENT_ERROR'
   | 'DOCUMENT_RESOLUTION_ERROR'
   | 'PROVIDER_UNAVAILABLE'
+  | 'PROVIDER_AUTHENTICATION_ERROR'
+  | 'PROVIDER_RATE_LIMITED'
   | 'PROVIDER_TIMEOUT'
+  | 'CONTEXT_LIMIT_EXCEEDED'
+  | 'UNSUPPORTED_CAPABILITY'
+  | 'INVALID_PROVIDER_REQUEST'
+  | 'SAFETY_REFUSAL'
+  | 'EXTERNAL_DATA_BLOCKED'
+  | 'UNKNOWN_PROVIDER_ERROR'
   | 'AGENT_DEADLINE_EXCEEDED'
   | 'AGENT_LIMIT_EXCEEDED'
   | 'OUTPUT_TRUNCATED'
@@ -52,6 +60,13 @@ export interface Retrieval {
   selected_count: number
 }
 
+export interface ProviderUsage {
+  input_tokens: number | null
+  output_tokens: number | null
+  cached_input_tokens: number | null
+  source: 'provider_reported' | 'locally_estimated' | 'unavailable'
+}
+
 export interface AskResponse {
   question: string
   answer: string | null
@@ -66,6 +81,12 @@ export interface AskResponse {
   stage_timings_ms?: Record<string, number>
   intent?: QueryIntent
   response_mode?: ResponseMode
+  model_id?: string | null
+  execution_location?: 'local' | 'external' | 'unknown'
+  usage?: ProviderUsage
+  provider_latency_ms?: number
+  provider_request_id?: string | null
+  request_id?: string | null
 }
 
 export interface AgentTraceEntry {
@@ -93,6 +114,11 @@ export interface AgentAskResponse {
   debug_trace: AgentTraceEntry[] | null
   intent?: QueryIntent
   response_mode?: ResponseMode
+  model_id?: string | null
+  execution_location?: 'local' | 'external' | 'unknown'
+  usage?: ProviderUsage
+  provider_latency_ms?: number
+  provider_call_count?: number
 }
 
 export interface DocumentListItem {

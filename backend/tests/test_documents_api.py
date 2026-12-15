@@ -4,17 +4,16 @@ import os
 from collections.abc import Generator
 from hashlib import sha256
 
+import app.main as main_module
 import pymupdf
 import pytest
-from httpx import ASGITransport, AsyncClient
-from sqlalchemy import func, select
-from sqlalchemy.orm import Session
-
-import app.main as main_module
 from app.db import create_database_engine, get_db_session
 from app.embeddings.local import EmbeddingRunResult
 from app.main import app
 from app.models import AcademicDocument, ChunkEmbedding, DocumentChunk
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
 
 
 class FakeEncoder:

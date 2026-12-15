@@ -2,49 +2,103 @@
 
 import json
 import os
+import socket
 from dataclasses import dataclass
-from typing import Callable, Literal, Protocol
+from time import monotonic
+from typing import Callable, Literal, Protocol, overload
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from app.llm.contracts import (
+    GenerationRequest,
+    GenerationResult,
+    LLMProvider,
+    LLMProviderError,
+    ModelCapabilities,
+    NormalizedToolCall,
+    TokenUsage,
+)
 from app.rag.evidence import Evidence
 
 
-class ProviderError(RuntimeError):
+class ProviderError(LLMProviderError):
     """Controlled provider failure that is safe to expose as an API status."""
 
     error_category = "PROVIDER_UNAVAILABLE"
+    code = "provider_unavailable"
 
 
 class ProviderTimeoutError(ProviderError):
     """Provider execution exceeded its configured deadline."""
 
     error_category = "PROVIDER_TIMEOUT"
+    code = "generation_timeout"
+    retryable = True
 
 
 class ProviderOutputError(ProviderError):
     """A provider returned a response that does not meet the grounded-output contract."""
 
     error_category = "PROVIDER_OUTPUT_ERROR"
+    code = "invalid_response"
 
 
 class ProviderOutputTruncatedError(ProviderOutputError):
     """The provider exhausted its bounded output-token budget."""
 
     error_category = "OUTPUT_TRUNCATED"
+    code = "output_truncated"
+
+
+class ProviderAuthenticationError(ProviderError):
+    error_category = "PROVIDER_AUTHENTICATION_ERROR"
+    code = "authentication_failure"
+
+
+class ProviderRateLimitError(ProviderError):
+    error_category = "PROVIDER_RATE_LIMITED"
+    code = "rate_limited"
+    retryable = True
+
+
+class ProviderContextLimitError(ProviderError):
+    error_category = "CONTEXT_LIMIT_EXCEEDED"
+    code = "context_limit_exceeded"
+
+
+class UnsupportedCapabilityError(ProviderError):
+    error_category = "UNSUPPORTED_CAPABILITY"
+    code = "unsupported_capability"
+
+
+class ProviderInvalidRequestError(ProviderError):
+    error_category = "INVALID_PROVIDER_REQUEST"
+    code = "invalid_request"
+
+
+class ProviderRefusalError(ProviderError):
+    error_category = "SAFETY_REFUSAL"
+    code = "safety_refusal"
+
+
+class ExternalDataBlockedError(ProviderError):
+    error_category = "EXTERNAL_DATA_BLOCKED"
+    code = "external_data_blocked"
 
 
 class OllamaUnavailableError(ProviderError):
     """The configured local Ollama service cannot be contacted."""
 
     error_category = "PROVIDER_UNAVAILABLE"
+    code = "provider_unavailable"
 
 
 class OllamaModelNotFoundError(ProviderError):
     """The configured model is not available in the local Ollama service."""
 
     error_category = "PROVIDER_UNAVAILABLE"
+    code = "invalid_request"
 
 
 @dataclass(frozen=True)
@@ -59,9 +113,16 @@ class ProviderOutput:
     answer: str | None
     citations: list[CitationCandidate]
     status: Literal["answered", "evidence_retrieved", "insufficient_evidence"] = "answered"
+    model_id: str | None = None
+    execution_location: Literal["local", "external", "unknown"] = "unknown"
+    usage: TokenUsage = TokenUsage()
+    latency_ms: int = 0
+    provider_request_id: str | None = None
 
 
-class LLMProvider(Protocol):
+class GroundedProvider(Protocol):
+    """Compatibility contract for callers that still request parsed grounded output."""
+
     provider_name: str
 
     def generate(
@@ -77,14 +138,49 @@ class MockLLMProvider:
     """Offline deterministic provider; it does not claim real LLM synthesis quality."""
 
     provider_name = "mock"
+    model_id = "deterministic-mock"
+    execution_location = "local"
+    capabilities = ModelCapabilities(
+        json_output=True,
+        schema_constrained_output=True,
+        system_instructions=True,
+        source="operator_configured",
+    )
 
+    @overload
+    def generate(
+        self,
+        request: GenerationRequest,
+    ) -> GenerationResult: ...
+
+    @overload
     def generate(
         self,
         question: str,
         evidence: list[Evidence],
         *,
         retrieval_context: str | None = None,
-    ) -> ProviderOutput:
+    ) -> ProviderOutput: ...
+
+    def generate(
+        self,
+        request: GenerationRequest | str,
+        evidence: list[Evidence] | None = None,
+        *,
+        retrieval_context: str | None = None,
+    ) -> GenerationResult | ProviderOutput:
+        if isinstance(request, GenerationRequest):
+            return GenerationResult(
+                text=None,
+                tool_calls=(),
+                provider=self.provider_name,
+                model_id=self.model_id,
+                completion_reason="not_generated",
+                usage=TokenUsage(),
+                request_id=request.request_id,
+            )
+        if evidence is None:
+            raise ProviderError("mock provider requires selected evidence")
         del retrieval_context
         if not evidence:
             raise ProviderError("mock provider requires selected evidence")
@@ -100,6 +196,8 @@ class MockLLMProvider:
             answer=None,
             citations=citations,
             status="evidence_retrieved",
+            model_id=self.model_id,
+            execution_location="local",
         )
 
 
@@ -138,12 +236,23 @@ def _is_explicitly_trusted_base_url(base_url: str) -> bool:
         return False
 
 
+MAX_OLLAMA_RESPONSE_BYTES = 4 * 1024 * 1024
+
+
+class _NoRedirectHandler(HTTPRedirectHandler):
+    def redirect_request(self, request, fp, code, message, headers, new_url):
+        return None
+
+
 def _post_json(url: str, body: bytes, timeout_seconds: float) -> tuple[int, bytes]:
     """Send one bounded request to a local Ollama endpoint without using a cloud client."""
     request = Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
     try:
-        with urlopen(request, timeout=timeout_seconds) as response:  # noqa: S310 - configured local endpoint
-            return response.status, response.read()
+        with build_opener(_NoRedirectHandler).open(request, timeout=timeout_seconds) as response:
+            payload = response.read(MAX_OLLAMA_RESPONSE_BYTES + 1)
+            if len(payload) > MAX_OLLAMA_RESPONSE_BYTES:
+                raise ProviderOutputError("The local model response exceeded the size limit.")
+            return response.status, payload
     except TimeoutError as error:
         raise ProviderTimeoutError("The local Ollama request timed out.") from error
     except HTTPError as error:
@@ -167,6 +276,7 @@ class OllamaProvider:
         timeout_seconds: float = 30.0,
         max_output_tokens: int = 1024,
         requester: OllamaRequester = _post_json,
+        capabilities: ModelCapabilities | None = None,
     ) -> None:
         if not model.strip():
             raise ProviderError("OLLAMA_MODEL must be configured when RAG_PROVIDER=ollama.")
@@ -186,13 +296,25 @@ class OllamaProvider:
         ):
             raise ProviderError("OLLAMA_MAX_OUTPUT_TOKENS must be between 32 and 4096.")
         self.model = model
+        self.model_id = model
+        self.execution_location = "local"
         self.base_url = normalized_base_url
         self.timeout_seconds = timeout_seconds
         self.max_output_tokens = max_output_tokens
         self.requester = requester
+        self.capabilities = capabilities or ModelCapabilities(
+            json_output=True,
+            schema_constrained_output=True,
+            system_instructions=True,
+            reasoning_controls=model.casefold().startswith("qwen3"),
+            context_window_tokens=None,
+            max_output_tokens=max_output_tokens,
+            usage_reporting=True,
+            source="operator_configured",
+        )
 
     @classmethod
-    def from_environment(cls) -> "OllamaProvider":
+    def from_environment(cls, *, capabilities: ModelCapabilities | None = None) -> "OllamaProvider":
         try:
             timeout_seconds = float(os.getenv("OLLAMA_TIMEOUT_SECONDS", "30"))
         except ValueError as error:
@@ -206,9 +328,40 @@ class OllamaProvider:
             base_url=os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434"),
             timeout_seconds=timeout_seconds,
             max_output_tokens=max_output_tokens,
+            capabilities=capabilities,
         )
 
+    @overload
     def generate(
+        self,
+        request: GenerationRequest,
+    ) -> GenerationResult: ...
+
+    @overload
+    def generate(
+        self,
+        question: str,
+        evidence: list[Evidence],
+        *,
+        retrieval_context: str | None = None,
+    ) -> ProviderOutput: ...
+
+    def generate(
+        self,
+        request: GenerationRequest | str,
+        evidence: list[Evidence] | None = None,
+        *,
+        retrieval_context: str | None = None,
+    ) -> GenerationResult | ProviderOutput:
+        if isinstance(request, GenerationRequest):
+            return self._generate_normalized(request)
+        if evidence is None:
+            raise ProviderError("selected evidence is required for grounded generation")
+        return self._generate_legacy_grounded(
+            request, evidence, retrieval_context=retrieval_context
+        )
+
+    def _generate_legacy_grounded(
         self,
         question: str,
         evidence: list[Evidence],
@@ -241,6 +394,197 @@ class OllamaProvider:
         if status_code < 200 or status_code >= 300:
             raise ProviderError("The local Ollama service returned an unsuccessful response.")
         return self._parse_response(raw_response, evidence)
+
+    def _generate_normalized(self, request: GenerationRequest) -> GenerationResult:
+        """Serialize normalized messages and parse only Ollama's transport envelope."""
+        prompt_limit = request.max_prompt_characters or self.capabilities.max_prompt_characters
+        if prompt_limit is not None and request.prompt_characters > prompt_limit:
+            raise ProviderContextLimitError(
+                "The request exceeds the configured provider prompt character budget."
+            )
+        request_timeout = self.timeout_seconds
+        if request.deadline_seconds is not None:
+            if request.deadline_seconds <= 0:
+                raise ProviderTimeoutError("The request deadline has expired.")
+            request_timeout = min(request_timeout, request.deadline_seconds)
+        payload: dict[str, object] = {
+            "model": self.model,
+            "stream": False,
+            "messages": [
+                {
+                    key: value
+                    for key, value in {
+                        "role": item.role,
+                        "content": item.content,
+                        "name": item.name,
+                        "tool_call_id": item.tool_call_id,
+                        "tool_calls": [
+                            {
+                                "id": call.call_id,
+                                "type": "function",
+                                "function": {
+                                    "name": call.name,
+                                    "arguments": dict(call.arguments),
+                                },
+                            }
+                            for call in item.tool_calls
+                        ]
+                        or None,
+                    }.items()
+                    if value is not None
+                }
+                for item in request.messages
+            ],
+            "options": {
+                "temperature": 0 if request.temperature is None else request.temperature,
+                "num_predict": min(
+                    request.max_output_tokens or self.max_output_tokens,
+                    self.capabilities.max_output_tokens or self.max_output_tokens,
+                ),
+            },
+        }
+        if request.response_schema is not None:
+            if not self.capabilities.schema_constrained_output:
+                raise UnsupportedCapabilityError(
+                    "The configured Ollama model profile does not support JSON Schema output."
+                )
+            payload["format"] = dict(request.response_schema)
+        elif request.json_output and self.capabilities.json_output:
+            payload["format"] = "json"
+        if request.tools:
+            if not self.capabilities.tool_calling:
+                raise UnsupportedCapabilityError(
+                    "Native Ollama tool calling is not enabled in the selected model profile."
+                )
+            payload["tools"] = [
+                {
+                    "type": "function",
+                    "function": {
+                        "name": item.name,
+                        "description": item.description,
+                        "parameters": dict(item.parameters),
+                    },
+                }
+                for item in request.tools
+            ]
+        # This Qwen-specific transport option is isolated in the Ollama adapter.
+        if self.model.casefold().startswith("qwen3") and self.capabilities.reasoning_controls:
+            payload["think"] = False
+        body = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        started = monotonic()
+        try:
+            status, raw = self.requester(f"{self.base_url}/api/chat", body, request_timeout)
+        except (TimeoutError, socket.timeout) as error:
+            raise ProviderTimeoutError("The local Ollama generation timed out.") from error
+        except URLError as error:
+            raise OllamaUnavailableError("The local Ollama service is unavailable.") from error
+        if status == 404:
+            raise OllamaModelNotFoundError("The configured Ollama model was not found.")
+        if status in {401, 403}:
+            raise ProviderAuthenticationError(
+                "The configured Ollama endpoint rejected authentication."
+            )
+        if status == 429:
+            raise ProviderRateLimitError("The local Ollama service is busy.")
+        if not 200 <= status < 300:
+            raise ProviderError("The local Ollama service returned an unsuccessful response.")
+        try:
+            envelope = json.loads(raw.decode("utf-8"))
+            message = envelope["message"]
+        except (UnicodeDecodeError, json.JSONDecodeError, KeyError, TypeError) as error:
+            raise ProviderOutputError("Ollama returned an invalid chat response.") from error
+        if not isinstance(message, dict):
+            raise ProviderOutputError("Ollama returned an invalid chat message.")
+        content = message.get("content")
+        if content is not None and not isinstance(content, str):
+            raise ProviderOutputError("Ollama returned unsupported message content.")
+        tool_calls = self._normalize_tool_calls(message.get("tool_calls", []))
+        finish = envelope.get("done_reason")
+        completion_reason = (
+            "length"
+            if finish == "length"
+            else "tool_calls"
+            if tool_calls or finish == "tool_calls"
+            else "stop"
+            if finish == "stop"
+            else "unknown"
+        )
+        usage = self._parse_usage(envelope)
+        elapsed_ms = max(0, round((monotonic() - started) * 1000))
+        if elapsed_ms > request_timeout * 1000:
+            raise ProviderTimeoutError("The local Ollama generation exceeded its deadline.")
+        model_id = envelope.get("model")
+        provider_request_id = envelope.get("id")
+        return GenerationResult(
+            text=content.strip() if isinstance(content, str) and content.strip() else None,
+            tool_calls=tool_calls,
+            provider=self.provider_name,
+            model_id=model_id if isinstance(model_id, str) else self.model,
+            completion_reason=completion_reason,
+            usage=usage,
+            request_id=request.request_id,
+            provider_request_id=(
+                provider_request_id if isinstance(provider_request_id, str) else None
+            ),
+            latency_ms=elapsed_ms,
+            metadata={
+                "execution_location": "local",
+                "provider_total_duration_ns": _optional_int(envelope.get("total_duration")),
+                "provider_prompt_duration_ns": _optional_int(envelope.get("prompt_eval_duration")),
+                "provider_generation_duration_ns": _optional_int(envelope.get("eval_duration")),
+            },
+        )
+
+    @staticmethod
+    def _normalize_tool_calls(value: object) -> tuple[NormalizedToolCall, ...]:
+        if value is None:
+            return ()
+        if not isinstance(value, list):
+            raise ProviderOutputError("Ollama returned invalid tool calls.")
+        normalized: list[NormalizedToolCall] = []
+        for index, item in enumerate(value, start=1):
+            if not isinstance(item, dict) or not isinstance(item.get("function"), dict):
+                raise ProviderOutputError("Ollama returned an invalid tool call.")
+            function = item["function"]
+            name, arguments = function.get("name"), function.get("arguments")
+            if not isinstance(name, str) or not name:
+                raise ProviderOutputError("Ollama returned an invalid tool name.")
+            if isinstance(arguments, str):
+                try:
+                    arguments = json.loads(arguments)
+                except json.JSONDecodeError as error:
+                    raise ProviderOutputError(
+                        "Ollama returned malformed tool arguments."
+                    ) from error
+            if not isinstance(arguments, dict):
+                raise ProviderOutputError("Ollama returned malformed tool arguments.")
+            call_id = item.get("id")
+            normalized.append(
+                NormalizedToolCall(
+                    call_id=(
+                        call_id if isinstance(call_id, str) and call_id else f"ollama-call-{index}"
+                    ),
+                    name=name,
+                    arguments=arguments,
+                )
+            )
+        return tuple(normalized)
+
+    @staticmethod
+    def _parse_usage(envelope: object) -> TokenUsage:
+        if not isinstance(envelope, dict):
+            return TokenUsage()
+        input_count = _optional_int(envelope.get("prompt_eval_count"))
+        output_count = _optional_int(envelope.get("eval_count"))
+        cached_count = _optional_int(envelope.get("prompt_eval_cached_count"))
+        if input_count is None and output_count is None and cached_count is None:
+            return TokenUsage()
+        return TokenUsage(
+            input_tokens=input_count,
+            output_tokens=output_count,
+            cached_input_tokens=cached_count,
+            source="provider_reported",
+        )
 
     def generate_conversation(self, request_text: str) -> str:
         """Generate one bounded, non-research conversational response without retrieval."""
@@ -407,22 +751,37 @@ class ErrorProvider:
     def __init__(self, provider_name: str, error: ProviderError) -> None:
         self.provider_name = provider_name
         self.error = error
+        self.model_id = "unavailable"
+        self.execution_location = "unknown"
+        self.capabilities = ModelCapabilities(source="unknown")
 
-    def generate(self, question: str, evidence: list[Evidence]) -> ProviderOutput:
+    def generate(
+        self, question: GenerationRequest | str, evidence: list[Evidence] | None = None
+    ) -> GenerationResult | ProviderOutput:
+        del question, evidence
         raise self.error
 
 
 def get_default_provider() -> LLMProvider:
-    """Select Mock by default or an explicitly configured loopback-only Ollama provider."""
-    configured_provider = os.getenv("RAG_PROVIDER", "mock").strip().casefold()
-    if configured_provider in ("", "mock"):
-        return MockLLMProvider()
-    if configured_provider == "ollama":
-        try:
-            return OllamaProvider.from_environment()
-        except ProviderError as error:
-            return ErrorProvider("ollama", error)
-    return ErrorProvider(
-        configured_provider,
-        ProviderError("RAG_PROVIDER must be either 'mock' or 'ollama'."),
-    )
+    """Resolve a server-controlled model profile without client-selected endpoints."""
+    try:
+        from app.llm.openai_compatible import OpenAICompatibleProvider
+        from app.llm.registry import ModelRegistry
+
+        profile = ModelRegistry.from_environment().selected()
+        if profile.provider == "mock":
+            return MockLLMProvider()
+        if profile.provider == "ollama":
+            return OllamaProvider.from_environment(capabilities=profile.capabilities)
+        if profile.provider == "openai_compatible":
+            return OpenAICompatibleProvider.from_environment()
+        raise ProviderInvalidRequestError("The configured provider is not supported.")
+    except ProviderError as error:
+        selected = os.getenv("RAG_MODEL_PROFILE") or os.getenv("RAG_PROVIDER", "mock")
+        return ErrorProvider(selected, error)
+
+
+def _optional_int(value: object) -> int | None:
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        return None
+    return value

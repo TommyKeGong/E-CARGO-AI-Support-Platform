@@ -5,11 +5,8 @@ import os
 from collections.abc import Generator
 from urllib.error import URLError
 
-import pytest
-from httpx import ASGITransport, AsyncClient
-from sqlalchemy.orm import Session
-
 import app.main as main_module
+import pytest
 from app.db import create_database_engine, get_db_session
 from app.embeddings.local import (
     LOCAL_EMBEDDING_DIMENSION,
@@ -40,6 +37,8 @@ from app.rag.providers import (
 )
 from app.research_tools import ResearchTools
 from app.schemas import ResearchSearchResponse, ResearchSearchResult
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy.orm import Session
 
 
 class FakeEncoder:
@@ -171,12 +170,11 @@ def test_agent_normalizes_empty_optional_document_filter(database_session: Sessi
         database_session, "How are roles assigned?", FakeEncoder(), AgentLimits()
     )
 
-    assert SearchPapersArguments.model_validate(
-        {"query": "roles", "document_ids": []}
-    ).document_ids is None
-    document_ids_schema = SearchPapersArguments.model_json_schema()["properties"][
-        "document_ids"
-    ]
+    assert (
+        SearchPapersArguments.model_validate({"query": "roles", "document_ids": []}).document_ids
+        is None
+    )
+    document_ids_schema = SearchPapersArguments.model_json_schema()["properties"]["document_ids"]
     document_ids_array_schema = next(
         item for item in document_ids_schema["anyOf"] if item.get("type") == "array"
     )
@@ -228,7 +226,8 @@ def test_agent_resolves_request_local_paper_alias_for_follow_up_read(
     assert "page" not in read_schema["properties"]["arguments"]["properties"]
     action_schema = OllamaResearchAgentProvider._action_schema(provider.calls[-1][1])
     page_tool = next(
-        item for item in action_schema["oneOf"]
+        item
+        for item in action_schema["oneOf"]
         if item.get("properties", {}).get("tool_name", {}).get("enum") == ["get_page_context"]
     )
     alias_values = page_tool["properties"]["arguments"]["properties"]["document_id"]["enum"]
@@ -265,9 +264,7 @@ def test_definition_agent_locks_follow_up_search_to_original_question() -> None:
         tool_name="search_papers",
         arguments={"query": "sustainable development and climate change"},
     )
-    normalized = BoundedResearchAgent._normalize_action_for_question(
-        off_topic, question, intent
-    )
+    normalized = BoundedResearchAgent._normalize_action_for_question(off_topic, question, intent)
 
     assert normalized.arguments["query"] == question
 
@@ -393,9 +390,7 @@ def test_definition_prompt_closes_tool_navigation_after_prefetch() -> None:
         }
     ]
 
-    schema = OllamaResearchAgentProvider._action_schema(
-        tool_results, question="definition of GMRA"
-    )
+    schema = OllamaResearchAgentProvider._action_schema(tool_results, question="definition of GMRA")
     tool_names = [
         choice["properties"]["tool_name"]["enum"][0]
         for choice in schema["oneOf"]
@@ -528,9 +523,7 @@ def test_agent_validates_citations_from_multiple_retrieved_sources(
         result.citations,
     )
     assert [citation.chunk_id for citation in result.citations] == [first_chunk]
-    assert {first_chunk, second_chunk}.issubset(
-        {item.chunk_id for item in result.evidence}
-    )
+    assert {first_chunk, second_chunk}.issubset({item.chunk_id for item in result.evidence})
 
 
 def test_agent_allows_multiple_calls_but_enforces_tool_limit(database_session: Session) -> None:
@@ -757,7 +750,7 @@ def test_ollama_agent_maps_only_allowed_chunk_refs_to_citation_metadata() -> Non
         "E1"
     ]
     assert urls[0] == "http://127.0.0.1:11434/api/chat"
-    assert requests[0]["think"] is False
+    assert "think" not in requests[0]
     messages = requests[0]["messages"]
     assert "citation_candidates" not in json.dumps(messages)
     assert "DOC-A-C0001" not in json.dumps(messages)
@@ -814,7 +807,7 @@ def test_agent_provider_caps_request_timeout_to_remaining_budget() -> None:
 
     assert observed["timeout"] == 2.5
     assert observed["request"]["options"]["num_predict"] == 1024
-    assert observed["request"]["think"] is False
+    assert "think" not in observed["request"]
 
 
 def test_agent_reports_output_token_exhaustion_explicitly() -> None:
@@ -989,9 +982,7 @@ async def test_agent_api_does_not_report_provider_initialization_as_database_fai
     app.dependency_overrides[get_db_session] = override_session
     try:
         async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
-            response = await client.post(
-                "/api/v1/agent/ask", json={"question": "What is E-CARGO?"}
-            )
+            response = await client.post("/api/v1/agent/ask", json={"question": "What is E-CARGO?"})
     finally:
         app.dependency_overrides.clear()
 

@@ -1,6 +1,5 @@
-from httpx import ASGITransport, AsyncClient
-
 from app.main import app
+from httpx import ASGITransport, AsyncClient
 
 
 def test_openapi_uses_the_current_product_name() -> None:

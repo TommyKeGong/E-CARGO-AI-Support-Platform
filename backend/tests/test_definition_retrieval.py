@@ -4,8 +4,6 @@ import os
 from collections.abc import Generator
 
 import pytest
-from sqlalchemy.orm import Session
-
 from app.db import create_database_engine
 from app.embeddings.local import LOCAL_EMBEDDING_DIMENSION, generate_local_embeddings
 from app.models import AcademicDocument, DocumentChunk
@@ -16,6 +14,7 @@ from app.rag.definition_retrieval import (
     parse_definition_query,
 )
 from app.research_tools import ResearchTools
+from sqlalchemy.orm import Session
 
 
 class FakeEncoder:

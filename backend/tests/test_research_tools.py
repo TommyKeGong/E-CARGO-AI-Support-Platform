@@ -3,17 +3,16 @@
 import os
 from collections.abc import Generator
 
-import pytest
-from httpx import ASGITransport, AsyncClient
-from sqlalchemy.orm import Session
-
 import app.main as main_module
 import app.research_tools as research_tools_module
+import pytest
 from app.db import create_database_engine, get_db_session
 from app.embeddings.local import LOCAL_EMBEDDING_DIMENSION, generate_local_embeddings
 from app.main import app
 from app.models import AcademicDocument, DocumentChunk
 from app.research_tools import ResearchToolNotFoundError, ResearchTools
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy.orm import Session
 
 
 class FakeEncoder:

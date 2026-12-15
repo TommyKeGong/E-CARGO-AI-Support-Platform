@@ -42,6 +42,7 @@ class SemanticResult:
     similarity_score: float
     content_type: ContentType = ContentType.UNKNOWN
     retrieval_weight: float = 1.0
+    rights_status: str = "unknown"
 
     @property
     def weighted_rank_score(self) -> float:
@@ -188,6 +189,7 @@ def semantic_search(
             distance,
             content_type,
             AcademicDocument.retrieval_weight,
+            AcademicDocument.rights_status,
         )
         .join(ChunkEmbedding, ChunkEmbedding.chunk_id == DocumentChunk.chunk_id)
         .join(AcademicDocument, AcademicDocument.document_id == DocumentChunk.document_id)
@@ -220,8 +222,16 @@ def semantic_search(
             similarity_score=1.0 - float(cosine_distance),
             content_type=ContentType(content_type),
             retrieval_weight=float(retrieval_weight),
+            rights_status=rights_status,
         )
-        for chunk, source_filename, cosine_distance, content_type, retrieval_weight in rows
+        for (
+            chunk,
+            source_filename,
+            cosine_distance,
+            content_type,
+            retrieval_weight,
+            rights_status,
+        ) in rows
     ]
     return sorted(
         results,

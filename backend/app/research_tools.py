@@ -120,6 +120,7 @@ class ResearchTools:
                     chunk_text=result.chunk_text,
                     similarity_score=result.similarity_score,
                     content_type=result.content_type.value,
+                    rights_status=result.rights_status,
                 )
                 for result in results
             ],
@@ -256,6 +257,7 @@ class ResearchTools:
             pdf_page_number=chunk.pdf_page_number,
             chunk_text=chunk.chunk_text,
             content_type=chunk.content_type.value,
+            rights_status=chunk.document.rights_status,
         )
 
     def _require_document(self, document_id: str) -> AcademicDocument:

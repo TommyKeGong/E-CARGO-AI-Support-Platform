@@ -9,7 +9,6 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field, replace
 from time import monotonic
 from typing import Annotated, Literal, Protocol
-from urllib.error import URLError
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, field_validator
 from sqlalchemy import text
@@ -19,6 +18,12 @@ from sqlalchemy.orm import Session
 from app.diagnostics import ErrorCategory
 from app.embeddings.local import TextEncoder
 from app.ingestion.sections import ContentType, is_bibliographic_query
+from app.llm.contracts import (
+    GenerationRequest,
+    LLMMessage,
+    NormalizedToolCall,
+    TokenUsage,
+)
 from app.rag.citations import CitationValidator, ValidCitation
 from app.rag.definition_retrieval import (
     DefinitionQuery,
@@ -28,15 +33,15 @@ from app.rag.definition_retrieval import (
 from app.rag.evidence import Evidence
 from app.rag.providers import (
     CitationCandidate,
+    ErrorProvider,
     LLMProvider,
     MockLLMProvider,
-    OllamaModelNotFoundError,
-    OllamaProvider,
-    OllamaUnavailableError,
     ProviderError,
     ProviderOutputError,
     ProviderOutputTruncatedError,
+    ProviderRefusalError,
     ProviderTimeoutError,
+    UnsupportedCapabilityError,
     get_default_provider,
 )
 from app.research_tools import ResearchToolNotFoundError, ResearchTools
@@ -293,6 +298,8 @@ class MockResearchAgentProvider:
     """Offline harness: retrieves evidence but deliberately does not draft a scholarly answer."""
 
     provider_name = "mock"
+    model_id = "deterministic-mock"
+    execution_location = "local"
 
     def next_step(
         self,
@@ -310,14 +317,30 @@ class MockResearchAgentProvider:
         return FinalAction(action="final", answer=None, citations=[])
 
 
-class OllamaResearchAgentProvider:
-    """Strict JSON next-step protocol over the existing trusted Ollama transport."""
+class StructuredResearchAgentProvider:
+    """Provider-neutral structured action protocol over the normalized generation contract."""
 
-    provider_name = "ollama"
-
-    def __init__(self, provider: OllamaProvider) -> None:
+    def __init__(self, provider: LLMProvider) -> None:
         self._provider = provider
         self.completion_reasons: list[str] = []
+        self.usage_records: list[TokenUsage] = []
+        self.latency_records: list[int] = []
+
+    @property
+    def provider_name(self) -> str:
+        return self._provider.provider_name
+
+    @property
+    def model_id(self) -> str:
+        return getattr(self._provider, "model_id", "unknown")
+
+    @property
+    def execution_location(self) -> str:
+        return getattr(self._provider, "execution_location", "unknown")
+
+    @property
+    def latency_ms(self) -> int:
+        return sum(self.latency_records)
 
     def next_step(
         self,
@@ -327,52 +350,55 @@ class OllamaResearchAgentProvider:
         timeout_seconds: float | None = None,
         retrieval_context: str | None = None,
     ) -> AgentAction:
-        request_timeout = self._provider.timeout_seconds
+        capabilities = getattr(self._provider, "capabilities", None)
+        if capabilities is None or not capabilities.schema_constrained_output:
+            raise UnsupportedCapabilityError(
+                "The configured model cannot run the structured Research Agent protocol."
+            )
+        request_timeout = getattr(self._provider, "timeout_seconds", 30.0)
         if timeout_seconds is not None:
             if timeout_seconds <= 0:
                 raise ProviderTimeoutError("The Agent execution deadline has expired.")
             request_timeout = min(request_timeout, timeout_seconds)
-        body = json.dumps(
-            {
-                "model": self._provider.model,
-                "stream": False,
-                "think": False,
-                "format": self._action_schema(tool_results, question=question),
-                "options": {
-                    "temperature": 0,
-                    "num_predict": self._provider.max_output_tokens,
-                },
-                "messages": self._messages(question, tool_results, retrieval_context),
-            }
-        ).encode("utf-8")
-        try:
-            status, payload = self._provider.requester(
-                f"{self._provider.base_url}/api/chat", body, request_timeout
+        messages = self._normalized_messages(
+            self._messages(question, tool_results, retrieval_context)
+        )
+        passages = {
+            str(item.get("chunk_id")): item
+            for call in tool_results
+            for item in self._visible_passages(call.get("result"))
+            if item.get("chunk_id")
+        }
+        request = GenerationRequest(
+            messages=messages,
+            response_schema=self._action_schema(tool_results, question=question),
+            max_output_tokens=capabilities.max_output_tokens or 1024,
+            temperature=0,
+            deadline_seconds=request_timeout,
+            task="agent",
+            data_classifications=tuple(
+                str(item.get("rights_status", "unknown")) for item in passages.values()
+            ),
+            evidence_characters=sum(
+                len(str(item.get("chunk_text", ""))) for item in passages.values()
+            ),
+            evidence_count=len(passages),
+            max_prompt_characters=capabilities.max_prompt_characters,
+        )
+        generated = self._provider.generate(request)
+        self.completion_reasons.append(generated.completion_reason)
+        self.usage_records.append(generated.usage)
+        self.latency_records.append(generated.latency_ms)
+        if generated.completion_reason == "length":
+            raise ProviderOutputTruncatedError(
+                "The provider exhausted its output token budget before producing an Agent action."
             )
-        except TimeoutError as error:
-            raise ProviderTimeoutError("The Ollama agent step timed out.") from error
-        except URLError as error:
-            raise OllamaUnavailableError("The local Ollama service is unavailable.") from error
-        if status == 404:
-            raise OllamaModelNotFoundError("The configured Ollama model was not found.")
-        if not 200 <= status < 300:
-            raise ProviderError("The local Ollama service rejected the agent step.")
+        if generated.completion_reason in {"refusal", "content_filter"}:
+            raise ProviderRefusalError("The provider declined the Research Agent request.")
+        content = generated.text
+        if not isinstance(content, str) or not content.strip():
+            raise ProviderOutputError("The provider returned an empty Agent action.")
         try:
-            envelope = json.loads(payload.decode("utf-8"))
-            message = envelope["message"]
-            completion_reason = envelope.get("done_reason")
-            self.completion_reasons.append(
-                completion_reason
-                if completion_reason in {"stop", "length", "tool_calls"}
-                else "unknown"
-            )
-            if completion_reason == "length":
-                raise ProviderOutputTruncatedError(
-                    "Ollama exhausted its output token budget before producing an agent action."
-                )
-            content = message.get("content")
-            if not isinstance(content, str) or not content.strip():
-                raise ProviderOutputError("Ollama returned an empty agent action.")
             generated = json.loads(content)
             action = MODEL_ACTION_ADAPTER.validate_python(generated)
             if isinstance(action, FinalActionOutput):
@@ -381,7 +407,7 @@ class OllamaResearchAgentProvider:
                     citations = [candidates[source_ref] for source_ref in action.citation_refs]
                 except KeyError as error:
                     raise ProviderOutputError(
-                        "Ollama cited a source outside the visible request evidence."
+                        "The provider cited a source outside the visible request evidence."
                     ) from error
                 return FinalAction(action="final", answer=action.answer, citations=citations)
             return action
@@ -392,7 +418,58 @@ class OllamaResearchAgentProvider:
             json.JSONDecodeError,
             ValidationError,
         ) as error:
-            raise ProviderOutputError("Ollama returned an invalid agent action.") from error
+            raise ProviderOutputError("The provider returned an invalid Agent action.") from error
+
+    @property
+    def usage(self) -> TokenUsage:
+        records = [item for item in self.usage_records if item.source != "unavailable"]
+        if not records:
+            return TokenUsage()
+
+        def total(field_name: str) -> int | None:
+            values = [getattr(item, field_name) for item in records]
+            return sum(values) if all(value is not None for value in values) else None
+
+        return TokenUsage(
+            input_tokens=total("input_tokens"),
+            output_tokens=total("output_tokens"),
+            cached_input_tokens=total("cached_input_tokens"),
+            source="provider_reported",
+        )
+
+    @staticmethod
+    def _normalized_messages(raw_messages: list[dict[str, object]]) -> tuple[LLMMessage, ...]:
+        normalized: list[LLMMessage] = []
+        for item in raw_messages:
+            raw_calls = item.get("tool_calls", [])
+            calls: list[NormalizedToolCall] = []
+            if isinstance(raw_calls, list):
+                for call in raw_calls:
+                    function = call.get("function") if isinstance(call, dict) else None
+                    if not isinstance(function, dict):
+                        continue
+                    arguments = function.get("arguments", {})
+                    if isinstance(arguments, str):
+                        try:
+                            arguments = json.loads(arguments)
+                        except json.JSONDecodeError:
+                            continue
+                    if not isinstance(arguments, dict):
+                        continue
+                    name = function.get("name")
+                    call_id = call.get("id")
+                    if isinstance(name, str) and isinstance(call_id, str):
+                        calls.append(NormalizedToolCall(call_id, name, arguments))
+            normalized.append(
+                LLMMessage(
+                    role=item["role"],
+                    content=str(item.get("content", "")),
+                    name=item.get("tool_name") or item.get("name"),
+                    tool_call_id=item.get("tool_call_id"),
+                    tool_calls=tuple(calls),
+                )
+            )
+        return tuple(normalized)
 
     @staticmethod
     def _action_schema(
@@ -504,9 +581,7 @@ class OllamaResearchAgentProvider:
     def _paper_references(tool_results: list[dict[str, object]]) -> dict[str, str]:
         """Assign stable prompt-local paper aliases in source-reference order."""
         paper_refs: dict[str, str] = {}
-        for _source_ref, candidate in OllamaResearchAgentProvider._source_references(
-            tool_results
-        ):
+        for _source_ref, candidate in OllamaResearchAgentProvider._source_references(tool_results):
             paper_refs.setdefault(candidate.document_id, f"P{len(paper_refs) + 1}")
         for tool_result in tool_results:
             result = tool_result.get("result")
@@ -669,7 +744,7 @@ class OllamaResearchAgentProvider:
         allowed_tool_names = {
             name for name, _arguments in OllamaResearchAgentProvider._tool_arguments()
         }
-        for call in tool_results:
+        for call_index, call in enumerate(tool_results, start=1):
             tool_name_value = call.get("tool_name")
             tool_name = (
                 tool_name_value
@@ -683,7 +758,12 @@ class OllamaResearchAgentProvider:
                 {
                     "role": "assistant",
                     "content": "",
-                    "tool_calls": [{"function": {"name": tool_name, "arguments": arguments}}],
+                    "tool_calls": [
+                        {
+                            "id": f"agent-call-{call_index}",
+                            "function": {"name": tool_name, "arguments": arguments},
+                        }
+                    ],
                 }
             )
             visible_by_id = {
@@ -745,24 +825,38 @@ class OllamaResearchAgentProvider:
                 {
                     "role": "tool",
                     "tool_name": tool_name,
+                    "tool_call_id": f"agent-call-{call_index}",
                     "content": observation,
                 }
             )
         return messages
 
 
+OllamaResearchAgentProvider = StructuredResearchAgentProvider
+
+
 def get_default_agent_provider() -> ResearchAgentProvider:
     provider: LLMProvider = get_default_provider()
-    if isinstance(provider, OllamaProvider):
-        return OllamaResearchAgentProvider(provider)
+    if isinstance(provider, ErrorProvider):
+        return _FailingResearchAgentProvider(provider.provider_name, provider.error)
     if isinstance(provider, MockLLMProvider):
         return MockResearchAgentProvider()
-    return _FailingResearchAgentProvider(provider.provider_name)
+    if getattr(getattr(provider, "capabilities", None), "schema_constrained_output", False):
+        return StructuredResearchAgentProvider(provider)
+    return _FailingResearchAgentProvider(
+        provider.provider_name,
+        UnsupportedCapabilityError(
+            "The configured model cannot run the structured Research Agent protocol."
+        ),
+    )
 
 
 class _FailingResearchAgentProvider:
-    def __init__(self, provider_name: str) -> None:
+    def __init__(self, provider_name: str, error: ProviderError) -> None:
         self.provider_name = provider_name
+        self.error = error
+        self.model_id = "unavailable"
+        self.execution_location = "unknown"
 
     def next_step(
         self,
@@ -773,7 +867,7 @@ class _FailingResearchAgentProvider:
         retrieval_context: str | None = None,
     ) -> AgentAction:
         del timeout_seconds, retrieval_context
-        raise ProviderError("The configured provider cannot run the bounded research agent.")
+        raise self.error
 
 
 class BoundedResearchAgent:
@@ -869,22 +963,15 @@ class BoundedResearchAgent:
                 )
             preparation_started = monotonic()
             visible_result = initial_result
-            bounded = self._bounded_result(
-                visible_result, limits.max_tool_result_characters
-            )
+            bounded = self._bounded_result(visible_result, limits.max_tool_result_characters)
             while (
-                not isinstance(bounded, dict)
-                or not isinstance(bounded.get("results"), list)
+                not isinstance(bounded, dict) or not isinstance(bounded.get("results"), list)
             ) and visible_result.results:
                 visible_result = visible_result.model_copy(
                     update={"results": visible_result.results[:-1]}
                 )
-                bounded = self._bounded_result(
-                    visible_result, limits.max_tool_result_characters
-                )
-            retrieved = self._evidence_from_result(
-                visible_result, limits.max_evidence_items
-            )
+                bounded = self._bounded_result(visible_result, limits.max_tool_result_characters)
+            retrieved = self._evidence_from_result(visible_result, limits.max_evidence_items)
             self._record_timing(timings, "evidence_preparation_ms", preparation_started)
             evidence.extend(retrieved)
             tool_calls = 1
@@ -957,13 +1044,9 @@ class BoundedResearchAgent:
                 target_results = [
                     item
                     for item in fallback_result.results
-                    if definition_evidence_signal(
-                        item.chunk_text, definition_intent.target_concept
-                    )
+                    if definition_evidence_signal(item.chunk_text, definition_intent.target_concept)
                 ]
-                visible_fallback = fallback_result.model_copy(
-                    update={"results": target_results}
-                )
+                visible_fallback = fallback_result.model_copy(update={"results": target_results})
                 bounded_fallback = self._bounded_result(
                     visible_fallback, limits.max_tool_result_characters
                 )
@@ -1085,9 +1168,7 @@ class BoundedResearchAgent:
             )
             tool_started = monotonic()
             try:
-                result, retrieved = self._execute(
-                    tools, resolved_action, limits, len(evidence)
-                )
+                result, retrieved = self._execute(tools, resolved_action, limits, len(evidence))
             except SQLAlchemyError as error:
                 self._record_timing(timings, "tool_execution_ms", tool_started)
                 if self._is_database_statement_timeout(error):
@@ -1172,9 +1253,7 @@ class BoundedResearchAgent:
             tool_results.append(
                 {
                     "tool_name": resolved_action.tool_name,
-                    "tool_arguments": self._prompt_safe_arguments(
-                        resolved_action, tool_results
-                    ),
+                    "tool_arguments": self._prompt_safe_arguments(resolved_action, tool_results),
                     "result": bounded,
                     "citation_candidates": citation_candidates,
                 }
@@ -1328,6 +1407,7 @@ class BoundedResearchAgent:
                     source_chunk_text=item.chunk_text,
                     similarity_score=item.similarity_score,
                     content_type=ContentType(item.content_type),
+                    rights_status=item.rights_status,
                 )
                 for item in result.results[:maximum]
             ]
@@ -1346,6 +1426,7 @@ class BoundedResearchAgent:
                 source_chunk_text=item.chunk_text,
                 similarity_score=0.0,
                 content_type=ContentType(item.content_type),
+                rights_status=item.rights_status,
             )
             for item in chunks[:maximum]
         ]
@@ -1559,9 +1640,10 @@ class BoundedResearchAgent:
     @staticmethod
     def _is_database_statement_timeout(error: SQLAlchemyError) -> bool:
         original = getattr(error, "orig", None)
-        return getattr(original, "sqlstate", None) == "57014" or getattr(
-            original, "pgcode", None
-        ) == "57014"
+        return (
+            getattr(original, "sqlstate", None) == "57014"
+            or getattr(original, "pgcode", None) == "57014"
+        )
 
     @staticmethod
     def _record_timing(timings: dict[str, int], stage: str, started: float) -> int:

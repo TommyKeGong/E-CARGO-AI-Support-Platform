@@ -167,9 +167,7 @@ def timed_agent_search_wrapper(
 ) -> Callable[..., Any]:
     """Wrap the ResearchTools query-named contract while recording retrieval time."""
 
-    def timed_agent_search(
-        self: Any, query: str, top_k: int = 5, document_ids: Any = None
-    ) -> Any:
+    def timed_agent_search(self: Any, query: str, top_k: int = 5, document_ids: Any = None) -> Any:
         started = monotonic()
         try:
             result = original_search(self, query, top_k, document_ids)
@@ -247,8 +245,6 @@ def _worker_result(
     private_result_file: str | None = None,
 ) -> dict[str, Any]:
     """Run one local pipeline case; only sanitized metrics and source IDs are emitted."""
-    from sqlalchemy.orm import Session
-
     from app.db import create_database_engine
     from app.embeddings.local import get_local_encoder, semantic_search
     from app.rag.agent import (
@@ -263,6 +259,7 @@ def _worker_result(
     from app.rag.orchestrator import GroundedRAGOrchestrator
     from app.rag.providers import OllamaProvider
     from app.research_tools import ResearchTools
+    from sqlalchemy.orm import Session
 
     started = monotonic()
     decision_started = monotonic()
@@ -726,9 +723,7 @@ def main(argv: list[str] | None = None) -> int:
         "--live", action="store_true", help="run actual local database/Ollama checks"
     )
     parser.add_argument("--output", type=Path, help="write the sanitized JSON report to this path")
-    parser.add_argument(
-        "--output-csv", type=Path, help="write allowlisted metrics to a CSV file"
-    )
+    parser.add_argument("--output-csv", type=Path, help="write allowlisted metrics to a CSV file")
     parser.add_argument(
         "--save-private-results",
         action="store_true",
@@ -873,9 +868,7 @@ def main(argv: list[str] | None = None) -> int:
                     mode,
                     args.timeout_seconds,
                     args.max_output_tokens,
-                    private_result_path
-                    if mode in {"literature", "research_agent"}
-                    else None,
+                    private_result_path if mode in {"literature", "research_agent"} else None,
                 )
                 report["results"].append(result)
                 request_count += 1

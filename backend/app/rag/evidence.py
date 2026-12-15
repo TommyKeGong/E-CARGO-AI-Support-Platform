@@ -16,6 +16,7 @@ class Evidence:
     similarity_score: float
     source_chunk_text: str | None = None
     content_type: ContentType = ContentType.UNKNOWN
+    rights_status: str = "unknown"
 
     @property
     def original_chunk_text(self) -> str:
@@ -85,6 +86,7 @@ class EvidenceSelector:
                     similarity_score=result.similarity_score,
                     source_chunk_text=result.chunk_text,
                     content_type=result.content_type,
+                    rights_status=result.rights_status,
                 )
             )
             decisions.append(EvidenceDecision(result, True, "selected"))

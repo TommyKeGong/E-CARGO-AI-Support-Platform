@@ -102,6 +102,7 @@ class ResearchChunkReference(BaseModel):
     pdf_page_number: int = Field(ge=1)
     chunk_text: str
     content_type: ContentTypeLiteral = "UNKNOWN"
+    rights_status: str = "unknown"
 
 
 class ResearchChunkPage(BaseModel):
@@ -143,6 +144,7 @@ class ResearchSearchResult(BaseModel):
     chunk_text: str
     similarity_score: float
     content_type: ContentTypeLiteral = "UNKNOWN"
+    rights_status: str = "unknown"
 
 
 class ResearchSearchResponse(BaseModel):
@@ -251,6 +253,13 @@ class RetrievalResponse(BaseModel):
     selected_count: int
 
 
+class ProviderUsageResponse(BaseModel):
+    input_tokens: int | None = Field(default=None, ge=0)
+    output_tokens: int | None = Field(default=None, ge=0)
+    cached_input_tokens: int | None = Field(default=None, ge=0)
+    source: Literal["provider_reported", "locally_estimated", "unavailable"] = "unavailable"
+
+
 class AskResponse(BaseModel):
     question: str
     answer: str | None
@@ -265,6 +274,12 @@ class AskResponse(BaseModel):
     stage_timings_ms: dict[str, int] = Field(default_factory=dict)
     intent: Literal["greeting", "system_help", "general_chat", "research", "follow_up"] = "research"
     response_mode: Literal["research", "conversation", "help"] = "research"
+    model_id: str | None = None
+    execution_location: Literal["local", "external", "unknown"] = "unknown"
+    usage: ProviderUsageResponse = Field(default_factory=ProviderUsageResponse)
+    provider_latency_ms: int = Field(default=0, ge=0)
+    provider_request_id: str | None = None
+    request_id: str | None = None
 
 
 class AgentAskRequest(BaseModel):
@@ -299,3 +314,8 @@ class AgentAskResponse(BaseModel):
     debug_trace: list[AgentTraceResponse] | None = None
     intent: Literal["greeting", "system_help", "general_chat", "research", "follow_up"] = "research"
     response_mode: Literal["research", "conversation", "help"] = "research"
+    model_id: str | None = None
+    execution_location: Literal["local", "external", "unknown"] = "unknown"
+    usage: ProviderUsageResponse = Field(default_factory=ProviderUsageResponse)
+    provider_latency_ms: int = Field(default=0, ge=0)
+    provider_call_count: int = Field(default=0, ge=0)

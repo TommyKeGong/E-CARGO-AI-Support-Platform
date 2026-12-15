@@ -79,8 +79,16 @@ function categoryLabel(category: ErrorCategory | null | undefined): string | und
     RETRIEVAL_ERROR: 'Retrieval unavailable',
     TOOL_ARGUMENT_ERROR: 'Research tool request was invalid',
     DOCUMENT_RESOLUTION_ERROR: 'A referenced paper could not be resolved',
-    PROVIDER_UNAVAILABLE: 'Local model unavailable',
-    PROVIDER_TIMEOUT: 'Local model timed out',
+    PROVIDER_UNAVAILABLE: 'Model provider unavailable',
+    PROVIDER_AUTHENTICATION_ERROR: 'Provider authentication failed',
+    PROVIDER_RATE_LIMITED: 'Model provider is rate limiting requests',
+    PROVIDER_TIMEOUT: 'Model provider timed out',
+    CONTEXT_LIMIT_EXCEEDED: 'The request exceeds the model context limit',
+    UNSUPPORTED_CAPABILITY: 'The selected model cannot run this request mode',
+    INVALID_PROVIDER_REQUEST: 'The model request was rejected',
+    SAFETY_REFUSAL: 'The provider declined this request',
+    EXTERNAL_DATA_BLOCKED: 'External processing is not authorized for this evidence',
+    UNKNOWN_PROVIDER_ERROR: 'Model provider failed',
     AGENT_DEADLINE_EXCEEDED: 'Research request timed out',
     AGENT_LIMIT_EXCEEDED: 'Research Agent limit reached',
     OUTPUT_TRUNCATED: 'Model output was incomplete',
@@ -402,10 +410,15 @@ function ConversationItem({ turn, onOpenSource }: { turn: ChatTurn; onOpenSource
             <>
               <div className="answer-meta">
                 <span className="answer-author">E-CARGO</span>
-                <span className="provider-label">{turn.response.provider === 'ollama' ? 'Local model' : turn.response.provider === 'intent-router' ? 'Quick response' : turn.response.provider}</span>
+                <span className="provider-label">{turn.response.provider === 'intent-router' ? 'Quick response' : turn.response.provider}</span>
+                {turn.response.model_id && <span className="provider-label">{turn.response.model_id}</span>}
+                {turn.response.execution_location && turn.response.execution_location !== 'unknown' && <span className="provider-label">{turn.response.execution_location === 'local' ? 'Local' : 'External'}</span>}
                 <span className="response-mode-label">{responseModeLabel(turn.response)}</span>
                 <span className={'status-label status-' + turn.response.status}>{statusLabel(turn.response)}</span>
                 {isAgentResponse(turn.response) && <span className="agent-meta">{turn.response.tool_call_count} tool calls · {(turn.response.execution_time_ms / 1000).toFixed(1)} sec</span>}
+                {!isAgentResponse(turn.response) && turn.response.provider_latency_ms !== undefined && turn.response.provider_latency_ms > 0 && <span className="agent-meta">Model {(turn.response.provider_latency_ms / 1000).toFixed(1)} sec</span>}
+                {turn.response.usage?.source === 'provider_reported' && <span className="agent-meta">{turn.response.usage.input_tokens ?? '?'} in · {turn.response.usage.output_tokens ?? '?'} out</span>}
+                {turn.response.request_id && <span className="agent-meta" title={'Request ID: ' + turn.response.request_id}>Request {turn.response.request_id.slice(0, 8)}</span>}
               </div>
               <div className="answer-text">{turn.response.answer ?? 'Evidence was retrieved, but this mode did not generate an answer. Expand the evidence below or revise your question and try again.'}</div>
               {turn.response.invalid_citation_count > 0 && <p className="citation-warning" role="status">{turn.response.invalid_citation_count} citation(s) failed validation and were excluded from the answer.</p>}

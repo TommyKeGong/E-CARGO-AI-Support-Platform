@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ecargo.local/schemas/provider-pricing.schema.json",
+  "title": "Versioned optional provider pricing configuration",
+  "type": "object",
+  "required": ["version", "effective_date", "currency", "rates"],
+  "properties": {
+    "version": {"type": "string", "minLength": 1},
+    "effective_date": {"type": "string", "format": "date"},
+    "currency": {"type": "string", "minLength": 3, "maxLength": 3},
+    "rates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["provider", "model_id", "input_per_million", "output_per_million"],
+        "properties": {
+          "provider": {"type": "string", "minLength": 1},
+          "model_id": {"type": "string", "minLength": 1},
+          "input_per_million": {"type": "number", "minimum": 0},
+          "cached_input_per_million": {"type": ["number", "null"], "minimum": 0},
+          "output_per_million": {"type": "number", "minimum": 0},
+          "source_url": {"type": "string", "format": "uri"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

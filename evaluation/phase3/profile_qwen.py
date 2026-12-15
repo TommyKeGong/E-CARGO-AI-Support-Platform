@@ -13,10 +13,6 @@ from typing import Any
 
 sys.path.insert(0, "/app")
 
-from run_retrieval_benchmark import _dense_search
-from sqlalchemy import text
-from sqlalchemy.orm import Session
-
 from app.db import create_database_engine
 from app.embeddings.local import (
     LOCAL_MODEL_ID,
@@ -27,6 +23,9 @@ from app.embeddings.local import (
 from app.rag.citations import CitationValidator
 from app.rag.evidence import EvidenceSelector
 from app.rag.providers import OllamaProvider, ProviderError, _post_json
+from run_retrieval_benchmark import _dense_search
+from sqlalchemy import text
+from sqlalchemy.orm import Session
 
 QUESTION = "What is the E-CARGO model?"
 HERE = Path(__file__).resolve().parent

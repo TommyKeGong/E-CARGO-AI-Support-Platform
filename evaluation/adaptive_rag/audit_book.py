@@ -11,12 +11,11 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import pymupdf as fitz
-from sqlalchemy import select
-from sqlalchemy.orm import Session
-
 from app.db import create_database_engine
 from app.embeddings.local import LOCAL_MODEL_ID, LOCAL_MODEL_REVISION
 from app.models import AcademicDocument, ChunkEmbedding, DocumentChunk, DocumentSection
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 DEFINITION_OR_CONCEPT_CUE = re.compile(
     r"\b(?:definition|defined|means?|refers?\s+to|E[\W_]*CARGO|GMRA|GRA|"
@@ -159,14 +158,10 @@ def audit(pdf_path: Path, document_id: str) -> dict[str, object]:
                 round(len(tokens & stored) / len(tokens), 4) if tokens else None
             )
         content_pages = [
-            number
-            for number, text in enumerate(page_text, start=1)
-            if len(text.strip()) >= 40
+            number for number, text in enumerate(page_text, start=1) if len(text.strip()) >= 40
         ]
         indexed_pages = set(chunk_count_by_page)
-        missing_content_pages = [
-            number for number in content_pages if number not in indexed_pages
-        ]
+        missing_content_pages = [number for number in content_pages if number not in indexed_pages]
         low_overlap_pages = [
             number
             for number in content_pages
@@ -250,9 +245,7 @@ def audit(pdf_path: Path, document_id: str) -> dict[str, object]:
 
         valid_page_numbers = set(range(1, len(pdf) + 1))
         outside_page_numbers = sorted(indexed_pages - valid_page_numbers)
-        page_overlaps = [
-            value for value in overlap_by_page.values() if value is not None
-        ]
+        page_overlaps = [value for value in overlap_by_page.values() if value is not None]
         return {
             "document_id": document.document_id,
             "pdf_pages": len(pdf),

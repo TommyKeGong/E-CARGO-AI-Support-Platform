@@ -1,12 +1,8 @@
 import os
 from collections.abc import Generator
 
-import pytest
-from httpx import ASGITransport, AsyncClient
-from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.orm import Session
-
 import app.main as main_module
+import pytest
 from app.db import get_db_session
 from app.embeddings.local import (
     LOCAL_EMBEDDING_DIMENSION,
@@ -17,6 +13,9 @@ from app.embeddings.local import (
 )
 from app.main import app
 from app.models import AcademicDocument, ChunkEmbedding, DocumentChunk, DocumentSection
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
 
 
 @pytest.fixture()
@@ -194,6 +193,7 @@ def test_semantic_search_applies_small_document_weight_without_changing_cosine_s
     assert [result.document_id for result in results] == [boosted_id, normal_id]
     assert results[0].similarity_score == results[1].similarity_score == 1.0
     assert results[0].weighted_rank_score > results[1].weighted_rank_score
+
 
 def test_semantic_search_excludes_only_confirmed_bibliography(database_session: Session) -> None:
     document_id = "TEST-EMBED-SECTIONS"

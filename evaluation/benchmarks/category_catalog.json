@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "source": "Existing cross-mode matrix and phase3 retrieval benchmark categories",
+  "categories": [
+    "agent_robustness",
+    "algorithm",
+    "answer_relevance_topic_drift",
+    "basic_ecargo",
+    "citation_integrity",
+    "comparison",
+    "comparison_reasoning",
+    "definition",
+    "errors_performance",
+    "experiment",
+    "general",
+    "insufficient_evidence",
+    "literature_research",
+    "mathematical",
+    "math_concepts",
+    "publication",
+    "terminology_language",
+    "unsupported",
+    "unsupported_false_premise"
+  ]
+}

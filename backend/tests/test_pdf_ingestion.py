@@ -2,7 +2,6 @@ from pathlib import Path
 
 import pymupdf
 import pytest
-
 from app.ingestion.pdf import PDFIngestionError, chunk_extraction, extract_pdf
 
 

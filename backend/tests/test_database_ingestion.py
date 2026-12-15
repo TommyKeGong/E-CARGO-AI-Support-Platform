@@ -3,13 +3,12 @@ from pathlib import Path
 
 import pymupdf
 import pytest
-from sqlalchemy import select
-from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
-
 from app.db import create_database_engine
 from app.ingestion.service import document_id_for, ingest_pdf
 from app.models import AcademicDocument, DocumentChunk, DocumentSection
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
 
 
 def make_pdf(path: Path) -> None:

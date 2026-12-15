@@ -16,17 +16,6 @@ from typing import Any
 
 sys.path.insert(0, "/app")
 
-from retrieval_experiments import (
-    binary_rank_metrics,
-    classify_intent,
-    diversify_by_source,
-    expand_domain_query,
-    phrase_match_score,
-    reciprocal_rank_fusion,
-)
-from sqlalchemy import func, select, text
-from sqlalchemy.orm import Session
-
 from app.db import create_database_engine
 from app.embeddings.local import (
     LOCAL_MODEL_ID,
@@ -37,6 +26,16 @@ from app.embeddings.local import (
 )
 from app.models import AcademicDocument, ChunkEmbedding, DocumentChunk
 from app.rag.evidence import EvidenceSelector
+from retrieval_experiments import (
+    binary_rank_metrics,
+    classify_intent,
+    diversify_by_source,
+    expand_domain_query,
+    phrase_match_score,
+    reciprocal_rank_fusion,
+)
+from sqlalchemy import func, select, text
+from sqlalchemy.orm import Session
 
 HERE = Path(__file__).resolve().parent
 TOP_K = 20

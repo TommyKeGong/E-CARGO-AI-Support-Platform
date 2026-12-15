@@ -157,6 +157,7 @@ def definition_aware_search(
             distance,
             content_type,
             AcademicDocument.retrieval_weight,
+            AcademicDocument.rights_status,
             lexical_score,
         )
         .join(ChunkEmbedding, ChunkEmbedding.chunk_id == DocumentChunk.chunk_id)
@@ -181,7 +182,15 @@ def definition_aware_search(
     lexical_rows = session.execute(statement).all()
 
     lexical_by_id: dict[str, SemanticResult] = {}
-    for chunk, source_filename, cosine_distance, kind, weight, _score in lexical_rows:
+    for (
+        chunk,
+        source_filename,
+        cosine_distance,
+        kind,
+        weight,
+        rights_status,
+        _score,
+    ) in lexical_rows:
         if definition_evidence_signal(chunk.chunk_text, intent.target_concept) == 0:
             continue
         lexical_by_id[chunk.chunk_id] = SemanticResult(
@@ -193,11 +202,9 @@ def definition_aware_search(
             similarity_score=1.0 - float(cosine_distance),
             content_type=ContentType(kind),
             retrieval_weight=float(weight),
+            rights_status=rights_status,
         )
-    lexical_ranks = {
-        chunk_id: rank
-        for rank, chunk_id in enumerate(lexical_by_id, start=1)
-    }
+    lexical_ranks = {chunk_id: rank for rank, chunk_id in enumerate(lexical_by_id, start=1)}
 
     candidates = dict(dense_by_id)
     candidates.update(lexical_by_id)
@@ -205,11 +212,7 @@ def definition_aware_search(
     for chunk_id, result in candidates.items():
         dense_rank = dense_ranks.get(chunk_id)
         lexical_rank = lexical_ranks.get(chunk_id)
-        rrf = sum(
-            1 / (60 + rank)
-            for rank in (dense_rank, lexical_rank)
-            if rank is not None
-        )
+        rrf = sum(1 / (60 + rank) for rank in (dense_rank, lexical_rank) if rank is not None)
         hits.append(
             DefinitionSearchHit(
                 result=result,

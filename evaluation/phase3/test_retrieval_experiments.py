@@ -1,6 +1,8 @@
 import json
 import unittest
 
+from app.rag.evidence import Evidence
+from app.rag.providers import OllamaProvider, ProviderOutputError
 from retrieval_experiments import (
     binary_rank_metrics,
     classify_intent,
@@ -9,9 +11,6 @@ from retrieval_experiments import (
     phrase_match_score,
     reciprocal_rank_fusion,
 )
-
-from app.rag.evidence import Evidence
-from app.rag.providers import OllamaProvider, ProviderOutputError
 
 
 class RetrievalExperimentTests(unittest.TestCase):
