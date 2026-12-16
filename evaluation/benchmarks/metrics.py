@@ -10,6 +10,19 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+from evaluation.benchmarks.run_contract import (
+    Eligibility,
+    IdentityStatus,
+    Outcome,
+    ResultArtifactV1,
+    dataset_digest,
+    find_duplicate_keys,
+    match_annotations,
+    parse_result_artifact,
+    validate_manifest_v1,
+    validate_result_identity,
+)
+
 ROOT = Path(__file__).resolve().parents[2]
 PRIVATE_ROOT = (ROOT / "evaluation" / "results" / "local-private").resolve()
 VERIFIED_EVIDENCE_STATES = {"human_verified", "domain_expert_approved"}
@@ -26,6 +39,15 @@ def _metric(numerator: float | int, denominator: float | int) -> dict[str, Any]:
     }
 
 
+def _model_abstention_rate(outcomes: Counter[str]) -> dict[str, Any]:
+    """Report observed model decisions, not whether abstention was correct."""
+    abstained = outcomes[Outcome.MODEL_ABSTAINED]
+    report = _metric(abstained, outcomes[Outcome.ANSWERED] + abstained)
+    if not report["denominator"]:
+        report["status"] = "PENDING_NO_ATTRIBUTED_MODEL_DECISIONS"
+    return report
+
+
 def _latencies(values: list[int]) -> dict[str, Any]:
     ordered = sorted(values)
     if not ordered:
@@ -40,8 +62,98 @@ def _latencies(values: list[int]) -> dict[str, Any]:
     }
 
 
-def calculate_technical_metrics(records: list[dict[str, Any]]) -> dict[str, Any]:
+def _phase_records(
+    manifest: Any,
+    records: list[dict[str, Any]],
+) -> tuple[Any, list[ResultArtifactV1], list[Any], int]:
+    phase = manifest if hasattr(manifest, "conditions") else validate_manifest_v1(manifest)
+    artifacts: list[ResultArtifactV1] = []
+    unverified_legacy = 0
+    for record in records:
+        if not isinstance(record, dict) or "schema_version" not in record:
+            unverified_legacy += 1
+            continue
+        try:
+            artifacts.append(parse_result_artifact(record))
+        except ValueError:
+            unverified_legacy += 1
+    duplicate_keys = find_duplicate_keys(artifacts)
+    decisions = [
+        validate_result_identity(phase, artifact, duplicate_keys) for artifact in artifacts
+    ]
+    return phase, artifacts, decisions, unverified_legacy
+
+
+def _technical_projection(artifact: ResultArtifactV1, decision: Any) -> dict[str, Any]:
+    data = dict(artifact.metrics or {})
+    status = {
+        "COMPLETED": "completed",
+        "FAILED": "failed",
+        "BLOCKED": "blocked",
+        "NOT_RUN": "not_run",
+    }[artifact.capture_status]
+    outcome = {
+        "ANSWERED": "answered",
+        "DRAFT_EXTRACTED": "draft_extracted",
+        "DETERMINISTIC_ROUTE": "deterministic_route",
+        "RETRIEVAL_ONLY": "retrieval_only",
+        "RETRIEVAL_INSUFFICIENT": "retrieval_insufficient",
+        "MODEL_ABSTAINED": "model_abstained",
+        "INSUFFICIENT_EVIDENCE_UNATTRIBUTED": "insufficient_evidence_unattributed",
+        "CITATION_VALIDATION_FAILED": "citation_validation_failed",
+        "PROVIDER_REFUSAL": "provider_refusal",
+        "RUNTIME_ERROR": "runtime_error",
+        "NOT_APPLICABLE": "not_applicable",
+    }[artifact.outcome]
+    data.update(
+        {
+            "status": status,
+            "final_outcome": outcome,
+            "identity_status": decision.identity_status,
+            "eligibility": decision.eligibility,
+            "identity_reasons": list(decision.reasons),
+            "run_identity": {
+                "run_id": artifact.identity.run_id,
+                "case_id": artifact.identity.case_id,
+                "condition_id": artifact.identity.condition_id,
+                "attempt": artifact.identity.attempt,
+            },
+        }
+    )
+    return data
+
+
+def calculate_technical_metrics(
+    records: list[dict[str, Any]],
+    *,
+    manifest: Any | None = None,
+) -> dict[str, Any]:
     """Aggregate runtime outcomes without treating them as academic accuracy."""
+    if manifest is not None:
+        phase, artifacts, decisions, legacy_count = _phase_records(manifest, records)
+        projected = [
+            _technical_projection(row, decision) for row, decision in zip(artifacts, decisions)
+        ]
+        report = calculate_technical_metrics(projected)
+        formal_outcomes = Counter(
+            row.outcome
+            for row, decision in zip(artifacts, decisions)
+            if decision.eligibility == Eligibility.FORMAL
+        )
+        report["abstention_rate"] = _model_abstention_rate(formal_outcomes)
+        report["abstention_rate_scope"] = "FORMAL_PRIMARY_ATTRIBUTED_MODEL_DECISIONS"
+        report["legacy_unverified"] = False
+        report["legacy_unverified_record_count"] = legacy_count
+        report["phase31a"] = {
+            "run_id": phase.run_id,
+            "intent": phase.intent,
+            "identity_status_counts": dict(Counter(row.identity_status for row in decisions)),
+            "eligibility_counts": dict(Counter(row.eligibility for row in decisions)),
+            "attempt_outcome_counts": dict(Counter(row.outcome for row in artifacts)),
+            "attempt_count_includes_all_capture_statuses": len(artifacts),
+            "academic_quality_claim": "NOT_ESTABLISHED",
+        }
+        return report
     completed = [row for row in records if row.get("status") == "completed"]
     outcomes = Counter(str(row.get("final_outcome") or "NOT_REPORTED") for row in completed)
     timeout_categories = {"PROVIDER_TIMEOUT", "AGENT_DEADLINE_EXCEEDED"}
@@ -124,6 +236,7 @@ def calculate_technical_metrics(records: list[dict[str, Any]]) -> dict[str, Any]
             "denominator": len(costs),
         },
         "academic_accuracy": "NOT_ESTIMATED_FROM_TECHNICAL_OUTCOMES",
+        "legacy_unverified": True,
     }
 
 
@@ -329,14 +442,185 @@ def _fact_coverage(
     return _metric(covered, denominator)
 
 
+def _imported_annotation_rows(dataset: dict[str, Any]) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+
+    def visit(value: Any) -> None:
+        if isinstance(value, list):
+            for item in value:
+                visit(item)
+        elif isinstance(value, dict):
+            if any(key in value for key in ("run_id", "review_kind", "question_id")):
+                rows.append(value)
+            else:
+                for item in value.values():
+                    visit(item)
+
+    visit(dataset.get("human_annotation_import"))
+    for case in dataset.get("cases", []):
+        if isinstance(case, dict):
+            visit(case.get("human_annotations"))
+    return rows
+
+
+def _rating_summary(values: list[int]) -> dict[str, Any]:
+    return {
+        "mean_score": round(statistics.mean(values), 3) if values else None,
+        "denominator": len(values),
+        "scores": values,
+    }
+
+
+def _strict_human_metrics(
+    dataset: dict[str, Any], records: list[dict[str, Any]], manifest: Any, *, k: int
+) -> dict[str, Any]:
+    phase_only = manifest if hasattr(manifest, "conditions") else validate_manifest_v1(manifest)
+    if dataset_digest(dataset) != phase_only.dataset_sha256:
+        return {
+            "k": k,
+            "systems": {},
+            "status": "CONFIG_MISMATCH",
+            "reason": "DATASET_HASH_MISMATCH",
+            "legacy_unverified": False,
+            "eligible_primary_formal_run_count": 0,
+            "annotation_identity_status_counts": {},
+        }
+    phase, artifacts, decisions, legacy_count = _phase_records(manifest, records)
+    eligible_artifacts = {
+        artifact.identity.key: artifact
+        for artifact, decision in zip(artifacts, decisions)
+        if decision.eligibility == Eligibility.FORMAL
+        and decision.identity_status == IdentityStatus.VERIFIED
+        and artifact.identity.attempt == 1
+    }
+    match_report = match_annotations(_imported_annotation_rows(dataset), eligible_artifacts)
+    status_counts = Counter(row.status for row in match_report.rows)
+    matched = match_report.matched_final_rows
+    output: dict[str, Any] = {}
+    condition_ids = sorted(condition.condition_id for condition in phase.conditions)
+    for condition_id in condition_ids:
+        condition_matches = [
+            row for row in matched if row.row.identity.condition_id == condition_id
+        ]
+        eligible_runs = [
+            artifact
+            for artifact in eligible_artifacts.values()
+            if artifact.identity.condition_id == condition_id
+        ]
+        answered_keys = {
+            artifact.identity.key
+            for artifact in eligible_runs
+            if artifact.outcome == Outcome.ANSWERED
+        }
+        answer_rows = [
+            row
+            for row in condition_matches
+            if row.row.identity.review_kind == "ANSWER" and row.row.identity.key in answered_keys
+        ]
+        citation_rows = [
+            row for row in condition_matches if row.row.identity.review_kind == "CITATION"
+        ]
+        retrieval_rows = [
+            row for row in condition_matches if row.row.identity.review_kind == "RETRIEVAL"
+        ]
+
+        def scores(rows: list[Any], field_name: str) -> list[int]:
+            return [
+                score
+                for row in rows
+                if (score := _as_int(row.row.values.get(field_name), minimum=0, maximum=4))
+                is not None
+            ]
+
+        citation_labels = [
+            str(row.row.values.get("claim_support_label") or "")
+            .strip()
+            .casefold()
+            .replace(" ", "_")
+            for row in citation_rows
+        ]
+        evaluable = [label for label in citation_labels if label in EVALUABLE_CITATION_LABELS]
+        supported = sum(label == "supported" for label in evaluable)
+        unsupported = sum(label in {"unsupported", "contradicted"} for label in evaluable)
+        retrieval_scores = [
+            score
+            for row in retrieval_rows
+            if (score := _as_int(row.row.values.get("relevance_0_to_3"), minimum=0, maximum=3))
+            is not None
+        ]
+        formal_outcomes = Counter(artifact.outcome for artifact in eligible_runs)
+        answer_keys = {
+            row.row.identity.key for row in answer_rows if row.row.identity.item_key == "answer"
+        }
+        output[condition_id] = {
+            "run_count": len(eligible_runs),
+            "formal_outcome_counts": dict(formal_outcomes),
+            "answer_review_coverage": _metric(len(answer_keys), len(answered_keys)),
+            "model_abstention_rate": _model_abstention_rate(formal_outcomes),
+            "false_abstention_rate": {
+                **_metric(0, 0),
+                "status": "PENDING_VERIFIED_ANSWERABILITY",
+            },
+            "ratings": {
+                "answer_relevance": _rating_summary(scores(answer_rows, "answer_relevance_0_to_4")),
+                "factual_correctness": _rating_summary(
+                    scores(answer_rows, "factual_correctness_0_to_4")
+                ),
+                "answer_completeness": _rating_summary(scores(answer_rows, "completeness_0_to_4")),
+                "evidence_faithfulness": _rating_summary(
+                    scores(answer_rows, "evidence_faithfulness_0_to_4")
+                ),
+            },
+            "citation_support_rate": _metric(supported, len(evaluable)),
+            "unsupported_or_contradicted_claim_rate": _metric(unsupported, len(evaluable)),
+            "citation_review_coverage": {
+                "judged_claim_count": len(citation_labels),
+                "missing_citation_count": sum(
+                    label == "missing_citation" for label in citation_labels
+                ),
+                "unverifiable_count": sum(label == "unverifiable" for label in citation_labels),
+                "evaluable_claim_count": len(evaluable),
+            },
+            "retrieval": {
+                "judged_item_count": len(retrieval_rows),
+                "relevance_mean_0_to_3": _rating_summary(retrieval_scores),
+                "note": "Full-key annotations only; legacy rank-only review rows are excluded.",
+            },
+            "annotation_status": "AVAILABLE"
+            if answer_rows or retrieval_rows or citation_rows
+            else "PENDING_HUMAN_ANNOTATION",
+            "unjudged_labels_policy": (
+                "Only unique adjudicated rows matching the primary RunKey and required "
+                "artifact/answer/evidence digests enter the score."
+            ),
+        }
+    return {
+        "k": k,
+        "systems": output,
+        "annotation_identity_status_counts": dict(status_counts),
+        "eligible_primary_formal_run_count": len(eligible_artifacts),
+        "legacy_unverified_record_count": legacy_count,
+        "legacy_unverified": False,
+        "verified_question_answerability_count": 0,
+        "verified_gold_evidence_count": 0,
+        "warning": (
+            "No benchmark-quality conclusion is inferred; failed, missing, stale, duplicate, and "
+            "non-adjudicated reviews do not enter denominators."
+        ),
+    }
+
+
 def calculate_human_metrics(
     dataset: dict[str, Any],
     records: list[dict[str, Any]],
     *,
     system_aliases: dict[str, str] | None = None,
     k: int = 5,
+    manifest: Any | None = None,
 ) -> dict[str, Any]:
     """Calculate only explicitly annotated metrics; blank labels stay out of denominators."""
+    if manifest is not None:
+        return _strict_human_metrics(dataset, records, manifest, k=k)
     aliases = {str(key).casefold(): str(value) for key, value in (system_aliases or {}).items()}
     cases = dataset.get("cases", [])
     cases_by_id = {str(case.get("question_id")): case for case in cases if case.get("question_id")}
@@ -516,6 +800,7 @@ def calculate_human_metrics(
             "Human-dependent values require independent annotations; candidate GPT "
             "answers and source matches do not count as gold labels."
         ),
+        "legacy_unverified": True,
     }
 
 
@@ -525,12 +810,14 @@ def build_metrics_report(
     *,
     system_aliases: dict[str, str] | None = None,
     k: int = 5,
+    manifest: Any | None = None,
 ) -> dict[str, Any]:
     return {
         "report_version": 1,
-        "technical": calculate_technical_metrics(records),
+        "legacy_unverified": manifest is None,
+        "technical": calculate_technical_metrics(records, manifest=manifest),
         "human_evaluation": calculate_human_metrics(
-            dataset, records, system_aliases=system_aliases, k=k
+            dataset, records, system_aliases=system_aliases, k=k, manifest=manifest
         ),
         "interpretation_guardrails": [
             "Answered rate is not academic accuracy.",
@@ -554,6 +841,7 @@ def main() -> int:
     parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--system-map", type=Path)
+    parser.add_argument("--phase31a-manifest", type=Path)
     parser.add_argument("--k", type=int, default=5)
     args = parser.parse_args()
     try:
@@ -561,6 +849,8 @@ def main() -> int:
             _private(path)
         if args.system_map:
             _private(args.system_map)
+        if args.phase31a_manifest:
+            _private(args.phase31a_manifest)
         if not 1 <= args.k <= 20:
             raise ValueError("K must be between 1 and 20")
         dataset = json.loads(args.dataset.read_text(encoding="utf-8"))
@@ -570,7 +860,14 @@ def main() -> int:
             if line.strip()
         ]
         aliases = json.loads(args.system_map.read_text(encoding="utf-8")) if args.system_map else {}
-        report = build_metrics_report(dataset, records, system_aliases=aliases, k=args.k)
+        phase_manifest = (
+            json.loads(args.phase31a_manifest.read_text(encoding="utf-8"))
+            if args.phase31a_manifest
+            else None
+        )
+        report = build_metrics_report(
+            dataset, records, system_aliases=aliases, k=args.k, manifest=phase_manifest
+        )
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(
             json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

@@ -1,0 +1,173 @@
+[
+  {
+    "id": "known-zero-soft",
+    "answers": {
+      "goal": "coverage",
+      "role": "qa",
+      "minimum": "0",
+      "maximum": "2",
+      "preference": "prefer-two"
+    },
+    "confirm": true,
+    "envelope": {
+      "contract_version": 1,
+      "source": "SYNTHETIC_PRESET",
+      "draft_revision": 5,
+      "local_review": "LOCAL_SYNTHETIC_CONFIRMED",
+      "applied": [
+        "goal",
+        "role",
+        "minimum",
+        "maximum",
+        "preference"
+      ],
+      "choices": {
+        "goal": "coverage",
+        "role": "qa",
+        "minimum": 0,
+        "maximum": 2,
+        "preference": "prefer-two"
+      }
+    },
+    "expected": {
+      "domain_error_codes": [],
+      "constraints": 3
+    }
+  },
+  {
+    "id": "conflicting-bounds",
+    "answers": {
+      "goal": "qualification",
+      "role": "build",
+      "minimum": "3",
+      "maximum": "1",
+      "preference": "none"
+    },
+    "confirm": false,
+    "envelope": {
+      "contract_version": 1,
+      "source": "SYNTHETIC_PRESET",
+      "draft_revision": 5,
+      "local_review": "DRAFT",
+      "applied": [
+        "goal",
+        "role",
+        "minimum",
+        "maximum",
+        "preference"
+      ],
+      "choices": {
+        "goal": "qualification",
+        "role": "build",
+        "minimum": 3,
+        "maximum": 1,
+        "preference": "none"
+      }
+    },
+    "expected": {
+      "domain_error_codes": [
+        "MINIMUM_EXCEEDS_MAXIMUM"
+      ],
+      "constraints": 2
+    }
+  },
+  {
+    "id": "known-minimum-unknown-maximum",
+    "answers": {
+      "goal": "coverage",
+      "role": "qa",
+      "minimum": "2",
+      "maximum": "unknown",
+      "preference": "none"
+    },
+    "confirm": false,
+    "envelope": {
+      "contract_version": 1,
+      "source": "SYNTHETIC_PRESET",
+      "draft_revision": 5,
+      "local_review": "DRAFT",
+      "applied": [
+        "goal",
+        "role",
+        "minimum",
+        "maximum",
+        "preference"
+      ],
+      "choices": {
+        "goal": "coverage",
+        "role": "qa",
+        "minimum": 2,
+        "maximum": null,
+        "preference": "none"
+      }
+    },
+    "expected": {
+      "domain_error_codes": [],
+      "constraints": 1
+    }
+  },
+  {
+    "id": "unapplied-bounds",
+    "answers": {
+      "goal": "coverage",
+      "role": "qa"
+    },
+    "confirm": false,
+    "envelope": {
+      "contract_version": 1,
+      "source": "SYNTHETIC_PRESET",
+      "draft_revision": 2,
+      "local_review": "DRAFT",
+      "applied": [
+        "goal",
+        "role"
+      ],
+      "choices": {
+        "goal": "coverage",
+        "role": "qa",
+        "minimum": null,
+        "maximum": null,
+        "preference": null
+      }
+    },
+    "expected": {
+      "domain_error_codes": [],
+      "constraints": 0
+    }
+  },
+  {
+    "id": "unknown-role-retains-facts",
+    "answers": {
+      "goal": "qualification",
+      "role": "unknown",
+      "minimum": "0",
+      "maximum": "2",
+      "preference": "prefer-two"
+    },
+    "confirm": false,
+    "envelope": {
+      "contract_version": 1,
+      "source": "SYNTHETIC_PRESET",
+      "draft_revision": 5,
+      "local_review": "DRAFT",
+      "applied": [
+        "goal",
+        "role",
+        "minimum",
+        "maximum",
+        "preference"
+      ],
+      "choices": {
+        "goal": "qualification",
+        "role": null,
+        "minimum": 0,
+        "maximum": 2,
+        "preference": "prefer-two"
+      }
+    },
+    "expected": {
+      "domain_error_codes": [],
+      "constraints": 3
+    }
+  }
+]

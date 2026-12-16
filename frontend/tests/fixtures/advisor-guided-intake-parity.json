@@ -1,0 +1,62 @@
+[
+  {
+    "id": "known-zero-soft-preference",
+    "goal": "coverage",
+    "role": "qa",
+    "minimum": "0",
+    "maximum": "2",
+    "preference": "prefer-two",
+    "expected": {
+      "minimum": 0,
+      "maximum": 2,
+      "problem": null,
+      "confirm": true,
+      "pythonMinimum": "ADMITTED_SYNTHETIC_ONLY"
+    }
+  },
+  {
+    "id": "bounds-conflict",
+    "goal": "qualification",
+    "role": "qa",
+    "minimum": "3",
+    "maximum": "1",
+    "preference": "none",
+    "expected": {
+      "minimum": 3,
+      "maximum": 1,
+      "problem": "MINIMUM_EXCEEDS_MAXIMUM",
+      "confirm": false,
+      "pythonMinimum": "CONFLICT"
+    }
+  },
+  {
+    "id": "minimum-unknown",
+    "goal": "coverage",
+    "role": "qa",
+    "minimum": "unknown",
+    "maximum": "2",
+    "preference": "none",
+    "expected": {
+      "minimum": null,
+      "maximum": 2,
+      "problem": "INCOMPLETE",
+      "confirm": false,
+      "pythonMinimum": "UNKNOWN"
+    }
+  },
+  {
+    "id": "maximum-unknown",
+    "goal": "coverage",
+    "role": "qa",
+    "minimum": "2",
+    "maximum": "unknown",
+    "preference": "none",
+    "expected": {
+      "minimum": 2,
+      "maximum": null,
+      "problem": "INCOMPLETE",
+      "confirm": false,
+      "pythonMinimum": "ADMITTED_SYNTHETIC_ONLY"
+    }
+  }
+]

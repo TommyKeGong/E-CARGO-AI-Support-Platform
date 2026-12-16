@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from uuid import uuid4
 
@@ -14,11 +15,13 @@ from app.llm.contracts import GenerationRequest, LLMMessage, LLMProvider, LLMPro
 from app.solution_advisor.schemas import (
     AgentRecord,
     AssumptionRecord,
+    BindingPhase,
     CandidateExtraction,
     CandidateModelKind,
     CandidateModelStatus,
     ConstraintOrigin,
     ConstraintRecord,
+    ConfirmationSource,
     MissingInformation,
     ModelRecommendation,
     NamedEntityRecord,
@@ -35,6 +38,7 @@ from app.solution_advisor.schemas import (
     ScalarValue,
     SourceSpan,
     StateEvent,
+    StaffingBinding,
     TextCollection,
     ValidationIssue,
     ValidationLevel,
@@ -56,6 +60,194 @@ class SolutionAdvisorError(ValueError):
         super().__init__(message)
         self.code = code
         self.diagnostics = diagnostics or {}
+
+
+def _exact_staff_scalar(value: ScalarValue, expected: int) -> bool:
+    return (
+        value.state == ValueState.KNOWN
+        and type(value.value) is int
+        and value.value == expected
+        and value.unit == "person"
+    )
+
+
+def _staffing_binding_reasons(
+    specification: ProblemSpecification,
+    events: Sequence[StateEvent],
+    binding: StaffingBinding,
+) -> tuple[str, ...]:
+    reasons: list[str] = []
+    by_id: dict[str, StateEvent] = {}
+    duplicate_ids: set[str] = set()
+    for event in events:
+        if event.event_id in by_id:
+            duplicate_ids.add(event.event_id)
+        by_id[event.event_id] = event
+    if duplicate_ids:
+        reasons.append("DUPLICATE_STATE_EVENT_ID")
+    role = next((item for item in specification.roles if item.entity_id == binding.role_id), None)
+    if role is None:
+        reasons.append("STAFFING_ROLE_MISSING")
+    missing = next(
+        (
+            item
+            for item in specification.missing_information
+            if item.item_id == binding.missing_item_id
+        ),
+        None,
+    )
+    if (
+        missing is None
+        or missing.code != "STAFFING_EXACT_REQUIRED"
+        or missing.field_path != "roles.exact_staff"
+    ):
+        reasons.append("STAFFING_MISSING_ITEM_INVALID")
+    if binding.opened_spec_version > specification.specification_version:
+        reasons.append("STAFFING_OPEN_VERSION_INVALID")
+    opening_events = [
+        item
+        for item in events
+        if item.kind == "STAFFING_CLARIFICATION_OPENED"
+        and item.target_record_id == binding.role_id
+        and item.field_path == "roles.exact_staff"
+    ]
+    if not opening_events:
+        reasons.append("STAFFING_OPEN_EVENT_MISSING")
+    elif (
+        binding.phase != BindingPhase.INVALIDATED
+        and binding.opened_spec_version != specification.specification_version
+        and binding.applied_spec_version is None
+    ):
+        reasons.append("STAFFING_OPEN_VERSION_STALE")
+    reply = by_id.get(binding.reply_event_id) if binding.reply_event_id else None
+    if binding.reply_event_id and (
+        reply is None
+        or reply.kind != "STAFFING_REPLY_RECEIVED"
+        or reply.target_record_id != binding.role_id
+        or reply.field_path != "roles.exact_staff"
+        or not reply.source_statement
+    ):
+        reasons.append("STAFFING_REPLY_EVENT_INVALID")
+    elif reply is not None:
+        current_open = (
+            max(opening_events, key=lambda item: item.revision) if opening_events else None
+        )
+        if current_open is not None and reply.revision <= current_open.revision:
+            reasons.append("STAFFING_REPLY_PRECEDES_OPEN")
+    if binding.phase in {
+        BindingPhase.INTERPRETED,
+        BindingPhase.APPLIED,
+        BindingPhase.VALIDATED_PENDING,
+        BindingPhase.CONFIRMED,
+    }:
+        if reply is None or binding.value is None or reply.source_statement != str(binding.value):
+            reasons.append("STAFFING_TYPED_REPLY_MISMATCH")
+        elif binding.phase != BindingPhase.INVALIDATED and not any(
+            item.kind == "STAFFING_REPLY_INTERPRETED"
+            and item.target_record_id == binding.role_id
+            and item.revision > reply.revision
+            for item in events
+        ):
+            reasons.append("STAFFING_INTERPRETATION_EVENT_MISSING")
+    if binding.phase in {
+        BindingPhase.APPLIED,
+        BindingPhase.VALIDATED_PENDING,
+        BindingPhase.CONFIRMED,
+    }:
+        if binding.applied_spec_version != binding.opened_spec_version + 1:
+            reasons.append("STAFFING_APPLIED_VERSION_INVALID")
+        if binding.applied_spec_version != specification.specification_version:
+            reasons.append("STAFFING_SPEC_VERSION_STALE")
+        if (
+            role is None
+            or binding.value is None
+            or not (
+                _exact_staff_scalar(role.minimum_staff, binding.value)
+                and _exact_staff_scalar(role.maximum_staff, binding.value)
+            )
+        ):
+            reasons.append("STAFFING_ROLE_VALUE_MISMATCH")
+        applied_events = [
+            item
+            for item in events
+            if item.kind == "STAFFING_APPLIED"
+            and item.target_record_id == binding.role_id
+            and {"roles.minimum_staff", "roles.maximum_staff"}.issubset(item.changed_fields)
+        ]
+        if not applied_events:
+            reasons.append("STAFFING_APPLY_EVENT_MISSING")
+        elif reply is not None and not any(
+            item.revision > reply.revision for item in applied_events
+        ):
+            reasons.append("STAFFING_APPLY_EVENT_ORDER_INVALID")
+    if binding.confirmation_event_id:
+        confirmation = by_id.get(binding.confirmation_event_id)
+        if (
+            confirmation is None
+            or confirmation.kind != "STAFFING_CONFIRMED"
+            or confirmation.target_record_id != binding.role_id
+            or confirmation.field_path != "roles.exact_staff"
+            or reply is None
+            or confirmation.source_statement != reply.source_statement
+            or binding.confirmed_spec_version != binding.applied_spec_version
+        ):
+            reasons.append("STAFFING_CONFIRMATION_EVENT_INVALID")
+        elif (
+            binding.confirmation_source == ConfirmationSource.SYNTHETIC
+            and not confirmation.synthetic_fixture
+        ):
+            reasons.append("STAFFING_SYNTHETIC_FLAG_MISSING")
+    if binding.phase == BindingPhase.CONFIRMED:
+        confirmation = by_id.get(binding.confirmation_event_id or "")
+        applied_event = next(
+            (
+                item
+                for item in events
+                if item.kind == "STAFFING_APPLIED" and item.target_record_id == binding.role_id
+            ),
+            None,
+        )
+        if (
+            confirmation is not None
+            and applied_event is not None
+            and confirmation.revision <= applied_event.revision
+        ):
+            reasons.append("STAFFING_CONFIRMATION_ORDER_INVALID")
+        if binding.confirmed_spec_version != specification.specification_version:
+            reasons.append("STAFFING_CONFIRMATION_VERSION_STALE")
+        if missing is None or not (
+            missing.resolved
+            and missing.resolution_statement == (reply.source_statement if reply else None)
+            and missing.resolution_event_id == binding.confirmation_event_id
+        ):
+            reasons.append("STAFFING_RESOLUTION_EVENT_MISMATCH")
+    elif missing is not None and missing.resolved:
+        reasons.append("STAFFING_UNEXPECTED_RESOLUTION")
+    if binding.phase == BindingPhase.INVALIDATED:
+        invalidation = by_id.get(binding.invalidation_event_id or "")
+        if invalidation is None or invalidation.kind != "RECORD_REVISED":
+            reasons.append("STAFFING_INVALIDATION_EVENT_INVALID")
+    return tuple(dict.fromkeys(reasons))
+
+
+def active_blockers(
+    specification: ProblemSpecification, events: Sequence[StateEvent] = ()
+) -> tuple[MissingInformation, ...]:
+    """Return unresolved blockers; managed staffing closes only with a verified typed binding."""
+    bindings = {item.missing_item_id: item for item in specification.staffing_bindings}
+    active: list[MissingInformation] = []
+    for item in specification.missing_information:
+        if not item.blocking:
+            continue
+        binding = bindings.get(item.item_id)
+        if binding is None:
+            if not item.resolved:
+                active.append(item)
+        elif binding.phase != BindingPhase.CONFIRMED or _staffing_binding_reasons(
+            specification, events, binding
+        ):
+            active.append(item)
+    return tuple(active)
 
 
 def _source_provenance(
@@ -271,15 +463,17 @@ def _parse_extraction(payload_text: str) -> CandidateExtraction:
 
 def _readiness(
     *,
+    specification: ProblemSpecification,
+    events: Sequence[StateEvent] = (),
     agents_state: ValueState,
     agent_count: int,
     roles_state: ValueState,
     role_count: int,
     objectives_state: ValueState,
-    missing: list[MissingInformation],
     validation: ValidationReport,
     candidate_model: CandidateModelKind,
 ) -> ReadinessAssessment:
+    missing = active_blockers(specification, events)
     blockers = [item.question for item in missing if item.blocking and not item.resolved]
     if agents_state != ValueState.KNOWN or not agent_count:
         blockers.append("Identify the participating agents or an explicit aggregate agent count.")
@@ -331,7 +525,9 @@ def _readiness(
     )
 
 
-def validate_specification(specification: ProblemSpecification) -> ValidationReport:
+def validate_specification(
+    specification: ProblemSpecification, *, events: Sequence[StateEvent] = ()
+) -> ValidationReport:
     """Run deterministic structural checks only; this is not a feasibility solver."""
     errors: list[ValidationIssue] = []
     warnings: list[ValidationIssue] = []
@@ -443,19 +639,34 @@ def validate_specification(specification: ProblemSpecification) -> ValidationRep
                 )
             )
 
+    for binding in specification.staffing_bindings:
+        for reason in _staffing_binding_reasons(specification, events, binding):
+            errors.append(
+                ValidationIssue(
+                    code="STAFFING_BINDING_INVALID",
+                    message="The exact staffing clarification is not valid for the current state.",
+                    severity="ERROR",
+                    record_ids=[binding.role_id],
+                    field_path="roles.exact_staff",
+                )
+            )
+            break
+
+    blockers = active_blockers(specification, events)
+
     return ValidationReport(
         schema_validity=ValidationLevel.PASS,
         referential_integrity=ValidationLevel.FAIL if errors else ValidationLevel.PASS,
         information_completeness=(
             ValidationLevel.INCOMPLETE
-            if specification.missing_information
+            if blockers
             else ValidationLevel.PASS
         ),
         basic_consistency=ValidationLevel.FAIL if errors else ValidationLevel.PASS,
         mathematical_feasibility=ValidationLevel.NOT_ESTABLISHED,
         errors=errors,
         warnings=warnings,
-        missing_information=specification.missing_information,
+        missing_information=list(blockers),
     )
 
 
@@ -923,18 +1134,7 @@ def _build_specification(
             academic_review_required=True,
         ),
     )
-    validation = validate_specification(specification)
-    specification.validation = validation
-    specification.readiness = _readiness(
-        agents_state=specification.agents_state,
-        agent_count=len(specification.agents),
-        roles_state=specification.roles_state,
-        role_count=len(specification.roles),
-        objectives_state=specification.objectives_state,
-        missing=specification.missing_information,
-        validation=validation,
-        candidate_model=extraction.candidate_model,
-    )
+    _refresh_specification(specification, ())
     return specification
 
 
@@ -1041,6 +1241,27 @@ class ProblemUnderstandingEngine:
         return state
 
 
+def _refresh_specification(
+    specification: ProblemSpecification, events: Sequence[StateEvent]
+) -> None:
+    specification.validation = validate_specification(specification, events=events)
+    specification.readiness = _readiness(
+        specification=specification,
+        events=events,
+        agents_state=specification.agents_state,
+        agent_count=len(specification.agents),
+        roles_state=specification.roles_state,
+        role_count=len(specification.roles),
+        objectives_state=specification.objectives_state,
+        validation=specification.validation,
+        candidate_model=(
+            specification.candidate_model.candidate_models[0]
+            if specification.candidate_model.candidate_models
+            else CandidateModelKind.UNDETERMINED
+        ),
+    )
+
+
 def review_record(
     state: ProblemState,
     record_id: str,
@@ -1052,6 +1273,11 @@ def review_record(
     """Return a revised state after an explicit human or synthetic-fixture review action."""
     if decision not in {ReviewStatus.CONFIRMED, ReviewStatus.REJECTED}:
         raise SolutionAdvisorError("Review decision must be CONFIRMED or REJECTED.")
+    if any(binding.role_id == record_id for binding in state.specification.staffing_bindings):
+        raise SolutionAdvisorError(
+            "This role is managed by typed staffing confirmation.",
+            code="STAFF_BINDING_REQUIRED",
+        )
     data = state.model_dump(mode="python")
     spec = data["specification"]
     collections = (
@@ -1092,21 +1318,6 @@ def review_record(
         target["active"] = decision == ReviewStatus.CONFIRMED
     revision = state.revision + 1
     spec_obj = ProblemSpecification.model_validate(spec)
-    spec_obj.validation = validate_specification(spec_obj)
-    spec_obj.readiness = _readiness(
-        agents_state=spec_obj.agents_state,
-        agent_count=len(spec_obj.agents),
-        roles_state=spec_obj.roles_state,
-        role_count=len(spec_obj.roles),
-        objectives_state=spec_obj.objectives_state,
-        missing=spec_obj.missing_information,
-        validation=spec_obj.validation,
-        candidate_model=(
-            spec_obj.candidate_model.candidate_models[0]
-            if spec_obj.candidate_model.candidate_models
-            else CandidateModelKind.UNDETERMINED
-        ),
-    )
     event = StateEvent(
         event_id=f"event-{uuid4().hex[:12]}",
         revision=revision,
@@ -1117,10 +1328,12 @@ def review_record(
         occurred_at=datetime.now(UTC).isoformat(),
         synthetic_fixture=synthetic_fixture,
     )
+    events = [*state.events, event]
+    _refresh_specification(spec_obj, events)
     return ProblemState(
         specification=spec_obj,
         revision=revision,
-        events=[*state.events, event],
+        events=events,
         inference=state.inference,
     )
 
@@ -1144,6 +1357,13 @@ def resolve_missing_information(
     )
     if target is None:
         raise SolutionAdvisorError("Clarification item was not found in this problem state.")
+    if target.get("code") == "STAFFING_EXACT_REQUIRED" or any(
+        binding.missing_item_id == item_id for binding in state.specification.staffing_bindings
+    ):
+        raise SolutionAdvisorError(
+            "This clarification requires the typed staffing workflow.",
+            code="STAFF_BINDING_REQUIRED",
+        )
     if target.get("resolved"):
         raise SolutionAdvisorError("Clarification item is already resolved.")
     revision = state.revision + 1
@@ -1158,22 +1378,6 @@ def resolve_missing_information(
         review_status=ReviewStatus.PENDING,
     )
     spec_obj = ProblemSpecification.model_validate(spec)
-    spec_obj.validation = validate_specification(spec_obj)
-    candidate_model = (
-        spec_obj.candidate_model.candidate_models[0]
-        if spec_obj.candidate_model.candidate_models
-        else CandidateModelKind.UNDETERMINED
-    )
-    spec_obj.readiness = _readiness(
-        agents_state=spec_obj.agents_state,
-        agent_count=len(spec_obj.agents),
-        roles_state=spec_obj.roles_state,
-        role_count=len(spec_obj.roles),
-        objectives_state=spec_obj.objectives_state,
-        missing=spec_obj.missing_information,
-        validation=spec_obj.validation,
-        candidate_model=candidate_model,
-    )
     event = StateEvent(
         event_id=event_id,
         revision=revision,
@@ -1187,10 +1391,12 @@ def resolve_missing_information(
         occurred_at=datetime.now(UTC).isoformat(),
         synthetic_fixture=actor.startswith("synthetic-"),
     )
+    events = [*state.events, event]
+    _refresh_specification(spec_obj, events)
     return ProblemState(
         specification=spec_obj,
         revision=revision,
-        events=[*state.events, event],
+        events=events,
         inference=state.inference,
     )
 
@@ -1202,6 +1408,7 @@ def revise_record(
     *,
     user_statement: str,
     actor: str = "user",
+    expected_revision: int | None = None,
 ) -> ProblemState:
     """Apply an allowlisted, user-sourced draft correction and revalidate the state."""
     statement = user_statement.strip()
@@ -1209,6 +1416,16 @@ def revise_record(
         raise SolutionAdvisorError("A correction needs a 1–2,000 character source statement.")
     if not changes:
         raise SolutionAdvisorError("A correction must change at least one supported field.")
+    if expected_revision is not None and (
+        type(expected_revision) is not int or expected_revision != state.revision
+    ):
+        raise SolutionAdvisorError(
+            "The state changed before this correction was applied.", code="STALE_REVISION"
+        )
+    if state.specification.staffing_bindings and expected_revision is None:
+        raise SolutionAdvisorError(
+            "A current revision is required for a bound specification.", code="STALE_REVISION"
+        )
     data = state.model_dump(mode="python")
     spec = data["specification"]
     allowed_fields = {
@@ -1266,6 +1483,36 @@ def revise_record(
         )
     for field, value in changes.items():
         target[field] = value
+    try:
+        proposed_spec = ProblemSpecification.model_validate(spec)
+    except ValidationError as error:
+        raise SolutionAdvisorError(
+            "The correction does not match the record schema.", code="INVALID_RECORD_REVISION"
+        ) from error
+    before_collection = getattr(state.specification, target_collection)
+    before_field = (
+        "qualification_id"
+        if target_collection == "qualifications"
+        else "objective_id"
+        if target_collection == "objectives"
+        else "constraint_id"
+        if target_collection == "constraints"
+        else "assumption_id"
+        if target_collection == "assumptions"
+        else "entity_id"
+    )
+    before_record = next(
+        item for item in before_collection if getattr(item, before_field) == record_id
+    )
+    after_record = next(
+        item
+        for item in getattr(proposed_spec, target_collection)
+        if getattr(item, before_field) == record_id
+    )
+    before_values = before_record.model_dump(mode="python")
+    after_values = after_record.model_dump(mode="python")
+    if all(before_values.get(field) == after_values.get(field) for field in changes):
+        return state
     revision = state.revision + 1
     event_id = f"event-{uuid4().hex[:12]}"
     provenance = Provenance(
@@ -1279,22 +1526,7 @@ def revise_record(
     if "active" in target:
         target["active"] = False
     spec_obj = ProblemSpecification.model_validate(spec)
-    spec_obj.validation = validate_specification(spec_obj)
-    candidate_model = (
-        spec_obj.candidate_model.candidate_models[0]
-        if spec_obj.candidate_model.candidate_models
-        else CandidateModelKind.UNDETERMINED
-    )
-    spec_obj.readiness = _readiness(
-        agents_state=spec_obj.agents_state,
-        agent_count=len(spec_obj.agents),
-        roles_state=spec_obj.roles_state,
-        role_count=len(spec_obj.roles),
-        objectives_state=spec_obj.objectives_state,
-        missing=spec_obj.missing_information,
-        validation=spec_obj.validation,
-        candidate_model=candidate_model,
-    )
+    spec_obj.specification_version = state.specification.specification_version + 1
     event = StateEvent(
         event_id=event_id,
         revision=revision,
@@ -1307,9 +1539,446 @@ def revise_record(
         occurred_at=datetime.now(UTC).isoformat(),
         synthetic_fixture=actor.startswith("synthetic-"),
     )
+    if spec_obj.staffing_bindings:
+        binding = spec_obj.staffing_bindings[0]
+        spec_obj.missing_information = [
+            MissingInformation.model_validate(
+                {
+                    **item.model_dump(mode="python"),
+                    **(
+                        {
+                            "resolved": False,
+                            "resolution_statement": None,
+                            "resolution_event_id": None,
+                        }
+                        if item.item_id == binding.missing_item_id
+                        else {}
+                    ),
+                }
+            )
+            for item in spec_obj.missing_information
+        ]
+        spec_obj.staffing_bindings[0] = StaffingBinding.model_validate(
+            {
+                **binding.model_dump(mode="python"),
+                "phase": BindingPhase.INVALIDATED,
+                "invalidation_event_id": event_id,
+            }
+        )
+    events = [*state.events, event]
+    _refresh_specification(spec_obj, events)
     return ProblemState(
         specification=spec_obj,
         revision=revision,
-        events=[*state.events, event],
+        events=events,
         inference=state.inference,
     )
+
+
+_STAFF_COUNT_RE = re.compile(r"(?:0|[1-9][0-9]{0,2})\Z", re.ASCII)
+
+
+def _check_expected_revision(state: ProblemState, expected_revision: int) -> None:
+    if type(expected_revision) is not int or expected_revision != state.revision:
+        raise SolutionAdvisorError(
+            "The state changed before this action was applied.", code="STALE_REVISION"
+        )
+    if state.events and max(event.revision for event in state.events) != state.revision:
+        raise SolutionAdvisorError(
+            "The state revision does not match its event history.", code="INVALID_STAFF_TRANSITION"
+        )
+
+
+def _current_staffing_binding(
+    state: ProblemState, allowed_phases: set[BindingPhase]
+) -> StaffingBinding:
+    bindings = state.specification.staffing_bindings
+    if len(bindings) != 1 or bindings[0].phase not in allowed_phases:
+        raise SolutionAdvisorError(
+            "The staffing action is not valid in the current phase.",
+            code="INVALID_STAFF_TRANSITION",
+        )
+    return bindings[0]
+
+
+def _copy_staffing_binding(
+    specification: ProblemSpecification, **changes: object
+) -> StaffingBinding:
+    if len(specification.staffing_bindings) != 1:
+        raise SolutionAdvisorError(
+            "The staffing binding is missing.", code="INVALID_STAFF_TRANSITION"
+        )
+    current = specification.staffing_bindings[0].model_dump(mode="python")
+    current.update(changes)
+    try:
+        return StaffingBinding.model_validate(current)
+    except ValidationError as error:
+        raise SolutionAdvisorError(
+            "The staffing transition is invalid.", code="INVALID_STAFF_TRANSITION"
+        ) from error
+
+
+def _transition_state(
+    state: ProblemState, specification: ProblemSpecification, event: StateEvent
+) -> ProblemState:
+    events = [*state.events, event]
+    _refresh_specification(specification, events)
+    return ProblemState(
+        specification=specification,
+        revision=event.revision,
+        events=events,
+        inference=state.inference,
+    )
+
+
+def open_staffing_clarification(
+    state: ProblemState, *, role_id: str, expected_revision: int
+) -> ProblemState:
+    _check_expected_revision(state, expected_revision)
+    existing = state.specification.staffing_bindings
+    if existing and not (
+        existing[0].phase == BindingPhase.INVALIDATED and existing[0].role_id == role_id
+    ):
+        raise SolutionAdvisorError(
+            "Only one role may have a staffing binding in this workflow.",
+            code="INVALID_STAFF_TRANSITION",
+        )
+    role = next((item for item in state.specification.roles if item.entity_id == role_id), None)
+    if role is None:
+        raise SolutionAdvisorError(
+            "The staffing role was not found.", code="INVALID_STAFF_TRANSITION"
+        )
+    if (
+        role.minimum_staff.state != ValueState.UNKNOWN
+        and role.maximum_staff.state != ValueState.UNKNOWN
+    ):
+        raise SolutionAdvisorError(
+            "At least one staffing bound must be unknown.", code="INVALID_STAFF_TRANSITION"
+        )
+    minimum, maximum = role.minimum_staff.value, role.maximum_staff.value
+    if (
+        role.minimum_staff.state == ValueState.KNOWN
+        and role.maximum_staff.state == ValueState.KNOWN
+        and type(minimum) in {int, float}
+        and type(maximum) in {int, float}
+        and minimum > maximum
+    ):
+        raise SolutionAdvisorError(
+            "Known staffing bounds conflict.", code="CONFLICTING_STAFF_BOUNDS"
+        )
+
+    spec = state.specification.model_copy(deep=True)
+    binding_id = f"staff-exact:{role_id}"
+    missing = next((item for item in spec.missing_information if item.item_id == binding_id), None)
+    if missing is None:
+        missing = MissingInformation(
+            item_id=binding_id,
+            code="STAFFING_EXACT_REQUIRED",
+            field_path="roles.exact_staff",
+            reason="An exact role staffing count has not been confirmed.",
+            question=f"How many people must fill the {role.name} role?",
+            blocking=True,
+            resolved=False,
+        )
+        spec.missing_information.append(missing)
+    elif missing.code != "STAFFING_EXACT_REQUIRED" or missing.field_path != "roles.exact_staff":
+        raise SolutionAdvisorError(
+            "The staffing clarification identity conflicts with an existing item.",
+            code="INVALID_STAFF_TRANSITION",
+        )
+    else:
+        missing.resolved = False
+        missing.resolution_statement = None
+        missing.resolution_event_id = None
+    spec.staffing_bindings = [
+        StaffingBinding(
+            binding_id=binding_id,
+            missing_item_id=binding_id,
+            role_id=role_id,
+            phase=BindingPhase.OPEN,
+            opened_spec_version=spec.specification_version,
+        )
+    ]
+    event = StateEvent(
+        event_id=f"event-{uuid4().hex[:12]}",
+        revision=state.revision + 1,
+        kind="STAFFING_CLARIFICATION_OPENED",
+        actor="solution-advisor",
+        target_record_id=role_id,
+        field_path="roles.exact_staff",
+        occurred_at=datetime.now(UTC).isoformat(),
+    )
+    return _transition_state(state, spec, event)
+
+
+def record_staffing_reply(
+    state: ProblemState, *, answer: str, actor: str, expected_revision: int
+) -> ProblemState:
+    _check_expected_revision(state, expected_revision)
+    binding = _current_staffing_binding(state, {BindingPhase.OPEN, BindingPhase.REPLY_RECEIVED})
+    if not isinstance(answer, str):
+        raise SolutionAdvisorError("The staffing reply must be text.", code="INVALID_STAFF_REPLY")
+    statement = answer.strip()
+    if not statement or len(statement) > 2000 or not isinstance(actor, str) or not actor.strip():
+        raise SolutionAdvisorError(
+            "The staffing reply must contain 1–2,000 characters.", code="INVALID_STAFF_REPLY"
+        )
+    spec = state.specification.model_copy(deep=True)
+    event = StateEvent(
+        event_id=f"event-{uuid4().hex[:12]}",
+        revision=state.revision + 1,
+        kind="STAFFING_REPLY_RECEIVED",
+        actor=actor,
+        target_record_id=binding.role_id,
+        field_path="roles.exact_staff",
+        source_statement=statement,
+        occurred_at=datetime.now(UTC).isoformat(),
+        synthetic_fixture=actor.startswith("synthetic-"),
+    )
+    spec.staffing_bindings[0] = _copy_staffing_binding(
+        spec,
+        phase=BindingPhase.REPLY_RECEIVED,
+        reply_event_id=event.event_id,
+        value=None,
+        applied_spec_version=None,
+        confirmed_spec_version=None,
+        confirmation_event_id=None,
+        confirmation_source=None,
+        invalidation_event_id=None,
+    )
+    return _transition_state(state, spec, event)
+
+
+def interpret_staffing_reply(state: ProblemState, *, expected_revision: int) -> ProblemState:
+    _check_expected_revision(state, expected_revision)
+    binding = _current_staffing_binding(state, {BindingPhase.REPLY_RECEIVED})
+    reply = next((item for item in state.events if item.event_id == binding.reply_event_id), None)
+    raw = reply.source_statement if reply is not None else None
+    if not isinstance(raw, str) or not _STAFF_COUNT_RE.fullmatch(raw):
+        raise SolutionAdvisorError(
+            "Reply must be one ASCII integer from 0 through 100.", code="INVALID_STAFF_REPLY"
+        )
+    value = int(raw)
+    if value > 100:
+        raise SolutionAdvisorError(
+            "Reply must be one ASCII integer from 0 through 100.", code="INVALID_STAFF_REPLY"
+        )
+    spec = state.specification.model_copy(deep=True)
+    spec.staffing_bindings[0] = _copy_staffing_binding(
+        spec, phase=BindingPhase.INTERPRETED, value=value
+    )
+    event = StateEvent(
+        event_id=f"event-{uuid4().hex[:12]}",
+        revision=state.revision + 1,
+        kind="STAFFING_REPLY_INTERPRETED",
+        actor="solution-advisor",
+        target_record_id=binding.role_id,
+        field_path="roles.exact_staff",
+        changed_fields=["staffing_bindings.value"],
+        occurred_at=datetime.now(UTC).isoformat(),
+    )
+    return _transition_state(state, spec, event)
+
+
+def apply_staffing_reply(state: ProblemState, *, expected_revision: int) -> ProblemState:
+    _check_expected_revision(state, expected_revision)
+    binding = _current_staffing_binding(state, {BindingPhase.INTERPRETED})
+    if binding.opened_spec_version != state.specification.specification_version:
+        raise SolutionAdvisorError(
+            "The problem specification changed after the clarification opened.",
+            code="CONFLICTING_STAFF_BOUNDS",
+        )
+    role = next(
+        (item for item in state.specification.roles if item.entity_id == binding.role_id), None
+    )
+    if role is None or binding.value is None:
+        raise SolutionAdvisorError(
+            "The staffing role or interpreted count is missing.", code="INVALID_STAFF_TRANSITION"
+        )
+    for scalar in (role.minimum_staff, role.maximum_staff):
+        if scalar.state == ValueState.KNOWN:
+            if type(scalar.value) is not int or scalar.value != binding.value:
+                raise SolutionAdvisorError(
+                    "The interpreted count conflicts with an explicit staffing bound.",
+                    code="CONFLICTING_STAFF_BOUNDS",
+                )
+        elif scalar.state != ValueState.UNKNOWN:
+            raise SolutionAdvisorError(
+                "The interpreted count conflicts with an explicit staffing bound.",
+                code="CONFLICTING_STAFF_BOUNDS",
+            )
+    reply = next((item for item in state.events if item.event_id == binding.reply_event_id), None)
+    if reply is None or reply.source_statement is None:
+        raise SolutionAdvisorError(
+            "The staffing reply event is missing.", code="INVALID_STAFF_TRANSITION"
+        )
+    provenance = Provenance(
+        kind=ProvenanceKind.EXPLICIT_USER_STATEMENT,
+        source_span=SourceSpan(
+            start=0, end=len(reply.source_statement), quote=reply.source_statement
+        ),
+        message_id=reply.event_id,
+        review_status=ReviewStatus.PENDING,
+    )
+    spec = state.specification.model_copy(deep=True)
+    target = next(item for item in spec.roles if item.entity_id == binding.role_id)
+    target.minimum_staff = ScalarValue(
+        state=ValueState.KNOWN,
+        value=binding.value,
+        unit="person",
+        original_representation=reply.source_statement,
+    )
+    target.maximum_staff = ScalarValue(
+        state=ValueState.KNOWN,
+        value=binding.value,
+        unit="person",
+        original_representation=reply.source_statement,
+    )
+    target.review_status = ReviewStatus.PENDING
+    spec.specification_version = state.specification.specification_version + 1
+    spec.staffing_bindings[0] = _copy_staffing_binding(
+        spec, phase=BindingPhase.APPLIED, applied_spec_version=spec.specification_version
+    )
+    event = StateEvent(
+        event_id=f"event-{uuid4().hex[:12]}",
+        revision=state.revision + 1,
+        kind="STAFFING_APPLIED",
+        actor="solution-advisor",
+        target_record_id=binding.role_id,
+        field_path="roles.exact_staff",
+        source_statement=reply.source_statement,
+        changed_fields=["roles.minimum_staff", "roles.maximum_staff"],
+        provenance=provenance,
+        occurred_at=datetime.now(UTC).isoformat(),
+    )
+    return _transition_state(state, spec, event)
+
+
+def _staffing_validation_failures(
+    specification: ProblemSpecification, events: Sequence[StateEvent], binding: StaffingBinding
+) -> list[str]:
+    failures = list(_staffing_binding_reasons(specification, events, binding))
+    report = validate_specification(specification, events=events)
+    if report.errors:
+        failures.extend(issue.code for issue in report.errors)
+    role = next((item for item in specification.roles if item.entity_id == binding.role_id), None)
+    if role is None:
+        return list(dict.fromkeys(failures or ["STAFFING_ROLE_MISSING"]))
+    normalized_role = _name_key(role.name)
+    for constraint in specification.constraints:
+        related = (
+            binding.role_id in constraint.affected_entity_ids
+            or any(
+                _name_key(name) == normalized_role for name in constraint.unresolved_entity_names
+            )
+            or not constraint.affected_entity_ids
+        )
+        if related and (
+            constraint.category.value == "UNSUPPORTED" or constraint.unresolved_entity_names
+        ):
+            failures.append("BINDING_RELATED_CONSTRAINT_UNRESOLVED")
+    return list(dict.fromkeys(failures))
+
+
+def validate_staffing_binding(state: ProblemState, *, expected_revision: int) -> ProblemState:
+    _check_expected_revision(state, expected_revision)
+    binding = _current_staffing_binding(state, {BindingPhase.APPLIED})
+    failures = _staffing_validation_failures(state.specification, state.events, binding)
+    if failures:
+        raise SolutionAdvisorError(
+            "The staffing binding did not pass deterministic validation.",
+            code="STAFF_BINDING_VALIDATION_FAILED",
+            diagnostics={"reason_codes": failures},
+        )
+    spec = state.specification.model_copy(deep=True)
+    spec.staffing_bindings[0] = _copy_staffing_binding(spec, phase=BindingPhase.VALIDATED_PENDING)
+    event = StateEvent(
+        event_id=f"event-{uuid4().hex[:12]}",
+        revision=state.revision + 1,
+        kind="STAFFING_VALIDATED",
+        actor="solution-advisor",
+        target_record_id=binding.role_id,
+        field_path="roles.exact_staff",
+        occurred_at=datetime.now(UTC).isoformat(),
+    )
+    return _transition_state(state, spec, event)
+
+
+def confirm_staffing_binding(
+    state: ProblemState,
+    *,
+    reviewer: str,
+    confirmation_source: ConfirmationSource,
+    expected_revision: int,
+) -> ProblemState:
+    _check_expected_revision(state, expected_revision)
+    binding = _current_staffing_binding(state, {BindingPhase.VALIDATED_PENDING})
+    if not isinstance(reviewer, str) or not reviewer.strip() or len(reviewer.strip()) > 120:
+        raise SolutionAdvisorError("A reviewer label is required.", code="INVALID_STAFF_TRANSITION")
+    try:
+        source = ConfirmationSource(confirmation_source)
+    except (ValueError, TypeError):
+        raise SolutionAdvisorError(
+            "The confirmation source is invalid.", code="INVALID_STAFF_TRANSITION"
+        ) from None
+    if source == ConfirmationSource.HUMAN:
+        raise SolutionAdvisorError(
+            "A trusted human-review authorization context is not available in this prototype.",
+            code="HUMAN_REVIEW_AUTH_REQUIRED",
+        )
+    fixture_trace = bool(
+        state.inference
+        and state.inference.provider == "synthetic-fixture"
+        and state.inference.model_id == "synthetic-fixture-v1"
+    )
+    if fixture_trace and source != ConfirmationSource.SYNTHETIC:
+        raise SolutionAdvisorError(
+            "Fixture states accept synthetic confirmation only.", code="INVALID_STAFF_TRANSITION"
+        )
+    failures = _staffing_validation_failures(state.specification, state.events, binding)
+    if failures:
+        raise SolutionAdvisorError(
+            "The staffing binding is no longer valid for confirmation.",
+            code="STAFF_BINDING_VALIDATION_FAILED",
+            diagnostics={"reason_codes": failures},
+        )
+    reply = next(item for item in state.events if item.event_id == binding.reply_event_id)
+    spec = state.specification.model_copy(deep=True)
+    confirmation_id = f"event-{uuid4().hex[:12]}"
+    spec.missing_information = [
+        MissingInformation.model_validate(
+            {
+                **item.model_dump(mode="python"),
+                **(
+                    {
+                        "resolved": True,
+                        "resolution_statement": reply.source_statement,
+                        "resolution_event_id": confirmation_id,
+                    }
+                    if item.item_id == binding.missing_item_id
+                    else {}
+                ),
+            }
+        )
+        for item in spec.missing_information
+    ]
+    spec.staffing_bindings[0] = _copy_staffing_binding(
+        spec,
+        phase=BindingPhase.CONFIRMED,
+        confirmed_spec_version=spec.specification_version,
+        confirmation_event_id=confirmation_id,
+        confirmation_source=source,
+    )
+    event = StateEvent(
+        event_id=confirmation_id,
+        revision=state.revision + 1,
+        kind="STAFFING_CONFIRMED",
+        actor=reviewer.strip(),
+        target_record_id=binding.role_id,
+        field_path="roles.exact_staff",
+        source_statement=reply.source_statement,
+        changed_fields=["missing_information.resolved"],
+        occurred_at=datetime.now(UTC).isoformat(),
+        synthetic_fixture=source == ConfirmationSource.SYNTHETIC,
+    )
+    return _transition_state(state, spec, event)

@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import hashlib
 import json
+import unittest
+from dataclasses import replace
 
 import pytest
 from app.llm.contracts import (
@@ -9,6 +12,7 @@ from app.llm.contracts import (
     LLMMessage,
     ModelCapabilities,
     NormalizedToolCall,
+    PayloadGrant,
     TokenUsage,
     ToolDefinition,
 )
@@ -31,6 +35,51 @@ from app.rag.providers import (
 )
 
 
+def synthetic_grants(
+    request: GenerationRequest, classification: str = "SYNTHETIC_APPROVED"
+) -> tuple[PayloadGrant, ...]:
+    components = {
+        f"message:{index}": {
+            "role": message.role,
+            "content": message.content,
+            "name": message.name,
+            "tool_call_id": message.tool_call_id,
+            "tool_calls": [
+                {"id": call.call_id, "name": call.name, "arguments": dict(call.arguments)}
+                for call in message.tool_calls
+            ],
+        }
+        for index, message in enumerate(request.messages)
+    }
+    if request.tools:
+        components["tools"] = [
+            {
+                "name": tool.name,
+                "description": tool.description,
+                "parameters": dict(tool.parameters),
+            }
+            for tool in request.tools
+        ]
+    if request.response_schema is not None:
+        components["response_schema"] = dict(request.response_schema)
+    return tuple(
+        PayloadGrant(
+            component_id=component_id,
+            digest=hashlib.sha256(
+                json.dumps(
+                    value,
+                    sort_keys=True,
+                    separators=(",", ":"),
+                    ensure_ascii=False,
+                    allow_nan=False,
+                ).encode("utf-8")
+            ).hexdigest(),
+            classification=classification,
+        )
+        for component_id, value in components.items()
+    )
+
+
 def make_request(**updates) -> GenerationRequest:
     values = {
         "messages": (LLMMessage(role="user", content="question"),),
@@ -43,6 +92,8 @@ def make_request(**updates) -> GenerationRequest:
         "max_prompt_characters": 1000,
     }
     values.update(updates)
+    if "payload_grants" not in values:
+        values["payload_grants"] = synthetic_grants(GenerationRequest(**values))
     return GenerationRequest(**values)
 
 
@@ -321,6 +372,217 @@ def test_openai_external_egress_fails_closed_and_enforces_rights_and_budget() ->
     with pytest.raises(ExternalDataBlockedError):
         provider.generate(make_request(evidence_characters=10_001))
     assert calls == []
+
+
+def test_disabled_external_policy_denies_before_dispatch() -> None:
+    calls = []
+    policy = ExternalInferencePolicy(
+        enabled=False,
+        allowed_rights_statuses=frozenset({"public"}),
+    )
+    provider = make_openai(calls.append, policy=policy)
+    with pytest.raises(ExternalDataBlockedError):
+        provider.generate(make_request())
+    assert calls == []
+
+
+def test_each_payload_component_requires_approved_grant() -> None:
+    request = make_request(
+        messages=(
+            LLMMessage(role="system", content="Synthetic system fixture."),
+            LLMMessage(role="user", content="Synthetic question."),
+            LLMMessage(
+                role="assistant",
+                content="",
+                tool_calls=(NormalizedToolCall("call-1", "search_papers", {"query": "synthetic"}),),
+            ),
+            LLMMessage(
+                role="tool",
+                content="Synthetic tool result.",
+                name="search_papers",
+                tool_call_id="call-1",
+            ),
+        ),
+        tools=(ToolDefinition("search_papers", "Synthetic search", {"type": "object"}),),
+        response_schema={"type": "object", "properties": {"answer": {"type": "string"}}},
+    )
+    capabilities = ModelCapabilities(
+        schema_constrained_output=True,
+        tool_calling=True,
+        max_output_tokens=128,
+        max_prompt_characters=1000,
+    )
+    sends = []
+    provider = make_openai(
+        lambda *_args: (
+            sends.append("sent"),
+            HTTPResult(
+                200, b'{"choices":[{"finish_reason":"stop","message":{"content":"ok"}}]}', {}
+            ),
+        )[1],
+        capabilities=capabilities,
+    )
+    provider.generate(request)
+    assert sends == ["sent"]
+
+    blocked_sends = []
+    blocked_provider = make_openai(
+        lambda *_args: blocked_sends.append("sent"), capabilities=capabilities
+    )
+    grants = request.payload_grants
+    for invalid_grants in (
+        grants[:-1],
+        (*grants, grants[0]),
+        tuple(
+            PayloadGrant(grant.component_id, grant.digest, "UNVERIFIED")
+            if grant.component_id == "message:1"
+            else grant
+            for grant in grants
+        ),
+    ):
+        with pytest.raises(ExternalDataBlockedError):
+            blocked_provider.generate(replace(request, payload_grants=invalid_grants))
+    changed_messages = (
+        *request.messages[:-1],
+        LLMMessage(role="tool", content="Changed synthetic tool result."),
+    )
+    with pytest.raises(ExternalDataBlockedError):
+        blocked_provider.generate(replace(request, messages=changed_messages))
+    assert blocked_sends == []
+
+
+def test_allowed_conversation_still_requires_component_grants() -> None:
+    request = make_request(task="conversation", data_classifications=(), evidence_count=0)
+    denied_sends = []
+    denied = make_openai(
+        lambda *_args: denied_sends.append("sent"),
+        policy=ExternalInferencePolicy(enabled=True, allow_conversation=False),
+    )
+    with pytest.raises(ExternalDataBlockedError):
+        denied.generate(request)
+    allowed = make_openai(
+        lambda *_args: HTTPResult(
+            200, b'{"choices":[{"finish_reason":"stop","message":{"content":"ok"}}]}', {}
+        ),
+        policy=ExternalInferencePolicy(enabled=True, allow_conversation=True),
+    )
+    with pytest.raises(ExternalDataBlockedError):
+        allowed.generate(replace(request, payload_grants=()))
+    assert denied_sends == []
+
+
+class PayloadGrantRegressionTests(unittest.TestCase):
+    def test_t19_disabled_external_policy_denies_before_dispatch(self) -> None:
+        calls = []
+        provider = make_openai(
+            lambda *_args: calls.append("sent"),
+            policy=ExternalInferencePolicy(
+                enabled=False,
+                allowed_rights_statuses=frozenset({"public"}),
+            ),
+        )
+        with self.assertRaises(ExternalDataBlockedError):
+            provider.generate(make_request())
+        self.assertEqual(calls, [])
+
+    def test_conversation_gate_does_not_skip_payload_gate(self) -> None:
+        request = make_request(task="conversation", data_classifications=(), evidence_count=0)
+        sends = []
+        provider = make_openai(
+            lambda *_args: sends.append("sent"),
+            policy=ExternalInferencePolicy(enabled=True, allow_conversation=True),
+        )
+        with self.assertRaises(ExternalDataBlockedError):
+            provider.generate(replace(request, payload_grants=()))
+        self.assertEqual(sends, [])
+        provider = make_openai(
+            lambda *_args: (
+                sends.append("sent"),
+                HTTPResult(
+                    200, b'{"choices":[{"finish_reason":"stop","message":{"content":"ok"}}]}', {}
+                ),
+            )[1],
+            policy=ExternalInferencePolicy(enabled=True, allow_conversation=True),
+        )
+        provider.generate(request)
+        self.assertEqual(sends, ["sent"])
+
+    def test_t20_each_component_requires_exact_approved_grant(self) -> None:
+        request = make_request(
+            messages=(
+                LLMMessage(role="system", content="Synthetic system fixture."),
+                LLMMessage(role="user", content="Synthetic question."),
+                LLMMessage(
+                    role="assistant",
+                    content="",
+                    tool_calls=(
+                        NormalizedToolCall("call-1", "search_papers", {"query": "synthetic"}),
+                    ),
+                ),
+                LLMMessage(
+                    role="tool",
+                    content="Synthetic tool result.",
+                    name="search_papers",
+                    tool_call_id="call-1",
+                ),
+            ),
+            tools=(ToolDefinition("search_papers", "Synthetic search", {"type": "object"}),),
+            response_schema={"type": "object", "properties": {"answer": {"type": "string"}}},
+        )
+        capabilities = ModelCapabilities(
+            schema_constrained_output=True,
+            tool_calling=True,
+            max_output_tokens=128,
+            max_prompt_characters=1000,
+        )
+        sent = []
+        provider = make_openai(
+            lambda *_args: (
+                sent.append("sent"),
+                HTTPResult(
+                    200, b'{"choices":[{"finish_reason":"stop","message":{"content":"ok"}}]}', {}
+                ),
+            )[1],
+            capabilities=capabilities,
+        )
+        provider.generate(request)
+        self.assertEqual(sent, ["sent"])
+
+        blocked = []
+        blocked_provider = make_openai(
+            lambda *_args: blocked.append("sent"), capabilities=capabilities
+        )
+        grants = request.payload_grants
+        for grant in grants:
+            with self.subTest(component=grant.component_id):
+                missing_one = tuple(
+                    item for item in grants if item.component_id != grant.component_id
+                )
+                with self.assertRaises(ExternalDataBlockedError):
+                    blocked_provider.generate(replace(request, payload_grants=missing_one))
+        unverified = tuple(
+            PayloadGrant(item.component_id, item.digest, "UNVERIFIED")
+            if item.component_id == "message:1"
+            else item
+            for item in grants
+        )
+        with self.assertRaises(ExternalDataBlockedError):
+            blocked_provider.generate(replace(request, payload_grants=unverified))
+        malformed = tuple(
+            PayloadGrant(item.component_id, 17, "SYNTHETIC_APPROVED")
+            if item.component_id == "message:1"
+            else item
+            for item in grants
+        )
+        with self.assertRaises(ExternalDataBlockedError):
+            blocked_provider.generate(replace(request, payload_grants=malformed))
+        changed_messages = (
+            *request.messages[:-1],
+            LLMMessage(role="tool", content="Changed synthetic tool result."),
+        )
+        with self.assertRaises(ExternalDataBlockedError):
+            blocked_provider.generate(replace(request, messages=changed_messages))
+        self.assertEqual(blocked, [])
 
 
 def test_openai_capability_and_allowlist_checks_happen_before_dispatch() -> None:

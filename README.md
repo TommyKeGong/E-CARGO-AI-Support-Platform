@@ -2,7 +2,7 @@
 
 **Evidence-grounded AI for E-CARGO research and real-world problem solving.**
 
-The E-CARGO AI Platform aims to connect E-CARGO and Role-Based Collaboration (RBC) knowledge with language-model assistance and, over time, verifiable problem-solving workflows. This repository currently develops the **E-CARGO Research Copilot** and an isolated, local-only **Solution Advisor foundation prototype**.
+The E-CARGO AI Platform aims to connect E-CARGO and Role-Based Collaboration (RBC) knowledge with language-model assistance and, over time, verifiable problem-solving workflows. This repository currently develops the **E-CARGO Research Copilot** and an isolated **Solution Advisor foundation prototype**.
 
 ## Project vision
 
@@ -10,7 +10,7 @@ The platform is intended to support E-CARGO learning and academic research, help
 
 ## Product modules
 
-### E-CARGO Solution Advisor — FOUNDATION PROTOTYPE (LOCAL CLI ONLY)
+### E-CARGO Solution Advisor — FOUNDATION PROTOTYPE
 
 For enterprise users, developers, and researchers who may not have prior E-CARGO knowledge. The Advisor is intended to guide users from a business problem toward a structured, reviewable solution when E-CARGO is applicable.
 
@@ -22,7 +22,7 @@ Planned capabilities include:
 - Solver integration and independent solution verification
 - Explainable solution proposals and project workspaces
 
-The **Constraint Discovery Engine** is the first strategic priority. The current CLI prototype explores problem intake, typed candidate extraction, source-span provenance, unknown-value preservation, deterministic readiness checks, and clarification prompts. It has no web/API route, database persistence, formal E-CARGO formulation, solver, or project workspace. The one bounded Qwen smoke completed but extracted none of the expected agents or roles; useful model quality is **not verified**. See the [MVP guide](docs/solution-advisor/MVP_GUIDE.md) and [synthetic smoke report](evaluation/solution_advisor/PHASE_3_SYNTHETIC_SMOKE_REPORT.md).
+The **Constraint Discovery Engine** is the first strategic priority. The current CLI prototype explores problem intake, typed candidate extraction, source-span provenance, unknown-value preservation, deterministic readiness checks, and clarification prompts. The repository also contains opt-in, synthetic browser examples. They do not expose a live Advisor API, run a model or solver, or store user data. The earlier bounded CLI Qwen smoke extracted none of the expected agents or roles; that historical result does not verify real chat quality. See the [MVP guide](docs/solution-advisor/MVP_GUIDE.md) and [synthetic smoke report](evaluation/solution_advisor/PHASE_3_SYNTHETIC_SMOKE_REPORT.md).
 
 ### E-CARGO Research Copilot — IN PROGRESS
 
@@ -48,7 +48,7 @@ flowchart LR
         API --> LLM[Ollama local LLM<br/>Qwen configured; live RAG reliability under investigation]
     end
 
-    Advisor[E-CARGO Solution Advisor<br/>isolated CLI prototype] -. not connected to API .-> API
+    Advisor[E-CARGO Solution Advisor<br/>isolated CLI and synthetic UI] -. no live Advisor route .-> API
 ```
 
 The diagram shows the current shared knowledge path and isolated Advisor boundary. Availability of PostgreSQL, embeddings, or local Qwen does not by itself verify a successful or grounded RAG answer.
@@ -74,6 +74,14 @@ The original benchmark files, populated review tables, raw pilot answers, retrie
 
 **Evaluation limitations:** five pilot questions overlap historical regression cases, so pilot results are not independent confirmatory evidence. Candidate book identity and claim support remain human-review items; all candidate answers are unverified. The blinded system mapping is kept outside the reviewer package, but the identity/split review is not complete.
 
+## Solution Advisor development checkpoint — 2026-12-16
+
+This source checkpoint covers the constraint-discovery foundation: typed drafts, source evidence, clarification, deterministic review, and synthetic regression tooling. A separate opt-in synthetic workspace illustrates how a draft can develop through conversation. It is not the hosted Stage 1 beta and does not establish live-provider quality.
+
+- **Stage 1 (in progress):** a user describes a problem in their own words. The Advisor identifies applicable modeling candidates, asks for decision-relevant missing inputs, and shows collected, unconfirmed, missing, or conflicting values with their sources. It should say when an appropriate model is not yet known or is unsupported.
+- **Stage 2 (planned):** agent/role assessment, qualification matrix construction, and solver-backed optimization with independent checking. Completing a Stage 1 draft never means that the problem was solved.
+- **Release boundary:** private development deployments have their own access, real-chat, and rollback checks. Publishing this repository checkpoint does not deploy or verify a hosted service. Semantic Research Copilot citation review is still pending.
+
 ## Development roadmap
 
 | Milestone | Status |
@@ -81,7 +89,7 @@ The original benchmark files, populated review tables, raw pilot answers, retrie
 | Shared knowledge infrastructure | **VERIFIED — INTEGRATED** |
 | Reliable RAG and Research Copilot | **IN PROGRESS** |
 | Advanced research features | **PLANNED** |
-| Solution Advisor intake/readiness foundation | **IMPLEMENTED — UNVERIFIED QUALITY; LOCAL CLI ONLY** |
+| Solution Advisor intake/readiness foundation | **FOUNDATION IMPLEMENTED — LOCAL CLI AND SYNTHETIC UI; REAL CHAT UNVERIFIED** |
 | Constraint Discovery Engine | **PARTIAL PROTOTYPE — SYNTHETIC FIXTURE VERIFIED; QWEN EXTRACTION QUALITY FAILED SMOKE** |
 | Mathematical modeling and solution verification | **PLANNED** |
 | Evaluation, security, and deployment | **IN PROGRESS** |
@@ -147,4 +155,4 @@ The default RAG provider is `mock`, which exercises retrieval/evidence contracts
 
 ## Project status and limitations
 
-E-CARGO AI Platform is an active research and development project, not an enterprise production-ready product. The Research Copilot is the current hosted development focus; answer reliability, semantic citation support, and evaluation remain active work. The Solution Advisor exists only as an isolated local CLI prototype; its one bounded Qwen smoke failed expected entity/role extraction, and it is not exposed through the product API or UI. Constraint discovery remains its first strategic priority. Broader access requires stronger application-level authorization, data isolation, backup/recovery, and operational verification.
+E-CARGO AI Platform is an active research and development project, not an enterprise production-ready product. The Research Copilot is the current hosted development focus; answer reliability, semantic citation support, and evaluation remain active work. The Solution Advisor is an isolated foundation with a local CLI and opt-in synthetic browser examples, not a live hosted modeling or solving service in this checkpoint. Real chat quality and deployment readiness are not established. Constraint discovery remains its first strategic priority. Broader access requires stronger application-level authorization, data isolation, backup/recovery, and operational verification.

@@ -6,7 +6,7 @@ These records do not claim formal E-CARGO or GRA/GMRA mathematical equivalence.
 from __future__ import annotations
 
 from enum import StrEnum
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -35,6 +35,21 @@ class ReviewStatus(StrEnum):
     CONFIRMED = "CONFIRMED"
     REJECTED = "REJECTED"
     NEEDS_CLARIFICATION = "NEEDS_CLARIFICATION"
+
+
+class BindingPhase(StrEnum):
+    OPEN = "OPEN"
+    REPLY_RECEIVED = "REPLY_RECEIVED"
+    INTERPRETED = "INTERPRETED"
+    APPLIED = "APPLIED"
+    VALIDATED_PENDING = "VALIDATED_PENDING"
+    CONFIRMED = "CONFIRMED"
+    INVALIDATED = "INVALIDATED"
+
+
+class ConfirmationSource(StrEnum):
+    HUMAN = "HUMAN"
+    SYNTHETIC = "SYNTHETIC"
 
 
 class ProblemReviewStatus(StrEnum):
@@ -430,6 +445,107 @@ class MissingInformation(StrictModel):
         return self
 
 
+class StaffingBinding(StrictModel):
+    """Typed local binding for the exact staffing count of one role."""
+
+    binding_id: str
+    missing_item_id: str
+    role_id: str
+    field_key: Literal["roles.exact_staff"] = "roles.exact_staff"
+    phase: BindingPhase = BindingPhase.OPEN
+    opened_spec_version: int = Field(ge=1, strict=True)
+    reply_event_id: str | None = None
+    value: int | None = Field(default=None, ge=0, le=100, strict=True)
+    applied_spec_version: int | None = Field(default=None, ge=1, strict=True)
+    confirmed_spec_version: int | None = Field(default=None, ge=1, strict=True)
+    confirmation_event_id: str | None = None
+    confirmation_source: ConfirmationSource | None = None
+    invalidation_event_id: str | None = None
+
+    @model_validator(mode="after")
+    def validate_binding_shape(self) -> StaffingBinding:
+        expected_id = f"staff-exact:{self.role_id}"
+        if self.binding_id != expected_id or self.missing_item_id != expected_id:
+            raise ValueError("staffing binding identifiers must match the exact role")
+        if self.phase == BindingPhase.OPEN and any(
+            value is not None
+            for value in (
+                self.reply_event_id,
+                self.value,
+                self.applied_spec_version,
+                self.confirmed_spec_version,
+                self.confirmation_event_id,
+                self.confirmation_source,
+                self.invalidation_event_id,
+            )
+        ):
+            raise ValueError("open staffing bindings cannot contain later-phase stamps")
+        if (
+            self.phase
+            in {
+                BindingPhase.REPLY_RECEIVED,
+                BindingPhase.INTERPRETED,
+                BindingPhase.APPLIED,
+                BindingPhase.VALIDATED_PENDING,
+                BindingPhase.CONFIRMED,
+            }
+            and not self.reply_event_id
+        ):
+            raise ValueError("staffing reply phases require a reply event")
+        if self.phase == BindingPhase.REPLY_RECEIVED and any(
+            value is not None
+            for value in (
+                self.value,
+                self.applied_spec_version,
+                self.confirmed_spec_version,
+                self.confirmation_event_id,
+                self.confirmation_source,
+                self.invalidation_event_id,
+            )
+        ):
+            raise ValueError("received replies cannot contain interpreted values or later stamps")
+        if self.phase == BindingPhase.INTERPRETED and self.value is None:
+            raise ValueError("interpreted staffing phases require a typed value")
+        if self.phase == BindingPhase.INTERPRETED and any(
+            value is not None
+            for value in (
+                self.applied_spec_version,
+                self.confirmed_spec_version,
+                self.confirmation_event_id,
+                self.confirmation_source,
+                self.invalidation_event_id,
+            )
+        ):
+            raise ValueError("interpreted replies cannot contain applied or confirmation stamps")
+        if self.phase in {
+            BindingPhase.APPLIED,
+            BindingPhase.VALIDATED_PENDING,
+            BindingPhase.CONFIRMED,
+        } and (self.value is None or self.applied_spec_version is None):
+            raise ValueError("applied staffing phases require a value and applied version")
+        if self.phase in {BindingPhase.APPLIED, BindingPhase.VALIDATED_PENDING} and any(
+            value is not None
+            for value in (
+                self.confirmed_spec_version,
+                self.confirmation_event_id,
+                self.confirmation_source,
+                self.invalidation_event_id,
+            )
+        ):
+            raise ValueError("unconfirmed staffing phases cannot contain confirmation stamps")
+        if self.phase == BindingPhase.CONFIRMED and (
+            self.confirmed_spec_version is None
+            or not self.confirmation_event_id
+            or self.confirmation_source is None
+        ):
+            raise ValueError("confirmed staffing bindings require confirmation stamps")
+        if self.phase == BindingPhase.INVALIDATED and not self.invalidation_event_id:
+            raise ValueError("invalidated staffing bindings require an invalidation event")
+        if (self.confirmation_event_id is None) != (self.confirmation_source is None):
+            raise ValueError("confirmation event and source must be stored together")
+        return self
+
+
 class AcademicReference(StrictModel):
     source_document_id: str
     evidence_id: str
@@ -581,6 +697,7 @@ class ProblemSpecification(StrictModel):
     constraints: list[ConstraintRecord] = Field(default_factory=list)
     assumptions: list[AssumptionRecord] = Field(default_factory=list)
     missing_information: list[MissingInformation] = Field(default_factory=list)
+    staffing_bindings: list[StaffingBinding] = Field(default_factory=list, max_length=1)
     academic_references: list[AcademicReference] = Field(default_factory=list)
     candidate_model: ModelRecommendation = Field(default_factory=ModelRecommendation)
     review_status: ProblemReviewStatus = ProblemReviewStatus.DRAFT
@@ -603,6 +720,21 @@ class ProblemSpecification(StrictModel):
         for state, items in collections:
             if state != ValueState.KNOWN and items:
                 raise ValueError("records require a KNOWN collection state")
+        for binding in self.staffing_bindings:
+            missing = next(
+                (
+                    item
+                    for item in self.missing_information
+                    if item.item_id == binding.missing_item_id
+                ),
+                None,
+            )
+            if (
+                missing is None
+                or missing.code != "STAFFING_EXACT_REQUIRED"
+                or missing.field_path != "roles.exact_staff"
+            ):
+                raise ValueError("staffing bindings require their managed missing-information item")
         return self
 
 

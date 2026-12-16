@@ -8,12 +8,22 @@ from app.llm.contracts import GenerationRequest, GenerationResult, ModelCapabili
 from app.solution_advisor.engine import (
     ProblemUnderstandingEngine,
     SolutionAdvisorError,
+    _refresh_specification,
+    apply_staffing_reply,
+    confirm_staffing_binding,
+    interpret_staffing_reply,
+    open_staffing_clarification,
+    record_staffing_reply,
     resolve_missing_information,
     review_record,
     revise_record,
     validate_specification,
+    validate_staffing_binding,
 )
 from app.solution_advisor.schemas import (
+    BindingPhase,
+    ConfirmationSource,
+    ConstraintCategory,
     ConstraintOrigin,
     ProblemSpecification,
     ReviewStatus,
@@ -73,6 +83,49 @@ class SolutionAdvisorTests(unittest.TestCase):
             problem_id="test-software-team",
         )
         return provider, state
+
+    def staffing_draft(self):
+        _, state = self.build_state()
+        spec = state.specification.model_copy(deep=True)
+        role = spec.roles[0].model_copy(
+            update={
+                "name": "QA",
+                "minimum_staff": ScalarValue(),
+                "maximum_staff": ScalarValue(),
+            }
+        )
+        spec.roles = [role]
+        spec.agents = spec.agents[:2]
+        spec.qualifications = []
+        spec.qualifications_state = ValueState.UNKNOWN
+        spec.groups = []
+        spec.groups_state = ValueState.UNKNOWN
+        spec.resources = []
+        spec.resources_state = ValueState.UNKNOWN
+        spec.constraints = []
+        spec.constraints_state = ValueState.UNKNOWN
+        spec.missing_information = []
+        spec.staffing_bindings = []
+        spec.validation = validate_specification(spec, events=state.events)
+        spec.readiness = None
+        return state.model_copy(update={"specification": spec})
+
+    def staffing_open_reply(self, answer: str = "2"):
+        state = self.staffing_draft()
+        role_id = state.specification.roles[0].entity_id
+        state = open_staffing_clarification(
+            state, role_id=role_id, expected_revision=state.revision
+        )
+        state = record_staffing_reply(
+            state, answer=answer, actor="synthetic-actor", expected_revision=state.revision
+        )
+        return state
+
+    def staffing_applied(self, answer: str = "2"):
+        state = self.staffing_open_reply(answer)
+        state = interpret_staffing_reply(state, expected_revision=state.revision)
+        state = apply_staffing_reply(state, expected_revision=state.revision)
+        return state
 
     def test_synthetic_vertical_slice_preserves_verified_spans(self) -> None:
         _, state = self.build_state()
@@ -257,6 +310,235 @@ class SolutionAdvisorTests(unittest.TestCase):
             revised.specification.validation.mathematical_feasibility.value,
             "NOT_ESTABLISHED",
         )
+
+    def test_reply_recorded_does_not_apply_or_resolve(self) -> None:
+        state = self.staffing_draft()
+        role = state.specification.roles[0]
+        opened = open_staffing_clarification(
+            state, role_id=role.entity_id, expected_revision=state.revision
+        )
+        replied = record_staffing_reply(
+            opened, answer="2", actor="synthetic-actor", expected_revision=opened.revision
+        )
+        self.assertEqual(
+            replied.specification.staffing_bindings[0].phase, BindingPhase.REPLY_RECEIVED
+        )
+        self.assertEqual(replied.events[-1].kind, "STAFFING_REPLY_RECEIVED")
+        self.assertEqual(replied.events[-1].source_statement, "2")
+        updated_role = replied.specification.roles[0]
+        self.assertEqual(updated_role.minimum_staff.state, ValueState.UNKNOWN)
+        self.assertEqual(updated_role.maximum_staff.state, ValueState.UNKNOWN)
+        missing = replied.specification.missing_information[0]
+        self.assertFalse(missing.resolved)
+        self.assertTrue(missing.blocking)
+        self.assertEqual(replied.specification.readiness.status.value, "INCOMPLETE")
+        self.assertFalse(replied.specification.readiness.mathematical_model_ready)
+        self.assertFalse(replied.specification.readiness.solver_ready)
+
+    def test_staffing_applied_and_validated_still_needs_confirmation(self) -> None:
+        state = self.staffing_open_reply("2")
+        interpreted = interpret_staffing_reply(state, expected_revision=state.revision)
+        applied = apply_staffing_reply(interpreted, expected_revision=interpreted.revision)
+        role = applied.specification.roles[0]
+        self.assertEqual(applied.specification.specification_version, 2)
+        self.assertEqual(role.minimum_staff.value, 2)
+        self.assertEqual(role.maximum_staff.value, 2)
+        self.assertEqual(role.minimum_staff.unit, "person")
+        self.assertEqual(role.maximum_staff.unit, "person")
+        validated = validate_staffing_binding(applied, expected_revision=applied.revision)
+        self.assertEqual(
+            validated.specification.staffing_bindings[0].phase, BindingPhase.VALIDATED_PENDING
+        )
+        self.assertEqual(validated.specification.readiness.status.value, "INCOMPLETE")
+        self.assertFalse(validated.specification.missing_information[0].resolved)
+        self.assertFalse(validated.specification.readiness.mathematical_model_ready)
+        self.assertFalse(validated.specification.readiness.solver_ready)
+        self.assertEqual(state.specification.roles[0].minimum_staff.state, ValueState.UNKNOWN)
+
+    def test_confirmed_binding_invalidated_by_substantive_revision(self) -> None:
+        applied = self.staffing_applied("1")
+        validated = validate_staffing_binding(applied, expected_revision=applied.revision)
+        confirmed = confirm_staffing_binding(
+            validated,
+            reviewer="synthetic-reviewer",
+            confirmation_source=ConfirmationSource.SYNTHETIC,
+            expected_revision=validated.revision,
+        )
+        self.assertEqual(confirmed.specification.staffing_bindings[0].phase, BindingPhase.CONFIRMED)
+        self.assertTrue(confirmed.specification.missing_information[0].resolved)
+        self.assertFalse(confirmed.specification.readiness.mathematical_model_ready)
+
+        original_role = confirmed.specification.roles[0]
+        no_op = revise_record(
+            confirmed,
+            original_role.entity_id,
+            {
+                "minimum_staff": original_role.minimum_staff.model_dump(mode="python"),
+                "maximum_staff": original_role.maximum_staff.model_dump(mode="python"),
+            },
+            user_statement="The exact count remains one.",
+            expected_revision=confirmed.revision,
+        )
+        self.assertIs(no_op, confirmed)
+        self.assertEqual(
+            no_op.specification.specification_version, confirmed.specification.specification_version
+        )
+
+        revised = revise_record(
+            confirmed,
+            original_role.entity_id,
+            {
+                "minimum_staff": {"state": "KNOWN", "value": 2, "unit": "person"},
+                "maximum_staff": {"state": "KNOWN", "value": 2, "unit": "person"},
+            },
+            user_statement="The role now requires two people.",
+            expected_revision=confirmed.revision,
+        )
+        binding = revised.specification.staffing_bindings[0]
+        missing = revised.specification.missing_information[0]
+        self.assertEqual(binding.phase, BindingPhase.INVALIDATED)
+        self.assertEqual(revised.events[-1].kind, "RECORD_REVISED")
+        self.assertIsNotNone(binding.invalidation_event_id)
+        self.assertFalse(missing.resolved)
+        self.assertIsNone(missing.resolution_statement)
+        self.assertIsNone(missing.resolution_event_id)
+        self.assertEqual(
+            revised.specification.specification_version,
+            confirmed.specification.specification_version + 1,
+        )
+        self.assertEqual(revised.specification.roles[0].minimum_staff.value, 2)
+        with self.assertRaises(SolutionAdvisorError) as captured:
+            revise_record(
+                revised,
+                original_role.entity_id,
+                {"minimum_staff": {"state": "KNOWN", "value": 3, "unit": "person"}},
+                user_statement="Stale change.",
+                expected_revision=confirmed.revision,
+            )
+        self.assertEqual(captured.exception.code, "STALE_REVISION")
+
+    def test_unsupported_constraint_stays_outside_typed_ready(self) -> None:
+        state = self.staffing_applied("1")
+        spec = state.specification.model_copy(deep=True)
+        role_id = spec.roles[0].entity_id
+        spec.constraints_state = ValueState.KNOWN
+        spec.constraints = [
+            self.fixture_constraint(role_id)
+        ]
+        spec.validation = validate_specification(spec, events=state.events)
+        spec.readiness = None
+        state = state.model_copy(update={"specification": spec})
+        with self.assertRaises(SolutionAdvisorError) as captured:
+            validate_staffing_binding(state, expected_revision=state.revision)
+        self.assertEqual(captured.exception.code, "STAFF_BINDING_VALIDATION_FAILED")
+        self.assertEqual(state.specification.staffing_bindings[0].phase, BindingPhase.APPLIED)
+        self.assertFalse(state.specification.missing_information[0].resolved)
+        self.assertIn(
+            "UNSUPPORTED_CONSTRAINT", {item.code for item in validate_specification(spec).warnings}
+        )
+
+    def fixture_constraint(self, role_id: str):
+        _, base = self.build_state()
+        constraint = base.specification.constraints[0].model_copy(
+            update={
+                "category": ConstraintCategory.UNSUPPORTED,
+                "affected_entity_ids": [role_id],
+                "unresolved_entity_names": [],
+            }
+        )
+        return constraint
+
+    def test_contradictory_staffing_bounds_are_not_ready(self) -> None:
+        state = self.staffing_draft()
+        spec = state.specification.model_copy(deep=True)
+        spec.roles[0].minimum_staff = ScalarValue(state=ValueState.KNOWN, value=2, unit="person")
+        spec.roles[0].maximum_staff = ScalarValue(state=ValueState.KNOWN, value=1, unit="person")
+        spec.validation = validate_specification(spec, events=state.events)
+        _refresh_specification(spec, state.events)
+        self.assertIn("MINIMUM_EXCEEDS_MAXIMUM", {item.code for item in spec.validation.errors})
+        self.assertEqual(spec.readiness.status.value, "INCOMPLETE")
+        self.assertEqual(spec.validation.mathematical_feasibility.value, "NOT_ESTABLISHED")
+        self.assertFalse(spec.readiness.mathematical_model_ready)
+        self.assertFalse(spec.readiness.solver_ready)
+
+    def test_illegal_transition_and_invalid_reply_are_atomic(self) -> None:
+        state = self.staffing_draft()
+        role_id = state.specification.roles[0].entity_id
+        opened = open_staffing_clarification(
+            state, role_id=role_id, expected_revision=state.revision
+        )
+        with self.assertRaises(SolutionAdvisorError) as captured:
+            confirm_staffing_binding(
+                opened,
+                reviewer="synthetic-reviewer",
+                confirmation_source=ConfirmationSource.SYNTHETIC,
+                expected_revision=opened.revision,
+            )
+        self.assertEqual(captured.exception.code, "INVALID_STAFF_TRANSITION")
+        for invalid in ("-1", "101", "maybe 1"):
+            received = record_staffing_reply(
+                opened,
+                answer=invalid,
+                actor="synthetic-actor",
+                expected_revision=opened.revision,
+            )
+            before = received.model_dump(mode="python")
+            with self.assertRaises(SolutionAdvisorError) as captured:
+                interpret_staffing_reply(received, expected_revision=received.revision)
+            self.assertEqual(captured.exception.code, "INVALID_STAFF_REPLY")
+            self.assertEqual(received.model_dump(mode="python"), before)
+            self.assertEqual(
+                received.specification.staffing_bindings[0].phase, BindingPhase.REPLY_RECEIVED
+            )
+
+        zero = record_staffing_reply(
+            opened, answer="0", actor="synthetic-actor", expected_revision=opened.revision
+        )
+        interpreted = interpret_staffing_reply(zero, expected_revision=zero.revision)
+        self.assertEqual(interpreted.specification.staffing_bindings[0].value, 0)
+        applied = apply_staffing_reply(interpreted, expected_revision=interpreted.revision)
+        self.assertEqual(applied.specification.roles[0].minimum_staff.value, 0)
+
+    def test_staffing_resolution_requires_typed_confirmation(self) -> None:
+        state = self.staffing_open_reply("2")
+        missing = state.specification.missing_information[0]
+        before = state.model_dump(mode="python")
+        with self.assertRaises(SolutionAdvisorError) as captured:
+            resolve_missing_information(state, missing.item_id, "Every listed role has two people.")
+        self.assertEqual(captured.exception.code, "STAFF_BINDING_REQUIRED")
+        self.assertEqual(state.model_dump(mode="python"), before)
+
+        interpreted = interpret_staffing_reply(state, expected_revision=state.revision)
+        applied = apply_staffing_reply(interpreted, expected_revision=interpreted.revision)
+        validated = validate_staffing_binding(applied, expected_revision=applied.revision)
+        before_human_attempt = validated.model_dump(mode="python")
+        with self.assertRaises(SolutionAdvisorError) as human_attempt:
+            confirm_staffing_binding(
+                validated,
+                reviewer="reviewer-label-is-not-an-identity-proof",
+                confirmation_source=ConfirmationSource.HUMAN,
+                expected_revision=validated.revision,
+            )
+        self.assertEqual(human_attempt.exception.code, "HUMAN_REVIEW_AUTH_REQUIRED")
+        self.assertEqual(validated.model_dump(mode="python"), before_human_attempt)
+        confirmed = confirm_staffing_binding(
+            validated,
+            reviewer="synthetic-reviewer",
+            confirmation_source=ConfirmationSource.SYNTHETIC,
+            expected_revision=validated.revision,
+        )
+        binding = confirmed.specification.staffing_bindings[0]
+        resolved = confirmed.specification.missing_information[0]
+        self.assertEqual(binding.phase, BindingPhase.CONFIRMED)
+        self.assertTrue(confirmed.events[-1].synthetic_fixture)
+        self.assertTrue(resolved.resolved)
+        self.assertEqual(resolved.resolution_event_id, binding.confirmation_event_id)
+        self.assertEqual(binding.applied_spec_version, binding.confirmed_spec_version)
+        self.assertEqual(
+            binding.confirmed_spec_version, confirmed.specification.specification_version
+        )
+        self.assertFalse(confirmed.specification.readiness.mathematical_model_ready)
+        self.assertFalse(confirmed.specification.readiness.solver_ready)
 
     def test_referential_validation_reports_unresolved_names(self) -> None:
         _, state = self.build_state()
