@@ -84,6 +84,15 @@ class TokenUsage:
 
 
 @dataclass(frozen=True)
+class PayloadGrant:
+    """Calling-side approval for one exact serialized outbound component."""
+
+    component_id: str
+    digest: str
+    classification: Literal["SYNTHETIC_APPROVED", "UNVERIFIED"]
+
+
+@dataclass(frozen=True)
 class GenerationRequest:
     messages: tuple[LLMMessage, ...]
     request_id: str | None = None
@@ -96,6 +105,8 @@ class GenerationRequest:
     task: Literal["research", "agent", "conversation"] = "research"
     # Exact persisted rights labels. Empty/unknown labels are denied for external inference.
     data_classifications: tuple[str, ...] = ()
+    # Internal outbound authorization; deliberately absent from public API schemas.
+    payload_grants: tuple[PayloadGrant, ...] = ()
     evidence_characters: int = 0
     evidence_count: int = 0
     max_prompt_characters: int | None = None
@@ -115,6 +126,10 @@ class GenerationRequest:
             raise ValueError("evidence_count cannot be negative")
         if self.max_prompt_characters is not None and self.max_prompt_characters < 1:
             raise ValueError("max_prompt_characters must be positive")
+        if not isinstance(self.payload_grants, tuple) or any(
+            not isinstance(grant, PayloadGrant) for grant in self.payload_grants
+        ):
+            raise ValueError("payload grants must be an immutable tuple of PayloadGrant values")
 
     @property
     def prompt_characters(self) -> int:

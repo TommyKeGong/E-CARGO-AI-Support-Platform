@@ -17,6 +17,21 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from evaluation.benchmarks.run_contract import (
+    Capture,
+    Eligibility,
+    IdentityStatus,
+    ObservedRuntime,
+    Outcome,
+    artifact_digest,
+    classify_outcome,
+    compare_runtime,
+    copilot_input_digest,
+    make_visibility_record,
+    parse_observed_runtime,
+    validate_manifest_v1,
+)
+
 SUPPORTED_MODES = {"literature", "research_agent"}
 SUPPORTED_PROFILES = {"local_reference", "online_candidate", "mock"}
 SUPPORTED_CONDITIONS = {"closed_book", "retrieved_evidence", "oracle_evidence"}
@@ -359,6 +374,630 @@ def _response_record(
     }
 
 
+def _request_details(
+    mode: str, case: dict[str, Any], system: dict[str, Any]
+) -> tuple[str, dict[str, Any]]:
+    if mode == "research_agent":
+        return "/api/v1/agent/ask", {
+            "question": case["question"],
+            "max_tool_calls": min(5, int(system.get("max_tool_calls", 5))),
+            "debug_trace": True,
+        }
+    return "/api/v1/ask", {
+        "question": case["question"],
+        "top_k": int(system.get("top_k", 5)),
+        "debug_retrieval": True,
+    }
+
+
+def _visibility_json(visibility: Any) -> dict[str, Any]:
+    def serialize(rows: Any) -> list[dict[str, Any]] | None:
+        if rows is None:
+            return None
+        return [
+            {
+                "document_id": item.document_id,
+                "chunk_id": item.chunk_id,
+                "ordinal": item.ordinal,
+                "start": item.start,
+                "end": item.end,
+                "text_sha256": item.text_sha256,
+            }
+            for item in rows
+        ]
+
+    return {
+        "status": visibility.status,
+        "model_visible": serialize(visibility.model_visible),
+        "model_visible_sha256": visibility.model_visible_sha256,
+        "ui_displayed": serialize(visibility.ui_displayed),
+        "ui_displayed_sha256": visibility.ui_displayed_sha256,
+    }
+
+
+def _ui_passages(response: dict[str, Any] | None) -> list[dict[str, Any]] | None:
+    if response is None or "evidence" not in response:
+        return None
+    evidence = response.get("evidence")
+    if not isinstance(evidence, list):
+        return None
+    passages: list[dict[str, Any]] = []
+    for ordinal, item in enumerate(evidence, start=1):
+        if not isinstance(item, dict) or not isinstance(item.get("text"), str):
+            return None
+        document_id = item.get("document_id")
+        chunk_id = item.get("chunk_id")
+        if not isinstance(document_id, str) or not isinstance(chunk_id, str):
+            return None
+        text = item["text"]
+        passages.append(
+            {
+                "document_id": document_id,
+                "chunk_id": chunk_id,
+                "ordinal": ordinal,
+                "start": 0,
+                "end": len(text),
+                "text_sha256": _canonical_hash(text),
+            }
+        )
+    return passages
+
+
+def _witness_observation(value: Any) -> tuple[ObservedRuntime | None, str | None]:
+    if not isinstance(value, dict):
+        return None, "RUNTIME_WITNESS_UNAVAILABLE"
+    if (
+        value.get("online_inference_enabled") is not False
+        or value.get("evidence_external_transfer_enabled") is not False
+    ):
+        return None, "EGRESS_LOCK_NOT_CONFIRMED"
+    raw_observed = value.get("observed")
+    if not isinstance(raw_observed, dict) or raw_observed.get("source") != "LOCAL_RUN_WITNESS":
+        return None, "RUNTIME_WITNESS_UNAVAILABLE"
+    try:
+        observation = parse_observed_runtime(raw_observed)
+    except (TypeError, ValueError):
+        return None, "RUNTIME_WITNESS_INVALID"
+    return observation, None
+
+
+def _phase_artifact(
+    *,
+    phase: Any,
+    case_id: str,
+    condition_id: str,
+    attempt: int,
+    capture_status: str,
+    input_sha256: str | None,
+    dataset_sha256: str | None,
+    observed: ObservedRuntime,
+    outcome: str,
+    response: dict[str, Any] | None,
+    elapsed_ms: int | None,
+    reason: str | None,
+    mode: str = "literature",
+    case: dict[str, Any] | None = None,
+    system: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    answer = (
+        response.get("answer") if response and isinstance(response.get("answer"), str) else None
+    )
+    visibility = make_visibility_record(None, _ui_passages(response))
+    metric_payload: dict[str, Any] = {
+        "status": capture_status.lower(),
+        "final_outcome": str(response.get("status")) if response else outcome.lower(),
+        "total_latency_ms": elapsed_ms,
+        "provider_latency_ms": response.get("provider_latency_ms") if response else None,
+        "tool_call_count": response.get("tool_call_count", 0) if response else 0,
+        "provider_call_count": response.get(
+            "provider_call_count", 1 if response.get("provider_latency_ms") else 0
+        )
+        if response
+        else 0,
+        "usage": response.get("usage", {}) if response else {},
+        "structural_citation_validation": {
+            "valid_count": len(response.get("citations", []))
+            if response and isinstance(response.get("citations"), list)
+            else 0,
+            "invalid_count": response.get("invalid_citation_count", 0) if response else 0,
+            "status": response.get("citation_validation_status") if response else None,
+        },
+        "error_category": response.get("error_category") if response else reason,
+        "legacy_record": _response_record(
+            response,
+            mode=mode,
+            case=case or {"question_id": case_id, "question": "", "requested_aspects": []},
+            system=system or {"system_id": condition_id},
+            elapsed_ms=elapsed_ms or 0,
+        )
+        if response
+        else None,
+    }
+    record: dict[str, Any] = {
+        "schema_version": 1,
+        "identity": {
+            "run_id": phase.run_id,
+            "case_id": case_id,
+            "condition_id": condition_id,
+            "attempt": attempt,
+        },
+        "capture_status": capture_status,
+        "input_sha256": input_sha256,
+        "dataset_sha256": dataset_sha256,
+        "observed": {
+            "source": observed.source,
+            "kind": observed.kind,
+            "provider": observed.provider,
+            "model_id": observed.model_id,
+            "execution_location": observed.execution_location,
+            "runtime_build_id": observed.runtime_build_id,
+            "corpus_fingerprint": observed.corpus_fingerprint,
+            "prompt_sha256": observed.prompt_sha256,
+            "schema_sha256": observed.schema_sha256,
+            "controls_sha256": observed.controls_sha256,
+        },
+        "outcome": outcome,
+        "answer_sha256": _canonical_hash(answer) if answer is not None else None,
+        "evidence": _visibility_json(visibility),
+        "identity_status": IdentityStatus.UNVERIFIED,
+        "eligibility": Eligibility.NONE,
+        "reasons": [reason] if reason else ["SCORER_RECALCULATES_IDENTITY"],
+        "actual_generated_answer": answer,
+        "metrics": metric_payload,
+    }
+    record["artifact_sha256"] = artifact_digest(record)
+    return record
+
+
+def _write_phase_record(path: Path, record: dict[str, Any]) -> None:
+    with path.open("a", encoding="utf-8", newline="") as stream:
+        stream.write(
+            json.dumps(record, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n"
+        )
+
+
+def _blocked_observation() -> ObservedRuntime:
+    return ObservedRuntime(source="NONE")
+
+
+def _run_phase31a(
+    manifest: dict[str, Any],
+    cases: list[dict[str, Any]],
+    results_path: Path,
+    *,
+    api_url: str | None,
+    selected_system_ids: set[str] | None,
+    observed_dataset_sha256: str | None,
+    observe_runtime: Any,
+    requester: Any,
+    retry_keys: set[tuple[str, str]] | None,
+) -> dict[str, int]:
+    phase_raw = manifest.get("phase31a")
+    try:
+        phase = validate_manifest_v1(phase_raw)
+    except (TypeError, ValueError) as error:
+        return _record_phase_block(
+            manifest,
+            None,
+            cases,
+            results_path,
+            f"INVALID_PHASE31A_MANIFEST:{getattr(error, 'code', 'INVALID')}",
+            observed_dataset_sha256,
+            selected_system_ids=selected_system_ids,
+        )
+    if phase.lane != "COPILOT":
+        return _record_phase_block(
+            manifest,
+            phase,
+            cases,
+            results_path,
+            "WRONG_PHASE31A_LANE",
+            observed_dataset_sha256,
+            selected_system_ids=selected_system_ids,
+        )
+    system_map = {item.get("system_id"): item for item in manifest["systems"]}
+    if set(system_map) != {item.condition_id for item in phase.conditions}:
+        return _record_phase_block(
+            manifest,
+            None,
+            cases,
+            results_path,
+            "CONDITION_SYSTEM_SET_MISMATCH",
+            observed_dataset_sha256,
+            selected_system_ids=selected_system_ids,
+        )
+    selected_system_map = {
+        key: value
+        for key, value in system_map.items()
+        if selected_system_ids is None or key in selected_system_ids
+    }
+    if selected_system_ids is not None and set(selected_system_ids) - set(system_map):
+        return _record_phase_block(
+            manifest,
+            None,
+            cases,
+            results_path,
+            "UNKNOWN_SELECTED_SYSTEM",
+            observed_dataset_sha256,
+            selected_system_ids=selected_system_ids,
+        )
+    if any(
+        system.get("model_profile") != "local_reference" for system in selected_system_map.values()
+    ):
+        return _record_phase_block(
+            manifest,
+            phase,
+            cases,
+            results_path,
+            "NON_LOCAL_PROFILE_BLOCKED",
+            observed_dataset_sha256,
+            selected_system_ids=selected_system_ids,
+        )
+    if any(
+        system.get("condition", "retrieved_evidence") != "retrieved_evidence"
+        for system in selected_system_map.values()
+    ):
+        return _record_phase_block(
+            manifest,
+            phase,
+            cases,
+            results_path,
+            "CONDITION_NOT_SUPPORTED_BY_LIVE_API",
+            observed_dataset_sha256,
+            selected_system_ids=selected_system_ids,
+        )
+    if not isinstance(observed_dataset_sha256, str) or not re.fullmatch(
+        r"[0-9a-f]{64}", observed_dataset_sha256
+    ):
+        return _record_phase_block(
+            manifest,
+            phase,
+            cases,
+            results_path,
+            "DATASET_HASH_UNAVAILABLE",
+            None,
+            selected_system_ids=selected_system_ids,
+        )
+    case_map = {str(case.get("question_id")): case for case in cases}
+    plan_map = {(item.case_id, item.condition_id): item for item in phase.cases}
+    selected_plan_map = {
+        pair: plan
+        for pair, plan in plan_map.items()
+        if selected_system_ids is None or pair[1] in selected_system_ids
+    }
+    input_by_pair: dict[tuple[str, str], tuple[str, str, dict[str, Any]]] = {}
+    observed_inputs: dict[tuple[str, str], str] = {}
+    for case_id, case in case_map.items():
+        for condition_id, system in selected_system_map.items():
+            endpoint, payload = _request_details(system["mode"], case, system)
+            digest = copilot_input_digest(endpoint, payload)
+            observed_inputs[(case_id, condition_id)] = digest
+            pair = (case_id, condition_id)
+            plan = selected_plan_map.get(pair)
+            if plan is None:
+                return _record_phase_block(
+                    manifest,
+                    phase,
+                    cases,
+                    results_path,
+                    "UNPLANNED_CASE_CONDITION",
+                    observed_dataset_sha256,
+                    observed_inputs=observed_inputs,
+                    selected_system_ids=selected_system_ids,
+                )
+            input_by_pair[(case_id, condition_id)] = (endpoint, digest, payload)
+    if observed_dataset_sha256 != phase.dataset_sha256:
+        return _record_phase_block(
+            manifest,
+            phase,
+            cases,
+            results_path,
+            "DATASET_HASH_MISMATCH",
+            observed_dataset_sha256,
+            observed_inputs=observed_inputs,
+            selected_system_ids=selected_system_ids,
+        )
+    if any(
+        plan_map[pair].input_sha256 != digest
+        for pair, digest in observed_inputs.items()
+        if pair in plan_map
+    ):
+        return _record_phase_block(
+            manifest,
+            phase,
+            cases,
+            results_path,
+            "INPUT_HASH_MISMATCH",
+            observed_dataset_sha256,
+            observed_inputs=observed_inputs,
+            selected_system_ids=selected_system_ids,
+        )
+    if set(selected_plan_map) != set(input_by_pair):
+        return _record_phase_block(
+            manifest,
+            phase,
+            cases,
+            results_path,
+            "PLANNED_CASE_MATRIX_MISMATCH",
+            observed_dataset_sha256,
+            observed_inputs=observed_inputs,
+            selected_system_ids=selected_system_ids,
+        )
+    if observe_runtime is None:
+        return _record_phase_block(
+            manifest,
+            phase,
+            cases,
+            results_path,
+            "RUNTIME_METADATA_MISSING",
+            observed_dataset_sha256,
+            observed_inputs=observed_inputs,
+            selected_system_ids=selected_system_ids,
+        )
+    observations: dict[str, ObservedRuntime] = {}
+    for condition in phase.conditions:
+        if condition.condition_id not in selected_system_map:
+            continue
+        try:
+            raw_witness = observe_runtime(system_map[condition.condition_id])
+        except Exception:
+            raw_witness = None
+        observation, reason = _witness_observation(raw_witness)
+        if observation is None:
+            return _record_phase_block(
+                manifest,
+                phase,
+                cases,
+                results_path,
+                reason or "RUNTIME_WITNESS_UNAVAILABLE",
+                observed_dataset_sha256,
+                observed_inputs=observed_inputs,
+                selected_system_ids=selected_system_ids,
+            )
+        observations[condition.condition_id] = observation
+        status, reasons = compare_runtime(condition, observation, formal=phase.intent == "FORMAL")
+        if status != IdentityStatus.VERIFIED:
+            return _record_phase_block(
+                manifest,
+                phase,
+                cases,
+                results_path,
+                reasons[0] if reasons else "RUNTIME_METADATA_MISMATCH",
+                observed_dataset_sha256,
+                observations=observations,
+                observed_inputs=observed_inputs,
+                selected_system_ids=selected_system_ids,
+            )
+    if requester is None:
+        return _record_phase_block(
+            manifest,
+            phase,
+            cases,
+            results_path,
+            "TRANSPORT_DISABLED_IN_THIS_RUN",
+            observed_dataset_sha256,
+            observations=observations,
+            observed_inputs=observed_inputs,
+            selected_system_ids=selected_system_ids,
+        )
+    base_url = _local_api_url(api_url or manifest.get("runtime", {}).get("api_base_url", ""))
+    timeout = min(float(manifest["controls"]["per_case_deadline_seconds"]), 300.0)
+    existing: list[dict[str, Any]] = []
+    if results_path.exists():
+        existing = _read_jsonl(results_path)
+    attempt_counts = collections.Counter(
+        (item["identity"].get("case_id"), item["identity"].get("condition_id"))
+        for item in existing
+        if isinstance(item.get("identity"), dict) and item["identity"].get("run_id") == phase.run_id
+    )
+    completed_keys = {
+        (item.get("identity", {}).get("case_id"), item.get("identity", {}).get("condition_id"))
+        for item in existing
+        if isinstance(item.get("identity"), dict)
+        and item["identity"].get("run_id") == phase.run_id
+        and item.get("capture_status") == Capture.COMPLETED
+    }
+    failed_keys = {
+        (item.get("identity", {}).get("case_id"), item.get("identity", {}).get("condition_id"))
+        for item in existing
+        if isinstance(item.get("identity"), dict)
+        and item["identity"].get("run_id") == phase.run_id
+        and item.get("capture_status") != Capture.COMPLETED
+    }
+    counts = collections.Counter()
+    results_path.parent.mkdir(parents=True, exist_ok=True)
+    run_started = time.monotonic()
+    total_budget = float(
+        manifest["controls"].get(
+            "total_budget_seconds", timeout * len(cases) * len(selected_system_map)
+        )
+    )
+    issued_count = sum(
+        1
+        for item in existing
+        if isinstance(item.get("identity"), dict) and item["identity"].get("run_id") == phase.run_id
+    )
+    for case in cases:
+        case_id = str(case["question_id"])
+        for condition_id, system in selected_system_map.items():
+            key_pair = (case_id, condition_id)
+            if key_pair in completed_keys and not (retry_keys and key_pair in retry_keys):
+                counts["skipped_completed"] += 1
+                continue
+            if key_pair in failed_keys and not (retry_keys and key_pair in retry_keys):
+                counts["preserved_failure"] += 1
+                continue
+            endpoint, input_sha, payload = input_by_pair[(case_id, condition_id)]
+            over_time = time.monotonic() - run_started >= total_budget
+            over_request_budget = issued_count >= manifest["controls"]["request_budget"]
+            if over_time or over_request_budget:
+                reason = "TOTAL_BUDGET_EXHAUSTED" if over_time else "REQUEST_BUDGET_EXHAUSTED"
+                record = _phase_artifact(
+                    phase=phase,
+                    case_id=case_id,
+                    condition_id=condition_id,
+                    attempt=attempt_counts[(case_id, condition_id)] + 1,
+                    capture_status=Capture.NOT_RUN,
+                    input_sha256=input_sha,
+                    dataset_sha256=observed_dataset_sha256,
+                    observed=observations[condition_id],
+                    outcome=Outcome.NOT_APPLICABLE,
+                    response=None,
+                    elapsed_ms=None,
+                    reason=reason,
+                    mode=system["mode"],
+                    case=case,
+                    system=system,
+                )
+                _write_phase_record(results_path, record)
+                counts["not_run_budget_exhausted"] += 1
+                attempt_counts[(case_id, condition_id)] += 1
+                continue
+            started = time.monotonic()
+            try:
+                http_status, response, error_kind = requester(
+                    f"{base_url}{endpoint}", payload, timeout
+                )
+            except Exception:
+                http_status, response, error_kind = None, None, "requester_error"
+            elapsed = round((time.monotonic() - started) * 1000)
+            success = http_status == 200 and isinstance(response, dict)
+            capture_status = Capture.COMPLETED if success else Capture.FAILED
+            observed = observations[condition_id]
+            if success:
+                observed = ObservedRuntime(
+                    source="LOCAL_RUN_WITNESS",
+                    kind="MODEL"
+                    if response.get("provider")
+                    and response.get("model_id")
+                    and response.get("execution_location") == "local"
+                    else None,
+                    provider=response.get("provider"),
+                    model_id=response.get("model_id"),
+                    execution_location=response.get("execution_location"),
+                    runtime_build_id=observed.runtime_build_id,
+                    corpus_fingerprint=observed.corpus_fingerprint,
+                    prompt_sha256=observed.prompt_sha256,
+                    schema_sha256=observed.schema_sha256,
+                    controls_sha256=observed.controls_sha256,
+                )
+            outcome = classify_outcome(response or {}, capture=capture_status, observed_stage=None)
+            record = _phase_artifact(
+                phase=phase,
+                case_id=case_id,
+                condition_id=condition_id,
+                attempt=attempt_counts[(case_id, condition_id)] + 1,
+                capture_status=capture_status,
+                input_sha256=input_sha,
+                dataset_sha256=observed_dataset_sha256,
+                observed=observed,
+                outcome=outcome,
+                response=response,
+                elapsed_ms=elapsed,
+                reason=None if success else (error_kind or f"HTTP_{http_status}"),
+                mode=system["mode"],
+                case=case,
+                system=system,
+            )
+            _write_phase_record(results_path, record)
+            counts[str(capture_status).lower()] += 1
+            attempt_counts[(case_id, condition_id)] += 1
+            issued_count += 1
+    return dict(counts)
+
+
+def _record_phase_block(
+    manifest: dict[str, Any],
+    phase: Any,
+    cases: list[dict[str, Any]],
+    results_path: Path,
+    reason: str,
+    dataset_sha256: str | None,
+    *,
+    observations: dict[str, ObservedRuntime] | None = None,
+    observed_inputs: dict[tuple[str, str], str] | None = None,
+    selected_system_ids: set[str] | None = None,
+) -> dict[str, int]:
+    results_path.parent.mkdir(parents=True, exist_ok=True)
+    counts = collections.Counter()
+    system_map = {
+        item.get("system_id"): item
+        for item in manifest.get("systems", [])
+        if isinstance(item, dict)
+    }
+    run_id = (
+        phase.run_id if phase is not None else str(manifest.get("experiment_id", "legacy"))[:80]
+    )
+    if phase is not None:
+        phase_case_ids = {
+            (item.case_id, item.condition_id): item.input_sha256 for item in phase.cases
+        }
+        condition_ids = [
+            item.condition_id
+            for item in phase.conditions
+            if selected_system_ids is None or item.condition_id in selected_system_ids
+        ]
+    else:
+        phase_case_ids = {}
+        condition_ids = [
+            key for key in system_map if selected_system_ids is None or key in selected_system_ids
+        ]
+    existing: list[dict[str, Any]] = []
+    if phase is not None and results_path.exists():
+        existing = _read_jsonl(results_path)
+    attempt_counts = collections.Counter(
+        (item.get("identity", {}).get("case_id"), item.get("identity", {}).get("condition_id"))
+        for item in existing
+        if isinstance(item.get("identity"), dict)
+        and item.get("identity", {}).get("run_id") == run_id
+    )
+    for case in cases:
+        case_id = str(case.get("question_id", case.get("test_id", "unplanned")))
+        for condition_id in condition_ids:
+            pair = (case_id, condition_id)
+            plan_input = phase_case_ids.get(pair)
+            if phase is not None and plan_input is None:
+                continue
+            observation = (observations or {}).get(condition_id, _blocked_observation())
+            if phase is None:
+                # Historical rows remain recognizable, but have no comparable identity.
+                record = {
+                    "status": "blocked",
+                    "error_category": "PHASE31A_IDENTITY_REQUIRED",
+                    "phase31a_capture_status": Capture.BLOCKED,
+                    "identity_status": IdentityStatus.UNVERIFIED,
+                    "eligibility": Eligibility.NONE,
+                    "case_id": case_id,
+                    "system_id": condition_id,
+                    "reason": "STRICT_RUN_CONTRACT_REQUIRED",
+                }
+            else:
+                record = _phase_artifact(
+                    phase=phase,
+                    case_id=case_id,
+                    condition_id=condition_id,
+                    attempt=1,
+                    capture_status=Capture.BLOCKED,
+                    input_sha256=(observed_inputs or {}).get(pair),
+                    dataset_sha256=dataset_sha256,
+                    observed=observation,
+                    outcome=Outcome.NOT_APPLICABLE,
+                    response=None,
+                    elapsed_ms=None,
+                    reason=reason,
+                    mode=system_map[condition_id]["mode"],
+                    case=case,
+                    system=system_map[condition_id],
+                )
+                record["identity"]["attempt"] = attempt_counts[pair] + 1
+                record["artifact_sha256"] = artifact_digest(record)
+            _write_phase_record(results_path, record)
+            counts["blocked"] += 1
+            if phase is not None:
+                attempt_counts[pair] += 1
+    return dict(counts)
+
+
 def execute_cases(
     manifest: dict[str, Any],
     cases: list[dict[str, Any]],
@@ -368,6 +1007,9 @@ def execute_cases(
     retry_keys: set[tuple[str, str]] | None = None,
     selected_system_ids: set[str] | None = None,
     allow_heldout: bool = False,
+    observe_runtime: Any = None,
+    observed_dataset_sha256: str | None = None,
+    requester: Any = None,
 ) -> dict[str, int]:
     """Execute local retrieved-evidence cases and append every attempt to JSONL."""
     validate_manifest(manifest)
@@ -381,142 +1023,27 @@ def execute_cases(
         raise ManifestError("local pilot execution is serial only; max_concurrency must be 1")
     if controls.get("request_budget", 0) < len(cases) * len(manifest["systems"]):
         raise ManifestError("request budget is smaller than the selected case/system matrix")
-    base_url = _local_api_url(api_url or manifest.get("runtime", {}).get("api_base_url", ""))
-    timeout = min(float(controls["per_case_deadline_seconds"]), 300.0)
-    total_budget = float(
-        controls.get("total_budget_seconds", timeout * len(cases) * len(manifest["systems"]))
+    if "phase31a" not in manifest:
+        return _record_phase_block(
+            manifest,
+            None,
+            cases,
+            results_path,
+            "PHASE31A_IDENTITY_REQUIRED",
+            observed_dataset_sha256,
+            selected_system_ids=selected_system_ids,
+        )
+    return _run_phase31a(
+        manifest,
+        cases,
+        results_path,
+        api_url=api_url,
+        observed_dataset_sha256=observed_dataset_sha256,
+        observe_runtime=observe_runtime,
+        requester=requester,
+        retry_keys=retry_keys,
+        selected_system_ids=selected_system_ids,
     )
-    existing = _read_jsonl(results_path)
-    fingerprint = _canonical_hash(manifest)
-    completed_keys = {
-        (item.get("case_id"), item.get("system_id"))
-        for item in existing
-        if item.get("experiment_fingerprint") == fingerprint and item.get("status") == "completed"
-    }
-    failed_keys = {
-        (item.get("case_id"), item.get("system_id"))
-        for item in existing
-        if item.get("experiment_fingerprint") == fingerprint and item.get("status") != "completed"
-    }
-    results_path.parent.mkdir(parents=True, exist_ok=True)
-    counts = collections.Counter()
-    started = time.monotonic()
-    attempt_by_key = collections.Counter(
-        (item.get("case_id"), item.get("system_id"))
-        for item in existing
-        if item.get("experiment_fingerprint") == fingerprint
-    )
-    issued_count = sum(1 for item in existing if item.get("experiment_fingerprint") == fingerprint)
-    health_request = urllib.request.Request(f"{base_url}/health", method="GET")
-    try:
-        with urllib.request.urlopen(health_request, timeout=min(timeout, 5.0)) as health_response:
-            if health_response.status != 200:
-                raise ManifestError("local FastAPI health preflight did not return HTTP 200")
-    except (urllib.error.URLError, TimeoutError, socket.timeout) as error:
-        raise ManifestError(
-            "local FastAPI health preflight failed; no benchmark requests were sent"
-        ) from error
-    systems = [
-        system
-        for system in manifest["systems"]
-        if selected_system_ids is None or system["system_id"] in selected_system_ids
-    ]
-    for case in cases:
-        for system in systems:
-            key_pair = (case["question_id"], system["system_id"])
-            if key_pair in completed_keys and not (retry_keys and key_pair in retry_keys):
-                counts["skipped_completed"] += 1
-                continue
-            if key_pair in failed_keys and not (retry_keys and key_pair in retry_keys):
-                counts["preserved_failure"] += 1
-                continue
-            if time.monotonic() - started >= total_budget:
-                counts["not_run_budget_exhausted"] += 1
-                continue
-            if issued_count >= controls["request_budget"]:
-                counts["not_run_request_budget_exhausted"] += 1
-                continue
-            if system.get("model_profile") != "local_reference":
-                record = {"status": "blocked", "error_category": "NON_LOCAL_PROFILE_BLOCKED"}
-                record.update({"case_id": case["question_id"], "system_id": system["system_id"]})
-            elif system.get("condition", "retrieved_evidence") != "retrieved_evidence":
-                record = {
-                    "status": "blocked",
-                    "error_category": "CONDITION_NOT_SUPPORTED_BY_LIVE_API",
-                    "case_id": case["question_id"],
-                    "system_id": system["system_id"],
-                    "condition": system.get("condition"),
-                }
-            else:
-                endpoint = (
-                    "/api/v1/agent/ask" if system["mode"] == "research_agent" else "/api/v1/ask"
-                )
-                request_payload = (
-                    {
-                        "question": case["question"],
-                        "max_tool_calls": min(5, int(system.get("max_tool_calls", 5))),
-                        "debug_trace": True,
-                    }
-                    if system["mode"] == "research_agent"
-                    else {
-                        "question": case["question"],
-                        "top_k": int(system.get("top_k", 5)),
-                        "debug_retrieval": True,
-                    }
-                )
-                request_started = time.monotonic()
-                http_status, response, error_kind = _api_call(
-                    f"{base_url}{endpoint}", request_payload, timeout
-                )
-                elapsed_ms = round((time.monotonic() - request_started) * 1000)
-                if response is not None and http_status == 200:
-                    record = _response_record(
-                        response,
-                        mode=system["mode"],
-                        case=case,
-                        system=system,
-                        elapsed_ms=elapsed_ms,
-                    )
-                    record["status"] = "completed"
-                else:
-                    record = {
-                        "status": error_kind or "http_error",
-                        "error_category": error_kind or "http_error",
-                        "http_status": http_status,
-                        "total_latency_ms": elapsed_ms,
-                        "question_id": case["question_id"],
-                        "question": case["question"],
-                        "system_id": system["system_id"],
-                        "mode": system["mode"],
-                        "condition": system.get("condition", "retrieved_evidence"),
-                    }
-            record.update(
-                {
-                    "experiment_id": manifest["experiment_id"],
-                    "experiment_fingerprint": fingerprint,
-                    "result_key": _result_key(
-                        manifest["experiment_id"], case["question_id"], system["system_id"]
-                    ),
-                    "case_id": case["question_id"],
-                    "system_id": system["system_id"],
-                    "attempt": attempt_by_key[key_pair] + 1,
-                    "dataset_version": manifest["dataset_version"],
-                    "dataset_hash": manifest.get("dataset_hash"),
-                    "dataset_split": manifest.get("dataset_split"),
-                    "git_commit": manifest.get("git_commit"),
-                    "working_tree_dirty": manifest.get("working_tree_dirty"),
-                    "runtime_build_id": manifest.get("runtime_build_id"),
-                    "corpus_fingerprint": manifest.get("corpus_fingerprint"),
-                    "provider_config": system.get("provider_config", {}),
-                }
-            )
-            with results_path.open("a", encoding="utf-8", newline="") as stream:
-                stream.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
-            counts[record["status"]] += 1
-            attempt_by_key[key_pair] += 1
-            issued_count += 1
-    return dict(counts)
-
 
 def summarize_results(records: list[dict[str, Any]]) -> dict[str, Any]:
     completed = [item for item in records if item.get("status") == "completed"]
@@ -570,9 +1097,11 @@ def summarize_results(records: list[dict[str, Any]]) -> dict[str, Any]:
             "status": "NOT_APPLICABLE_LOCAL_MODEL_NO_PROVIDER_RATE",
         },
         "academic_metrics": "PENDING_HUMAN_ANNOTATION",
+        "legacy_unverified": True,
         "warning": (
-            "Structural citation validity and answered rate are not academic accuracy "
-            "or semantic citation support."
+            "This historical summary is not revalidated against a Phase 3.1A manifest. "
+            "Structural citation validity and answered rate are not academic accuracy or "
+            "semantic citation support."
         ),
     }
 

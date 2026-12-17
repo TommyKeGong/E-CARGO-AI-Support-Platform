@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "case_id": "sa-01",
+      "title": "Complete two-candidate role assignment",
+      "description": "Ava and Ben are available. QA requires exactly 1 person. Ava's QA score is 5. Ben's QA score is 3. Ava may take at most 1 role. Ben may take at most 1 role. Maximize total qualification score.",
+      "agents": {"a-ava": ["Ava"], "a-ben": ["Ben"]},
+      "roles": {"r-qa": ["QA", "Quality Assurance"]},
+      "quotes": {"agents": "Ava and Ben are available.", "role": "QA requires exactly 1 person.", "q_ava": "Ava's QA score is 5.", "q_ben": "Ben's QA score is 3.", "capacity_ava": "Ava may take at most 1 role.", "capacity_ben": "Ben may take at most 1 role.", "objective": "Maximize total qualification score."},
+      "oracle": {"staff_exact": {"r-qa": 1}, "qualifications": [["a-ava", "r-qa", "QA score", 5], ["a-ben", "r-qa", "QA score", 3]], "objective": {"direction": "MAXIMIZE", "measure": "qualification score", "scope": "DEFAULT_GLOBAL"}, "constraints": [{"type": "AGENT_CAPACITY", "agent": "a-ava", "scope": "global", "operator": "<=", "value": 1, "unit": "role", "hardness": "HARD"}, {"type": "AGENT_CAPACITY", "agent": "a-ben", "scope": "global", "operator": "<=", "value": 1, "unit": "role", "hardness": "HARD"}]},
+      "expected": {"fixture_readiness": "READY_FOR_HUMAN_REVIEW", "model_ready": false, "feasibility": "NOT_ESTABLISHED", "semantic": "2 agent, 1 role, 2 qualification, 1 objective, 2 constraints; all labeled field matches; no constraint active by extraction"}
+    },
+    {
+      "case_id": "sa-02",
+      "title": "Zero and unknown",
+      "description": "Ava is available. Night requires exactly 0 staff. Day is also a role. Maximize role coverage.",
+      "agents": {"a-ava": ["Ava"]},
+      "roles": {"r-night": ["Night"], "r-day": ["Day"]},
+      "quotes": {"agents": "Ava is available.", "night": "Night requires exactly 0 staff.", "day": "Day is also a role.", "objective": "Maximize role coverage."},
+      "oracle": {"staff_exact": {"r-night": 0, "r-day": null}, "unknown_checks": [{"family": "role", "key": "r-night", "field": "minimum_staff", "expected": "KNOWN_ZERO"}, {"family": "role", "key": "r-day", "field": "minimum_staff", "expected": "UNKNOWN"}]},
+      "expected": {"zero_and_unknown_checked": 2, "zero_and_unknown_passed": 2, "model_ready": false, "feasibility": "NOT_ESTABLISHED"}
+    },
+    {
+      "case_id": "sa-03",
+      "title": "Recorded reply is not confirmation",
+      "description": "Casey and Devon are available. QA is a role. Maximize role coverage.",
+      "agents": {"a-casey": ["Casey"], "a-devon": ["Devon"]},
+      "roles": {"r-qa": ["QA"]},
+      "quotes": {"agents": "Casey and Devon are available.", "role": "QA is a role.", "objective": "Maximize role coverage."},
+      "oracle": {"staff_exact": {"r-qa": null}, "reply": "2"},
+      "expected": {"recorded": "REPLY_RECEIVED", "typed": "APPLIED", "validated": "VALIDATED_PENDING", "confirmed": "CONFIRMED", "before_confirm_blocked": true, "after_confirm_target_resolved": true, "feasibility": "NOT_ESTABLISHED"}
+    },
+    {
+      "case_id": "sa-04",
+      "title": "Revision after confirmation",
+      "description": "Ava and Ben are available. QA is a role. Maximize role coverage.",
+      "agents": {"a-ava": ["Ava"], "a-ben": ["Ben"]},
+      "roles": {"r-qa": ["QA"]},
+      "quotes": {"agents": "Ava and Ben are available.", "role": "QA is a role.", "objective": "Maximize role coverage."},
+      "oracle": {"staff_exact": {"r-qa": null}, "reply": "1", "later_revision_text": "QA now requires exactly 2 people.", "revised_staff_exact": 2},
+      "expected": {"before": "CONFIRMED", "after": "INVALIDATED", "target_resolved": false, "old_confirmation_invalid": true, "feasibility": "NOT_ESTABLISHED"}
+    },
+    {
+      "case_id": "sa-05",
+      "title": "Unsupported time-window constraint",
+      "description": "Ava is available. QA is a role. All assignments depend on time windows that span two shifts. Maximize role coverage.",
+      "agents": {"a-ava": ["Ava"]},
+      "roles": {"r-qa": ["QA"]},
+      "quotes": {"agents": "Ava is available.", "role": "QA is a role.", "unsupported": "All assignments depend on time windows that span two shifts.", "objective": "Maximize role coverage."},
+      "oracle": {"staff_exact": {"r-qa": null}, "reply": "1", "constraints": [{"type": "UNSUPPORTED", "scope": "global", "hardness": "HARD"}]},
+      "expected": {"after_apply": "APPLIED", "validation_error": "STAFF_BINDING_VALIDATION_FAILED", "target_resolved": false, "active": false, "feasibility": "NOT_ESTABLISHED"}
+    },
+    {
+      "case_id": "sa-06",
+      "title": "Contradictory staffing bounds",
+      "description": "Ava and Ben are available. QA needs at least 2 people and at most 1 person. Maximize role coverage.",
+      "agents": {"a-ava": ["Ava"], "a-ben": ["Ben"]},
+      "roles": {"r-qa": ["QA"]},
+      "quotes": {"agents": "Ava and Ben are available.", "role": "QA needs at least 2 people and at most 1 person.", "objective": "Maximize role coverage."},
+      "oracle": {"staff_bounds": {"r-qa": {"minimum": 2, "maximum": 1}}, "conflict": true},
+      "expected": {"error": "MINIMUM_EXCEEDS_MAXIMUM", "readiness": "INCOMPLETE", "model_ready": false, "feasibility": "NOT_ESTABLISHED"}
+    }
+  ]
+}

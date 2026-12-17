@@ -335,6 +335,18 @@ function ChatView({
             <p className="welcome-eyebrow">E-CARGO Research Copilot</p>
             <h1>Explore E-CARGO and RBC research</h1>
             <p className="welcome-copy">Ask about E-CARGO and Role-Based Collaboration, then inspect retrieved evidence and source citations.</p>
+            {import.meta.env.MODE === 'cloudflare' &&
+              import.meta.env.VITE_SYNTHETIC_ADVISOR_DEMO === 'true' &&
+              window.location.pathname === '/' && (
+                <nav aria-label="Solution Advisor preview" className="mb-4 flex flex-wrap gap-2">
+                  <a className="button-primary flex min-h-11 items-center text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700" href="/advisor-workspace">
+                    Solution Advisor
+                  </a>
+                  <a className="button-quiet flex min-h-11 items-center text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700" href="/advisor-demo">
+                    View examples
+                  </a>
+                </nav>
+              )}
             <div className="suggestion-grid">
               {suggestions.map((item) => (
                 <button key={item.title} onClick={() => { setQuestion(item.question); textareaRef.current?.focus() }} type="button">

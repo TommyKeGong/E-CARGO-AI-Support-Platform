@@ -3,19 +3,28 @@ from __future__ import annotations
 import json
 import tempfile
 import unittest
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from threading import Thread
+from unittest.mock import patch
 
 from evaluation.benchmarks.cost_estimator import estimate_cost
 from evaluation.benchmarks.experiment_runner import (
     ManifestError,
-    _canonical_hash,
+    _request_details,
     condition_evidence,
     execute_cases,
     make_plan,
 )
 from evaluation.benchmarks.local_condition_runner import prepare_condition_input
+from evaluation.benchmarks.run_contract import (
+    Eligibility,
+    IdentityStatus,
+    copilot_input_digest,
+    dataset_digest,
+    parse_result_artifact,
+    sha,
+    validate_manifest_v1,
+    validate_result_identity,
+)
 
 
 def manifest() -> dict:
@@ -46,6 +55,64 @@ def manifest() -> dict:
 
 
 class ExperimentToolsTests(unittest.TestCase):
+    def _phase31a_setup(self, case: dict) -> tuple[dict, str]:
+        value = manifest()
+        value["dataset_split"] = "pilot"
+        value["runtime"] = {"api_base_url": "http://127.0.0.1:11434"}
+        value["controls"]["total_budget_seconds"] = 10
+        run_id = "25a8b29e-449b-4516-90cc-12dccba405fe"
+        endpoint, payload = _request_details("literature", case, value["systems"][0])
+        dataset_sha = dataset_digest({"cases": [case]})
+        value["phase31a"] = {
+            "schema_version": 1,
+            "lane": "COPILOT",
+            "run_id": run_id,
+            "intent": "FORMAL",
+            "git_commit": "7ed46b81f33b0b0fe85f1e44ced72b4bed57bb31",
+            "dataset_sha256": dataset_sha,
+            "conditions": [
+                {
+                    "condition_id": "system-a",
+                    "kind": "MODEL",
+                    "provider": "ollama",
+                    "model_id": "fixture-model",
+                    "execution_location": "local",
+                    "runtime_build_id": "unit-build-a",
+                    "corpus_fingerprint": sha("unit-corpus"),
+                    "prompt_sha256": sha("unit-prompt"),
+                    "schema_sha256": sha({"answer": "str"}),
+                    "controls_sha256": sha({"top_k": 5, "deadline_seconds": 30}),
+                }
+            ],
+            "cases": [
+                {
+                    "case_id": case["question_id"],
+                    "condition_id": "system-a",
+                    "input_sha256": copilot_input_digest(endpoint, payload),
+                }
+            ],
+        }
+        return value, dataset_sha
+
+    @staticmethod
+    def _witness() -> dict:
+        return {
+            "online_inference_enabled": False,
+            "evidence_external_transfer_enabled": False,
+            "observed": {
+                "source": "LOCAL_RUN_WITNESS",
+                "kind": "MODEL",
+                "provider": "ollama",
+                "model_id": "fixture-model",
+                "execution_location": "local",
+                "runtime_build_id": "unit-build-a",
+                "corpus_fingerprint": sha("unit-corpus"),
+                "prompt_sha256": sha("unit-prompt"),
+                "schema_sha256": sha({"answer": "str"}),
+                "controls_sha256": sha({"top_k": 5, "deadline_seconds": 30}),
+            },
+        }
+
     def test_plan_defaults_to_not_run_and_never_calls_models(self) -> None:
         result = make_plan(manifest(), [{"question_id": "case-1"}])
         self.assertEqual(result["execution"], "validation_only_no_model_calls")
@@ -184,26 +251,125 @@ class ExperimentToolsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "held-out"):
             prepare_condition_input(dataset, condition="closed_book", split="held_out")
 
-    def test_execute_is_local_bounded_and_resume_preserves_failure(self) -> None:
+    def test_dataset_digest_verified_before_dispatch(self) -> None:
+        case = {
+            "question_id": "ECARGO-QTEST",
+            "question": "Synthetic question",
+            "split": "pilot",
+            "reference_answer": "private candidate answer",
+        }
+        value, _ = self._phase31a_setup(case)
+        changed = {**case, "question": "Which role?"}
+        actual_digest = dataset_digest({"cases": [changed]})
         requests: list[dict] = []
+        private_root = (
+            Path(__file__).resolve().parents[3] / "evaluation" / "results" / "local-private"
+        )
+        private_root.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=private_root) as directory:
+            result_path = Path(directory) / "attempts.jsonl"
+            with patch(
+                "evaluation.benchmarks.experiment_runner.urllib.request.urlopen",
+                side_effect=AssertionError("real network access is forbidden"),
+            ):
+                counts = execute_cases(
+                    value,
+                    [changed],
+                    result_path,
+                    observed_dataset_sha256=actual_digest,
+                    observe_runtime=self._witness,
+                    requester=lambda *args: requests.append(args),
+                )
+            self.assertEqual(counts.get("blocked"), 1)
+            self.assertEqual(requests, [])
+            artifact = parse_result_artifact(
+                json.loads(result_path.read_text(encoding="utf-8").splitlines()[0])
+            )
+            manifest_v1 = validate_manifest_v1(value["phase31a"])
+            decision = validate_result_identity(manifest_v1, artifact)
+            self.assertEqual(decision.identity_status, IdentityStatus.CONFIG_MISMATCH)
+            self.assertIn("DATASET_HASH_MISMATCH", decision.reasons)
+            self.assertEqual(
+                artifact.input_sha256,
+                copilot_input_digest(
+                    "/api/v1/ask", {"question": "Which role?", "top_k": 5, "debug_retrieval": True}
+                ),
+            )
 
-        class Handler(BaseHTTPRequestHandler):
-            post_count = 0
+    def test_missing_runtime_witness_fails_closed(self) -> None:
+        case = {"question_id": "ECARGO-QTEST", "question": "Synthetic question", "split": "pilot"}
+        value, dataset_sha = self._phase31a_setup(case)
+        requests: list[dict] = []
+        private_root = (
+            Path(__file__).resolve().parents[3] / "evaluation" / "results" / "local-private"
+        )
+        private_root.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=private_root) as directory:
+            result_path = Path(directory) / "attempts.jsonl"
+            with patch(
+                "evaluation.benchmarks.experiment_runner.urllib.request.urlopen",
+                side_effect=AssertionError("health probe must not run"),
+            ):
+                counts = execute_cases(
+                    value,
+                    [case],
+                    result_path,
+                    observed_dataset_sha256=dataset_sha,
+                    observe_runtime=None,
+                    requester=lambda *args: requests.append(args),
+                )
+            self.assertEqual(counts.get("blocked"), 1)
+            self.assertEqual(requests, [])
+            artifact = parse_result_artifact(
+                json.loads(result_path.read_text(encoding="utf-8").splitlines()[0])
+            )
+            self.assertEqual(artifact.capture_status, "BLOCKED")
+            self.assertEqual(artifact.observed.source, "NONE")
+            self.assertIn("RUNTIME_METADATA_MISSING", artifact.reasons)
 
-            def do_GET(self) -> None:
-                self.send_response(200)
-                self.end_headers()
-                self.wfile.write(b'{"status":"healthy"}')
+    def test_legacy_execute_is_blocked_without_phase_identity(self) -> None:
+        case = {"question_id": "ECARGO-QTEST", "question": "Synthetic question", "split": "pilot"}
+        value = manifest()
+        value["dataset_split"] = "pilot"
+        calls: list[tuple] = []
+        private_root = (
+            Path(__file__).resolve().parents[3] / "evaluation" / "results" / "local-private"
+        )
+        private_root.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=private_root) as directory:
+            result_path = Path(directory) / "legacy.jsonl"
+            with patch(
+                "evaluation.benchmarks.experiment_runner.urllib.request.urlopen",
+                side_effect=AssertionError("legacy health probe must not run"),
+            ):
+                result = execute_cases(
+                    value, [case], result_path, requester=lambda *args: calls.append(args)
+                )
+            self.assertEqual(result.get("blocked"), 1)
+            self.assertEqual(calls, [])
+            record = json.loads(result_path.read_text(encoding="utf-8").splitlines()[0])
+            self.assertEqual(record["error_category"], "PHASE31A_IDENTITY_REQUIRED")
+            self.assertEqual(record["eligibility"], "NONE")
 
-            def do_POST(self) -> None:
-                Handler.post_count += 1
-                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-                requests.append(body)
-                if Handler.post_count == 1:
-                    self.send_response(503)
-                    self.end_headers()
-                    return
-                payload = {
+    def test_execute_uses_only_injected_fake_transport_and_preserves_attempts(self) -> None:
+        requests: list[dict] = []
+        call_args: list[tuple[str, dict, float]] = []
+        case = {
+            "question_id": "ECARGO-QTEST",
+            "question": "Synthetic question",
+            "split": "pilot",
+            "reference_answer": "Must never be sent to the model",
+        }
+        value, dataset_sha = self._phase31a_setup(case)
+
+        def fake_request(url: str, payload: dict, timeout: float):
+            call_args.append((url, payload, timeout))
+            requests.append(payload)
+            if len(call_args) == 1:
+                return 503, None, "http_error"
+            return (
+                200,
+                {
                     "answer": "Synthetic answer",
                     "status": "answered",
                     "intent": "research",
@@ -216,64 +382,62 @@ class ExperimentToolsTests(unittest.TestCase):
                     "citations": [],
                     "invalid_citation_count": 0,
                     "retrieval": {"retrieved_count": 0, "selected_count": 0},
-                }
-                data = json.dumps(payload).encode()
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json")
-                self.send_header("Content-Length", str(len(data)))
-                self.end_headers()
-                self.wfile.write(data)
+                },
+                None,
+            )
 
-            def log_message(self, *_args: object) -> None:
-                return
-
-        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-        thread = Thread(target=server.serve_forever, daemon=True)
-        thread.start()
         private_root = (
             Path(__file__).resolve().parents[3] / "evaluation" / "results" / "local-private"
         )
         private_root.mkdir(parents=True, exist_ok=True)
-        try:
-            with tempfile.TemporaryDirectory(dir=private_root) as directory:
-                result_path = Path(directory) / "attempts.jsonl"
-                value = manifest()
-                value["dataset_split"] = "pilot"
-                value["runtime"] = {"api_base_url": f"http://127.0.0.1:{server.server_port}"}
-                value["controls"]["total_budget_seconds"] = 10
-                case = {
-                    "question_id": "ECARGO-QTEST",
-                    "question": "Synthetic question",
-                    "split": "pilot",
-                    "reference_answer": "Must never be sent to the model",
-                }
-                first = execute_cases(value, [case], result_path)
-                self.assertEqual(first.get("http_error"), 1)
-                first_record = json.loads(result_path.read_text(encoding="utf-8").splitlines()[0])
-                self.assertEqual(first_record["status"], "http_error")
-                self.assertEqual(first_record["case_id"], case["question_id"])
-                self.assertEqual(first_record["experiment_fingerprint"], _canonical_hash(value))
-                preserved = execute_cases(value, [case], result_path)
-                self.assertEqual(preserved.get("preserved_failure"), 1, str(preserved))
+        with tempfile.TemporaryDirectory(dir=private_root) as directory:
+            result_path = Path(directory) / "attempts.jsonl"
+            with patch(
+                "evaluation.benchmarks.experiment_runner.urllib.request.urlopen",
+                side_effect=AssertionError("no real HTTP requests are permitted"),
+            ):
+                first = execute_cases(
+                    value,
+                    [case],
+                    result_path,
+                    observed_dataset_sha256=dataset_sha,
+                    observe_runtime=lambda _: self._witness(),
+                    requester=fake_request,
+                )
+                self.assertEqual(first.get("failed"), 1)
+                preserved = execute_cases(
+                    value,
+                    [case],
+                    result_path,
+                    observed_dataset_sha256=dataset_sha,
+                    observe_runtime=lambda _: self._witness(),
+                    requester=fake_request,
+                )
+                self.assertEqual(preserved.get("preserved_failure"), 1)
                 retried = execute_cases(
                     value,
                     [case],
                     result_path,
                     retry_keys={(case["question_id"], "system-a")},
+                    observed_dataset_sha256=dataset_sha,
+                    observe_runtime=lambda _: self._witness(),
+                    requester=fake_request,
                 )
-                self.assertEqual(retried.get("completed"), 1)
-                self.assertEqual(len(requests), 2)
-                self.assertNotIn("reference_answer", requests[0])
-                records = [
-                    json.loads(line)
-                    for line in result_path.read_text(encoding="utf-8").splitlines()
-                ]
-                self.assertEqual([item["status"] for item in records], ["http_error", "completed"])
-                self.assertEqual(records[1]["attempt"], 2)
-        finally:
-            server.shutdown()
-            server.server_close()
-            thread.join(timeout=2)
+            self.assertEqual(retried.get("completed"), 1)
+            self.assertEqual(len(requests), 2)
+            self.assertNotIn("reference_answer", requests[0])
+            self.assertEqual(len(call_args), 2)
+            rows = [
+                json.loads(line) for line in result_path.read_text(encoding="utf-8").splitlines()
+            ]
+            self.assertEqual([row["capture_status"] for row in rows], ["FAILED", "COMPLETED"])
+            self.assertEqual(rows[1]["identity"]["attempt"], 2)
+            second = parse_result_artifact(rows[1])
+            phase = validate_manifest_v1(value["phase31a"])
+            decision = validate_result_identity(phase, second)
+            self.assertEqual(decision.identity_status, IdentityStatus.VERIFIED)
+            self.assertEqual(decision.eligibility, Eligibility.NONE)
+            self.assertIn("NON_PRIMARY_ATTEMPT", decision.reasons)
 
 
 if __name__ == "__main__":
