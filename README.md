@@ -76,6 +76,8 @@ The original benchmark files, populated review tables, raw pilot answers, retrie
 
 ## Solution Advisor development checkpoint — 2026-12-16
 
+For the separately tested multi-turn candidate and its limits, see the [Stage 1 review](docs/solution-advisor/STAGE1_MULTITURN_REVIEW.md). Planned GPT integration for both features is covered in the [OpenAI API readiness checklist](docs/architecture/OPENAI_API_READINESS.md); neither feature enables GPT in this branch.
+
 This source checkpoint covers the constraint-discovery foundation: typed drafts, source evidence, clarification, deterministic review, and synthetic regression tooling. A separate opt-in synthetic workspace illustrates how a draft can develop through conversation. It is not the hosted Stage 1 beta and does not establish live-provider quality.
 
 - **Stage 1 (in progress):** a user describes a problem in their own words. The Advisor identifies applicable modeling candidates, asks for decision-relevant missing inputs, and shows collected, unconfirmed, missing, or conflicting values with their sources. It should say when an appropriate model is not yet known or is unsupported.
