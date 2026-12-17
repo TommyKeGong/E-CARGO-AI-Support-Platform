@@ -74,6 +74,8 @@ The original benchmark files, populated review tables, raw pilot answers, retrie
 
 **Evaluation limitations:** five pilot questions overlap historical regression cases, so pilot results are not independent confirmatory evidence. Candidate book identity and claim support remain human-review items; all candidate answers are unverified. The blinded system mapping is kept outside the reviewer package, but the identity/split review is not complete.
 
+For scoped synthetic retrieval measurements and the Stage 1 integration gates, see the [verification checkpoint](docs/architecture/STAGE1_AND_RETRIEVAL_ACCEPTANCE.md).
+
 ## Solution Advisor development checkpoint — 2026-12-16
 
 For the separately tested multi-turn candidate and its limits, see the [Stage 1 review](docs/solution-advisor/STAGE1_MULTITURN_REVIEW.md). Planned GPT integration for both features is covered in the [OpenAI API readiness checklist](docs/architecture/OPENAI_API_READINESS.md); neither feature enables GPT in this branch.
