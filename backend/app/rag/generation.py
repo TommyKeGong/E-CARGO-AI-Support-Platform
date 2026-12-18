@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import json
-
 from app.llm.contracts import GenerationRequest, GenerationResult, LLMMessage
 from app.rag.evidence import Evidence
 from app.rag.providers import (
@@ -12,6 +10,7 @@ from app.rag.providers import (
     ProviderOutputError,
     ProviderOutputTruncatedError,
     ProviderRefusalError,
+    decode_grounded_json,
 )
 
 GROUNDED_SYSTEM_INSTRUCTIONS = (
@@ -114,14 +113,7 @@ def parse_grounded_result(
                 provider_request_id=result.provider_request_id,
             )
         raise ProviderOutputError("The provider returned no structured answer text.")
-    try:
-        output = json.loads(result.text)
-    except json.JSONDecodeError as error:
-        raise ProviderOutputError(
-            "The provider returned invalid structured answer JSON."
-        ) from error
-    if not isinstance(output, dict):
-        raise ProviderOutputError("The provider returned an invalid answer object.")
+    output = decode_grounded_json(result.text)
     answer, citations = output.get("answer"), output.get("citations")
     if not isinstance(answer, str) or not isinstance(citations, list):
         raise ProviderOutputError("The provider returned an invalid answer schema.")

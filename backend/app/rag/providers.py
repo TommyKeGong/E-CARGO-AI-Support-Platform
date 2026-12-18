@@ -120,6 +120,36 @@ class ProviderOutput:
     provider_request_id: str | None = None
 
 
+def _unique_grounded_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    fields: dict[str, object] = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ProviderOutputError("The provider returned duplicate grounded response fields.")
+        fields[key] = value
+    return fields
+
+
+def decode_grounded_json(text: object) -> dict[str, object]:
+    """Enforce the advertised grounded object shape even without constrained decoding."""
+    if not isinstance(text, str):
+        raise ProviderOutputError("The provider returned invalid structured answer JSON.")
+    try:
+        output = json.loads(text, object_pairs_hook=_unique_grounded_keys)
+    except json.JSONDecodeError:
+        raise ProviderOutputError(
+            "The provider returned invalid structured answer JSON."
+        ) from None
+    if not isinstance(output, dict) or set(output) != {"answer", "citations"}:
+        raise ProviderOutputError("The provider returned an invalid answer schema.")
+    citations = output["citations"]
+    if not isinstance(citations, list) or any(
+        not isinstance(citation, dict) or set(citation) != {"evidence_ref"}
+        for citation in citations
+    ):
+        raise ProviderOutputError("The provider returned an invalid citation reference.")
+    return output
+
+
 class GroundedProvider(Protocol):
     """Compatibility contract for callers that still request parsed grounded output."""
 
@@ -710,7 +740,7 @@ class OllamaProvider:
                     "Ollama exhausted the output-token limit before returning a complete answer."
                 )
             generated = envelope["response"]
-            output = json.loads(generated)
+            output = decode_grounded_json(generated)
         except ProviderOutputError:
             raise
         except (KeyError, TypeError, UnicodeDecodeError, json.JSONDecodeError) as error:

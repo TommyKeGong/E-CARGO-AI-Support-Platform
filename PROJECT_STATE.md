@@ -1,6 +1,13 @@
 # Project State ΓÇö Update After Every Session
 
-Last updated: 2026-12-16
+Last updated: 2026-12-18 (UTC)
+
+## Research Copilot citation response contract - 2026-12-18 (UTC)
+
+- **In this review branch:** both grounded answer parsers reject duplicate JSON keys, fields outside the requested schema, and non-object payloads. Valid references still resolve only against evidence selected for the current request. A format error never becomes a cited answer. The empty, explicitly insufficient-evidence response is unchanged.
+- **Verification:** the focused [synthetic regression suite](backend/tests/test_grounded_payload.py) passed 32/32 cases; the pinned public baseline passed 21/32. The run used injected HTTP replies and synthetic database lookups through actual grounded-answer code. No real model, Docker service, database, or live website was used. These checks establish response structure and source binding, not whether a source supports a claim or whether a live model follows the schema. The full backend suite was not rerun.
+- **Separate work, not in this branch:** short Literature Q&A follow-ups and clarification of ambiguous summary requests remain an isolated P3 candidate. A follow-on recorded 19/19 offline intent and prompt-construction checks against that candidate; it requires P3 and has not been integrated here or verified live.
+- **Release:** review only. No change to the main branch, hosted application, or evidence corpus.
 
 ## Reviewed source snapshot — 2026-12-16
 
