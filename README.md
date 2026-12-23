@@ -30,7 +30,33 @@ For E-CARGO and RBC researchers, graduate students, and academic researchers. Th
 
 **Implemented foundations** include an academic knowledge base, paper-management APIs and UI, PDF text ingestion, lexical and pgvector semantic search, an evidence-bounded RAG path, structural citation-provenance checks, a bounded read-only Research Agent, and a React chat/library/source-inspection interface.
 
-**Verification and planned work:** the current live RAG request did not complete within its observation window, so end-to-end generation reliability is under investigation. Citation provenance checks confirm source identity and request scope; they do not establish that a citation semantically supports every claim. A distinct mathematical-explanation workflow is still in progress. Multi-paper comparison, research-gap analysis, and academic writing assistance are planned and are not represented as completed features.
+**Historical source checkpoint:** a live RAG request at the earlier source checkpoint did not complete within its observation window. The separate runtime progress below records later observations; semantic answer reliability remains under investigation. Citation provenance checks confirm source identity and request scope; they do not establish that a citation semantically supports every claim. A distinct mathematical-explanation workflow is still in progress. Multi-paper comparison, research-gap analysis, and academic writing assistance are planned and are not represented as completed features.
+
+## Research Copilot development and research checkpoint - 2026-12-23
+
+**Documentation-only status update.** The currently running development service and this review branch are separate artifacts. v15 below is an observed backend runtime release label, not a Git tag or a claim that its implementation is present in this branch. This checkpoint preserves the existing source history and does not deploy the site.
+
+### Runtime status and evaluation
+
+- The development backend has completed 15 bounded release iterations since the December 22 checkpoint. Verified additions include explicit DOI/title/ISBN source resolution, source-specific follow-up handling, retrieval/citation-failure guidance, verified bibliographic metadata, and request-local exact embedding reuse. These are engineering improvements; they are not 15 demonstrations of better academic answer accuracy.
+- The newest v15 change corrects a source-resolution boundary for substantive short questions with an explicit identifier. In an authenticated local-Qwen test, all three selected evidence items were from the requested book. This verifies source routing, not that the returned answer was a complete or semantically correct definition.
+- Full frontend conversation-state and source-navigation candidates remain offline. Current backend release status is not evidence that those frontend features were deployed.
+- Controlled, small, same-model diagnostics compare Qwen3:4B with no RAG, retrieved evidence, and manually source-verified evidence:
+
+  | Development diagnostic | No RAG | RAG | Verified evidence |
+  |---|---:|---:|---:|
+  | 12 answerable non-formula questions (33 required points) | 4/33 | 19/33 | 22/33 |
+  | 6 additional book questions (17 required points) | 1/17 | 10/17 | 14/17 |
+
+  The first diagnostic also included two separate insufficiency controls (42 actual local calls in total); the second comprised 18 actual calls. These are manual point-level diagnostic scores, not question-level accuracy or independent expert validation. They do not establish statistical superiority or future GPT results.
+- A separate earlier v12 browser exercise with 12 turns produced only 3/26 required points across its nine technical questions, with 0/9 strictly complete, error-free, supported answers. The later v13-v15 individual source-routing tests did not rerun or supersede that whole quality exercise. Citation provenance and semantic support remain distinct.
+
+### Research direction: role-based adaptive evidence verification and recovery
+
+The proposed research investigation treats source retrieval, constraint verification, and semantic evidence checking as distinct responsibilities, and asks whether genuinely complementary qualified executors can recover a verified failure under an equal resource budget. This is an isolated feasibility study, not an implemented production feature or an E-CARGO advantage claim. Existing research such as [RARR](https://aclanthology.org/2023.acl-long.910/) and [Chain-of-Verification](https://aclanthology.org/2024.findings-acl.212/) already provides verification/revision precedents; ordinary targeted retrieval and same-constraint exact allocation are necessary comparison baselines.
+
+The first local feasibility attempt froze two previously observed development failure questions. The actual v15 request was captured before its first provider call, but the host memory gate prevented generation. **Status: RESOURCE_BLOCKED; 0 new model calls, no observed model failure or paired recovery outcome.** A subsequent actual retrieval matrix used two known development questions and six query views: 12 real retrieval runs and six actual query embeddings, with no generation. Dense and source-local lexical retrieval returned 8/24 and 16/24 candidate anchors, respectively; only 8/24 and 10/24 survived packing. These are repeated known-case views, not independent accuracy observations, and filter behavior differed. A separate recapture made one real Qwen call and one search, then stopped at the memory gate before the second call; no final failure/recovery outcome or A/B/C comparison was produced. A fixed-candidate, common-filter offline comparison then replayed 60 packs. On four source-disjoint previously recorded validation questions, whole-rank, balanced and rank-coverage methods retained 18/24, 18/24 and 15/24 anchors, respectively. Neither candidate was released. The next step is a frozen fresh source-disjoint study of real packing loss and genuinely complementary qualified tools, retaining existing valid evidence and comparing against strong ordinary baselines. These findings are negative or preliminary evidence, not an E-CARGO-specific algorithm advantage. No corpus passages, raw answers, or private system records are published with this checkpoint.
+
 
 ## System architecture
 
