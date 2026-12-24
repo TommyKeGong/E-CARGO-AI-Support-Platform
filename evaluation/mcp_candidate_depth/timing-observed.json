@@ -1,0 +1,134 @@
+{
+  "files": [
+    {
+      "bytes": 236703,
+      "filename": "real-first.json",
+      "sha256": "8b5aaa433ca0a06f0c84c2b7f2db65e098d5b19c808d24b8eeb2d8229d95bace"
+    },
+    {
+      "bytes": 236706,
+      "filename": "real-replay.json",
+      "sha256": "8ceff40eae2ac2c8ffb3871205e5cb97e357f8358a6141ac5eb06c861ef1a5a2"
+    }
+  ],
+  "first": {
+    "index_ms": 19103.782,
+    "modes": {
+      "bm25": {
+        "candidate_build_ms": 95.428,
+        "private_diagnostic_including_rechecks": {
+          "n": 14,
+          "p50_ms": 97.874,
+          "p95_ms": 241.057
+        },
+        "public_fetch": {
+          "n": 70,
+          "p50_ms": 52.29,
+          "p95_ms": 65.886
+        },
+        "public_search": {
+          "n": 14,
+          "p50_ms": 54.24,
+          "p95_ms": 144.299
+        }
+      },
+      "dense": {
+        "candidate_build_ms": 3553.177,
+        "private_diagnostic_including_rechecks": {
+          "n": 14,
+          "p50_ms": 319.673,
+          "p95_ms": 646.465
+        },
+        "public_fetch": {
+          "n": 70,
+          "p50_ms": 56.344,
+          "p95_ms": 71.457
+        },
+        "public_search": {
+          "n": 14,
+          "p50_ms": 238.149,
+          "p95_ms": 355.209
+        }
+      },
+      "hybrid": {
+        "candidate_build_ms": 2697.846,
+        "private_diagnostic_including_rechecks": {
+          "n": 14,
+          "p50_ms": 335.021,
+          "p95_ms": 520.464
+        },
+        "public_fetch": {
+          "n": 70,
+          "p50_ms": 54.385,
+          "p95_ms": 71.531
+        },
+        "public_search": {
+          "n": 14,
+          "p50_ms": 236.355,
+          "p95_ms": 336.243
+        }
+      }
+    }
+  },
+  "note": "Small isolated sequential samples; diagnostic includes extra local authorization and ID rechecks. Do not treat as public/deployed latency or quality.",
+  "replay": {
+    "index_ms": 17583.621,
+    "modes": {
+      "bm25": {
+        "candidate_build_ms": 46.78,
+        "private_diagnostic_including_rechecks": {
+          "n": 14,
+          "p50_ms": 108.29,
+          "p95_ms": 145.742
+        },
+        "public_fetch": {
+          "n": 70,
+          "p50_ms": 52.174,
+          "p95_ms": 62.56
+        },
+        "public_search": {
+          "n": 14,
+          "p50_ms": 55.453,
+          "p95_ms": 90.966
+        }
+      },
+      "dense": {
+        "candidate_build_ms": 2475.725,
+        "private_diagnostic_including_rechecks": {
+          "n": 14,
+          "p50_ms": 313.212,
+          "p95_ms": 794.66
+        },
+        "public_fetch": {
+          "n": 70,
+          "p50_ms": 53.699,
+          "p95_ms": 66.907
+        },
+        "public_search": {
+          "n": 14,
+          "p50_ms": 227.865,
+          "p95_ms": 437.476
+        }
+      },
+      "hybrid": {
+        "candidate_build_ms": 3966.16,
+        "private_diagnostic_including_rechecks": {
+          "n": 14,
+          "p50_ms": 432.279,
+          "p95_ms": 556.824
+        },
+        "public_fetch": {
+          "n": 70,
+          "p50_ms": 56.123,
+          "p95_ms": 73.391
+        },
+        "public_search": {
+          "n": 14,
+          "p50_ms": 278.524,
+          "p95_ms": 491.077
+        }
+      }
+    }
+  },
+  "status": "observed"
+}

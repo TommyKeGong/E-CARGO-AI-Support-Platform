@@ -1,0 +1,17 @@
+{
+  "bank_sha": "075aaad17052f6392a07280a38ff028afbaa5c20bdfc78e1149aefbe843c307c",
+  "counts": {
+    "agra": 107,
+    "gmraccf": 69,
+    "maintenance": 64,
+    "offload": 50,
+    "privacy": 48,
+    "training": 46
+  },
+  "database_calls": 0,
+  "questions_read": 0,
+  "ranking_calls": 0,
+  "sorted_evidence_id_sha256": "0c92b4a0830a4a12c70501585e1d3120eb8672232c024dcb6e7c9742a7695611",
+  "source": "exact previously verified P2 local metadata/PDF bank; no human approval or external transfer claim",
+  "verified_ids": 384
+}
