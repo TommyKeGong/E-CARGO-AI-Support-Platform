@@ -1,0 +1,567 @@
+{
+  "status": "AI-authored physical source candidate qrels; independent of proposed extraction and all V1 ranking, not expert adjudication. No body text or corpus assignments. Same-document question-family holdout.",
+  "question_sha256": "ebffb680e1ecd663bea3d6de440c8107047429280961f02a8d394fdab7ac7148",
+  "origins_sha256": "d20632ba85eee8183085ffb50e1fa11ce8bd0cb866605751e8144de456576d3f",
+  "normalization": "pypdf 6.21.4 default page.extract_text(); lowercase line-break-hyphen unwrap; NFKC; whitespace split/join; zero-based Unicode offsets [start,end); SHA256 UTF-8. Physical page indices one-based.",
+  "sources": {
+    "training": {
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "title": "Multi-Role Collaborative Behavior in the Construction Industry through Training Strategies",
+      "attribution": "Xue Yan, Ruisi Yang, Heap-Yih Chong & Minyu Feng (2023); Multi-Role Collaborative Behavior in the Construction Industry through Training Strategies; CC BY 4.0. Extracted prose; whitespace, line-break hyphens and Unicode normalization.",
+      "publisher": "https://www.mdpi.com/2075-5309/13/2/482",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "physical_pages": 16
+    },
+    "gmraccf": {
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "title": "Improve GMRACCF Qualifications via Collaborative Filtering in Vehicle Sales Chain",
+      "attribution": "Beiteng Yang; Haibin Zhu; Dongning Liu; Improve GMRACCF Qualifications via Collaborative Filtering in Vehicle Sales Chain; CC BY 4.0; normalized line-break hyphens, whitespace and Unicode from pinned publisher PDF",
+      "publisher": "https://www.sciopen.com/article/10.26599/TST.2023.9010145",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "physical_pages": 15
+    }
+  },
+  "source_references": [
+    {
+      "id": "t-history-backup",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_pdf_page": 3,
+      "start_char": 2579,
+      "end_char": 2814,
+      "locator": "p3:2579-2814",
+      "unicode_chars": 235,
+      "sha256": "1d47edb6c8d7b21f9d7d2bdeafdaa7ffca0e6dadca8efb80e44dbab46f95b45e",
+      "status": "authorial prose"
+    },
+    {
+      "id": "t-history-timing",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_pdf_page": 3,
+      "start_char": 2815,
+      "end_char": 2976,
+      "locator": "p3:2815-2976",
+      "unicode_chars": 161,
+      "sha256": "b58285c1ff17ca87faa03bd9f27be0521316b4701604f456bcb0a4ab7767fa00",
+      "status": "authorial prose"
+    },
+    {
+      "id": "t-history-correlation",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_pdf_page": 3,
+      "start_char": 2977,
+      "end_char": 3210,
+      "locator": "p3:2977-3210",
+      "unicode_chars": 233,
+      "sha256": "7dd9cff1e65628618676a44bd1779783a6ed3e7ac074faf2f085f71b4d8404a7",
+      "status": "authorial prose"
+    },
+    {
+      "id": "t-instant-p1",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_pdf_page": 1,
+      "start_char": 4284,
+      "end_char": 4330,
+      "locator": "p1:4284-4330",
+      "unicode_chars": 46,
+      "sha256": "858791aaa4ca2fa5df47efa7df805811cf3fb7d372230aba2b842c1be577c70a",
+      "status": "authorial prose"
+    },
+    {
+      "id": "t-instant-p2",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_pdf_page": 2,
+      "start_char": 32,
+      "end_char": 171,
+      "locator": "p2:32-171",
+      "unicode_chars": 139,
+      "sha256": "83534c8c493fd44691d2a68ccbcb763896a65d0e7c5af4164161f8b6a210089d",
+      "status": "authorial prose"
+    },
+    {
+      "id": "t-moment-def",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_pdf_page": 5,
+      "start_char": 776,
+      "end_char": 948,
+      "locator": "p5:776-948",
+      "unicode_chars": 172,
+      "sha256": "5437eeec6a9eb07f6109fca64bce01d9904a03071b0ee5dce2f3b1e32e73f4f6",
+      "status": "authorial prose bordering equations; definitions contain symbols"
+    },
+    {
+      "id": "t-trend-design",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_pdf_page": 10,
+      "start_char": 832,
+      "end_char": 1202,
+      "locator": "p10:832-1202",
+      "unicode_chars": 370,
+      "sha256": "963f0779ed0c068e5384b52179b8c1f3bb838f4f24af2e8c514c3dbb0c1ee422",
+      "status": "authorial prose with numerical parameter symbols"
+    },
+    {
+      "id": "t-trends",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_pdf_page": 11,
+      "start_char": 494,
+      "end_char": 801,
+      "locator": "p11:494-801",
+      "unicode_chars": 307,
+      "sha256": "25526416a4fff008f1a2f1438607f8cadbb356ad1cfe2153ddd2128c484112af",
+      "status": "authorial prose with parameter notation"
+    },
+    {
+      "id": "t-single-setup",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_pdf_page": 12,
+      "start_char": 51,
+      "end_char": 324,
+      "locator": "p12:51-324",
+      "unicode_chars": 273,
+      "sha256": "f65a68ef5ce844d69fbbadeeb99a8fe2ca695e57deeefe0b32d4ce53ff8c6702",
+      "status": "authorial prose"
+    },
+    {
+      "id": "t-single-change",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_pdf_page": 12,
+      "start_char": 493,
+      "end_char": 977,
+      "locator": "p12:493-977",
+      "unicode_chars": 484,
+      "sha256": "b12e441f30c5fae24ac1e41348fbab492bb72065b9d8a7d3cd0e62de24e07faf",
+      "status": "authorial prose includes parameter values and symbols; not a formula problem"
+    },
+    {
+      "id": "t-worker-highlight",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_pdf_page": 13,
+      "start_char": 2129,
+      "end_char": 2402,
+      "locator": "p13:2129-2402",
+      "unicode_chars": 273,
+      "sha256": "d685f8d8563d7ff6f452a3607c8e635f415c9597685eb33498d1ce6ec62524f7",
+      "status": "authorial prose"
+    },
+    {
+      "id": "g-demand",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 5,
+      "start_char": 27,
+      "end_char": 317,
+      "locator": "p5:27-317",
+      "unicode_chars": 290,
+      "sha256": "4977b79cfe8e6d172ca5a0412e8df7abf6fdddfaa69e779c319e33f3ea1d3463",
+      "status": "authorial definition with index labels; role lower bound"
+    },
+    {
+      "id": "g-capacity",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 5,
+      "start_char": 629,
+      "end_char": 870,
+      "locator": "p5:629-870",
+      "unicode_chars": 241,
+      "sha256": "a1a39811724a80f3891d19a6c52e43889a8ab44e4081077b45acbd043c0729bc",
+      "status": "authorial prose"
+    },
+    {
+      "id": "g-compact",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 5,
+      "start_char": 4044,
+      "end_char": 4261,
+      "locator": "p5:4044-4261",
+      "unicode_chars": 217,
+      "sha256": "8653d9ffe5726637864ddfb5444c27156d01c05dc14c434823a00badf8c0f961",
+      "status": "authorial definition includes control chars from font encoding; not a mathematical formula question, source locators include notation"
+    },
+    {
+      "id": "g-choice",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 5,
+      "start_char": 4327,
+      "end_char": 4671,
+      "locator": "p5:4327-4671",
+      "unicode_chars": 344,
+      "sha256": "f268c88537e6e9c86702099cb8364f5703657325f9673e77aac08075bd729815",
+      "status": "authorial definition includes indices and control chars from font encoding"
+    },
+    {
+      "id": "g-example",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 3,
+      "start_char": 1504,
+      "end_char": 1754,
+      "locator": "p3:1504-1754",
+      "unicode_chars": 250,
+      "sha256": "c65c357ff0de6c3bfa64942b77e0d575bb494ed1b9c8fea3cf15d0fb477dd255",
+      "status": "authorial prose"
+    },
+    {
+      "id": "g-score",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 6,
+      "start_char": 160,
+      "end_char": 390,
+      "locator": "p6:160-390",
+      "unicode_chars": 230,
+      "sha256": "ac7016db9bc761c4d5fc7c69496022ebf51a28c20abae3ed2bc57ae6816d208b",
+      "status": "authorial prose"
+    },
+    {
+      "id": "g-main-focus",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 5,
+      "start_char": 2505,
+      "end_char": 2608,
+      "locator": "p5:2505-2608",
+      "unicode_chars": 103,
+      "sha256": "579d99c17756a1aed31424e0fe6640e9f0bcdc9c1458c9ebc8a7aad31cfcca4e",
+      "status": "authorial prose"
+    },
+    {
+      "id": "g-market-sizes",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 10,
+      "start_char": 494,
+      "end_char": 1028,
+      "locator": "p10:494-1028",
+      "unicode_chars": 534,
+      "sha256": "5c68a89f740075c50c5104a50497a0a7e6ec520baef21910c61675e9aa8dc07b",
+      "status": "authorial prose and preceding numerical size labels pulled out of line order by PDF extraction; not a formula"
+    },
+    {
+      "id": "t-control",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_pdf_page": 13,
+      "start_char": 3012,
+      "end_char": 3434,
+      "locator": "p13:3012-3434",
+      "unicode_chars": 422,
+      "sha256": "f4077462c96868969ae7563f75641b8ec042257fb352ef9844d405ddfad32f0f",
+      "status": "authorial prose"
+    },
+    {
+      "id": "g-control-simulation",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 10,
+      "start_char": 136,
+      "end_char": 288,
+      "locator": "p10:136-288",
+      "unicode_chars": 152,
+      "sha256": "06afda46007a5c88bbc9eb4aac1c2c4c056cea262e05b03cbfed406a955ab35c",
+      "status": "authorial prose"
+    },
+    {
+      "id": "g-control-conclusion",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 13,
+      "start_char": 3616,
+      "end_char": 3933,
+      "locator": "p13:3616-3933",
+      "unicode_chars": 317,
+      "sha256": "7d506c2765119e569fe177e6bed825e2d95dc0874f88c441405871398c938a44",
+      "status": "authorial prose"
+    },
+    {
+      "id": "t-learning-meaning",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_pdf_page": 4,
+      "start_char": 2727,
+      "end_char": 2844,
+      "locator": "p4:2727-2844",
+      "unicode_chars": 117,
+      "sha256": "fb474bd8fac4f55e9fa86b5778b5986b551f83315a8d30e34ebb6cf6675617fe",
+      "status": "authorial definitions with intervening equation; not requested in answer"
+    }
+  ],
+  "questions": [
+    {
+      "id": "V101",
+      "groups": [
+        {
+          "id": "G1",
+          "required_claim": "Earlier work considered personnel redundancy to ensure someone was available to cover a departing member.",
+          "alternative_source_sets": [
+            [
+              "t-history-backup"
+            ]
+          ]
+        },
+        {
+          "id": "G2",
+          "required_claim": "The next development introduced the start time of training into the training plan.",
+          "alternative_source_sets": [
+            [
+              "t-history-timing"
+            ]
+          ]
+        },
+        {
+          "id": "G3",
+          "required_claim": "Subsequent work accounted for dependencies/correlation between roles in adaptive training assignment.",
+          "alternative_source_sets": [
+            [
+              "t-history-correlation"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V102",
+      "groups": [
+        {
+          "id": "G1",
+          "required_claim": "At a given moment group performance is represented by the qualification values of personnel in their corresponding assignments; this is a time-specific measure.",
+          "alternative_source_sets": [
+            [
+              "t-instant-p1",
+              "t-instant-p2",
+              "t-moment-def"
+            ]
+          ]
+        },
+        {
+          "id": "G2",
+          "required_claim": "The benefit accumulates group performance across time rather than using one instantaneous score.",
+          "alternative_source_sets": [
+            [
+              "t-instant-p2"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V103",
+      "groups": [
+        {
+          "id": "G1",
+          "required_claim": "The experiment used different initial learning-related parameter values for each role and increased each parameter in equal increments.",
+          "alternative_source_sets": [
+            [
+              "t-trend-design"
+            ]
+          ]
+        },
+        {
+          "id": "G2",
+          "required_claim": "Raising either the extent of skill enhancement or learning speed increased total benefit in the reported sensitivity experiment.",
+          "alternative_source_sets": [
+            [
+              "t-learning-meaning",
+              "t-trends"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V104",
+      "groups": [
+        {
+          "id": "G1",
+          "required_claim": "The single-role experiment set role contribution weights and training expenses alike to isolate the training-factor effect.",
+          "alternative_source_sets": [
+            [
+              "t-single-setup"
+            ]
+          ]
+        },
+        {
+          "id": "G2",
+          "required_claim": "Each trial sets one role’s training parameter to zero while retaining the other roles’ settings.",
+          "alternative_source_sets": [
+            [
+              "t-single-change"
+            ]
+          ]
+        },
+        {
+          "id": "G3",
+          "required_claim": "The discussion emphasizes a larger overall-benefit impact from training construction workers among the evaluated occupations.",
+          "alternative_source_sets": [
+            [
+              "t-worker-highlight"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V105",
+      "groups": [
+        {
+          "id": "G1",
+          "required_claim": "A role-range vector records a dealership’s minimum required count of supplying manufacturers.",
+          "alternative_source_sets": [
+            [
+              "g-demand"
+            ]
+          ]
+        },
+        {
+          "id": "G2",
+          "required_claim": "A separate ability-limit vector caps the number of dealerships served by each manufacturer.",
+          "alternative_source_sets": [
+            [
+              "g-capacity"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V106",
+      "groups": [
+        {
+          "id": "G1",
+          "required_claim": "A compact relationship record identifies two manufacturer–dealer assignments and the degree of cooperation or conflict between them.",
+          "alternative_source_sets": [
+            [
+              "g-compact"
+            ]
+          ]
+        },
+        {
+          "id": "G2",
+          "required_claim": "A binary relationship-choice vector differs from the binary assignment matrix for individual manufacturer-dealer matches.",
+          "alternative_source_sets": [
+            [
+              "g-choice"
+            ]
+          ]
+        }
+      ],
+      "partial_source_refs": [
+        "g-example"
+      ],
+      "note": "Literal index symbols may not survive PDF font encoding and the study prose is awkward; physical source definition supports the conceptual distinction. A snippet containing only an illustrative pair is insufficient."
+    },
+    {
+      "id": "V107",
+      "groups": [
+        {
+          "id": "G1",
+          "required_claim": "It combines performance from the assigned manufacturers’ individual qualifications and the effect of their co-operation/conflicts.",
+          "alternative_source_sets": [
+            [
+              "g-score"
+            ]
+          ]
+        },
+        {
+          "id": "G2",
+          "required_claim": "Constructing the qualification matrix is the stated main concern because an assignment solver is already available.",
+          "alternative_source_sets": [
+            [
+              "g-main-focus"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V108",
+      "groups": [
+        {
+          "id": "G1",
+          "required_claim": "The smaller simulation has eight manufacturers and ten city dealers, representing well-known large manufacturers and first-tier-city dealers.",
+          "alternative_source_sets": [
+            [
+              "g-market-sizes"
+            ]
+          ]
+        },
+        {
+          "id": "G2",
+          "required_claim": "The larger configuration has sixteen manufacturers and twenty-two dealers, representing higher-sales manufacturers nationwide and dealers in first- and second-tier cities.",
+          "alternative_source_sets": [
+            [
+              "g-market-sizes"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "V109",
+      "groups": [
+        {
+          "id": "G1",
+          "required_claim": "Reported worksite-by-worksite count of actual trainees injured after deployment.",
+          "alternative_source_sets": []
+        }
+      ],
+      "bounded_insufficiency": "The article reports simulated input, no specifically implemented industry application, and does not establish these post-training site injury observations. Related-work mentions of injury reduction are not measurements from this modeled deployment. No zero imputation.",
+      "boundary_refs": [
+        "t-control"
+      ]
+    },
+    {
+      "id": "V110",
+      "groups": [
+        {
+          "id": "G1",
+          "required_claim": "Independently audited carbon-emission reductions following actual fleet adoption.",
+          "alternative_source_sets": []
+        }
+      ],
+      "bounded_insufficiency": "The article reports an illustrative allocation and random simulations rather than a measured audited field emissions reduction. Context of sustainability is not an independently measured carbon effect and no numeric claim is supported.",
+      "boundary_refs": [
+        "g-control-simulation",
+        "g-control-conclusion"
+      ]
+    }
+  ]
+}

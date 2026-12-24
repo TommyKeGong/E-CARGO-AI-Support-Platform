@@ -1,0 +1,11 @@
+{
+  "protocol": "V1-optional-secondary-640-envelope-v1",
+  "parent_protocol_sha": "428026a3767328871602ad48e01883d16ce36107ec912d6dc32a781a628ffc77",
+  "frozen_before_new_text_review_or_scoring": true,
+  "purpose": "Separate exploratory common per-item ceiling sensitivity, not a pure geometry causal control",
+  "A0_640": "Deterministically remove original A0 spans longer than 640 Unicode codepoints; never clip or resegment. Metadata-only precheck observed one training span of 692 characters, no GMRACCF span >640.",
+  "targets": {"training": 15645, "gmraccf": 11143},
+  "B_640": "Reuse the exact same independently screened B candidate pool and frozen deterministic subset-sum objective/seed. Recompute total and per-page target from A0_640, strict ±2% budget. Do not re-review or add candidates after scoring. If either source cannot match, hold.",
+  "confounds": "A0_640 changes authorized coverage by removing one original training span. B still changes text coverage, counts, length distribution and page distribution. This is a separate common-maximum-envelope sensitivity only; not matched individual length distribution and not pure boundary effect.",
+  "no_questions_labels_or_scores": true
+}

@@ -1,0 +1,706 @@
+{
+  "schema": "v1-independent-source-qrels-1",
+  "question_sha256": "ebffb680e1ecd663bea3d6de440c8107047429280961f02a8d394fdab7ac7148",
+  "review": "Independent AI source-only review; not human, professor, gold or external literature verification. No author origin labels, candidate geometry, rank or benchmark outcomes examined.",
+  "normalization": "pypdf extract_text default; first remove lowercase line-break hyphenation via regex (?<=[a-z])-\\s*\\n(?=[a-z]); NFKC; whitespace collapse via split/join. Half-open physical page Unicode codepoint ranges, hash over exact UTF-8. Formulas extracted with known CFF glyph issues; no literal formula reproduction. Geometry is a lineage target, not unique semantic sufficiency. Alternate sets are independent source-level hypotheses, not exhaustive.",
+  "source_editions": {
+    "training": {
+      "sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page_count": 16
+    },
+    "gmraccf": {
+      "sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page_count": 15
+    }
+  },
+  "positive_count": 8,
+  "insufficient_scope_count": 2,
+  "required_group_count": 20,
+  "spans": {
+    "train-prior-redundant": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 3,
+      "start_char": 2579,
+      "end_char": 2814,
+      "normalized_page_sha256": "f2da8d0b623933a80caacf7d731d093516b8dc53944cabd475220ffc21a75d06",
+      "span_sha256": "1d47edb6c8d7b21f9d7d2bdeafdaa7ffca0e6dadca8efb80e44dbab46f95b45e",
+      "chars": 235
+    },
+    "train-prior-start": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 3,
+      "start_char": 2815,
+      "end_char": 2976,
+      "normalized_page_sha256": "f2da8d0b623933a80caacf7d731d093516b8dc53944cabd475220ffc21a75d06",
+      "span_sha256": "b58285c1ff17ca87faa03bd9f27be0521316b4701604f456bcb0a4ab7767fa00",
+      "chars": 161
+    },
+    "train-prior-correlation": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 3,
+      "start_char": 2977,
+      "end_char": 3210,
+      "normalized_page_sha256": "f2da8d0b623933a80caacf7d731d093516b8dc53944cabd475220ffc21a75d06",
+      "span_sha256": "7dd9cff1e65628618676a44bd1779783a6ed3e7ac074faf2f085f71b4d8404a7",
+      "chars": 233
+    },
+    "train-prior-table": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 3,
+      "start_char": 3211,
+      "end_char": 3629,
+      "normalized_page_sha256": "f2da8d0b623933a80caacf7d731d093516b8dc53944cabd475220ffc21a75d06",
+      "span_sha256": "2408dc26c635dd1c54206c21de55212235a6714f554f13f3c9e7f36364f35c95",
+      "chars": 418
+    },
+    "train-cost-contribution": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 2,
+      "start_char": 1055,
+      "end_char": 2037,
+      "normalized_page_sha256": "7aca9f6b36509deedfbae2a0609afa6712e2ade156d8cc6eaa9fb5af584e5c35",
+      "span_sha256": "d53b6ce31f24d8343ed1566378f2933bcd3b5e3c48602f7f9d3b6f29c2c6d398",
+      "chars": 982
+    },
+    "train-instant-cumulative": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 5,
+      "start_char": 776,
+      "end_char": 1028,
+      "normalized_page_sha256": "a4c71f1addc5429ed7a0114609bcd1015aa7d14a43caf61cb3f5478edd5dc8df",
+      "span_sha256": "153834ba903e966874d66f9e9041719eaa438c13aa797ffc94902c3721d348f4",
+      "chars": 252
+    },
+    "train-before": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 6,
+      "start_char": 464,
+      "end_char": 649,
+      "normalized_page_sha256": "1a329bb13bda7b4d90890871062f156ce615c1f44280b616b7b3a5ec16c09591",
+      "span_sha256": "d6179bfa3bba914fe2c78659ae43aa5369b19e7cd2d0add9231000926599f490",
+      "chars": 185
+    },
+    "train-after-and-sum": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 6,
+      "start_char": 1593,
+      "end_char": 1872,
+      "normalized_page_sha256": "1a329bb13bda7b4d90890871062f156ce615c1f44280b616b7b3a5ec16c09591",
+      "span_sha256": "419894f06c8871de09dd8c9da9a0379791819650b5095ad02472304fcf7edda9",
+      "chars": 279
+    },
+    "train-training-zero": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 9,
+      "start_char": 890,
+      "end_char": 1119,
+      "normalized_page_sha256": "29de672671fbda7eb49ee82f2ae114418ae7755d3fa653bd22f7dfb2462eeeae",
+      "span_sha256": "92bec9ef570095a021a6d9270974fee42931169d1e107e3df80b8b761e6d3b27",
+      "chars": 229
+    },
+    "train-training-zero-alt": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 4,
+      "start_char": 759,
+      "end_char": 1310,
+      "normalized_page_sha256": "4c00a4111593808f8b7c5187ee84a8990e4d9e6cb62c37f652c0386f99415843",
+      "span_sha256": "5d62e1a12068246c8cf60aaa8d45d412ec7d3cb25aab39fbbcf7f0854659905a",
+      "chars": 551
+    },
+    "train-cost-net": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 7,
+      "start_char": 301,
+      "end_char": 954,
+      "normalized_page_sha256": "40cf3cd7de86433a126deee23c2b1e91cd139e0e1fcfc3e2c1c92aef3ce051a7",
+      "span_sha256": "6db21dbd5aac29fcb3ffee7a7224ffb1956e996bd6d633e9dbff8f984d60c0a8",
+      "chars": 653
+    },
+    "train-method-cost-prelim": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 2,
+      "start_char": 1778,
+      "end_char": 2037,
+      "normalized_page_sha256": "7aca9f6b36509deedfbae2a0609afa6712e2ade156d8cc6eaa9fb5af584e5c35",
+      "span_sha256": "bcee09dd6190f09bf3d36e220e7103f95a35dbef285eabcb2502fbcd2e47c665",
+      "chars": 259
+    },
+    "train-exp2-settings": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 10,
+      "start_char": 814,
+      "end_char": 1186,
+      "normalized_page_sha256": "8d9856d009c35e608c14eb95abb1f8a17e05ec351c1d57dffa93ab365409399b",
+      "span_sha256": "c6a956f7303d91f4214f453877229582ce6fad97a72c3f2313a4612ec6c1ba93",
+      "chars": 372
+    },
+    "train-exp2-trials": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 11,
+      "start_char": 33,
+      "end_char": 151,
+      "normalized_page_sha256": "8c243acb09311c1f0351829d6452acb5e0d5256dcaecd2bf2cf07d823d477f71",
+      "span_sha256": "cb66fbfc51adafc51924a3810a6eadec5df2851577dc7f92df0ed9d856cd9aa6",
+      "chars": 118
+    },
+    "train-exp2-effect-k0": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 11,
+      "start_char": 494,
+      "end_char": 659,
+      "normalized_page_sha256": "8c243acb09311c1f0351829d6452acb5e0d5256dcaecd2bf2cf07d823d477f71",
+      "span_sha256": "aee23d5ef25246c3b99d752facb6bb1f4efa8b9f0f349a41651282aa4821990a",
+      "chars": 165
+    },
+    "train-exp2-effect-k1": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 11,
+      "start_char": 660,
+      "end_char": 801,
+      "normalized_page_sha256": "8c243acb09311c1f0351829d6452acb5e0d5256dcaecd2bf2cf07d823d477f71",
+      "span_sha256": "5793e445a70e0a1c527df3b21896766d8873814b511374f87e8216f214eb8b18",
+      "chars": 141
+    },
+    "train-param-definition": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 4,
+      "start_char": 2727,
+      "end_char": 2890,
+      "normalized_page_sha256": "4c00a4111593808f8b7c5187ee84a8990e4d9e6cb62c37f652c0386f99415843",
+      "span_sha256": "2ddbf972b15de87add972a1b48455e6c9ec3c2f050a25fe99b4dec2565e9bfbc",
+      "chars": 163
+    },
+    "train-exp4-control": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 12,
+      "start_char": 33,
+      "end_char": 430,
+      "normalized_page_sha256": "3f2ec9283517c08297affd81953dc73e41aec08d9f385fc10419f1fee0e49013",
+      "span_sha256": "62ddb71507cec7e7fb0effed142486638481bcc09ada3c3875ed7270f9840591",
+      "chars": 397
+    },
+    "train-exp4-zero-single": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 12,
+      "start_char": 431,
+      "end_char": 977,
+      "normalized_page_sha256": "3f2ec9283517c08297affd81953dc73e41aec08d9f385fc10419f1fee0e49013",
+      "span_sha256": "e65204885367bebc9f18abb00d1aa1f6fb20d99b6a9be97d167d6ebd0cffd223",
+      "chars": 546
+    },
+    "train-exp4-highlight": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 13,
+      "start_char": 2129,
+      "end_char": 2402,
+      "normalized_page_sha256": "0662aef06394112694046fdddaca7c3dc7dc257afd29a5e1fd66d0ddef0c074d",
+      "span_sha256": "d685f8d8563d7ff6f452a3607c8e635f415c9597685eb33498d1ce6ec62524f7",
+      "chars": 273
+    },
+    "train-simulation-limit": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 13,
+      "start_char": 3012,
+      "end_char": 3598,
+      "normalized_page_sha256": "0662aef06394112694046fdddaca7c3dc7dc257afd29a5e1fd66d0ddef0c074d",
+      "span_sha256": "83c5cf5239fcf24035cac7a0e2d8b0d357d925bd0522905e878fcb1e2b48c5a1",
+      "chars": 586
+    },
+    "train-simulation-alt": {
+      "source": "training",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 7,
+      "start_char": 1420,
+      "end_char": 1594,
+      "normalized_page_sha256": "40cf3cd7de86433a126deee23c2b1e91cd139e0e1fcfc3e2c1c92aef3ce051a7",
+      "span_sha256": "1537776faaaf7320ac327629697196e9d7797107f7102be8df9eb2e2004e52eb",
+      "chars": 174
+    },
+    "car-role-lower": {
+      "source": "gmraccf",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 5,
+      "start_char": 27,
+      "end_char": 348,
+      "normalized_page_sha256": "848728abf28349d64ac8fe0c8588b6db512971268c324c48854ab5ce4c6c4d7f",
+      "span_sha256": "c8b708d727c403c664b61b6a5f6302c344ab6ccb0e6a75032f6ab94e9f879b36",
+      "chars": 321
+    },
+    "car-agent-upper": {
+      "source": "gmraccf",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 5,
+      "start_char": 379,
+      "end_char": 901,
+      "normalized_page_sha256": "848728abf28349d64ac8fe0c8588b6db512971268c324c48854ab5ce4c6c4d7f",
+      "span_sha256": "9f4385b04b96b4da8df3f348106d0b7389c9e85b2e9b951100468b9e2267f64f",
+      "chars": 522
+    },
+    "car-role-note": {
+      "source": "gmraccf",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 4,
+      "start_char": 4204,
+      "end_char": 4378,
+      "normalized_page_sha256": "37d20500efa0e10bbcf52e0b3b1f8c8317fe6835efae96063ae448ad29604e0c",
+      "span_sha256": "16325364b636ace9d4ee33b5f2dcc085b5c835bb950a677b120acc433e6ff7d4",
+      "chars": 174
+    },
+    "car-constraints": {
+      "source": "gmraccf",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 6,
+      "start_char": 397,
+      "end_char": 1083,
+      "normalized_page_sha256": "ce640b1b162fe7e61054abf9f52ecce63ae3765b1250ee25df4ca0c503ffef70",
+      "span_sha256": "059db42b350308115addb2b8ac5e05738fc1acb2dfcf6813e26086619a316bf8",
+      "chars": 686
+    },
+    "car-relationship-fields": {
+      "source": "gmraccf",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 5,
+      "start_char": 3942,
+      "end_char": 4261,
+      "normalized_page_sha256": "848728abf28349d64ac8fe0c8588b6db512971268c324c48854ab5ce4c6c4d7f",
+      "span_sha256": "5a97e223f73d2d5d563c76af59c2b6cecfd7cb48cc7f5ef4089b4469239fb0d2",
+      "chars": 319
+    },
+    "car-assignment-role": {
+      "source": "gmraccf",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 5,
+      "start_char": 4262,
+      "end_char": 4471,
+      "normalized_page_sha256": "848728abf28349d64ac8fe0c8588b6db512971268c324c48854ab5ce4c6c4d7f",
+      "span_sha256": "bdb8cb025ae839f79f145e86afe84ed7556150ac5644a9a598c933352c42f919",
+      "chars": 209
+    },
+    "car-assignment-ccf": {
+      "source": "gmraccf",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 5,
+      "start_char": 4472,
+      "end_char": 4671,
+      "normalized_page_sha256": "848728abf28349d64ac8fe0c8588b6db512971268c324c48854ab5ce4c6c4d7f",
+      "span_sha256": "e34c25ac4318aa01c54e90d26432cda2af720840f36eff724081563629e65394",
+      "chars": 199
+    },
+    "car-relationship-signs": {
+      "source": "gmraccf",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 3,
+      "start_char": 1287,
+      "end_char": 1503,
+      "normalized_page_sha256": "cd3e97a213dbdd14a41e828e13403d6612fe0c3405fd79f5f6c5569f38d09eee",
+      "span_sha256": "6e5aeaba980e28250cc6c8f32a64c89729ed45ef7882164f0f954c3e63aae319",
+      "chars": 216
+    },
+    "car-performance-parts": {
+      "source": "gmraccf",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 6,
+      "start_char": 154,
+      "end_char": 390,
+      "normalized_page_sha256": "ce640b1b162fe7e61054abf9f52ecce63ae3765b1250ee25df4ca0c503ffef70",
+      "span_sha256": "f9bb4bc37d22d9e02d0848ab776e62aba751448e7dab2e099daf60310a2fe4fd",
+      "chars": 236
+    },
+    "car-performance-formula": {
+      "source": "gmraccf",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 6,
+      "start_char": 0,
+      "end_char": 390,
+      "normalized_page_sha256": "ce640b1b162fe7e61054abf9f52ecce63ae3765b1250ee25df4ca0c503ffef70",
+      "span_sha256": "877d049059b559ee0981f83850a9f2f3c1fb0bd6f5565e5d050b785945eac662",
+      "chars": 390
+    },
+    "car-q-main-concern": {
+      "source": "gmraccf",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 5,
+      "start_char": 2334,
+      "end_char": 2608,
+      "normalized_page_sha256": "848728abf28349d64ac8fe0c8588b6db512971268c324c48854ab5ce4c6c4d7f",
+      "span_sha256": "8e4cfd887d056e7ab4ec5f6595f4d754e995ea9423e5e443928d7b242887a543",
+      "chars": 274
+    },
+    "car-scale-both": {
+      "source": "gmraccf",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 10,
+      "start_char": 494,
+      "end_char": 1028,
+      "normalized_page_sha256": "f2456f83df5f619f266b8b88737c9626605b6ceb89231bf51b49fd88ef83e50a",
+      "span_sha256": "5c68a89f740075c50c5104a50497a0a7e6ec520baef21910c61675e9aa8dc07b",
+      "chars": 534
+    },
+    "car-simulation-setting": {
+      "source": "gmraccf",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 10,
+      "start_char": 136,
+      "end_char": 493,
+      "normalized_page_sha256": "f2456f83df5f619f266b8b88737c9626605b6ceb89231bf51b49fd88ef83e50a",
+      "span_sha256": "4e8979243071dc7dec3101e15da5bffd21662c1143165b6ef18f3c6868917d37",
+      "chars": 357
+    },
+    "car-simulation-boundary": {
+      "source": "gmraccf",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 13,
+      "start_char": 3616,
+      "end_char": 3933,
+      "normalized_page_sha256": "e35a8b96acf7075979f32cbfb003425eebad422f61d7c1adeccf916fa988c0c9",
+      "span_sha256": "7d506c2765119e569fe177e6bed825e2d95dc0874f88c441405871398c938a44",
+      "chars": 317
+    },
+    "car-simulation-abstract": {
+      "source": "gmraccf",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 1,
+      "start_char": 1375,
+      "end_char": 1537,
+      "normalized_page_sha256": "c88e719c278d3a3c35490aaac4dedba76f9ea82c1109d836c0cb8d170a1b811c",
+      "span_sha256": "b9908048df820ac7f8c702252b93a6ae77a6b0e9cfbe1468be9b507882047a22",
+      "chars": 162
+    }
+  },
+  "questions": [
+    {
+      "id": "V101",
+      "source": "training",
+      "source_status": "complete",
+      "required_claim_groups": [
+        {
+          "claim": "Earlier Zhang work modeled training to provide backup coverage when personnel depart.",
+          "alternatives": [
+            [
+              "train-prior-redundant"
+            ],
+            [
+              "train-prior-table"
+            ]
+          ]
+        },
+        {
+          "claim": "Guo's adaptive training strategy added a training start time.",
+          "alternatives": [
+            [
+              "train-prior-start"
+            ],
+            [
+              "train-prior-table"
+            ]
+          ]
+        },
+        {
+          "claim": "Subsequent Zhang development included inter-role correlations and current-state adaptive assignment.",
+          "alternatives": [
+            [
+              "train-prior-correlation"
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "These are the article's characterization of earlier work, not independently verified histories of the cited works. The present study adds comprehensive role-specific training cost; training-cost contribution is contextual, not necessary to answer before-model history."
+      ],
+      "familiarity": "Source familiar from earlier tests; exact question is newly seen, not an unseen-paper holdout."
+    },
+    {
+      "id": "V102",
+      "source": "training",
+      "source_status": "complete",
+      "required_claim_groups": [
+        {
+          "claim": "Instantaneous performance aggregates the qualification of assigned people weighted by their role contribution; cumulative benefits integrate performance over time.",
+          "alternatives": [
+            [
+              "train-instant-cumulative"
+            ]
+          ]
+        },
+        {
+          "claim": "For a project interrupted by training, accumulate pre-training and post-training periods only, with post-training reassignment and updated qualifications.",
+          "alternatives": [
+            [
+              "train-before",
+              "train-after-and-sum",
+              "train-training-zero"
+            ],
+            [
+              "train-before",
+              "train-after-and-sum",
+              "train-training-zero-alt"
+            ]
+          ]
+        },
+        {
+          "claim": "The cost-aware plan optimizes cumulative benefit after subtracting both direct training cost and interruption loss.",
+          "alternatives": [
+            [
+              "train-cost-net"
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "Do not confuse the gross accumulated benefit with the cost-adjusted planning objective; do not assign output during training. These are formula-derived concepts paraphrased in plain language, not a request to reproduce equations."
+      ],
+      "familiarity": "Source familiar from earlier tests; exact question is newly seen, not an unseen-paper holdout."
+    },
+    {
+      "id": "V103",
+      "source": "training",
+      "source_status": "complete",
+      "required_claim_groups": [
+        {
+          "claim": "The second experiment assigns different starting training-quality and learning-rate values to each role, increases the parameters at equal 0.05 increments.",
+          "alternatives": [
+            [
+              "train-exp2-settings"
+            ]
+          ]
+        },
+        {
+          "claim": "Greater training-quality parameter results in larger capability improvement and higher total benefit.",
+          "alternatives": [
+            [
+              "train-exp2-effect-k0"
+            ]
+          ]
+        },
+        {
+          "claim": "Higher learning-rate parameter also increases improvement and total benefit.",
+          "alternatives": [
+            [
+              "train-exp2-effect-k1"
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "The two factors are defined in assumption 6; optional context train-param-definition. Ten random repetitions are a design detail, not required by the question. Number of trials is in train-exp2-trials. Report broad trends, not causal field validation; source vector includes a value beyond assumption's stated initial k0 range."
+      ],
+      "familiarity": "Source familiar from earlier tests; exact question is newly seen, not an unseen-paper holdout."
+    },
+    {
+      "id": "V104",
+      "source": "training",
+      "source_status": "complete",
+      "required_claim_groups": [
+        {
+          "claim": "Experiment 4 deliberately equalizes role contribution weights and training costs to reduce confounding.",
+          "alternatives": [
+            [
+              "train-exp4-control"
+            ]
+          ]
+        },
+        {
+          "claim": "The investigators set one role-specific training-quality or learning-rate entry to zero while retaining the other entries.",
+          "alternatives": [
+            [
+              "train-exp4-zero-single"
+            ]
+          ]
+        },
+        {
+          "claim": "Discussion highlights construction-worker training as impactful for the overall benefit.",
+          "alternatives": [
+            [
+              "train-exp4-highlight"
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "The discussion highlights construction workers, but the experiment's table has different role sensitivities for the two parameters; do not claim construction workers maximize both measures. The example's K1 wording is inconsistent about decision-maker index, so avoid that inferred exact mapping."
+      ],
+      "familiarity": "Source familiar from earlier tests; exact question is newly seen, not an unseen-paper holdout."
+    },
+    {
+      "id": "V105",
+      "source": "gmraccf",
+      "source_status": "complete",
+      "required_claim_groups": [
+        {
+          "claim": "The role-range vector L gives the minimum number of automakers supplying each city dealership.",
+          "alternatives": [
+            [
+              "car-role-lower"
+            ],
+            [
+              "car-role-note",
+              "car-constraints"
+            ]
+          ]
+        },
+        {
+          "claim": "The ability-limit vector La sets the maximum number of dealerships served by each manufacturer.",
+          "alternatives": [
+            [
+              "car-agent-upper"
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "Definition 14 expresses at-least workability, whereas Definition 16 uses equality to the required dealer count and a manufacturer upper bound. Actual formal model therefore does not imply arbitrary oversupply. The generic many-to-many statement alone is insufficient."
+      ],
+      "familiarity": "Source familiar from earlier tests; exact question is newly seen, not an unseen-paper holdout."
+    },
+    {
+      "id": "V106",
+      "source": "gmraccf",
+      "source_status": "complete",
+      "required_claim_groups": [
+        {
+          "claim": "A nonzero compact CCF row represents two assignment slots (two agent-role pairs, potentially same agent), plus the signed degree of their relationship.",
+          "alternatives": [
+            [
+              "car-relationship-fields"
+            ],
+            [
+              "car-relationship-fields",
+              "car-relationship-signs"
+            ]
+          ]
+        },
+        {
+          "claim": "Supplier choice is a binary entry of the manufacturer-by-dealer assignment matrix; relationship selection is separately a binary entry of the CCF vector.",
+          "alternatives": [
+            [
+              "car-assignment-role",
+              "car-assignment-ccf"
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "Definition 16 additionally ties CCF activation to both assignment indicators. Relationship identity is not just a manufacturer-manufacturer pair independent of dealers; sign and fifth field are recoverable from the original definition despite imperfect PDF font extraction."
+      ],
+      "familiarity": "Source familiar from earlier tests; exact question is newly seen, not an unseen-paper holdout."
+    },
+    {
+      "id": "V107",
+      "source": "gmraccf",
+      "source_status": "complete",
+      "required_claim_groups": [
+        {
+          "claim": "Original GMRACCF objective combines individual assigned-agent qualifications and a contribution from activated cooperation/conflict factors.",
+          "alternatives": [
+            [
+              "car-performance-parts"
+            ],
+            [
+              "car-performance-formula"
+            ]
+          ]
+        },
+        {
+          "claim": "The authors identify creating/correcting the qualification matrix Q as their main concern because the PuLP assignment method already exists.",
+          "alternatives": [
+            [
+              "car-q-main-concern"
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "Do not substitute the extended collaborative-filtering objective with an additional cooperation-scale component; the question says original formulation."
+      ],
+      "familiarity": "Source familiar from earlier tests; exact question is newly seen, not an unseen-paper holdout."
+    },
+    {
+      "id": "V108",
+      "source": "gmraccf",
+      "source_status": "complete",
+      "required_claim_groups": [
+        {
+          "claim": "The small simulated case uses 8 automakers and 10 first-tier city dealerships motivated by major well-known manufacturers and first-tier market dealers.",
+          "alternatives": [
+            [
+              "car-scale-both"
+            ]
+          ]
+        },
+        {
+          "claim": "The large case uses 16 automakers and 22 dealers in first- and second-tier cities, motivated by leading nationwide-volume manufacturers.",
+          "alternatives": [
+            [
+              "car-scale-both"
+            ]
+          ]
+        }
+      ],
+      "notes": [
+        "These are representative simulation sizes and motivations, not enumerations of real audited participating firms. Table 6 includes intermediate sizes but does not by itself explain the market motivations."
+      ],
+      "familiarity": "Source familiar from earlier tests; exact question is newly seen, not an unseen-paper holdout."
+    },
+    {
+      "id": "V109",
+      "source": "training",
+      "source_status": "insufficient_scope",
+      "required_claim_groups": [],
+      "notes": [
+        "No actual implementation or worksite injury follow-up data are reported; simulated data were random and application is future work.",
+        "Earlier work about safety incidents is not this study's measured injury outcome."
+      ],
+      "familiarity": "Source familiar from earlier tests; exact question is newly seen, not an unseen-paper holdout.",
+      "boundary_alternatives": [
+        [
+          "train-simulation-limit"
+        ],
+        [
+          "train-simulation-alt"
+        ]
+      ]
+    },
+    {
+      "id": "V110",
+      "source": "gmraccf",
+      "source_status": "insufficient_scope",
+      "required_claim_groups": [],
+      "notes": [
+        "No independent carbon audits, actual post-deployment fleet emission reductions, or verified emissions measurements are reported. The actual evaluation is numerical simulation/example with performance as allocation objective; no causal field CO2 conclusion."
+      ],
+      "familiarity": "Source familiar from earlier tests; exact question is newly seen, not an unseen-paper holdout.",
+      "boundary_alternatives": [
+        [
+          "car-simulation-setting"
+        ],
+        [
+          "car-simulation-boundary"
+        ],
+        [
+          "car-simulation-abstract"
+        ]
+      ]
+    }
+  ]
+}

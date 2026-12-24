@@ -1,0 +1,28 @@
+{
+  "frozen_before_new_rank": true,
+  "gmraccf_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+  "input_sha256": {
+    "PROTOCOL.md": "3156228fa809b838e8703c07848078aa6e78534219a12c0a39b7b35b68fc14fb",
+    "corpora/protocol.json": "428026a3767328871602ad48e01883d16ce36107ec912d6dc32a781a628ffc77",
+    "corpora/secondary-protocol.json": "0831fafd7285adbbba1169eeebdde89ab8f3ab17bfd07a58b22382828c93fff6",
+    "independent/source-qrels.json": "2c5ca097eca454f7d4a60d09b27023fa5f93397dc3f6617e370f86ac445d5595",
+    "questions/origins.json": "d20632ba85eee8183085ffb50e1fa11ce8bd0cb866605751e8144de456576d3f",
+    "questions/questions-frozen.jsonl": "ebffb680e1ecd663bea3d6de440c8107047429280961f02a8d394fdab7ac7148",
+    "questions/source-qrels-candidate.json": "3976d7cda8cf675cde8097d9a91b73ba329138dc2783e8b31a1f3b657501691e"
+  },
+  "method": "Keep original interpretations separately; these are independent AI judgments on known source papers, not faculty adjudication. Geometric coverage is not interchangeable with semantic sufficiency. No generated answers.",
+  "positive_families": 8,
+  "question_author": {
+    "control_claim_groups": 2,
+    "positive_claim_groups": 18,
+    "source_range_count": 23
+  },
+  "schema": "v1-source-only-review-gate",
+  "second_independent_reader": {
+    "positive_claim_groups": 20,
+    "reference_status": "independent source-only review; no proposed corpus blocks or rankings supplied",
+    "source_range_count": 37
+  },
+  "separate_scoped_controls": 2,
+  "training_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3"
+}

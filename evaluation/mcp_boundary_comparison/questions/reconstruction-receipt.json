@@ -1,0 +1,14 @@
+{
+  "pins": {
+    "questions-frozen.jsonl": "ebffb680e1ecd663bea3d6de440c8107047429280961f02a8d394fdab7ac7148",
+    "origins.json": "d20632ba85eee8183085ffb50e1fa11ce8bd0cb866605751e8144de456576d3f",
+    "source-qrels-candidate.json": "3976d7cda8cf675cde8097d9a91b73ba329138dc2783e8b31a1f3b657501691e"
+  },
+  "verified_source_versions": 2,
+  "verified_source_references": 23,
+  "verified_questions": 10,
+  "verified_claim_group_structures": 20,
+  "source_text_emitted": false,
+  "independent_semantic_review_done": false,
+  "ranking_observed": false
+}
