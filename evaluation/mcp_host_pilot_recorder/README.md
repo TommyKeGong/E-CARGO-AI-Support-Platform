@@ -62,6 +62,11 @@ No pooled quality superiority conclusion is justified by a small pilot,
 particularly with route- and account-specific limitations; report paired
 denominators and compare with other models only as a separate exploratory arm.
 
+See the [faculty-ready protocol and approval steps](../../docs/mcp-faculty-host-pilot.zh.md) for first two candidate excerpts, neutral instructions, and controlled matched-arm interpretation. A separate print-only `plan_order.py` consumes a frozen question-only JSONL plus its exact SHA. Three connection-smoke families use cyclic orders; twelve independent quality families use each of the six arm orderings twice. All records are explicitly `not_run`. This is reproducible counterbalancing, not a source/question random sample or an automatic host runner.
+
+    python -B plan_order.py --stage smoke --questions frozen-questions.jsonl --question-file-sha <exact-sha> --out planned-order.csv
+    python -B test_plan_order.py
+
 ## Local commands (Python standard library)
 
 ```text

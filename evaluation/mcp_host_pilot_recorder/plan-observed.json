@@ -1,0 +1,59 @@
+{
+  "scope": "fictional-only plan tests, not a quality run",
+  "plan_sha256": "3cccfaa6a03039ae11cb6e2759f0184274f1a643e27d19a7d72e72f9a3f6494c",
+  "test_sha256": "6a1fdd8e3101518d839bcd06f3d1d50c75d4fcf163751e586225c64dab1c54d0",
+  "unit_methods_passed": 3,
+  "wrong_pin_count_cases": 2,
+  "duplicate_or_extra_field_cases": 4,
+  "rows": [
+    {
+      "stage": "smoke",
+      "fictional_question_count": 3,
+      "planned_not_run_rows": 9,
+      "position_counts": {
+        "direct_material:1": 1,
+        "direct_material:2": 1,
+        "direct_material:3": 1,
+        "mcp:1": 1,
+        "mcp:2": 1,
+        "mcp:3": 1,
+        "no_material:1": 1,
+        "no_material:2": 1,
+        "no_material:3": 1
+      },
+      "arm_order_counts": {
+        "no_material / direct_material / mcp": 1,
+        "direct_material / mcp / no_material": 1,
+        "mcp / no_material / direct_material": 1
+      },
+      "deterministic": true,
+      "actual_host_calls": 0
+    },
+    {
+      "stage": "holdout",
+      "fictional_question_count": 12,
+      "planned_not_run_rows": 36,
+      "position_counts": {
+        "direct_material:1": 4,
+        "direct_material:2": 4,
+        "direct_material:3": 4,
+        "mcp:1": 4,
+        "mcp:2": 4,
+        "mcp:3": 4,
+        "no_material:1": 4,
+        "no_material:2": 4,
+        "no_material:3": 4
+      },
+      "arm_order_counts": {
+        "no_material / direct_material / mcp": 2,
+        "no_material / mcp / direct_material": 2,
+        "direct_material / no_material / mcp": 2,
+        "direct_material / mcp / no_material": 2,
+        "mcp / no_material / direct_material": 2,
+        "mcp / direct_material / no_material": 2
+      },
+      "deterministic": true,
+      "actual_host_calls": 0
+    }
+  ]
+}
