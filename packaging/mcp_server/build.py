@@ -15,6 +15,7 @@ from pathlib import Path
 
 COMMIT = "07a4d71bce096bdbacd92e439f0ae219bb5ee0aa"
 M1_COMMIT = "9bf5f803c9b5c86e9c5014e9ac72f06369f23e4e"
+VSTAMP1_COMMIT = "73cf201762f61ac0df4193b637dc128cb47ecd4e"
 PACKAGE = "ecargo_evidence_server"
 FILES = {
     **{
@@ -50,10 +51,14 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def build(repo, out, python, *, m1=False):
-    commit = M1_COMMIT if m1 else COMMIT
+def build(repo, out, python, *, m1=False, vstamp1=False):
+    if m1 and vstamp1:
+        raise ValueError("Select exactly one snapshot profile")
+    commit = VSTAMP1_COMMIT if vstamp1 else M1_COMMIT if m1 else COMMIT
+    if vstamp1 and out.exists() and any(out.iterdir()):
+        raise ValueError("VSTAMP1 requires an empty output directory")
     files = dict(FILES)
-    if m1:
+    if m1 or vstamp1:
         files["backend/app/evidence/listing_locations.py"] = "listing_locations.py"
 
     def git(*args):
@@ -171,6 +176,14 @@ if __name__ == "__main__":
     p.add_argument("--repo", required=True, type=Path)
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--build-python", required=True, type=Path)
-    p.add_argument("--m1", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--m1", action="store_true")
+    mode.add_argument("--vstamp1", action="store_true")
     a = p.parse_args()
-    build(a.repo.resolve(), a.out.resolve(), a.build_python.absolute(), m1=a.m1)
+    build(
+        a.repo.resolve(),
+        a.out.resolve(),
+        a.build_python.absolute(),
+        m1=a.m1,
+        vstamp1=a.vstamp1,
+    )

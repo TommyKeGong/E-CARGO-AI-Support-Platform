@@ -1,0 +1,1 @@
+{"entrypoint_exit": {"exit": 1, "expected": true, "stdout_empty": true}, "manifest_source_commit": "73cf201762f61ac0df4193b637dc128cb47ecd4e", "metadata_version": "1.0.0+git.73cf201762f6", "package_files_verified": 18}
