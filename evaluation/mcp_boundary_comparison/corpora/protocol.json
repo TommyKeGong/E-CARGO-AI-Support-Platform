@@ -1,0 +1,56 @@
+{
+  "protocol": "V1-boundary-geometry-corpus-blind-v1",
+  "seed": "V1-corpus-layout-20261224-geometry-only",
+  "question_and_label_access": false,
+  "purpose": "Corpus geometry and metadata-only research, no human release authority or new production IDs",
+  "source_pins": {
+    "training": {
+      "doi": "10.3390/buildings13020482",
+      "pdf": "../e3-frozen/training.pdf",
+      "pdf_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_pages": 16,
+      "a0_metadata": "evaluation/mcp_academic_scope/approved-315-metadata.jsonl",
+      "a0_metadata_sha256": "e94bce4aecc00c309fec6e881fb58b1000c493d20d16c65ca530e4c4d9f63906",
+      "a0_count": 46,
+      "a0_characters": 16337,
+      "a0_max": 692
+    },
+    "gmraccf": {
+      "doi": "10.26599/TST.2023.9010145",
+      "pdf": "../p1-approved/gmraccf.pdf",
+      "pdf_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pages": 15,
+      "a0_metadata": "evaluation/mcp_gmraccf_pool/approved-metadata.jsonl",
+      "a0_metadata_sha256": "97c79744b4fdf3de692421f05435481b6e57e180f46bb1f8f3314534c81855a4",
+      "a0_count": 69,
+      "a0_characters": 11143,
+      "a0_max": 302
+    }
+  },
+  "extractors": {
+    "primary": "pypdf==6.21.4 default page.extract_text, lowercase ASCII line-break hyphen join, NFKC, whitespace collapse; one-based physical PDF page and half-open Unicode character offsets",
+    "independent": "Poppler pdftotext 25.03.0 per physical page: -bbox-layout XHTML blocks and -raw text, same normalizer. Candidate block/sentence group must match a unique exact contiguous primary-page substring and a unique exact normalized raw-page substring. No OCR.",
+    "source_rights": "Both exact publisher editions independently confirmed CC BY 4.0 for local benchmark-to-self; no automatic third-party/external release, authorial-origin and boundaries individually checked, independent reviewer needed before B use."
+  },
+  "a1": {
+    "algorithm": "Sort original approved intervals by source, physical page, start/end. Reject overlap/invalid hashes. Greedy merge whole original adjacent slices only if previous end exactly equals following start on the same physical PDF page and merged length <= common A0 max 692. Never bridge even a one-character gap or whitespace, split a nonadjacent slice artificially, cross a page, or change approved characters.",
+    "hard_max": 692,
+    "invariants": "Per-edition/page union of half-open intervals and bytes of each continuous run identical to A0; no duplicate/omit/add characters. Reconstruct every slice from exact pinned PDF normalized page, verify source hashes, keep original component IDs/ranges/hashes in metadata and independent nonproduction A1 IDs. If no merges feasible, A1 is identical geometry and an honest negative."
+  },
+  "b": {
+    "role": "Exploratory new paragraph-derived authorial continuous draft, not pure boundary intervention or released evidence",
+    "hard_max_common_across_b": 640,
+    "a0_a1_bound_notice": "A0 training has max692; B max640 is common within B sources but differs from A0/A1. Do not claim matched max or pure causal boundary effect.",
+    "minimum_candidate_chars": 100,
+    "candidate_geometry": "Use primary normalized per-page offsets from Poppler bbox-layout block (join each line's words, then normalize). Require block self-contained apparent paragraph opening and terminal sentence punctuation, unique exact continuous match in both primary and raw independent page. For longer blocks, greedily group complete consecutive sentences within 640, never cut a sentence or add gap text. Reject ambiguous abbreviation/split, incomplete page continuation, headings and orphan fragments. Retain contiguous source range only, never concatenate discontinuous text.",
+    "exclusions": "Reject OCR, graphics/table/figure/caption/math/equation, direct quotation, bibliography/references or citation-token-containing block, apparent heading/uncertain authorship or layout, section outside clear authors' own prose, incomplete or ambiguous sentence/paragraph. No stripping disallowed content from within selected span. Conservative hold if uncertain.",
+    "manual_review": "Question-blind local reviewer examines candidate paragraph origin, layout, self-contained sense, exclusions. Record only candidate ID, accepted/held reason codes, title/DOI/edition/page/range/hash, not text. Independently verify exact UTF-8 hash and Poppler raw match; separate independent reviewer must check selected set before release.",
+    "allocation": "Per-edition target A0 Unicode total, strict ±2% window. Predefined physical-page stratification target is that page's A0 character count (0 for others). Among manually screened nonoverlapping candidates, deterministic subset-sum optimization minimizes absolute total character deviation first; then sum of absolute per-page deviations; then lexicographic selected ID ordering by SHA256(seed + candidate ID). No question/label/rank information. If no solution within ±2%, report shortfall/hold; don't relax exclusions, invent segments or adjust thresholds after looking.",
+    "confounds": "Report count, max/median lengths, page distribution and total char difference per source, no claim of isolated boundary effect because text coverage/count/granularity/page distribution can change. No automatic use in retrieval, no new public identities or release grants."
+  },
+  "audit": {
+    "synthetic_first": "Artificial intervals with one contiguous merge, one gap, one cross-page control and one cap-blocked merge; check exact union and hashes. Synthetic dual-match coordinate uniqueness and subset-sum invariants; no model.",
+    "private_text": "Read exact two source PDFs only after this protocol is frozen. Source text retained only in memory or private temporary files, no raw text in Git/Library/external model, no new persistent corpus. Metadata only.",
+    "outputs": "A0/A1 per-span metadata + component ranges/hashes, per-page character and union audit. B candidate draft metadata accepted/held reasons, metadata-only selection and budget/audit, independent reviewer required. No labels/ranks or raw text."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "questions_sha256": "ebffb680e1ecd663bea3d6de440c8107047429280961f02a8d394fdab7ac7148",
+  "status": "Frozen before constructing exact claim-group locators; original paper awareness only, no proposed extraction blocks or retrieval observations. Question-family holdout within shared sources, not source-disjoint. AI-authored, independent of candidate extraction, not independently expert-verified.",
+  "origins": [
+    {
+      "id": "V101",
+      "paper": "training",
+      "answerable_candidate": true
+    },
+    {
+      "id": "V102",
+      "paper": "training",
+      "answerable_candidate": true
+    },
+    {
+      "id": "V103",
+      "paper": "training",
+      "answerable_candidate": true
+    },
+    {
+      "id": "V104",
+      "paper": "training",
+      "answerable_candidate": true
+    },
+    {
+      "id": "V105",
+      "paper": "gmraccf",
+      "answerable_candidate": true
+    },
+    {
+      "id": "V106",
+      "paper": "gmraccf",
+      "answerable_candidate": true
+    },
+    {
+      "id": "V107",
+      "paper": "gmraccf",
+      "answerable_candidate": true
+    },
+    {
+      "id": "V108",
+      "paper": "gmraccf",
+      "answerable_candidate": true
+    },
+    {
+      "id": "V109",
+      "paper": "training",
+      "answerable_candidate": false
+    },
+    {
+      "id": "V110",
+      "paper": "gmraccf",
+      "answerable_candidate": false
+    }
+  ]
+}
