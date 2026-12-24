@@ -39,10 +39,29 @@ def make_server(
     *,
     auth=None,
     token_verifier=None,
+    read_available_sources=None,
 ):
     """Caller identity must come from trusted ASGI context, never tool arguments."""
+    if read_available_sources is not None and auth is None:
+        raise ValueError("Available sources requires protected resource")
     if (auth is None) != (token_verifier is None):
         raise ValueError("Verifier and authorization settings must be supplied together")
+    # Optional HTTP-only resource imports: the default and stdio path must not
+    # depend on private catalog modules or configuration.
+    optional = {}
+    if read_available_sources is not None:
+        from mcp.server.caching import CacheHint
+        from mcp.server.mcpserver.exceptions import ResourceError
+
+        from .available_sources import URI, CatalogUnavailable
+
+        optional = {
+            "cache_hints": {
+                method: CacheHint(ttl_ms=0, scope="private")
+                for method in ("resources/read", "resources/list", "resources/templates/list")
+            },
+            "subscriptions": False,
+        }
     # Software version from the backend project's declared version; not the SDK
     # package version, negotiated MCP protocol version or a deployment receipt.
     server = MCPServer(
@@ -66,6 +85,7 @@ def make_server(
         log_level="WARNING",
         auth=auth,
         token_verifier=token_verifier,
+        **optional,
     )
     slots = BoundedSemaphore(4)
     annotations = ToolAnnotations(
@@ -109,5 +129,30 @@ def make_server(
         If unavailable, acknowledge the evidence gap rather than infer an answer.
         """
         return Document.model_validate(await run(service.fetch, id))
+
+    if read_available_sources is not None:
+
+        @server.resource(
+            URI,
+            name="Available sources",
+            mime_type="application/json",
+            description=(
+                "Private, explicitly approved bibliography; not a corpus inventory "
+                "or proof of absence."
+            ),
+        )
+        async def available_sources_resource() -> str:
+            import json
+
+            if not slots.acquire(blocking=False):
+                raise ResourceError("Available sources unavailable")
+            try:
+                return json.dumps(
+                    await read_available_sources(), ensure_ascii=False, separators=(",", ":")
+                )
+            except CatalogUnavailable:
+                raise ResourceError("Available sources unavailable") from None
+            finally:
+                slots.release()
 
     return server

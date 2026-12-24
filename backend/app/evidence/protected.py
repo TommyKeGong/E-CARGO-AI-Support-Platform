@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from urllib.parse import urlsplit
 
+import anyio
 import jwt
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPublicKey
 from mcp.server.auth.middleware.auth_context import get_access_token
@@ -127,7 +128,9 @@ class VerifiedAccessTokens:
             return None
 
 
-def protected_app(service: EvidenceService, verifier: VerifiedAccessTokens):
+def protected_app(
+    service: EvidenceService, verifier: VerifiedAccessTokens, *, available_sources=None
+):
     policy = verifier.policy
 
     def request_principal():
@@ -135,6 +138,15 @@ def protected_app(service: EvidenceService, verifier: VerifiedAccessTokens):
         if token is None or READ_SCOPE not in token.scopes or token.resource != policy.resource:
             return None
         return (token.claims or {}).get("evidence_principal")
+
+    async def read_catalog():
+        token = get_access_token()
+        principal = request_principal()
+        if token is None or not principal:
+            return {"sources": []}
+        return await anyio.to_thread.run_sync(
+            available_sources.read, service, principal, token.client_id, token.resource
+        )
 
     sdk = make_server(
         service,
@@ -147,6 +159,7 @@ def protected_app(service: EvidenceService, verifier: VerifiedAccessTokens):
             validate_token_resource=True,
         ),
         token_verifier=verifier,
+        read_available_sources=read_catalog if available_sources is not None else None,
     )
     # Factory only; no built-in token issuer, login, raw corpus routes, or public listener.
     # A deployment must configure HTTPS proxy, canonical trusted host/origins and issuer.
@@ -156,10 +169,49 @@ def protected_app(service: EvidenceService, verifier: VerifiedAccessTokens):
         allowed_hosts=[uri.netloc],
         allowed_origins=[f"{uri.scheme}://{uri.netloc}"],
     )
-    return sdk.streamable_http_app(
+    app = sdk.streamable_http_app(
         stateless_http=True,
         json_response=True,
         max_request_body_size=32768,
         host=uri.hostname,
         transport_security=transport,
     )
+    if available_sources is not None:
+        # Legacy wire revisions do not carry cache hints. HTTP no-store is
+        # defense-in-depth for opt-in responses, not a promise about host caches.
+        class PrivateCatalogCacheControl:
+            def __init__(self, app):
+                self.app = app
+
+            async def __call__(self, scope, receive, send):
+                if scope["type"] != "http":
+                    await self.app(scope, receive, send)
+                    return
+
+                async def private_send(message):
+                    if message["type"] == "http.response.start":
+                        headers = message.get("headers", [])
+                        vary = {
+                            v.strip().lower()
+                            for k, value in headers
+                            if k == b"vary"
+                            for v in value.split(b",")
+                            if v.strip()
+                        }
+                        vary.add(b"authorization")
+                        message = {
+                            **message,
+                            "headers": [
+                                (k, v) for k, v in headers if k not in (b"cache-control", b"vary")
+                            ]
+                            + [
+                                (b"cache-control", b"no-store, private"),
+                                (b"vary", b", ".join(sorted(vary))),
+                            ],
+                        }
+                    await send(message)
+
+                await self.app(scope, receive, private_send)
+
+        app.add_middleware(PrivateCatalogCacheControl)
+    return app

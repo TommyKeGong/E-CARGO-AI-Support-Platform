@@ -107,6 +107,7 @@ class Settings:
     db_role: str
     retrieval_mode: str
     max_visible: int = 500
+    available_sources_manifest: Path | None = None
 
 
 def _local_https_resource(value: str):
@@ -145,7 +146,12 @@ def read_settings(config_path: Path, *, transport_profile: str = "loopback") -> 
         or not 1 <= max_visible <= 2000
     ):
         raise ValueError("Invalid lexical snapshot capacity")
-    fields = set(doc) - {"max_visible"}
+    sources_manifest = doc.get("available_sources_manifest")
+    if "available_sources_manifest" in doc and (
+        not isinstance(sources_manifest, str) or not sources_manifest
+    ):
+        raise ValueError("Invalid available-sources manifest")
+    fields = set(doc) - {"max_visible", "available_sources_manifest"}
     # A legacy BM25 config may have the complete recognized model fields. They
     # are never loaded in lexical mode. An incomplete or unknown profile is an error.
     has_profile = fields == common | model
@@ -209,6 +215,7 @@ def read_settings(config_path: Path, *, transport_profile: str = "loopback") -> 
         doc["db_role"],
         doc["retrieval_mode"],
         max_visible,
+        root / sources_manifest if sources_manifest else None,
     )
 
 
@@ -461,13 +468,26 @@ def build_candidate(config_path: str | Path, *, transport_profile: str = "loopba
             retrieval_mode=settings.retrieval_mode,
             receipt_resource=settings.resource,
         )
-        app = protected_app(service, verifier)
+        catalog = None
+        if settings.available_sources_manifest is not None:
+            from .available_sources import AvailableSources
+
+            catalog = AvailableSources(
+                settings.available_sources_manifest,
+                settings.resource,
+                settings.issuer,
+                settings.clients,
+            )
+            catalog.ready()
+        app = protected_app(service, verifier, available_sources=catalog)
         add_receipts(app, service, settings.resource)
 
         def health(request):
             try:
                 read_registry(settings)
                 _reader_preflight(engine, settings.db_role)
+                if catalog is not None:
+                    catalog.ready()
             except Exception:
                 return JSONResponse(
                     {"status": "unavailable"},

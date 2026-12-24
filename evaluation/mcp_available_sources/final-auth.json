@@ -1,0 +1,74 @@
+{
+  "scope": "actual F1, disposable native PG, two vetted CC BY spans, local benchmark only",
+  "default_disabled": true,
+  "anonymous": 401,
+  "expired": 401,
+  "wrong_resource": 401,
+  "wrong_issuer": 401,
+  "no_scope": 403,
+  "legacy": {
+    "protocol": "2025-11-25",
+    "resource_hint": {
+      "ttl": 0,
+      "scope": "private"
+    },
+    "list_hint": {
+      "ttl": 0,
+      "scope": "private"
+    },
+    "scope_separation": true,
+    "grant_without_catalog_hidden": true
+  },
+  "auto": {
+    "protocol": "2026-07-28",
+    "resource_hint": {
+      "ttl": 0,
+      "scope": "private"
+    },
+    "list_hint": {
+      "ttl": 0,
+      "scope": "private"
+    },
+    "scope_separation": true,
+    "grant_without_catalog_hidden": true
+  },
+  "raw_wire_cache_hints": {
+    "legacy": {
+      "wire_fields": {
+        "resources/list": {},
+        "resources/templates/list": {},
+        "resources/read": {}
+      },
+      "http_no_store_vary_authorization": true
+    },
+    "auto": {
+      "wire_fields": {
+        "resources/list": {
+          "ttlMs": 0,
+          "cacheScope": "private"
+        },
+        "resources/templates/list": {
+          "ttlMs": 0,
+          "cacheScope": "private"
+        },
+        "resources/read": {
+          "ttlMs": 0,
+          "cacheScope": "private"
+        }
+      },
+      "http_no_store_vary_authorization": true
+    }
+  },
+  "anchor_grant_revoked_other_rows_preserved": true,
+  "catalog_withdrawal_preserves_other_principal": true,
+  "edition_hash_expiry_noncurrent_mismatch_hidden": true,
+  "external_transfer_revocation_observed": true,
+  "invalid_manifest_generic_errors_and_readiness_503": 7,
+  "db_failure_not_empty_readiness_recovers": true,
+  "sdk": "2.4.1",
+  "fixture_excerpt_vectors": 0,
+  "model_calls": 0,
+  "external_host_calls": 0,
+  "listeners_stopped": true,
+  "temporary_keys_registry_and_pg_removed": true
+}
