@@ -1,0 +1,36 @@
+{
+  "scope": "invented fixture; read-only candidate; no generation, real native PostgreSQL and official MCP SDK",
+  "protocols": [
+    {
+      "protocol": "2025-11-25",
+      "mode": "legacy",
+      "standard_exact": true,
+      "approved_positions": 2,
+      "ambiguous_title_url_candidates": 2,
+      "deterministic_location_candidates": 1,
+      "serialized_default_bytes": 809,
+      "serialized_extended_bytes": 1146
+    },
+    {
+      "protocol": "2026-07-28",
+      "mode": "auto",
+      "standard_exact": true,
+      "approved_positions": 2,
+      "ambiguous_title_url_candidates": 2,
+      "deterministic_location_candidates": 1,
+      "serialized_default_bytes": 889,
+      "serialized_extended_bytes": 1229
+    }
+  ],
+  "stale_manifest_checks": 8,
+  "wrong_context_checks": 3,
+  "unapproved_location_omitted": true,
+  "base_authorization_db_fault_remains_error": true,
+  "malformed_runtime_health503": true,
+  "malformed_startup_refused": true,
+  "withdrawn_between_search_and_metadata": true,
+  "subsequent_search_rechecks": true,
+  "private_cluster_stopped": true,
+  "model_calls": 0,
+  "external_hosts": 0
+}

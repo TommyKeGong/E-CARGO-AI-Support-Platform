@@ -135,8 +135,11 @@ def protected_app(
     *,
     available_sources=None,
     access_context=None,
+    listing_locations=None,
 ):
     policy = verifier.policy
+    if listing_locations is not None and access_context is None:
+        raise ValueError("Listing locations requires recipient-bound access")
 
     def request_principal():
         token = get_access_token()
@@ -171,6 +174,30 @@ def protected_app(
             available_sources.read, service, principal, token.client_id, token.resource
         )
 
+    async def read_locations(context, result):
+        # The canonical search must succeed independently. Optional location
+        # authorization is fresh and fail-closed, never a fallback for search.
+        token = get_access_token()
+        if token is None or context is None:
+            return []
+        try:
+            verified = await verifier.verify_token(token.token)
+            fresh = access_context(verified)
+            if fresh != context:
+                return []
+            positions = await anyio.to_thread.run_sync(
+                listing_locations.read, service.repository, fresh, result
+            )
+            # A token revoked during the internal recheck yields no extension.
+            latest = await verifier.verify_token(token.token)
+            if access_context(latest) != fresh:
+                return []
+            return positions
+        except Exception:
+            # Malformed/withdrawn optional metadata, recipient or DB failure
+            # never leaks error details and never changes the base search list.
+            return []
+
     sdk = make_server(
         service,
         request_principal,
@@ -183,6 +210,7 @@ def protected_app(
         ),
         token_verifier=verifier,
         read_available_sources=read_catalog if available_sources is not None else None,
+        read_listing_locations=read_locations if listing_locations is not None else None,
     )
     # Factory only; no built-in token issuer, login, raw corpus routes, or public listener.
     # A deployment must configure HTTPS proxy, canonical trusted host/origins and issuer.

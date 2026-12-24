@@ -110,6 +110,7 @@ class Settings:
     max_visible: int = 500
     available_sources_manifest: Path | None = None
     recipient_profile: str | None = None
+    listing_locations_manifest: Path | None = None
 
 
 def _local_https_resource(value: str):
@@ -156,7 +157,20 @@ def read_settings(config_path: Path, *, transport_profile: str = "loopback") -> 
     recipient_profile = doc.get("recipient_profile")
     if "recipient_profile" in doc and recipient_profile != "recipient-bound-v1":
         raise ValueError("Invalid explicit recipient profile")
-    fields = set(doc) - {"max_visible", "available_sources_manifest", "recipient_profile"}
+    locations_manifest = doc.get("listing_locations_manifest")
+    if "listing_locations_manifest" in doc and (
+        not isinstance(locations_manifest, str)
+        or not locations_manifest
+        or recipient_profile != "recipient-bound-v1"
+        or transport_profile != "loopback"
+    ):
+        raise ValueError("Listing locations requires explicit local HTTP recipient profile")
+    fields = set(doc) - {
+        "max_visible",
+        "available_sources_manifest",
+        "recipient_profile",
+        "listing_locations_manifest",
+    }
     # A legacy BM25 config may have the complete recognized model fields. They
     # are never loaded in lexical mode. An incomplete or unknown profile is an error.
     has_profile = fields == common | model
@@ -222,6 +236,7 @@ def read_settings(config_path: Path, *, transport_profile: str = "loopback") -> 
         max_visible,
         root / sources_manifest if sources_manifest else None,
         recipient_profile,
+        root / locations_manifest if locations_manifest else None,
     )
 
 
@@ -505,7 +520,25 @@ def build_candidate(config_path: str | Path, *, transport_profile: str = "loopba
                 settings.clients,
             )
             catalog.ready()
-        app = protected_app(service, verifier, available_sources=catalog, access_context=resolver)
+        locations = None
+        if settings.listing_locations_manifest is not None:
+            from .listing_locations import ListingLocations
+
+            locations = ListingLocations(
+                settings.listing_locations_manifest,
+                settings.resource,
+                settings.issuer,
+                settings.clients,
+            )
+            locations.ready()
+        optional_locations = {"listing_locations": locations} if locations is not None else {}
+        app = protected_app(
+            service,
+            verifier,
+            available_sources=catalog,
+            access_context=resolver,
+            **optional_locations,
+        )
         add_receipts(app, service, settings.resource, access_context=resolver)
 
         def health(request):
@@ -514,6 +547,8 @@ def build_candidate(config_path: str | Path, *, transport_profile: str = "loopba
                 _reader_preflight(engine, settings.db_role, recipient_bound=recipient_bound)
                 if catalog is not None:
                     catalog.ready()
+                if locations is not None:
+                    locations.ready()
             except Exception:
                 return JSONResponse(
                     {"status": "unavailable"},

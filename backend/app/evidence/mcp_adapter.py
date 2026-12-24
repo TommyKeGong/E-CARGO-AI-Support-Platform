@@ -9,7 +9,7 @@ from typing import Annotated
 import anyio
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
-from mcp.types import ToolAnnotations
+from mcp.types import CallToolResult, TextContent, ToolAnnotations
 from pydantic import BaseModel, ConfigDict, Field
 
 from .identifiers import GUIDANCE, IdentifierGuidance
@@ -40,10 +40,13 @@ def make_server(
     auth=None,
     token_verifier=None,
     read_available_sources=None,
+    read_listing_locations=None,
 ):
     """Caller identity must come from trusted ASGI context, never tool arguments."""
     if read_available_sources is not None and auth is None:
         raise ValueError("Available sources requires protected resource")
+    if read_listing_locations is not None and auth is None:
+        raise ValueError("Listing locations requires protected resource")
     if (auth is None) != (token_verifier is None):
         raise ValueError("Verifier and authorization settings must be supplied together")
     # Optional HTTP-only resource imports: the default and stdio path must not
@@ -92,14 +95,18 @@ def make_server(
         readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False
     )
 
-    async def run(fn, value):
+    async def run(fn, value, *, after=None):
         # Reject rather than build an unbounded worker queue. Resolve identity on
         # the request task and always let running work finish before freeing a slot.
         if not slots.acquire(blocking=False):
             raise ToolError("Service busy; retry")
         try:
             try:
-                return await anyio.to_thread.run_sync(fn, resolve_principal(), value)
+                principal = resolve_principal()
+                result = await anyio.to_thread.run_sync(fn, principal, value)
+                if after is None:
+                    return result
+                return result, await after(principal, result)
             except IdentifierGuidance:
                 raise ToolError(GUIDANCE) from None
             except LookupError:
@@ -109,15 +116,56 @@ def make_server(
         finally:
             slots.release()
 
-    @server.tool(annotations=annotations)
-    async def search(query: Annotated[str, Field(min_length=1, max_length=512)]) -> Results:
-        """Discover authorized candidate excerpts; fetch relevant IDs before citing.
+    if read_listing_locations is None:
 
-        Different excerpts or versions can share a title and URL. For multiple
-        papers, use separate queries with precise DOIs. An empty list shows only
-        that no matching evidence was found in the currently visible scope.
-        """
-        return Results.model_validate(await run(service.search, query))
+        @server.tool(annotations=annotations)
+        async def search(query: Annotated[str, Field(min_length=1, max_length=512)]) -> Results:
+            """Discover authorized candidate excerpts; fetch relevant IDs before citing.
+
+            Different excerpts or versions can share a title and URL. For multiple
+            papers, use separate queries with precise DOIs. An empty list shows only
+            that no matching evidence was found in the currently visible scope.
+            """
+            return Results.model_validate(await run(service.search, query))
+    else:
+        # Installed official SDK supports a direct CallToolResult annotated
+        # with its structured schema. Optional module is never imported by
+        # default/stdio, including the source-only portable wheel.
+        from .listing_locations import META_KEY
+
+        @server.tool(annotations=annotations)
+        async def search(
+            query: Annotated[str, Field(min_length=1, max_length=512)],
+        ) -> Annotated[CallToolResult, Results]:
+            """Discover authorized candidate excerpts; fetch relevant IDs before citing.
+
+            Different excerpts or versions can share a title and URL. For multiple
+            papers, use separate queries with precise DOIs. An empty list shows only
+            that no matching evidence was found in the currently visible scope.
+            """
+            import pydantic_core
+
+            result, locations = await run(service.search, query, after=read_listing_locations)
+            model = Results.model_validate(result)
+            # Match the SDK's normal BaseModel content serialization exactly;
+            # locations ride only in our namespaced optional return metadata.
+            return CallToolResult(
+                content=[
+                    TextContent(
+                        type="text", text=pydantic_core.to_json(model, fallback=str).decode()
+                    )
+                ],
+                structured_content=model.model_dump(mode="json", by_alias=True),
+                _meta={
+                    META_KEY: {
+                        "version": 1,
+                        "offset_unit": "normalized-page-codepoints",
+                        "locations": locations,
+                    }
+                }
+                if locations
+                else None,
+            )
 
     @server.tool(annotations=annotations)
     async def fetch(id: Annotated[str, Field(min_length=1, max_length=96)]) -> Document:
