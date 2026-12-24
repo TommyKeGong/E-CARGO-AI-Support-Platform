@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
+import base64
+import hashlib
+import re
 from collections.abc import Callable
+from importlib import metadata
+from pathlib import Path
 from threading import BoundedSemaphore
 from typing import Annotated
 
@@ -31,6 +36,60 @@ class Results(BaseModel):
 class Document(Listing):
     text: str
     metadata: dict[str, str | int]
+
+
+def _software_version() -> str:
+    """Source declaration or exact installed distribution's declared release version.
+
+    This is not verification of a Git revision, signer, deployment or website version.
+    Never infer package identity from another installed distribution or an environment
+    value. Wheel RECORD links only this adapter to the selected distribution.
+    """
+    if __package__ == "app.evidence":
+        return "0.1.0"
+    packages = {
+        "ecargo_evidence_local": "ecargo-evidence-local",
+        "ecargo_evidence_server": "ecargo-evidence-server",
+    }
+    distribution_name = packages.get(__package__)
+    if distribution_name is None:
+        raise ValueError("Software version unavailable")
+    try:
+        distribution = metadata.distribution(distribution_name)
+        names = distribution.metadata.get_all("Name")
+        versions = distribution.metadata.get_all("Version")
+        if names != [distribution_name] or versions is None or len(versions) != 1:
+            raise ValueError
+        version = versions[0]
+        if not isinstance(version, str) or not re.fullmatch(
+            r"(?:0|[1-9][0-9]{0,5})\.(?:0|[1-9][0-9]{0,5})\.(?:0|[1-9][0-9]{0,5})(?:\+git\.[0-9a-f]{12})?",
+            version,
+        ):
+            raise ValueError
+        # Never trust an editable/shadowed module unrelated to the wheel RECORD.
+        module = Path(__file__).resolve(strict=True)
+        if module.name != "mcp_adapter.py" or module.parent.name != __package__:
+            raise ValueError
+        entries = [
+            entry
+            for entry in distribution.files or ()
+            if str(entry) == f"{__package__}/mcp_adapter.py"
+        ]
+        if len(entries) != 1:
+            raise ValueError
+        entry = entries[0]
+        if Path(distribution.locate_file(entry)).resolve(strict=True) != module:
+            raise ValueError
+        digest = entry.hash
+        if digest is None or digest.mode != "sha256" or type(entry.size) is not int:
+            raise ValueError
+        raw = module.read_bytes()
+        encoded = base64.urlsafe_b64encode(hashlib.sha256(raw).digest()).decode("ascii").rstrip("=")
+        if entry.size != len(raw) or digest.value != encoded:
+            raise ValueError
+        return version
+    except Exception:  # noqa: BLE001 - metadata or paths may disclose local details
+        raise ValueError("Software version unavailable") from None
 
 
 def make_server(
@@ -65,11 +124,11 @@ def make_server(
             },
             "subscriptions": False,
         }
-    # Software version from the backend project's declared version; not the SDK
-    # package version, negotiated MCP protocol version or a deployment receipt.
+    # Installed project's distribution version or explicit source declaration,
+    # never the SDK protocol version or a deployment receipt.
     server = MCPServer(
         "E-CARGO Evidence",
-        version="0.1.0",
+        version=_software_version(),
         instructions=(
             "This is a read-only evidence service; the host handles conversation and "
             "answer generation. Search first, then fetch relevant results using each "
