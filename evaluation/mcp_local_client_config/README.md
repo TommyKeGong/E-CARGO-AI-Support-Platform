@@ -69,9 +69,7 @@ fictional item and closes the session. A separate process launched with
 that exact argv exits zero on empty stdin. Four disposable package-copy
 negative checks reject source-only impostor, tampered fixture, extra module
 and deleted RECORD. Unknown corpus CLI path is rejected without echo.
-Windows escaped path JSON roundtrip is synthetic; **this new helper has
-not yet been run on Windows**. The earlier wheel itself was independently
-Windows-tested, which is not evidence of new CCD1 behavior.
+The Linux test includes a synthetic Windows path roundtrip. A separate native Windows operator subsequently reported that the original d2b119bb1884 venv passed the real generated argv, both JSON shapes, four installation denials, a search/fetch and EOF. The actual Windows receipt was retained on the operator computer; the committed JSON here remains the Linux run, not a substitute Windows log.
 
 For independent Windows acceptance use the actual matching venv and
 new local receipt path (not an AI configuration file):

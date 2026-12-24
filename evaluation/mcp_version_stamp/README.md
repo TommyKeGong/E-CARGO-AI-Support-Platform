@@ -61,3 +61,5 @@ Check each command exits 0; do not continue after installation/hash mismatch.
 Do not use the server wheel as a public URL or start an HTTP listener for this
 acceptance. The acceptance script expects the deliberately invalid server
 configuration call to exit 1, which it internally verifies.
+
+Subsequent independent Windows operator report (not a local machine log): on native Windows Python 3.12.14 with SDK 2.4.1 and a new venv, the **local wheel** passed both protocol generations on the in-process and real spawned-stdio paths, reported the reviewed distribution version and returned the expected fictional evidence. Eight package records were verified and EOF was clean. The operator retained the original Windows results locally; this repository does not synthesize a Windows JSON receipt. No Windows server wheel, native PostgreSQL or commercial host test is implied.
