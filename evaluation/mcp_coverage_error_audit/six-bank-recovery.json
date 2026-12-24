@@ -1,0 +1,16 @@
+{
+  "mode": "exact_six_pdf_recovery_before_new_queries",
+  "bank_sha256": "075aaad17052f6392a07280a38ff028afbaa5c20bdfc78e1149aefbe843c307c",
+  "all_ids_sha256": "0c92b4a0830a4a12c70501585e1d3120eb8672232c024dcb6e7c9742a7695611",
+  "source_counts": {
+    "agra": 107,
+    "gmraccf": 69,
+    "maintenance": 64,
+    "offload": 50,
+    "privacy": 48,
+    "training": 46
+  },
+  "source_count": 6,
+  "spans_exact": 384,
+  "no_text_export": true
+}

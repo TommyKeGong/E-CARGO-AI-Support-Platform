@@ -1,0 +1,58 @@
+{
+  "scope": "Independent discovery of new, previously non-admitted sources; public metadata and concept locators only; no local corpus permission or external model transfer assumed.",
+  "excluded_existing": ["AGRA", "Training", "Privacy", "Maintenance", "Offload", "GMRACCF"],
+  "candidates": [
+    {
+      "status": "LICENSE_CONFIRMED_OFFICIAL_PDF_VIEWED_LOCAL_BYTES_HELD",
+      "title": "A Utility Method for the Matching Optimization of Ride-Sharing Based on the E-CARGO Model in Internet of Vehicles",
+      "authors": ["Xiaohui Li", "Hongbin Dong", "Shuang Han", "Xiaowei Wang", "Xiaodong Yu"],
+      "doi": "10.1155/2021/2438972",
+      "published": "2021-11-12",
+      "publisher_article": "https://onlinelibrary.wiley.com/doi/10.1155/2021/2438972",
+      "publisher_pdf": "https://onlinelibrary.wiley.com/doi/pdf/10.1155/2021/2438972",
+      "publisher_legacy_pdf": "http://downloads.hindawi.com/journals/wcmc/2021/2438972.pdf",
+      "publisher_deposit_registry": "https://api.crossref.org/works/10.1155/2021/2438972",
+      "publisher_deposit_license": {
+        "publisher": "Wiley",
+        "type": "journal-article",
+        "license_url": "http://creativecommons.org/licenses/by/4.0/",
+        "content-version": "vor",
+        "start": "2021-11-12",
+        "delay-in-days": 315
+      },
+      "pdf_publication_notice": "Physical PDF page 1 copyright attributed to authors, explicitly Creative Commons Attribution permitting reuse and distribution with proper citation; exact 4.0 version is established by publisher-deposited Crossref VOR license entry.",
+      "publisher_pdf_view": "Official Wiley PDF indexed and viewed using web tool; 10 physical pages, article 2438972. Direct binary HTTP GET returned 403. No retry or alternate mirror. Exact local bytes and SHA not available.",
+      "pdf_sha256": null,
+      "support_locations": [
+        {"physical_page": 2, "section": "1. Introduction", "support": "Explicit general single-role-per-agent GRA constraint and role assignment objective, as presented in authors' ride-sharing application; role and agent mapping; explicit acronym expansion."},
+        {"physical_page": 4, "section": "3.1 E-CARGO Model", "support": "Nine-component system model, group environment relation and decomposition/constraint/assignment/evaluation workflow; mentions one role at a time in this framework."},
+        {"physical_page": 5, "section": "3.3 Model Formulation, Definitions 4 and 5", "support": "Application-specific Q denotes profit per passenger-driver pair and T denotes the matching decision; do not promote the application metric into general qualification theory."}
+      ],
+      "restriction": "Subsequent local independent text review only after exact publisher bytes are independently acquired and checked; publisher license is not a grant of project or host permission. No claim of universal GRA/GMRA difference from this paper alone."
+    },
+    {
+      "status": "LICENSE_DEPOSIT_CONFIRMED_OFFICIAL_PDF_UNAVAILABLE_HOLD",
+      "title": "E-CARGO-Based Team Multi-Role Assignment Problem with Role Dependency",
+      "authors": ["Wenan Tan", "Wenyi Mao", "Ruiling Gao", "Jin Zhang", "Weijia Zhuang", "Qianwen Shen", "Zixuan Li", "Lida Xu", "Shengchun Sun"],
+      "doi": "10.36227/techrxiv.170779929.97122911/v1",
+      "edition": "Version 1 preprint, not the subsequently published IEEE journal version",
+      "published": "2024-02-13",
+      "publisher_article": "https://www.techrxiv.org/doi/full/10.36227/techrxiv.170779929.97122911/v1",
+      "publisher_pdf": "https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.170779929.97122911/v1",
+      "publisher_deposit_registry": "https://api.crossref.org/works/10.36227/techrxiv.170779929.97122911/v1",
+      "publisher_deposit_license": {"license_url": "https://creativecommons.org/licenses/by/4.0/", "content-version": "unspecified", "start": "2024-02-13", "delay-in-days": 0},
+      "pdf_sha256": null,
+      "holder_status": "Direct publisher pages and PDF inaccessible to web tool; official link HTTP HEAD timed out. Search-indexed alternate PDF contains Section II.A/B pertinent RBC and GMRA contrast, but exact relationship to v1 and its license not independently established; no download or admission.",
+      "restriction": "Hold exact source until the official version can be obtained without bypass. The license deposit applies to the registered preprint, not a later IEEE publication."
+    }
+  ],
+  "fallback": [
+    {"doi": "10.3390/buildings13020482", "status": "already present source, not new", "official_article":"https://www.mdpi.com/2075-5309/13/2/482", "support": "Introduction role negotiation/assignment/implementation and qualifications; Section 3.2 Definition 3 expressly describes each agent at most one role; abbreviations expansion. Existing approved geometry may exclude these passages."},
+    {"doi": "10.3390/electronics13020313", "status": "already present source, not new", "official_article":"https://www.mdpi.com/2079-9292/13/2/313", "support": "Section 2 general explanation of six E-CARGO components, GMRA many-to-many role/agent cardinality. Existing approved geometry may not include all definitions."}
+  ],
+  "excluded_other": [
+    {"title": "Extending group role assignment with role-specific general conflict and cooperation constraints", "doi":"10.1016/j.jocs.2026.102935", "status":"publisher abstract/section snippets available but no verified CC BY 4.0 or exact permitted PDF; excluded, no download."},
+    {"title": "Group Role Assignment with Constraints (GRA+)", "doi":"10.1002/9781119693123.ch6", "status":"copyrighted IEEE book chapter excluded, despite relevant abstract."}
+  ],
+  "screening_plan": "Once an operator-approved exact local PDF is acquired, pin source bytes SHA, physical pages and normalizer profile. Separate question-blind editors inspect authorial prose only, exclude headings, tables, references, third-party text, formulas/garbled or incomplete ranges; annotate exact normalized Unicode physical page ranges, original UTF8 SHA, versioned DOI, original authors, license, attribution and explicitly authorized local principal. Preserve full/source versus approved excerpt semantics. No new permission inferred, no old benchmark editing or retrieval before freeze."
+}

@@ -12,7 +12,11 @@ To design a future authorized evaluation, use the [three-arm no-material vs dire
 Its [73cf201 wheel and config helper](../evaluation/mcp_local_client_config_v2/README.md)
 were exercised on native Windows and Linux. Search for the fictional `amber`
 sample, then fetch its exact passage; no real host, database, model key or
-Qwen is required. The separate [human-only scholarly trial](../evaluation/mcp_local_paper_manual/README.md)
+Qwen is required. Optional [client-specific configuration fragments](../evaluation/mcp_local_host_config/README.md)
+produce Codex TOML or VS Code's native Copilot JSON (with a separately
+labelled legacy editor format) from the exact unchanged fictional trial.
+The fragments are for manual review; checking their literal argv through
+official SDK subprocesses is not actual client setup or consent. The separate [human-only scholarly trial](../evaluation/mcp_local_paper_manual/README.md)
 accepts two exact-version local PDFs after operator review; it never grants
 permission to send those excerpts to a third-party AI. The [older source kit](mcp-local-kit.md)
 and [historic wheel snapshots](mcp-local-wheel.md) remain reproducible.

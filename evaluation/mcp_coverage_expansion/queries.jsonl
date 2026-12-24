@@ -1,0 +1,12 @@
+{"id": "CX01", "question": "In the construction training model, how does the initial GRA allocation decide whether enough staff have been assigned, and can a worker take on multiple jobs at once?"}
+{"id": "CX02", "question": "Why does the construction training model make the job people learn correspond to the job they are given afterwards?"}
+{"id": "CX03", "question": "If I use the cost-aware construction role allocation model to choose a training programme, what expenses should I subtract from project benefits before comparing plans?"}
+{"id": "CX04", "question": "How does the GMRA extension for edge and cloud offloading represent the servers and jobs, and how does it make a job more fault tolerant?"}
+{"id": "CX05", "question": "In the edge-cloud task allocation paper, what does a high Q value tell me about a server and task pairing, and what can the decision maker adjust if speed matters more than resource spending?"}
+{"id": "CX06", "question": "In the edge-cloud offloading optimization, is meeting the required number of replicas enough to make an assignment feasible, or are there limits on what a server can be given?"}
+{"id": "CX07", "question": "When an AGRA project has several jobs running at the same time, what triggers the next scheduling decision, and how does it account for the jobs that have only partly finished?"}
+{"id": "CX08", "question": "Why can assigning different steps of a cloud workflow to the same service provider create a privacy problem even when each step appears harmless by itself?"}
+{"id": "CX09", "question": "In cloud manufacturing maintenance, why is a single evaluation matrix not enough to describe both the platform’s interests and the customer’s interests?"}
+{"id": "CX10", "question": "In the vehicle sales chain extension of GMRACCF, why might an automaker’s standard qualification score not reflect its actual value to a city dealer, and how can the administrator express a preference between partnership history and inter-manufacturer relationships?"}
+{"id": "CX11", "question": "According to the construction training model paper, what was the measured change in completion time for an actual construction project where the proposed model was put into operation?"}
+{"id": "CX12", "question": "What measured energy savings did the edge-cloud offloading method achieve in the published experiments compared with the optimal assignment method?"}

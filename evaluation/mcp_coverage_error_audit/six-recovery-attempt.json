@@ -1,0 +1,54 @@
+[
+  {
+    "source": "agra",
+    "origin": "previously verified authorized internal archive",
+    "sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+    "exact": true,
+    "bytes": 3637488
+  },
+  {
+    "source": "training",
+    "origin": "https://mdpi-res.com/d_attachment/buildings/buildings-13-00482/article_deploy/buildings-13-00482.pdf?version=1676021640",
+    "expected_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+    "status": 200,
+    "bytes": 2598129,
+    "sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+    "exact": true
+  },
+  {
+    "source": "privacy",
+    "origin": "https://mdpi-res.com/d_attachment/mathematics/mathematics-10-01675/article_deploy/mathematics-10-01675.pdf",
+    "expected_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+    "status": 200,
+    "bytes": 3683678,
+    "sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+    "exact": true
+  },
+  {
+    "source": "maintenance",
+    "origin": "https://mdpi-res.com/d_attachment/applsci/applsci-13-12483/article_deploy/applsci-13-12483.pdf",
+    "expected_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+    "status": 200,
+    "bytes": 3876563,
+    "sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+    "exact": true
+  },
+  {
+    "source": "offload",
+    "origin": "https://mdpi-res.com/d_attachment/electronics/electronics-13-00313/article_deploy/electronics-13-00313-v2.pdf",
+    "expected_sha256": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+    "status": 200,
+    "bytes": 2322112,
+    "sha256": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+    "exact": true
+  },
+  {
+    "source": "gmraccf",
+    "origin": "https://www.sciopen.com/local/article_pdf/10.26599/TST.2023.9010145.pdf",
+    "expected_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+    "status": 200,
+    "bytes": 1603104,
+    "sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+    "exact": true
+  }
+]
