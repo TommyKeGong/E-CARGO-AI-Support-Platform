@@ -1,0 +1,43 @@
+{
+  "scope": "test-only loopback; two licensed papers; isolated pgvector; mock issuer, real evidence service",
+  "retrieval_mode": "dense",
+  "qwen_calls": 0,
+  "external_ai_hosts": 0,
+  "health_without_secret": 200,
+  "anonymous_mcp": 401,
+  "discovery": 200,
+  "exact_metadata": true,
+  "expired": 401,
+  "advertised_tools": [
+    "fetch",
+    "search"
+  ],
+  "versioned_receipt": {
+    "sdk_and_html_quote_exact": true,
+    "all_visible_metadata_and_publisher_url_equal": true,
+    "missing_scope": 403,
+    "expired_token": 401,
+    "pinned_edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+    "ordinary_browser_no_auth": 401,
+    "different_origin": 403,
+    "query_parameters_rejected": 400,
+    "unauthorized_and_unknown_same": 404,
+    "publisher_url_not_version_guarantee": true
+  },
+  "dense_only_fresh_query": {
+    "visible": 5,
+    "top_doi": "10.3390/app162010298",
+    "top_url": "https://www.mdpi.com/2076-3417/16/20/10298/pdf#page=19",
+    "id": "ev1_044fbb9c3dc4be54bd292533a5153242db34fd9b6bf477682d512b539e19d7d1",
+    "returned_excerpt_sha256": "9eb0e86aedbf09b7daf05937fefb7aebfb80aa99a249b991771dcbf134f3b7d2"
+  },
+  "unknown_and_other_reader_identical": true,
+  "receipt_denied_after_withdrawal": true,
+  "grant_revocation_active_session": true,
+  "revoked_token": 401,
+  "invalid_registry_unavailable_and_recovered": true,
+  "child_stopped": true,
+  "no_credential_observed_in_server_log": true,
+  "startup_rejects_write_capable_reader": true,
+  "private_cluster_stopped": true
+}

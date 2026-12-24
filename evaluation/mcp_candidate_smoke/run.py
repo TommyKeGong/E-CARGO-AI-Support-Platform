@@ -4,6 +4,7 @@ Run with PYTHONPATH=backend and a Python with SDK, PG, pdf and pinned CPU ONNX d
 """
 
 from __future__ import annotations
+
 import argparse
 import asyncio
 import importlib.util
@@ -15,16 +16,18 @@ import subprocess
 import sys
 import tempfile
 import time
-from pathlib import Path
 from hashlib import sha256
-from sqlalchemy import delete, insert, text
+from html.parser import HTMLParser
+from pathlib import Path
+
 import httpx2
 import jwt
+from app.evidence.excerpt_embeddings import index_approved_excerpt
+from app.evidence.sql_repository import grants
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from mcp import Client
-from app.evidence.excerpt_embeddings import index_approved_excerpt
-from app.evidence.sql_repository import grants
+from sqlalchemy import delete, insert, text
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location(
@@ -76,6 +79,57 @@ def authorize_connection(owner):
     return owner.url.set(username=ROLE, password=password).render_as_string(
         hide_password=False
     )
+
+
+class QuoteReader(HTMLParser):
+    """Parse HTML-decoded element text, not source-string substrings."""
+
+    def __init__(self):
+        super().__init__()
+        self.elements = {}
+        self.hrefs = []
+        self.tag = None
+        self.current = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"h2", "blockquote", "dt", "dd"}:
+            assert self.tag is None
+            self.tag, self.current = tag, []
+        if tag == "a":
+            self.hrefs.append(dict(attrs).get("href"))
+
+    def handle_data(self, data):
+        if self.tag is not None:
+            self.current.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == self.tag:
+            self.elements.setdefault(tag, []).append("".join(self.current))
+            self.tag = None
+
+    def verify(self, doc):
+        m = doc["metadata"]
+        assert self.elements["h2"] == [doc["title"]]
+        assert self.elements["blockquote"] == [doc["text"]]
+        assert self.hrefs == [doc["url"]]
+        assert dict(zip(self.elements["dt"], self.elements["dd"], strict=True)) == {
+            "Evidence ID": doc["id"],
+            "Edition": m["edition"],
+            "Physical page (pinned edition)": str(m.get("pdf_page", "Not recorded")),
+            "Evidence locator": m["locator"],
+            "Excerpt SHA-256": sha256(doc["text"].encode("utf-8")).hexdigest(),
+            "DOI": m.get("doi", "Not recorded"),
+            "ISBN": m.get("isbn", "Not recorded"),
+            "Attribution": m.get("attribution", "Not recorded"),
+            "License": m.get("license_url", "Not recorded"),
+        }
+
+
+def assert_doc(actual, expected, resource):
+    base = expected.document()
+    base["metadata"]["receipt_url"] = resource + "/receipts/" + expected.id
+    assert actual == base
+    return actual["metadata"]["receipt_url"]
 
 
 async def exercise(
@@ -147,7 +201,74 @@ async def exercise(
             fetched = await a.call_tool("fetch", {"id": hits[0]["id"]})
             assert not fetched.is_error
             doc = fetched.structured_content
-            assert doc == stored[hits[0]["id"]][1].document()
+            receipt_url = assert_doc(doc, stored[hits[0]["id"]][1], endpoint)
+            assert "?" not in receipt_url and "#" not in receipt_url
+            user_one = {"Authorization": "Bearer " + signed["one"]}
+            anon_receipt = await http.get(receipt_url)
+            assert (
+                anon_receipt.status_code == 401
+                and "location" not in anon_receipt.headers
+            )
+            assert "no-store" in anon_receipt.headers["cache-control"]
+            assert (
+                await http.get(
+                    receipt_url,
+                    headers={"Authorization": "Bearer " + signed["no_scope"]},
+                )
+            ).status_code == 403
+            assert (
+                await http.get(
+                    receipt_url,
+                    headers={"Authorization": "Bearer " + signed["expired"]},
+                )
+            ).status_code == 401
+            page = await http.get(receipt_url, headers=user_one)
+            assert (
+                page.status_code == 200 and "text/html" in page.headers["content-type"]
+            )
+            parser = QuoteReader()
+            parser.feed(page.text)
+            parser.close()
+            parser.verify(doc)
+            assert (
+                "no-store" in page.headers["cache-control"]
+                and page.headers["referrer-policy"] == "no-referrer"
+            )
+            assert (
+                "default-src 'none'" in page.headers["content-security-policy"]
+                and "set-cookie" not in page.headers
+            )
+            assert (
+                await http.get(receipt_url + "?debug=false", headers=user_one)
+            ).status_code == 400
+            assert (
+                await http.get(
+                    receipt_url,
+                    headers={**user_one, "Origin": "https://outside.example.invalid"},
+                )
+            ).status_code == 403
+            unknown_page = await http.get(
+                endpoint + "/receipts/ev1_" + "e" * 64, headers=user_one
+            )
+            second_page = await http.get(
+                endpoint + "/receipts/" + other_id, headers=user_one
+            )
+            assert (
+                unknown_page.status_code == second_page.status_code == 404
+                and unknown_page.content == second_page.content
+            )
+            trace["versioned_receipt"] = {
+                "sdk_and_html_quote_exact": True,
+                "all_visible_metadata_and_publisher_url_equal": True,
+                "missing_scope": 403,
+                "expired_token": 401,
+                "pinned_edition": doc["metadata"]["edition"],
+                "ordinary_browser_no_auth": 401,
+                "different_origin": 403,
+                "query_parameters_rejected": 400,
+                "unauthorized_and_unknown_same": 404,
+                "publisher_url_not_version_guarantee": True,
+            }
             assert "edition" in doc["metadata"] and "locator" in doc["metadata"]
             assert doc["metadata"]["doi"] == "10.3390/app162010298"
             assert doc["url"].endswith(f"#page={doc['metadata']['pdf_page']}")
@@ -179,10 +300,10 @@ async def exercise(
                     x["id"] for x in own.structured_content["results"]
                 ] == [other_id]
                 bdoc = await b.call_tool("fetch", {"id": other_id})
-                assert (
-                    not bdoc.is_error
-                    and bdoc.structured_content == other_doc.document()
-                )
+                assert not bdoc.is_error
+                b_receipt = assert_doc(bdoc.structured_content, other_doc, endpoint)
+                auth_b = {"Authorization": "Bearer " + signed["two"]}
+                assert (await http.get(b_receipt, headers=auth_b)).status_code == 200
                 denied = await b.call_tool("fetch", {"id": first_id})
                 assert denied.is_error
                 with owner.begin() as conn:
@@ -194,6 +315,8 @@ async def exercise(
                     )
                 revoked = await b.call_tool("fetch", {"id": other_id})
                 assert revoked.is_error
+                assert (await http.get(b_receipt, headers=auth_b)).status_code == 404
+                trace["receipt_denied_after_withdrawal"] = True
                 trace["grant_revocation_active_session"] = True
         # A self-contained issuer simulation for a resource server; no real OAuth login.
         snapshot = json.loads(registry.read_text())
@@ -208,6 +331,7 @@ async def exercise(
         )
         assert denied.status_code == 401
         trace["revoked_token"] = 401
+        assert (await http.get(receipt_url, headers=user_one)).status_code == 401
         save(registry, {"invalid": True})
         unhealthy = await http.get(origin + "/healthz")
         assert unhealthy.status_code == 503 and unhealthy.json() == {
@@ -328,7 +452,7 @@ def main():
         configpath = work / "candidate.json"
         save(configpath, conf)
 
-        def sign(i, exp):
+        def sign(i, exp, scope="evidence:read"):
             t = tokenrows[i]
             return jwt.encode(
                 {
@@ -339,7 +463,7 @@ def main():
                     "exp": exp,
                     "jti": t["jti"],
                     "client_id": t["client_id"],
-                    "scope": "evidence:read",
+                    "scope": scope,
                 },
                 signer,
                 algorithm="RS256",
@@ -350,6 +474,7 @@ def main():
             "one": sign(0, now + 480),
             "two": sign(1, now + 480),
             "expired": sign(0, now - 1),
+            "no_scope": sign(0, now + 480, scope=""),
         }
         env = os.environ.copy()
         env.update(
@@ -411,6 +536,7 @@ def main():
                 str(configpath),
             ],
             env=env,
+            check=False,
             timeout=25,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,

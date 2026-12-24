@@ -23,6 +23,7 @@ from starlette.responses import JSONResponse
 from .excerpt_embeddings import _check_lifecycle, scoped_excerpt_ranker
 from .onnx_encoder import PROFILE, LocalONNXEncoder
 from .protected import ResourcePolicy, VerifiedAccessTokens, protected_app
+from .receipts import add_receipts
 from .service import EvidenceService
 from .sql_repository import SQLRepository
 
@@ -353,6 +354,10 @@ def _reader_preflight(engine, role: str):
 class SafeEvidenceService(EvidenceService):
     """Never expose driver/model exception detail via MCP or traceback."""
 
+    def __init__(self, *args, receipt_resource=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.receipt_resource = receipt_resource
+
     def search(self, principal, query):
         try:
             return super().search(principal, query)
@@ -363,7 +368,10 @@ class SafeEvidenceService(EvidenceService):
 
     def fetch(self, principal, item_id):
         try:
-            return super().fetch(principal, item_id)
+            doc = super().fetch(principal, item_id)
+            if self.receipt_resource:
+                doc["metadata"]["receipt_url"] = f"{self.receipt_resource}/receipts/{doc['id']}"
+            return doc
         except LookupError:
             raise LookupError("Evidence unavailable") from None
         except Exception:
@@ -400,8 +408,10 @@ def build_candidate(config_path: str | Path):
             SQLRepository(engine),
             scoped_dense=scoped_excerpt_ranker(engine, PROFILE, encoder.encode_query),
             retrieval_mode=settings.retrieval_mode,
+            receipt_resource=settings.resource,
         )
         app = protected_app(service, verifier)
+        add_receipts(app, service, settings.resource)
 
         def health(request):
             try:
