@@ -1,0 +1,77 @@
+{
+  "A1_same_geometry": true,
+  "B_matched_budget": false,
+  "B_review_required": true,
+  "files": [
+    {
+      "bytes": 52057,
+      "filename": "a0-metadata.jsonl",
+      "sha256": "c00c320c159cd2ac8ddf38ff815968f76ecc1be31f31414896e2ce5c36ccc8fb"
+    },
+    {
+      "bytes": 82366,
+      "filename": "a1-metadata.jsonl",
+      "sha256": "d27526d753905c9737462ec77fba3f7cd12791894ee399aa5814a6e372067f2d"
+    },
+    {
+      "bytes": 51599,
+      "filename": "a0-640-metadata.jsonl",
+      "sha256": "d071efdaa36290d2bf9b530519b7b96d3ec70e46787c6f504acaaaee3e23c1cf"
+    },
+    {
+      "bytes": 8143,
+      "filename": "b-mechanical-candidates.jsonl",
+      "sha256": "af2b6b4c5ef7249363c0883388524b6e941e6cf5cc4b9f5f1f1c464219f958c9"
+    },
+    {
+      "bytes": 212074,
+      "filename": "b-mechanical-holds.jsonl",
+      "sha256": "4c1e0fd79ac213ea6fb7cdf32b650331bd31caa5f6e2785702d16c13945a9156"
+    },
+    {
+      "bytes": 34374,
+      "filename": "geometry-audit.json",
+      "sha256": "a676c59635a89f53ab9bf942ec0932d32700e7b1533464b40ff02d57709b497b"
+    },
+    {
+      "bytes": 5088,
+      "filename": "b-first-review.json",
+      "sha256": "6de8ca1d03e8ce2db3b2b428dd93d181f8930b7ec3fc854ae2734252c146135d"
+    },
+    {
+      "bytes": 9766,
+      "filename": "b-first-reviewed-draft-pool.jsonl",
+      "sha256": "e249bd13968d51c712e719d3cdd63faf1b9bcbbfabb96c37ff7f8491f1b1f0db"
+    },
+    {
+      "bytes": 2755,
+      "filename": "b-stage-losses.json",
+      "sha256": "5deda3ea1705136412fa47085f159d95eaa2cdc89e72f4b69ce1d22f3bb3fc69"
+    },
+    {
+      "bytes": 2150,
+      "filename": "b-primary-held-draft.jsonl",
+      "sha256": "d8d3e4d4c10e777affa508c27e0eacd734bc346151007a58505611ced3297208"
+    },
+    {
+      "bytes": 2160,
+      "filename": "b640-secondary-held-draft.jsonl",
+      "sha256": "1ad970fdf036e8d8d438f377a212f1d12ee01ef591df2a15c5be144a6876706e"
+    },
+    {
+      "bytes": 3932,
+      "filename": "b-budget-audit.json",
+      "sha256": "b4838c2e091011afc966f7ea81f290c21ad7f6234ab110eb155f8f84a81f815e"
+    },
+    {
+      "bytes": 2329,
+      "filename": "a0-a1-gate.json",
+      "sha256": "16b130307a8c3ace9a49b04f1c9ef24ad62b57e0b08f683094b44edebc28b087"
+    }
+  ],
+  "no_questions_labels_ranks_or_text": true,
+  "protocol_sha": "428026a3767328871602ad48e01883d16ce36107ec912d6dc32a781a628ffc77",
+  "release_authority": false,
+  "schema": "V1-metadata-only-handoff-v1",
+  "secondary_protocol_sha": "0831fafd7285adbbba1169eeebdde89ab8f3ab17bfd07a58b22382828c93fff6"
+}

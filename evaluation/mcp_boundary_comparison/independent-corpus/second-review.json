@@ -1,0 +1,339 @@
+{
+  "reviewer": "independent question-blind AI-assisted source review; not expert curation",
+  "materials": [
+    "corpora/protocol.json",
+    "corpora/secondary-protocol.json",
+    "corpora/geometry.py (normalizer specification only)",
+    "corpora/manifest.json (digest only)",
+    "corpora/b-mechanical-candidates.jsonl",
+    "../e2-frozen/training.pdf",
+    "../p1-approved/gmraccf.pdf"
+  ],
+  "candidate_metadata_sha256": "af2b6b4c5ef7249363c0883388524b6e941e6cf5cc4b9f5f1f1c464219f958c9",
+  "manifest_sha256": "b0d215a783b95128d8db086054e6850a9b8f93ff5a4e231ec24ae3a02ce5d0d7",
+  "extractors": {
+    "pypdf": "6.21.4",
+    "poppler": "pdftotext version 25.03.0"
+  },
+  "accepted_chars": {
+    "training": 557,
+    "gmraccf": 0
+  },
+  "accepted_counts": {
+    "training": 2,
+    "gmraccf": 0
+  },
+  "limitations": "Local exact publisher fixture PDFs, normalized pypdf and Poppler raw and bbox layout blocks only; no rendered-image OCR; reviewer examined context for excluded origins. No questions/scores/ranks/first review consulted. No prose copied. No actual release authorization. B holds due budget and insufficient eligible pool; no widening.",
+  "decisions": [
+    {
+      "candidate_id": "v1-b-draft-f81a11d6f68616eba4789b691d6839ecc21160de171bb5ffd696e620b60d670c",
+      "source": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 4,
+      "normalized_half_open": [
+        2373,
+        2622
+      ],
+      "unicode_chars": 249,
+      "text_sha256": "256844be1706aad1a52d4ee99ef0f704b70a9ef3e26ca87d1736f63a680eef5d",
+      "layout_block": "gmraccf-p04-b004",
+      "checks": {
+        "edition": true,
+        "physical_page_count": true,
+        "primary_page_digest": false,
+        "raw_page_digest": true,
+        "exact_span_digest": true,
+        "raw_span": true,
+        "unique_both": true,
+        "unicode_count": true,
+        "byte_count": true,
+        "block_digest": true,
+        "block_line_count": true,
+        "block_contains_span": true
+      },
+      "actual_primary_page_sha256": "04f2a74ffec9906eef734ada35e6b5a0c7b69fdbb6af898e4ead2a69e62af569",
+      "decision": "hold",
+      "category": "primary-page-digest-mismatch; context-dependent transitional paragraph"
+    },
+    {
+      "candidate_id": "v1-b-draft-97ce4e0c5c37b57fcaf6441cf959c87fe66dfeecf52eeeb76926b0564253aae4",
+      "source": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 15,
+      "normalized_half_open": [
+        1367,
+        1939
+      ],
+      "unicode_chars": 572,
+      "text_sha256": "a6627fb9db495e635797f7607fdabb358c5fc8c610597efbbfb5ce012a771295",
+      "layout_block": "gmraccf-p15-b004",
+      "checks": {
+        "edition": true,
+        "physical_page_count": true,
+        "primary_page_digest": true,
+        "raw_page_digest": true,
+        "exact_span_digest": true,
+        "raw_span": true,
+        "unique_both": true,
+        "unicode_count": true,
+        "byte_count": true,
+        "block_digest": true,
+        "block_line_count": true,
+        "block_contains_span": true
+      },
+      "actual_primary_page_sha256": "3fd39238fef4fa671cd23aa13bedd7b2bf2514b3451cf870967e26b82e8a582b",
+      "decision": "hold",
+      "category": "non-research author biography"
+    },
+    {
+      "candidate_id": "v1-b-draft-54a9c0775e6f8ed1c0e87ae99356b79098a5708c5c945cbcca0e39a1af8fa0b5",
+      "source": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 15,
+      "normalized_half_open": [
+        1940,
+        2402
+      ],
+      "unicode_chars": 462,
+      "text_sha256": "80a01992b0b53c61cba4b7e9397c31772df49be2af56acc8474a57d55cd66363",
+      "layout_block": "gmraccf-p15-b004",
+      "checks": {
+        "edition": true,
+        "physical_page_count": true,
+        "primary_page_digest": true,
+        "raw_page_digest": true,
+        "exact_span_digest": true,
+        "raw_span": true,
+        "unique_both": true,
+        "unicode_count": true,
+        "byte_count": true,
+        "block_digest": true,
+        "block_line_count": true,
+        "block_contains_span": true
+      },
+      "actual_primary_page_sha256": "3fd39238fef4fa671cd23aa13bedd7b2bf2514b3451cf870967e26b82e8a582b",
+      "decision": "hold",
+      "category": "non-research author biography"
+    },
+    {
+      "candidate_id": "v1-b-draft-cac3a46b772a9b153b4a46a8899e8c026c59fce07d521890019369c82ad86ac4",
+      "source": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 15,
+      "normalized_half_open": [
+        2403,
+        2614
+      ],
+      "unicode_chars": 211,
+      "text_sha256": "94f449d4bc986dac6a504cca3ecfceee50bd022745fc09acc5fc6a693f92d876",
+      "layout_block": "gmraccf-p15-b004",
+      "checks": {
+        "edition": true,
+        "physical_page_count": true,
+        "primary_page_digest": true,
+        "raw_page_digest": true,
+        "exact_span_digest": true,
+        "raw_span": true,
+        "unique_both": true,
+        "unicode_count": true,
+        "byte_count": true,
+        "block_digest": true,
+        "block_line_count": true,
+        "block_contains_span": true
+      },
+      "actual_primary_page_sha256": "3fd39238fef4fa671cd23aa13bedd7b2bf2514b3451cf870967e26b82e8a582b",
+      "decision": "hold",
+      "category": "non-research author biography"
+    },
+    {
+      "candidate_id": "v1-b-draft-1505bc7f4e8d27bcd409fbe3b802606b493f9137eed316cc17310986b4a0adec",
+      "source": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 15,
+      "normalized_half_open": [
+        2615,
+        3197
+      ],
+      "unicode_chars": 582,
+      "text_sha256": "9b468c5ab28ec7fe33c5653f532aa570c8159a521b54c27e8c8c130e003f8035",
+      "layout_block": "gmraccf-p15-b008",
+      "checks": {
+        "edition": true,
+        "physical_page_count": true,
+        "primary_page_digest": true,
+        "raw_page_digest": true,
+        "exact_span_digest": true,
+        "raw_span": true,
+        "unique_both": true,
+        "unicode_count": true,
+        "byte_count": true,
+        "block_digest": true,
+        "block_line_count": true,
+        "block_contains_span": true
+      },
+      "actual_primary_page_sha256": "3fd39238fef4fa671cd23aa13bedd7b2bf2514b3451cf870967e26b82e8a582b",
+      "decision": "hold",
+      "category": "non-research author biography"
+    },
+    {
+      "candidate_id": "v1-b-draft-f0375c33b6a7f5fef95c57744cd4eb764910de5df33b78f1116f3035696eb04c",
+      "source": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 15,
+      "normalized_half_open": [
+        3198,
+        3808
+      ],
+      "unicode_chars": 610,
+      "text_sha256": "cb6b42b0c4dc428fd265a4e3e8a98cb7ca2b3301e34fc2ced52031ad7ae48a5b",
+      "layout_block": "gmraccf-p15-b008",
+      "checks": {
+        "edition": true,
+        "physical_page_count": true,
+        "primary_page_digest": true,
+        "raw_page_digest": true,
+        "exact_span_digest": true,
+        "raw_span": true,
+        "unique_both": true,
+        "unicode_count": true,
+        "byte_count": true,
+        "block_digest": true,
+        "block_line_count": true,
+        "block_contains_span": true
+      },
+      "actual_primary_page_sha256": "3fd39238fef4fa671cd23aa13bedd7b2bf2514b3451cf870967e26b82e8a582b",
+      "decision": "hold",
+      "category": "non-research author biography"
+    },
+    {
+      "candidate_id": "v1-b-draft-751baaeb2d4c1f83cf6808be868376d7de9ee182f257248edc77dfe5baf6f688",
+      "source": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_page": 15,
+      "normalized_half_open": [
+        3809,
+        4324
+      ],
+      "unicode_chars": 515,
+      "text_sha256": "205bfcf912b205b6bf97421ed3dd8c9b7d17dbd26220df944d174781f5d2b77c",
+      "layout_block": "gmraccf-p15-b005",
+      "checks": {
+        "edition": true,
+        "physical_page_count": true,
+        "primary_page_digest": true,
+        "raw_page_digest": true,
+        "exact_span_digest": true,
+        "raw_span": true,
+        "unique_both": true,
+        "unicode_count": true,
+        "byte_count": true,
+        "block_digest": true,
+        "block_line_count": true,
+        "block_contains_span": true
+      },
+      "actual_primary_page_sha256": "3fd39238fef4fa671cd23aa13bedd7b2bf2514b3451cf870967e26b82e8a582b",
+      "decision": "hold",
+      "category": "non-research author biography"
+    },
+    {
+      "candidate_id": "v1-b-draft-cea72484ffde27b367471d44a870b660935288af5ac73829c65799966750c327",
+      "source": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 4,
+      "normalized_half_open": [
+        382,
+        636
+      ],
+      "unicode_chars": 254,
+      "text_sha256": "45473fa5db9d48aa95a5094d15212d30b37052cfc3d09d4327a6b7a25cade98a",
+      "layout_block": "training-p04-b005",
+      "checks": {
+        "edition": true,
+        "physical_page_count": true,
+        "primary_page_digest": true,
+        "raw_page_digest": true,
+        "exact_span_digest": true,
+        "raw_span": true,
+        "unique_both": true,
+        "unicode_count": true,
+        "byte_count": true,
+        "block_digest": true,
+        "block_line_count": true,
+        "block_contains_span": true
+      },
+      "actual_primary_page_sha256": "4c00a4111593808f8b7c5187ee84a8990e4d9e6cb62c37f652c0386f99415843",
+      "decision": "accept",
+      "category": "authorial model-introduction paragraph"
+    },
+    {
+      "candidate_id": "v1-b-draft-8e24347899f7b34bb0646cab3753bdf2e7b1ba4165be2ae496b69223317fbcb7",
+      "source": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 8,
+      "normalized_half_open": [
+        766,
+        1069
+      ],
+      "unicode_chars": 303,
+      "text_sha256": "7503391fb3b43ce37ca0058f17d27b34e57778e73887312530e9c32a5122ce3e",
+      "layout_block": "training-p08-b006",
+      "checks": {
+        "edition": true,
+        "physical_page_count": true,
+        "primary_page_digest": true,
+        "raw_page_digest": true,
+        "exact_span_digest": true,
+        "raw_span": true,
+        "unique_both": true,
+        "unicode_count": true,
+        "byte_count": true,
+        "block_digest": true,
+        "block_line_count": true,
+        "block_contains_span": true
+      },
+      "actual_primary_page_sha256": "d7fe455c4623f1616112ccffa70c5044dab8549dab102d8f65b3a092aea7e176",
+      "decision": "accept",
+      "category": "authorial experimental-design-introduction paragraph"
+    },
+    {
+      "candidate_id": "v1-b-draft-ee222164705764ea0e80507908402692df52c41914a4fdc4d26c77ae50e70c51",
+      "source": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_page": 16,
+      "normalized_half_open": [
+        2826,
+        3195
+      ],
+      "unicode_chars": 369,
+      "text_sha256": "688ed38cbaff07148e9c3b690e314047a88aa0b3a782432d90e364afd3dc6b31",
+      "layout_block": "training-p16-b013",
+      "checks": {
+        "edition": true,
+        "physical_page_count": true,
+        "primary_page_digest": true,
+        "raw_page_digest": true,
+        "exact_span_digest": true,
+        "raw_span": true,
+        "unique_both": true,
+        "unicode_count": true,
+        "byte_count": true,
+        "block_digest": true,
+        "block_line_count": true,
+        "block_contains_span": true
+      },
+      "actual_primary_page_sha256": "e02e90efa810ba32f13f9729bbf15a297d67d7f9b713e79fbffce019798ae295",
+      "decision": "hold",
+      "category": "publisher disclaimer, non-authorial origin"
+    }
+  ]
+}

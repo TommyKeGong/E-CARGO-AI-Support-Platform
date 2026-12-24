@@ -1,0 +1,38 @@
+{
+  "A0": "no standalone V1 ranking",
+  "A1": "identical; no duplicate ranking",
+  "B": "HOLD: mechanical upper bound below minimum",
+  "decision": "NO_REAL_MATRIX",
+  "frozen_questions_sha256": "ebffb680e1ecd663bea3d6de440c8107047429280961f02a8d394fdab7ac7148",
+  "input_sha256": {
+    "a0-metadata.jsonl": "c00c320c159cd2ac8ddf38ff815968f76ecc1be31f31414896e2ce5c36ccc8fb",
+    "a1-metadata.jsonl": "d27526d753905c9737462ec77fba3f7cd12791894ee399aa5814a6e372067f2d",
+    "b-mechanical-candidates.jsonl": "af2b6b4c5ef7249363c0883388524b6e941e6cf5cc4b9f5f1f1c464219f958c9"
+  },
+  "protocol_sha256": "428026a3767328871602ad48e01883d16ce36107ec912d6dc32a781a628ffc77",
+  "qrels_access": false,
+  "ranking_access": false,
+  "real_fetch_calls": 0,
+  "real_generation_calls": 0,
+  "real_search_calls": 0,
+  "source_diagnostics": {
+    "gmraccf": {
+      "A0_target_count": 69,
+      "A1_geometry_and_text_hash_identical": true,
+      "A1_target_count": 69,
+      "B_budget_impossible": true,
+      "B_mechanical_char_upper_bound": 3201,
+      "B_mechanical_count": 7,
+      "B_minimum_characters": 10921
+    },
+    "training": {
+      "A0_target_count": 46,
+      "A1_geometry_and_text_hash_identical": true,
+      "A1_target_count": 46,
+      "B_budget_impossible": true,
+      "B_mechanical_char_upper_bound": 926,
+      "B_mechanical_count": 3,
+      "B_minimum_characters": 16011
+    }
+  }
+}

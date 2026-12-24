@@ -1,0 +1,48 @@
+{
+  "a0": {
+    "bytes": 52057,
+    "filename": "a0-metadata.jsonl",
+    "sha256": "c00c320c159cd2ac8ddf38ff815968f76ecc1be31f31414896e2ce5c36ccc8fb"
+  },
+  "a1": {
+    "bytes": 82366,
+    "filename": "a1-metadata.jsonl",
+    "sha256": "d27526d753905c9737462ec77fba3f7cd12791894ee399aa5814a6e372067f2d"
+  },
+  "audit": {
+    "bytes": 34374,
+    "filename": "geometry-audit.json",
+    "sha256": "a676c59635a89f53ab9bf942ec0932d32700e7b1533464b40ff02d57709b497b"
+  },
+  "authoritative_page_union_equal": true,
+  "comparison_eligible": false,
+  "disposition": "Identical geometry; no meaningful boundary-only treatment. No retrieval superiority claim.",
+  "geometry_identical": true,
+  "production_ids": false,
+  "protocol_sha": "428026a3767328871602ad48e01883d16ce36107ec912d6dc32a781a628ffc77",
+  "release_authority": false,
+  "schema": "V1-a0-a1-geometry-gate-v1",
+  "sources": {
+    "gmraccf": {
+      "attribution": "Beiteng Yang; Haibin Zhu; Dongning Liu; Improve GMRACCF Qualifications via Collaborative Filtering in Vehicle Sales Chain; CC BY 4.0; normalized line-break hyphens, whitespace and Unicode from pinned publisher PDF",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "physical_pages": 15,
+      "publisher": "https://www.sciopen.com/article/10.26599/TST.2023.9010145",
+      "source": "gmraccf",
+      "title": "Improve GMRACCF Qualifications via Collaborative Filtering in Vehicle Sales Chain"
+    },
+    "training": {
+      "attribution": "Xue Yan, Ruisi Yang, Heap-Yih Chong & Minyu Feng (2023); Multi-Role Collaborative Behavior in the Construction Industry through Training Strategies; CC BY 4.0. Extracted prose; whitespace, line-break hyphens and Unicode normalization.",
+      "doi": "10.3390/buildings13020482",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "physical_pages": 16,
+      "publisher": "https://www.mdpi.com/2075-5309/13/2/482",
+      "source": "training",
+      "title": "Multi-Role Collaborative Behavior in the Construction Industry through Training Strategies"
+    }
+  },
+  "universal_upper_bound": 692
+}
