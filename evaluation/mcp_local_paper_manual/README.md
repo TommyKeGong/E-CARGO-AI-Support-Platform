@@ -80,3 +80,23 @@ docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-
 一个未知 DOI 和一个未知 ID 对照。输出只含元数据与摘要，保留它即可复核。
 真实资料的试用范围限于本机直接调用。普通 Codex 对话可能调用外部模型，
 不要把此 MCP 入口登记给这类对话。
+
+### 自己执行 search 和 fetch
+
+要在同一个 Codex App Server 会话里手动检索，使用上述 Docker 命令，
+给 `docker run` 加 `-it --log-driver none`，并把脚本末尾的
+`--approve-local-only` 换为 `--interactive-local-only`。Windows 启动器使用本机
+Docker Desktop Linux 的命名管道、已准备好的镜像和现有本机 PDF 原件。
+它要求 PDF 已在磁盘上可离线读取，并将原件挂载为只读。
+
+```text
+search 10.3390/app162010298
+fetch 1
+search 10.3390/buildings13020482
+fetch 1
+quit
+```
+
+`search` 也接受英文关键词或问题。`fetch` 支持最新结果的编号或完整证据 ID。
+显示前会核对证据 ID、原文摘要和出处。正文仅显示在当前本机终端，
+终端自身可能保留滚屏。关闭窗口或输入 `quit` 结束会话。

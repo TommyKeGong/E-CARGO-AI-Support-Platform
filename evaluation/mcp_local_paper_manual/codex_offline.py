@@ -1,4 +1,4 @@
-"""Verify two approved local excerpts through Codex App Server on loopback-only Linux."""
+"""Search and verify two approved excerpts through offline local Codex."""
 
 import argparse
 import asyncio
@@ -9,9 +9,10 @@ import socket
 import subprocess
 import sys
 import tempfile
+from contextlib import asynccontextmanager
 from pathlib import Path
 
-from manual import LICENSE, LocalDisplayRepository, approval, load, sha
+from manual import LICENSE, LocalDisplayRepository, approval, display, load, sha
 
 NAME = "ecargo-local-reviewed"
 QUERIES = (
@@ -31,7 +32,8 @@ def serve(paths, receipts, confirmation):
     server.run(transport="stdio")
 
 
-async def verify(codex, paths, evidence, receipts, directory):
+@asynccontextmanager
+async def connected_tool(codex, paths, receipts, directory):
     script = Path(__file__).resolve()
     worker = [
         "-B", str(script),
@@ -64,59 +66,40 @@ async def verify(codex, paths, evidence, receipts, directory):
     async def call(method, params):
         nonlocal request_id
         request_id += 1
-        await send({"id": request_id, "method": method, "params": params})
-        while line := await proc.stdout.readline():
-            event = json.loads(line)
-            if event.get("id") == request_id:
-                if "error" in event:
-                    raise ValueError(f"{method} rejected by local App Server")
-                return event["result"]
+        async with asyncio.timeout(30):
+            await send({"id": request_id, "method": method, "params": params})
+            while line := await proc.stdout.readline():
+                event = json.loads(line)
+                if event.get("id") == request_id:
+                    if "error" in event:
+                        raise ValueError(f"{method} rejected by local App Server")
+                    return event["result"]
         raise ValueError(f"Local App Server closed during {method}")
 
     try:
-        async with asyncio.timeout(50):
-            await call("initialize", {
-                "clientInfo": {"name": "ecargo_offline_paper_check", "version": "1"},
-                "capabilities": {"experimentalApi": True},
+        await call("initialize", {
+            "clientInfo": {"name": "ecargo_offline_papers", "version": "1"},
+            "capabilities": {"experimentalApi": True},
+        })
+        await send({"method": "initialized"})
+        thread = await call("thread/start", {
+            "cwd": directory, "ephemeral": True,
+            "sandbox": "read-only", "approvalPolicy": "never",
+        })
+        thread_id = thread["thread"]["id"]
+        status = await call("mcpServerStatus/list", {"threadId": thread_id})
+        server, = status["data"]
+        assert server["name"] == NAME and server["runtimeStatus"] == "connected"
+        tools = server["tools"]
+        assert set(tools) == {"search", "fetch"}
+        assert all(tool["annotations"]["readOnlyHint"] for tool in tools.values())
+
+        async def tool(name, arguments):
+            return await call("mcpServer/tool/call", {
+                "threadId": thread_id, "server": NAME, "tool": name, "arguments": arguments,
             })
-            await send({"method": "initialized"})
-            thread = await call("thread/start", {
-                "cwd": directory, "ephemeral": True,
-                "sandbox": "read-only", "approvalPolicy": "never",
-            })
-            thread_id = thread["thread"]["id"]
-            status = await call("mcpServerStatus/list", {"threadId": thread_id})
-            server, = status["data"]
-            assert server["name"] == NAME and server["runtimeStatus"] == "connected"
-            tools = server["tools"]
-            assert set(tools) == {"search", "fetch"}
-            assert all(tool["annotations"]["readOnlyHint"] for tool in tools.values())
 
-            async def tool(name, arguments):
-                return await call("mcpServer/tool/call", {
-                    "threadId": thread_id, "server": NAME, "tool": name, "arguments": arguments,
-                })
-
-            def data(result):
-                assert not result.get("isError")
-                return result["structuredContent"]
-
-            for question, item, ref in zip(QUERIES, evidence, receipts, strict=True):
-                hit = data(await tool("search", {"query": question}))["results"][0]
-                assert (hit["id"], hit["title"], hit["url"]) == (item.id, item.title, item.url)
-                fetched = data(await tool("fetch", {"id": hit["id"]}))
-                meta = fetched["metadata"]
-                assert all(fetched[key] == hit[key] for key in ("id", "title", "url"))
-                assert sha(fetched["text"].encode()) == ref["excerpt_sha256"]
-                assert meta["edition"] == ref["edition_sha256"]
-                assert meta["locator"] == ref["locator"] and meta["pdf_page"] == 1
-                assert meta["doi"] == ref["doi"] and meta["license_url"] == LICENSE
-                assert meta["attribution"] == item.attribution
-                ref["publisher_pdf"] = item.url
-            missing = data(await tool("search", {"query": "10.5555/fictional-absent"}))
-            assert missing["results"] == []
-            denied = await tool("fetch", {"id": "ev1_" + "0" * 64})
-            assert denied["isError"]
+        yield tool
     finally:
         proc.stdin.close()
         try:
@@ -126,12 +109,119 @@ async def verify(codex, paths, evidence, receipts, directory):
             await proc.wait()
 
 
+def data(result):
+    assert not result.get("isError")
+    return result["structuredContent"]
+
+
+def check_listing(hit, item):
+    assert (hit["id"], hit["title"], hit["url"]) == (item.id, item.title, item.url)
+
+
+def check_document(fetched, item, ref):
+    check_listing(fetched, item)
+    meta = fetched["metadata"]
+    assert sha(fetched["text"].encode()) == ref["excerpt_sha256"]
+    assert meta["edition"] == ref["edition_sha256"]
+    assert meta["locator"] == ref["locator"] and meta["pdf_page"] == ref["pdf_page"]
+    assert meta["doi"] == ref["doi"] and meta["license_url"] == LICENSE
+    assert meta["attribution"] == item.attribution
+
+
+async def verify(tool, evidence, receipts):
+    for question, item, ref in zip(QUERIES, evidence, receipts, strict=True):
+        hit = data(await tool("search", {"query": question}))["results"][0]
+        check_listing(hit, item)
+        check_document(data(await tool("fetch", {"id": hit["id"]})), item, ref)
+        ref["publisher_pdf"] = item.url
+    missing = data(await tool("search", {"query": "10.5555/fictional-absent"}))
+    assert missing["results"] == []
+    denied = await tool("fetch", {"id": "ev1_" + "0" * 64})
+    assert denied["isError"]
+
+
+HELP = (
+    "search <keywords or DOI>   find excerpts\n"
+    "fetch <number or ID>       show an excerpt and its verified source\n"
+    "help                       show commands\n"
+    "quit                       close this offline session"
+)
+
+
+async def interactive(tool, evidence, receipts):
+    approved = {item.id: (item, ref) for item, ref in zip(evidence, receipts, strict=True)}
+    results = []
+    print(f"{NAME} | Codex MCP | Offline | 2 approved excerpts")
+    print(HELP)
+    print("Example: search adaptive group role assignment")
+    while True:
+        try:
+            line = input("ecargo> ")
+        except EOFError:
+            return
+        command, _, argument = line.strip().partition(" ")
+        argument = argument.strip()
+        if command == "quit":
+            return
+        if command == "help":
+            print(HELP)
+        elif command == "search":
+            if not 1 <= len(argument) <= 512:
+                print("Enter 1-512 characters after search.")
+                continue
+            results = data(await tool("search", {"query": argument}))["results"]
+            for hit in results:
+                check_listing(hit, approved[hit["id"]][0])
+            if not results:
+                print("No matching approved excerpt.")
+            for number, hit in enumerate(results, 1):
+                item, ref = approved[hit["id"]]
+                print(
+                    f"{number}. {display(item.title)} | DOI {ref['doi']} | PDF p. {ref['pdf_page']}"
+                )
+                print(f"   {hit['id']} | {display(hit['url'])}")
+            if results:
+                print("Use fetch <number> to open an excerpt from this list.")
+        elif command == "fetch":
+            if argument in ("1", "2"):
+                index = int(argument) - 1
+                if index >= len(results):
+                    print("No result with that number in the last search.")
+                    continue
+                argument = results[index]["id"]
+            if not 1 <= len(argument) <= 96:
+                print("Enter a result number or evidence ID after fetch.")
+                continue
+            response = await tool("fetch", {"id": argument})
+            if response.get("isError"):
+                print("Evidence unavailable.")
+                continue
+            fetched = data(response)
+            item, ref = approved[argument]
+            check_document(fetched, item, ref)
+            print(f"{display(item.title)}\n{display(item.attribution)}")
+            print(f"DOI {ref['doi']} | PDF p. {ref['pdf_page']} | {ref['locator']}")
+            print(f"Publisher PDF: {display(item.url)}")
+            print(f"License: {LICENSE}\n\n{display(fetched['text'])}\n")
+        elif command:
+            print(HELP)
+
+
+async def run(codex, paths, evidence, receipts, directory, show_console):
+    async with connected_tool(codex, paths, receipts, directory) as tool:
+        if show_console:
+            await interactive(tool, evidence, receipts)
+        else:
+            await verify(tool, evidence, receipts)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--agra-pdf", type=Path, required=True)
     parser.add_argument("--training-pdf", type=Path, required=True)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--approve-local-only", action="store_true")
+    mode.add_argument("--interactive-local-only", action="store_true")
     mode.add_argument("--stdio-worker", help=argparse.SUPPRESS)
     args = parser.parse_args()
     if sys.platform != "linux" or {name for _, name in socket.if_nameindex()} != {"lo"}:
@@ -150,7 +240,11 @@ def main():
             raise ValueError("Codex CLI unavailable")
         version = subprocess.check_output([codex, "--version"], text=True, timeout=10).strip()
         with tempfile.TemporaryDirectory(prefix="ecargo-codex-offline-") as directory:
-            asyncio.run(verify(codex, paths, evidence, receipts, directory))
+            asyncio.run(
+                run(codex, paths, evidence, receipts, directory, args.interactive_local_only)
+            )
+        if args.interactive_local_only:
+            return 0
         print(json.dumps({
             "codex": version,
             "only_loopback_interface": True,
@@ -162,8 +256,10 @@ def main():
             "passages": receipts,
         }, indent=2))
         return 0
+    except KeyboardInterrupt:
+        return 130
     except (OSError, ValueError, AssertionError, KeyError, IndexError, subprocess.SubprocessError):
-        print("Local Codex paper check failed; no excerpt displayed.", file=sys.stderr)
+        print("Local Codex session stopped. No unverified evidence was displayed.", file=sys.stderr)
         return 1
 
 

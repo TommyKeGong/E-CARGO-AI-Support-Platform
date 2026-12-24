@@ -1,5 +1,29 @@
 # Project State ΓÇö Update After Every Session
 
+## Independent offline Codex MCP console (December 24)
+
+Added an interactive mode to
+`evaluation/mcp_local_paper_manual/codex_offline.py`. It starts a fresh
+Codex App Server 0.166.0 session with exactly the read-only `search` and
+`fetch` tools. Search accepts a DOI or query. Fetch uses a current result
+number or the evidence ID, checks the pinned excerpt and provenance, and
+displays the text and publisher link only in the local terminal.
+
+The Windows workspace launcher `outputs/E-CARGO-Codex-Offline.cmd` uses the
+local Docker Desktop Linux named pipe, the verified local image by ID and
+two existing offline-readable, SHA-pinned PDF files. It uses
+`--pull never --network none --read-only --log-driver none` and read-only
+mounts for the code snapshot and original PDFs. It does not install a
+real-material MCP into the regular Codex chat configuration. No model
+turn, external transfer or research database access is needed.
+
+Validated using the Windows launcher and an automated input stream through
+the same interactive runtime. Both real search/fetch pairs and provenance
+displays succeeded. Unknown DOI, stale result number and unknown evidence
+ID were tested. The two source hashes were unchanged, and the captured
+interactive body was discarded. The offline appraisal command remains
+available with `--approve-local-only`.
+
 ## Two approved real excerpts through offline Codex MCP (December 24)
 
 The local Windows workstation ran Codex App Server 0.166.0 in Docker Desktop
