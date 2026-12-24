@@ -1,0 +1,46 @@
+{
+  "schema": "mcp-host-pilot-v1",
+  "pilot_id": "synthetic-example",
+  "fixture_only": true,
+  "preregistered": {
+    "contract": {
+      "host": "fictional-host",
+      "model": "fictional-model",
+      "version": "fictional-v1",
+      "prompt_sha256": "5bb17c57e05bd1c6010f402b32f79dd3b1f4922723ff8364d398c1f5b7e8d27d",
+      "pool": [
+        "fictional-card-a"
+      ],
+      "material_budget": 500,
+      "output_budget": 250,
+      "fresh_chat": true
+    },
+    "evidence": [
+      {
+        "id": "fictional-card-a",
+        "edition": "22f44fd25461f5e21f515c02848668bd0bc55903d78e7fbf3fdfc7283e99b057",
+        "page": 1,
+        "sha256": "2483bac0d739f73a5d303bbf521aa4a598727b20c0c0dfed707e1988e61f90cf"
+      }
+    ],
+    "questions": [
+      {
+        "id": "F01",
+        "question_sha256": "70fdcd36f011038e7f16c0114edf95e53cc44f5094e379c47c7c73e4d92978cf",
+        "required_points": [
+          "color"
+        ]
+      },
+      {
+        "id": "F02",
+        "question_sha256": "2e3aa95efb053148d348e87dfba2087777fdc23be2bca1e36af2c826a23c6386",
+        "required_points": [
+          "weight"
+        ]
+      }
+    ],
+    "review_rule_sha256": "c48441d12778c01cef254d91f8d839f9e6f981803922f205a2ec06620ee3a15f",
+    "blind_review_expected": true
+  },
+  "runs": []
+}

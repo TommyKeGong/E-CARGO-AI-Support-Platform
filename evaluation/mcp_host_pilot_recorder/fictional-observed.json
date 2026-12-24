@@ -1,0 +1,281 @@
+{
+  "schema": "mcp-host-pilot-report-v1",
+  "pilot_id": "synthetic-example",
+  "fixture_only": true,
+  "planned_questions": 2,
+  "paired_questions": 1,
+  "counts": {
+    "no_material": {
+      "not_run": 1,
+      "blocked_rights": 0,
+      "unsupported_host": 0,
+      "unobservable": 0,
+      "completed": 1
+    },
+    "direct_material": {
+      "not_run": 1,
+      "blocked_rights": 0,
+      "unsupported_host": 0,
+      "unobservable": 0,
+      "completed": 1
+    },
+    "mcp": {
+      "not_run": 0,
+      "blocked_rights": 1,
+      "unsupported_host": 0,
+      "unobservable": 0,
+      "completed": 1
+    }
+  },
+  "comparability": [
+    {
+      "question_id": "F01",
+      "eligible": true,
+      "reasons": []
+    },
+    {
+      "question_id": "F02",
+      "eligible": false,
+      "reasons": [
+        "no_material:not_run",
+        "direct_material:not_run",
+        "mcp:blocked_rights"
+      ]
+    }
+  ],
+  "quality": {
+    "no_material": {
+      "n_paired": 1,
+      "points": {
+        "denominator": 1,
+        "met": 0,
+        "partial": 0,
+        "missing": 1
+      },
+      "scores": {
+        "correctness": {
+          "denominator": 1,
+          "pass": 0,
+          "partial": 0,
+          "fail": 1
+        },
+        "claim_support": {
+          "denominator": 0,
+          "pass": 0,
+          "partial": 0,
+          "fail": 0
+        },
+        "citation_exactness": {
+          "denominator": 0,
+          "pass": 0,
+          "partial": 0,
+          "fail": 0
+        },
+        "citation_ability": {
+          "denominator": 0,
+          "pass": 0,
+          "partial": 0,
+          "fail": 0
+        }
+      },
+      "claim_support_points": {
+        "denominator": 0,
+        "supported": 0,
+        "unsupported": 0,
+        "partial": 0
+      }
+    },
+    "direct_material": {
+      "n_paired": 1,
+      "points": {
+        "denominator": 1,
+        "met": 1,
+        "partial": 0,
+        "missing": 0
+      },
+      "scores": {
+        "correctness": {
+          "denominator": 1,
+          "pass": 1,
+          "partial": 0,
+          "fail": 0
+        },
+        "claim_support": {
+          "denominator": 1,
+          "pass": 1,
+          "partial": 0,
+          "fail": 0
+        },
+        "citation_exactness": {
+          "denominator": 1,
+          "pass": 0,
+          "partial": 0,
+          "fail": 1
+        },
+        "citation_ability": {
+          "denominator": 1,
+          "pass": 1,
+          "partial": 0,
+          "fail": 0
+        }
+      },
+      "claim_support_points": {
+        "denominator": 1,
+        "supported": 1,
+        "unsupported": 0,
+        "partial": 0
+      }
+    },
+    "mcp": {
+      "n_paired": 1,
+      "points": {
+        "denominator": 1,
+        "met": 1,
+        "partial": 0,
+        "missing": 0
+      },
+      "scores": {
+        "correctness": {
+          "denominator": 1,
+          "pass": 1,
+          "partial": 0,
+          "fail": 0
+        },
+        "claim_support": {
+          "denominator": 1,
+          "pass": 1,
+          "partial": 0,
+          "fail": 0
+        },
+        "citation_exactness": {
+          "denominator": 1,
+          "pass": 1,
+          "partial": 0,
+          "fail": 0
+        },
+        "citation_ability": {
+          "denominator": 1,
+          "pass": 1,
+          "partial": 0,
+          "fail": 0
+        }
+      },
+      "claim_support_points": {
+        "denominator": 1,
+        "supported": 1,
+        "unsupported": 0,
+        "partial": 0
+      }
+    }
+  },
+  "arm_denominators": {
+    "no_material": {
+      "planned": 2,
+      "completed": 1,
+      "complete_exposure_observed": 1,
+      "complete_tool_trace_observed": 0,
+      "independently_scored_correctness": 1,
+      "paired_eligible": 1
+    },
+    "direct_material": {
+      "planned": 2,
+      "completed": 1,
+      "complete_exposure_observed": 1,
+      "complete_tool_trace_observed": 0,
+      "independently_scored_correctness": 1,
+      "paired_eligible": 1
+    },
+    "mcp": {
+      "planned": 2,
+      "completed": 1,
+      "complete_exposure_observed": 1,
+      "complete_tool_trace_observed": 1,
+      "independently_scored_correctness": 1,
+      "paired_eligible": 1
+    }
+  },
+  "observations": {
+    "no_material": {
+      "latency_observed_n": 1,
+      "mean_latency_ms": 100.0,
+      "tool_trace_observed_n": 0,
+      "search_calls": null,
+      "fetch_calls": null,
+      "ux": {
+        "easy": 1,
+        "friction": 0,
+        "blocked": 0,
+        "null": 0
+      },
+      "cost": {
+        "zero": 1,
+        "metered": 0,
+        "subscription": 0,
+        "unknown": 0,
+        "null": 0
+      },
+      "revocation": {
+        "not_tested": 0,
+        "denied": 0,
+        "still_available": 0,
+        "unobservable": 0,
+        "null": 1
+      }
+    },
+    "direct_material": {
+      "latency_observed_n": 1,
+      "mean_latency_ms": 100.0,
+      "tool_trace_observed_n": 0,
+      "search_calls": null,
+      "fetch_calls": null,
+      "ux": {
+        "easy": 1,
+        "friction": 0,
+        "blocked": 0,
+        "null": 0
+      },
+      "cost": {
+        "zero": 1,
+        "metered": 0,
+        "subscription": 0,
+        "unknown": 0,
+        "null": 0
+      },
+      "revocation": {
+        "not_tested": 0,
+        "denied": 0,
+        "still_available": 0,
+        "unobservable": 0,
+        "null": 1
+      }
+    },
+    "mcp": {
+      "latency_observed_n": 1,
+      "mean_latency_ms": 100.0,
+      "tool_trace_observed_n": 1,
+      "search_calls": 1,
+      "fetch_calls": 2,
+      "ux": {
+        "easy": 1,
+        "friction": 0,
+        "blocked": 0,
+        "null": 0
+      },
+      "cost": {
+        "zero": 1,
+        "metered": 0,
+        "subscription": 0,
+        "unknown": 0,
+        "null": 0
+      },
+      "revocation": {
+        "not_tested": 0,
+        "denied": 1,
+        "still_available": 0,
+        "unobservable": 0,
+        "null": 0
+      }
+    }
+  },
+  "limitation": "Small paired descriptive pilot; not statistical superiority. Missing/blocked/unobservable not scored. Tool calls not sample counts. Recorder executes no AI calls."
+}

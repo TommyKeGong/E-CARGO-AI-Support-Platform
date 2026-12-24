@@ -1,0 +1,254 @@
+{
+  "schema": "mcp-host-pilot-v1",
+  "pilot_id": "synthetic-example",
+  "fixture_only": true,
+  "preregistered": {
+    "contract": {
+      "host": "fictional-host",
+      "model": "fictional-model",
+      "version": "fictional-v1",
+      "prompt_sha256": "5bb17c57e05bd1c6010f402b32f79dd3b1f4922723ff8364d398c1f5b7e8d27d",
+      "pool": [
+        "fictional-card-a"
+      ],
+      "material_budget": 500,
+      "output_budget": 250,
+      "fresh_chat": true
+    },
+    "evidence": [
+      {
+        "id": "fictional-card-a",
+        "edition": "22f44fd25461f5e21f515c02848668bd0bc55903d78e7fbf3fdfc7283e99b057",
+        "page": 1,
+        "sha256": "2483bac0d739f73a5d303bbf521aa4a598727b20c0c0dfed707e1988e61f90cf"
+      }
+    ],
+    "questions": [
+      {
+        "id": "F01",
+        "question_sha256": "70fdcd36f011038e7f16c0114edf95e53cc44f5094e379c47c7c73e4d92978cf",
+        "required_points": [
+          "color"
+        ]
+      },
+      {
+        "id": "F02",
+        "question_sha256": "2e3aa95efb053148d348e87dfba2087777fdc23be2bca1e36af2c826a23c6386",
+        "required_points": [
+          "weight"
+        ]
+      }
+    ],
+    "review_rule_sha256": "c48441d12778c01cef254d91f8d839f9e6f981803922f205a2ec06620ee3a15f",
+    "blind_review_expected": true
+  },
+  "runs": [
+    {
+      "question_id": "F01",
+      "question_sha256": "70fdcd36f011038e7f16c0114edf95e53cc44f5094e379c47c7c73e4d92978cf",
+      "arm": "no_material",
+      "status": "completed",
+      "contract": {
+        "host": "fictional-host",
+        "model": "fictional-model",
+        "version": "fictional-v1",
+        "prompt_sha256": "5bb17c57e05bd1c6010f402b32f79dd3b1f4922723ff8364d398c1f5b7e8d27d",
+        "pool": [],
+        "material_budget": 0,
+        "output_budget": 250,
+        "fresh_chat": true
+      },
+      "timestamp_utc": "2026-12-24T00:00:00Z",
+      "actual_evidence": {
+        "seen": [],
+        "fetched": [],
+        "visible_chars": 0
+      },
+      "tool_trace": null,
+      "review": {
+        "reviewer_id": "fictional-reviewer",
+        "independent": true,
+        "blinded": true,
+        "points": {
+          "color": "missing"
+        },
+        "correctness": "fail",
+        "claim_support": "not_applicable",
+        "citation_exactness": "not_applicable",
+        "citation_ability": "not_applicable",
+        "point_support": {
+          "color": "not_applicable"
+        }
+      },
+      "latency_ms": 100,
+      "user_experience": "easy",
+      "cost_observed": "zero",
+      "revocation": null
+    },
+    {
+      "question_id": "F01",
+      "question_sha256": "70fdcd36f011038e7f16c0114edf95e53cc44f5094e379c47c7c73e4d92978cf",
+      "arm": "direct_material",
+      "status": "completed",
+      "contract": {
+        "host": "fictional-host",
+        "model": "fictional-model",
+        "version": "fictional-v1",
+        "prompt_sha256": "5bb17c57e05bd1c6010f402b32f79dd3b1f4922723ff8364d398c1f5b7e8d27d",
+        "pool": [
+          "fictional-card-a"
+        ],
+        "material_budget": 500,
+        "output_budget": 250,
+        "fresh_chat": true
+      },
+      "timestamp_utc": "2026-12-24T00:00:00Z",
+      "actual_evidence": {
+        "seen": [
+          {
+            "id": "fictional-card-a",
+            "edition": "22f44fd25461f5e21f515c02848668bd0bc55903d78e7fbf3fdfc7283e99b057",
+            "page": 1,
+            "sha256": "2483bac0d739f73a5d303bbf521aa4a598727b20c0c0dfed707e1988e61f90cf"
+          }
+        ],
+        "fetched": [],
+        "visible_chars": 30
+      },
+      "tool_trace": null,
+      "review": {
+        "reviewer_id": "fictional-reviewer",
+        "independent": true,
+        "blinded": true,
+        "points": {
+          "color": "met"
+        },
+        "correctness": "pass",
+        "claim_support": "pass",
+        "citation_exactness": "fail",
+        "citation_ability": "pass",
+        "point_support": {
+          "color": "supported"
+        }
+      },
+      "latency_ms": 100,
+      "user_experience": "easy",
+      "cost_observed": "zero",
+      "revocation": null
+    },
+    {
+      "question_id": "F01",
+      "question_sha256": "70fdcd36f011038e7f16c0114edf95e53cc44f5094e379c47c7c73e4d92978cf",
+      "arm": "mcp",
+      "status": "completed",
+      "contract": {
+        "host": "fictional-host",
+        "model": "fictional-model",
+        "version": "fictional-v1",
+        "prompt_sha256": "5bb17c57e05bd1c6010f402b32f79dd3b1f4922723ff8364d398c1f5b7e8d27d",
+        "pool": [
+          "fictional-card-a"
+        ],
+        "material_budget": 500,
+        "output_budget": 250,
+        "fresh_chat": true
+      },
+      "timestamp_utc": "2026-12-24T00:00:00Z",
+      "actual_evidence": {
+        "seen": [
+          {
+            "id": "fictional-card-a",
+            "edition": "22f44fd25461f5e21f515c02848668bd0bc55903d78e7fbf3fdfc7283e99b057",
+            "page": 1,
+            "sha256": "2483bac0d739f73a5d303bbf521aa4a598727b20c0c0dfed707e1988e61f90cf"
+          }
+        ],
+        "fetched": [
+          {
+            "id": "fictional-card-a",
+            "edition": "22f44fd25461f5e21f515c02848668bd0bc55903d78e7fbf3fdfc7283e99b057",
+            "page": 1,
+            "sha256": "2483bac0d739f73a5d303bbf521aa4a598727b20c0c0dfed707e1988e61f90cf"
+          }
+        ],
+        "visible_chars": 30
+      },
+      "tool_trace": {
+        "search_calls": 1,
+        "fetch_calls": 2,
+        "receipts": [
+          {
+            "id": "fictional-card-a",
+            "edition": "22f44fd25461f5e21f515c02848668bd0bc55903d78e7fbf3fdfc7283e99b057",
+            "page": 1,
+            "sha256": "2483bac0d739f73a5d303bbf521aa4a598727b20c0c0dfed707e1988e61f90cf"
+          }
+        ]
+      },
+      "review": {
+        "reviewer_id": "fictional-reviewer",
+        "independent": true,
+        "blinded": true,
+        "points": {
+          "color": "met"
+        },
+        "correctness": "pass",
+        "claim_support": "pass",
+        "citation_exactness": "pass",
+        "citation_ability": "pass",
+        "point_support": {
+          "color": "supported"
+        }
+      },
+      "latency_ms": 100,
+      "user_experience": "easy",
+      "cost_observed": "zero",
+      "revocation": "denied"
+    },
+    {
+      "question_id": "F02",
+      "question_sha256": null,
+      "arm": "no_material",
+      "status": "not_run",
+      "contract": null,
+      "timestamp_utc": null,
+      "actual_evidence": null,
+      "tool_trace": null,
+      "review": null,
+      "latency_ms": null,
+      "user_experience": null,
+      "cost_observed": null,
+      "revocation": null
+    },
+    {
+      "question_id": "F02",
+      "question_sha256": null,
+      "arm": "direct_material",
+      "status": "not_run",
+      "contract": null,
+      "timestamp_utc": null,
+      "actual_evidence": null,
+      "tool_trace": null,
+      "review": null,
+      "latency_ms": null,
+      "user_experience": null,
+      "cost_observed": null,
+      "revocation": null
+    },
+    {
+      "question_id": "F02",
+      "question_sha256": null,
+      "arm": "mcp",
+      "status": "blocked_rights",
+      "contract": null,
+      "timestamp_utc": null,
+      "actual_evidence": null,
+      "tool_trace": null,
+      "review": null,
+      "latency_ms": null,
+      "user_experience": null,
+      "cost_observed": null,
+      "revocation": null
+    }
+  ]
+}
