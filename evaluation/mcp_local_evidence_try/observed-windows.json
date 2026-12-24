@@ -1,0 +1,20 @@
+{
+  "schema": "independent-windows-manual-evidence-trial-v1",
+  "platform": "win32",
+  "python": "3.12.14",
+  "mcp_sdk": "2.4.1",
+  "wheel": "1.0.0+git.d2b119bb1884",
+  "helper_sha256": "c5b7e60eae5cb176015ec773bfcd22ba196016db13883789675b731f406c4535",
+  "archive_sha256": "bf8c8700b1dfc656a6f0b92ed78cde0a4a67da8ac0888b62e43199ac13e19dae",
+  "independent_direct_checks": [
+    "synthetic amber: correct evidence ID, source, physical page 1, edition, locator, exact expected line",
+    "unknown DOI: no available evidence and no excerpt displayed"
+  ],
+  "six_installed_subprocess_tests_passed": true,
+  "exit_code": 0,
+  "duration_seconds": 13.046,
+  "data": "synthetic",
+  "generation_calls": 0,
+  "commercial_host_calls": 0,
+  "tested_by": "coordinator independent Windows environment"
+}

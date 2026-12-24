@@ -67,3 +67,5 @@ sentinels are not printed or forwarded to the local service (it refuses database
 configuration). Windows command examples were not actually run for this
 standalone helper. This is local tool interoperability, not retrieval accuracy
 or any live commercial host result.
+
+**Windows independently verified.** The same standalone script and archive hashes were checked against the d2b119b installed wheel on Windows/Python 3.12.14/MCP 2.4.1. The two direct example queries behaved as documented; all six installed-process tests passed. See [the Windows receipt](observed-windows.json). This is evidence retrieval with a fictional pack, not a hosted AI test.
