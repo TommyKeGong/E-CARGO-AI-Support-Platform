@@ -26,3 +26,5 @@ There is **no public MCP URL to paste yet**. A remote AI host cannot connect to 
 | How will success be checked? | Sign in with an approved account, get a cited excerpt, try a cross-paper question, confirm unavailable evidence and access withdrawal, record actual tool use and claim support. Do not call a healthy endpoint proof of good answers. |
 
 No model-provider key is needed for the evidence server's two tools. A hosted pilot **does** need a real login/consent route, proper network and data rights. Those are separate from LLM billing and separate from the current website.
+
+For a minimal professor-facing source package and three non-formula pilot questions, see the [faculty source and approval worksheet](mcp-founder-source-pilot.md). No contact or release is implied.
