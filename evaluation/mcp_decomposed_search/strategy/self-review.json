@@ -1,0 +1,207 @@
+{
+  "attestation": "I independently manually authored these expressions from only the frozen question-only JSONL, without viewing papers, annotations, qrels, target evidence, retrieval rankings or scores. I used no external model. Query formulations are frozen for independent scoring.",
+  "protocol_sha256": "efc446c75db56de3e6b1bcc4771980db4d5b183d6864b5167328aa7c557d3644",
+  "question_sha256": "0c1d077ea89e022330fe367b3ebf8c41e2a5c7a621ff2a5d462581265ce3e712",
+  "limitations": [
+    "Question-only self-review, not blinded relevance adjudication by a second reviewer.",
+    "Manual simulation of potential host query strategies, not live host model behavior.",
+    "No claim of factual answer availability for questions that request measured statistics or explicitly name a DOI.",
+    "Question I08 has three stated needs but two allowed queries; the second expression intentionally retains two needs.",
+    "Question I06 keeps both names in both expressions rather than inferring a source-to-score association.",
+    "I10–I12 preserve the user’s requests without assuming requested information exists."
+  ],
+  "review": [
+    {
+      "id": "I01",
+      "rationale": "Separates the two requested methods from the AGRA contribution; preserves CPM, PERT and AGRA without asserting any duration formula.",
+      "ambiguity_flag": false,
+      "explicit_source_or_need_retained": true,
+      "unsupported_name_doi_fact_added": false,
+      "holistic_keeps_original_scope": true,
+      "decomposition_covers_all_asked_needs": true,
+      "lengths": [
+        241,
+        187,
+        87,
+        90
+      ],
+      "review_type": "single-author question-only self-check; not independent relevance adjudication"
+    },
+    {
+      "id": "I02",
+      "rationale": "Separates the assumption’s applicability from proposed treatment of coordination; no inferred work type or cost.",
+      "ambiguity_flag": false,
+      "explicit_source_or_need_retained": true,
+      "unsupported_name_doi_fact_added": false,
+      "holistic_keeps_original_scope": true,
+      "decomposition_covers_all_asked_needs": true,
+      "lengths": [
+        260,
+        240,
+        73,
+        126
+      ],
+      "review_type": "single-author question-only self-check; not independent relevance adjudication"
+    },
+    {
+      "id": "I03",
+      "rationale": "Preserves both explicitly requested meanings and paper description; adds no definitions.",
+      "ambiguity_flag": false,
+      "explicit_source_or_need_retained": true,
+      "unsupported_name_doi_fact_added": false,
+      "holistic_keeps_original_scope": true,
+      "decomposition_covers_all_asked_needs": true,
+      "lengths": [
+        229,
+        218,
+        103,
+        133
+      ],
+      "review_type": "single-author question-only self-check; not independent relevance adjudication"
+    },
+    {
+      "id": "I04",
+      "rationale": "Separates impossible resource-machine assignment representation from dimensional comparability; no guessed value or technique.",
+      "ambiguity_flag": false,
+      "explicit_source_or_need_retained": true,
+      "unsupported_name_doi_fact_added": false,
+      "holistic_keeps_original_scope": true,
+      "decomposition_covers_all_asked_needs": true,
+      "lengths": [
+        297,
+        244,
+        148,
+        123
+      ],
+      "review_type": "single-author question-only self-check; not independent relevance adjudication"
+    },
+    {
+      "id": "I05",
+      "rationale": "Separates motivation and new relationship; does not suggest mathematical form.",
+      "ambiguity_flag": false,
+      "explicit_source_or_need_retained": true,
+      "unsupported_name_doi_fact_added": false,
+      "holistic_keeps_original_scope": true,
+      "decomposition_covers_all_asked_needs": true,
+      "lengths": [
+        264,
+        232,
+        112,
+        82
+      ],
+      "review_type": "single-author question-only self-check; not independent relevance adjudication"
+    },
+    {
+      "id": "I06",
+      "rationale": "Splits the two explicitly named scores, retaining both surnames in each to avoid assuming which author corresponds to each scale.",
+      "ambiguity_flag": true,
+      "explicit_source_or_need_retained": true,
+      "unsupported_name_doi_fact_added": false,
+      "holistic_keeps_original_scope": true,
+      "decomposition_covers_all_asked_needs": true,
+      "lengths": [
+        267,
+        248,
+        126,
+        143
+      ],
+      "review_type": "single-author question-only self-check; not independent relevance adjudication"
+    },
+    {
+      "id": "I07",
+      "rationale": "Separates the two descriptions of papers; no hypothesized statistic.",
+      "ambiguity_flag": false,
+      "explicit_source_or_need_retained": true,
+      "unsupported_name_doi_fact_added": false,
+      "holistic_keeps_original_scope": true,
+      "decomposition_covers_all_asked_needs": true,
+      "lengths": [
+        293,
+        226,
+        147,
+        141
+      ],
+      "review_type": "single-author question-only self-check; not independent relevance adjudication"
+    },
+    {
+      "id": "I08",
+      "rationale": "Three explicit information needs, only two allowed queries: first training, then maintenance expectation plus AGRA staffing. Grouping is manual and budget-driven, not evidence-informed.",
+      "ambiguity_flag": true,
+      "explicit_source_or_need_retained": true,
+      "unsupported_name_doi_fact_added": false,
+      "holistic_keeps_original_scope": true,
+      "decomposition_covers_all_asked_needs": true,
+      "lengths": [
+        393,
+        321,
+        80,
+        144
+      ],
+      "review_type": "single-author question-only self-check; not independent relevance adjudication"
+    },
+    {
+      "id": "I09",
+      "rationale": "Separates project and privacy comparisons; preserves the privacy observation request without guessing indicators.",
+      "ambiguity_flag": false,
+      "explicit_source_or_need_retained": true,
+      "unsupported_name_doi_fact_added": false,
+      "holistic_keeps_original_scope": true,
+      "decomposition_covers_all_asked_needs": true,
+      "lengths": [
+        295,
+        243,
+        148,
+        166
+      ],
+      "review_type": "single-author question-only self-check; not independent relevance adjudication"
+    },
+    {
+      "id": "I10",
+      "rationale": "Separates response rate and age distribution and retains the explicit study name; does not assume either is available.",
+      "ambiguity_flag": true,
+      "explicit_source_or_need_retained": true,
+      "unsupported_name_doi_fact_added": false,
+      "holistic_keeps_original_scope": true,
+      "decomposition_covers_all_asked_needs": true,
+      "lengths": [
+        195,
+        199,
+        130,
+        142
+      ],
+      "review_type": "single-author question-only self-check; not independent relevance adjudication"
+    },
+    {
+      "id": "I11",
+      "rationale": "Separates the measured time and number of observations; does not assume those measurements exist.",
+      "ambiguity_flag": true,
+      "explicit_source_or_need_retained": true,
+      "unsupported_name_doi_fact_added": false,
+      "holistic_keeps_original_scope": true,
+      "decomposition_covers_all_asked_needs": true,
+      "lengths": [
+        230,
+        229,
+        152,
+        159
+      ],
+      "review_type": "single-author question-only self-check; not independent relevance adjudication"
+    },
+    {
+      "id": "I12",
+      "rationale": "Retains exactly the supplied DOI in both expressions, no correction, normalization, fallback or guessed citation.",
+      "ambiguity_flag": true,
+      "explicit_source_or_need_retained": true,
+      "unsupported_name_doi_fact_added": false,
+      "holistic_keeps_original_scope": true,
+      "decomposition_covers_all_asked_needs": true,
+      "lengths": [
+        194,
+        149,
+        100,
+        112
+      ],
+      "review_type": "single-author question-only self-check; not independent relevance adjudication"
+    }
+  ]
+}

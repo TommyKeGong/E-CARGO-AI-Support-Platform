@@ -1,0 +1,37 @@
+{
+  "scope": "I1a independent witnessed-by-file-hash, before observing any I1 ranking or strategy design",
+  "question_count": 12,
+  "answerable_count": 9,
+  "categories": {
+    "same-paper-comparison": 5,
+    "cross-paper-comparison": 4,
+    "unanswerable-topical": 2,
+    "unanswerable-identifier": 1
+  },
+  "evidence_duties": 21,
+  "approved_alternative_ids": 28,
+  "source_edition_sha256": {
+    "privacy": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+    "maintenance": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+    "agra": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+    "training": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3"
+  },
+  "local_corpus_sha256": "f2d76d51c5d316a3963674c008bb12312d8d15f749f8c0c7c67c98ecbb5ad3c6",
+  "metadata_sha256": "757e7ff5158016ed678fe01f21f51c40359ca534f14d69bb22af11b059dbd6c8",
+  "frozen_files": {
+    "questions.jsonl": "0c1d077ea89e022330fe367b3ebf8c41e2a5c7a621ff2a5d462581265ce3e712",
+    "qrels.jsonl": "66fca1e12bcb7431f9c1c789f18bf20aa321f20150a30919cbd6ab7fed41a534",
+    "annotation-ledger.jsonl": "ee487154c2112f523232aebb61ec94eb6914d8d6e75dcee185a62715096c2ea6",
+    "near-duplicate-audit.json": "3a8890e32a31f36e919e0bc0727f7479855d79cb5b178a208d72436bc2b9cef4"
+  },
+  "budget": {
+    "max_results": [
+      3,
+      5
+    ],
+    "max_fetches": 5,
+    "max_packed": 3,
+    "max_packed_unicode_chars": 2400
+  },
+  "annotation": "single reviewer designated support only; no exhaustive/independent second review"
+}

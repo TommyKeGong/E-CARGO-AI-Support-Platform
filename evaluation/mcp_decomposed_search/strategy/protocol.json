@@ -1,0 +1,89 @@
+{
+  "protocol_id": "I1b-strategy-freeze-1",
+  "purpose": "Blind, manual simulation of host-side query formulation, not an implemented/deployed host model or a generation evaluation.",
+  "inputs_allowed": [
+    "question-only supplied ID and exact original question text"
+  ],
+  "inputs_forbidden": [
+    "qrels",
+    "annotations",
+    "target evidence IDs, labels or anchors",
+    "any of the four source papers or their excerpts",
+    "retrieval results/rankings",
+    "prior question-specific scoring",
+    "external models or searches"
+  ],
+  "conditions": {
+    "single_original": {
+      "searches": 1,
+      "queries": [
+        "exact original question"
+      ]
+    },
+    "repeat_negative_control": {
+      "searches": 2,
+      "queries": [
+        "exact original question",
+        "exact original question"
+      ],
+      "note": "Equal-call-cost negative control; no new information."
+    },
+    "original_plus_global_rewrite": {
+      "searches": 2,
+      "queries": [
+        "exact original question",
+        "one holistic, semantically equivalent manual reformulation using only terms/entities supplied by question or ordinary paraphrases"
+      ]
+    },
+    "two_subqueries": {
+      "searches": 2,
+      "queries": [
+        "manual independent expression for first explicit information need/source named by question",
+        "manual independent expression for second explicit information need/source named by question"
+      ],
+      "note": "If question has only one need, use two independent facets or formulations of that same need; do not invent a second source/fact. If both become identical, record that degeneracy without forcing a difference."
+    }
+  },
+  "manual_authoring_rules": [
+    "Only original question wording and its explicit identifiers, named sources, terminology and requested facts may guide the queries.",
+    "Keep scope and qualifiers. Do not add missing author, paper, DOI, ISBN, title, factual assertion, expected answer, or domain-specific synonym that implies an unsupported fact.",
+    "Ordinary lexical paraphrases and grammatical simplification are allowed. Expand an acronym only if the question itself supplies the expansion.",
+    "An explicit compare/both question may split the named sources or distinct requested facts; an ambiguous question must remain ambiguous.",
+    "A holistic rewrite must retain the overall scope, all explicitly named source/identifier constraints and requested relationships; it cannot be a disguised decomposition.",
+    "A decomposed expression only targets the explicitly named source or information need relevant to that subquestion and never introduces outside names or facts.",
+    "No per-topic hardcoded rule, evidence-informed revision, or gold/score access before or after query freeze.",
+    "Preserve original text verbatim and independently flag any original query over 512 characters or empty; never silently truncate it. Generated queries must be nonempty and <=512 Unicode characters."
+  ],
+  "search": {
+    "fixed_per_search_top_k": 5,
+    "max_calls_per_question_per_condition": 2,
+    "pooling": "Union by exact visible ID; within each search dedupe by first occurrence; one-based rank after deduplication. Common RRF k=60, sum 1/(60+r) over lists containing ID. Deterministic sort: descending RRF score, then ascending best rank across lists, then earliest encountered (search index, rank) in declared query order, then ascending evidence ID Unicode codepoint order. Use exact rational summation (Fraction) or equivalent mathematically exact tie handling; no text or raw score reranking. Repeating same ranking cannot increase distinct pool or change its order.",
+    "fetch": "After pooling, attempt exactly up to five distinct top IDs per condition. Each selected ID receives at most one ordinary authorized fetch call. Do not replace inaccessible or failed ID with a sixth candidate. Do not use any unfetched text. Failed fetches provide no packable passage; retain them in cost/failure accounting.",
+    "packing": "In fused order, inspect only successfully fetched authorized passages; append a complete nonempty raw passage if it fits the remaining combined character budget and passage count; if not, skip without truncation and continue to next fetched passage. Preserve provenance. Count raw Unicode codepoints of passage text only (not metadata); no separators counted. No text-based reranking, hidden spans, or sixth fetch."
+  },
+  "budgets": {
+    "primary": {
+      "max_distinct_fetch_attempts": 5,
+      "max_packed_passages": 3,
+      "max_packed_characters": 2400
+    },
+    "independent_cost_sensitivity": {
+      "max_distinct_fetch_attempts": 5,
+      "max_packed_passages": 5,
+      "max_packed_characters": 4000,
+      "note": "Same frozen queries, pool, deduplication, order and fetch attempts for every condition; only packing budget varies. Never choose this budget based on observed performance."
+    }
+  },
+  "outputs": {
+    "query_assignment": "queries.jsonl, one line per question with exactly id, whole_repeat (original twice), holistic (original, global paraphrase), decomposed (sub1, sub2). Original single uses first whole_repeat query. Optional JSON/CSV mirror plus separate question-only review.",
+    "csv_mirror": "queries.csv, one row per question, explicit manual queries and review flags",
+    "hashes": "protocol.sha256 frozen before question receipt; query-freeze.sha256 includes supplied question-only input digest, JSONL, CSV and self-review file after authoring.",
+    "review": "Record a question-only self-check for added unsupported terms, lost explicit qualifiers, source constraints, holistic versus decomposed distinctions, query length limits. This is not expert independent relevance review; no gold access and no post-freeze edits."
+  },
+  "limitations": [
+    "Manual authoring simulates one possible host strategy; does not measure a live model's behavior, robustness, cost, or quality.",
+    "Lexical paraphrase differences can favor or hurt any condition; one author cannot establish general benefit.",
+    "RRF is common to all strategies, but two queries can increase distinct candidate pool; repeat controls call count only and overall rewrite is stronger control.",
+    "This protocol does not prove general novelty; any result is limited to held-out frozen question set, fixed visible evidence service and these budgets."
+  ]
+}

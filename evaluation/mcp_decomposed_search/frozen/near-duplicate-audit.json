@@ -1,0 +1,118 @@
+{
+  "old_questions": 55,
+  "old_file_hashes": {
+    "evaluation/mcp_licensed_retrieval/frozen/queries.jsonl": "ad220167f99e9dd9d2c56b6b533666e9ac094d25f9c9200625d65574e6697ac0",
+    "evaluation/mcp_multisource_retrieval/frozen/queries.jsonl": "4f86bb04ab9dc28775280e49af6db31b4fb8d1fe467b9727bb2c99da73b39bfe"
+  },
+  "method": "manual semantic screen in ledger plus token-set Jaccard and character SequenceMatcher, no model or rank access",
+  "rows": [
+    {
+      "id": "I01",
+      "old_query_with_max_token_jaccard": {
+        "suite": "mcp_licensed_retrieval",
+        "id": "T01",
+        "score": 0.1633
+      },
+      "max_character_sequence_ratio": 0.3805
+    },
+    {
+      "id": "I02",
+      "old_query_with_max_token_jaccard": {
+        "suite": "mcp_licensed_retrieval",
+        "id": "A01",
+        "score": 0.1667
+      },
+      "max_character_sequence_ratio": 0.3759
+    },
+    {
+      "id": "I03",
+      "old_query_with_max_token_jaccard": {
+        "suite": "mcp_licensed_retrieval",
+        "id": "X04",
+        "score": 0.1818
+      },
+      "max_character_sequence_ratio": 0.3711
+    },
+    {
+      "id": "I04",
+      "old_query_with_max_token_jaccard": {
+        "suite": "mcp_multisource_retrieval",
+        "id": "M02",
+        "score": 0.1667
+      },
+      "max_character_sequence_ratio": 0.3354
+    },
+    {
+      "id": "I05",
+      "old_query_with_max_token_jaccard": {
+        "suite": "mcp_multisource_retrieval",
+        "id": "C05",
+        "score": 0.1731
+      },
+      "max_character_sequence_ratio": 0.3246
+    },
+    {
+      "id": "I06",
+      "old_query_with_max_token_jaccard": {
+        "suite": "mcp_multisource_retrieval",
+        "id": "M06",
+        "score": 0.1739
+      },
+      "max_character_sequence_ratio": 0.3565
+    },
+    {
+      "id": "I07",
+      "old_query_with_max_token_jaccard": {
+        "suite": "mcp_licensed_retrieval",
+        "id": "X01",
+        "score": 0.1875
+      },
+      "max_character_sequence_ratio": 0.3991
+    },
+    {
+      "id": "I08",
+      "old_query_with_max_token_jaccard": {
+        "suite": "mcp_multisource_retrieval",
+        "id": "C05",
+        "score": 0.1364
+      },
+      "max_character_sequence_ratio": 0.3004
+    },
+    {
+      "id": "I09",
+      "old_query_with_max_token_jaccard": {
+        "suite": "mcp_licensed_retrieval",
+        "id": "X01",
+        "score": 0.1224
+      },
+      "max_character_sequence_ratio": 0.3435
+    },
+    {
+      "id": "I10",
+      "old_query_with_max_token_jaccard": {
+        "suite": "mcp_multisource_retrieval",
+        "id": "P01",
+        "score": 0.1304
+      },
+      "max_character_sequence_ratio": 0.3905
+    },
+    {
+      "id": "I11",
+      "old_query_with_max_token_jaccard": {
+        "suite": "mcp_licensed_retrieval",
+        "id": "U04",
+        "score": 0.1522
+      },
+      "max_character_sequence_ratio": 0.3696
+    },
+    {
+      "id": "I12",
+      "old_query_with_max_token_jaccard": {
+        "suite": "mcp_multisource_retrieval",
+        "id": "U13",
+        "score": 0.2105
+      },
+      "max_character_sequence_ratio": 0.3857
+    }
+  ]
+}
