@@ -1,0 +1,4 @@
+# Immutable byte-hashed benchmark inputs; CSV uses its frozen RFC 4180 export.
+verified-inputs.json text eol=lf
+formal-results/*.json text eol=lf
+formal-results/*.csv -text whitespace=cr-at-eol

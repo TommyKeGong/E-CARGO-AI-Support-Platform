@@ -1,0 +1,74 @@
+{
+  "a1": {
+    "candidate_build_ms": 78.88866800021788,
+    "queries": [
+      {
+        "id": "S1",
+        "search_ms": 76.887,
+        "fetch_ms": [
+          61.971,
+          58.299
+        ]
+      },
+      {
+        "id": "S2",
+        "search_ms": 70.456,
+        "fetch_ms": []
+      }
+    ]
+  },
+  "b1": {
+    "candidate_build_ms": 203.87664299960306,
+    "queries": [
+      {
+        "id": "S1",
+        "search_ms": 58.126,
+        "fetch_ms": [
+          56.81,
+          52.994
+        ]
+      },
+      {
+        "id": "S2",
+        "search_ms": 47.511,
+        "fetch_ms": []
+      }
+    ]
+  },
+  "b2": {
+    "candidate_build_ms": 39.66926499924739,
+    "queries": [
+      {
+        "id": "S1",
+        "search_ms": 55.86,
+        "fetch_ms": [
+          55.128,
+          49.319
+        ]
+      },
+      {
+        "id": "S2",
+        "search_ms": 51.098,
+        "fetch_ms": []
+      }
+    ]
+  },
+  "a2": {
+    "candidate_build_ms": 118.56197500128474,
+    "queries": [
+      {
+        "id": "S1",
+        "search_ms": 93.596,
+        "fetch_ms": [
+          67.384,
+          59.202
+        ]
+      },
+      {
+        "id": "S2",
+        "search_ms": 60.46,
+        "fetch_ms": []
+      }
+    ]
+  }
+}

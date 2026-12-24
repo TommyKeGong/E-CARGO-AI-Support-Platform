@@ -1,0 +1,5 @@
+reviewer,arm,method,positive_planned,positive_scored,positive_failed,controls_planned,controls_scored,controls_nonempty,ranked_complete,ranked_complete_groups,packed_complete,packed_complete_groups,pool_complete,pool_complete_groups,source_version_hit_top5,source_version_hit_packed,pool_budget_oracle_yes,top5_budget_oracle_yes,search_calls,fetch_calls,search_ms,fetch_ms,packed_chars_total
+author,a,bm25,9,9,0,3,3,3,3,6,2,5,9,12,9,9,9,3,12,60,742.408,3308.521,8766
+author,b,bm25,9,9,0,3,3,3,5,7,5,7,9,12,9,9,9,5,12,60,887.7139999999999,3830.1980000000003,9070
+independent,a,bm25,9,9,0,3,3,3,3,7,2,6,9,14,9,9,9,3,12,60,742.408,3308.521,8766
+independent,b,bm25,9,9,0,3,3,3,4,8,4,8,9,14,9,9,9,4,12,60,887.7139999999999,3830.1980000000003,9070

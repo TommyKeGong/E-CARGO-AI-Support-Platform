@@ -1,0 +1,3 @@
+reviewer,method,paired_positive_planned,paired_positive_scored,ranked_complete_delta_B_better,ranked_complete_delta_A_better,ranked_complete_delta_tie,packed_complete_delta_B_better,packed_complete_delta_A_better,packed_complete_delta_tie,ranked_groups_delta_B_better,ranked_groups_delta_A_better,ranked_groups_delta_tie,packed_groups_delta_B_better,packed_groups_delta_A_better,packed_groups_delta_tie,source_version_hit_top5_delta_B_better,source_version_hit_top5_delta_A_better,source_version_hit_top5_delta_tie
+author,bm25,9,9,2,0,7,3,0,6,2,1,6,3,1,5,0,0,9
+independent,bm25,9,9,1,0,8,2,0,7,1,0,8,2,0,7,0,0,9
