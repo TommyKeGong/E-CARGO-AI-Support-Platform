@@ -1,0 +1,324 @@
+{
+  "Q01": {
+    "answerability": "supported",
+    "essential_propositions": [
+      {
+        "id": "P1",
+        "paraphrase": "Similar finish dates can conceal unequal sums of time spent on simultaneously executed roles.",
+        "support_or_of_and": [
+          [
+            {
+              "parent_id": "agra-aggregate-motive",
+              "source": "agra",
+              "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+              "physical_page": 2,
+              "start": 1295,
+              "end": 1420,
+              "span_sha256": "b4c7c227f0d57bba61880d193abf38131d19747a9d517baf46e3189ef2bfd5ad",
+              "parent_sha256": "611b09503260fd44d505ba7d82fe5e09311a07c1510acdfadbcad9ea78041f9a"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "P2",
+        "paraphrase": "The aggregate measure adds assignment-specific role durations during parallel execution, rather than measuring just overall elapsed project time.",
+        "support_or_of_and": [
+          [
+            {
+              "parent_id": "agra-aggregate-motive",
+              "source": "agra",
+              "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+              "physical_page": 2,
+              "start": 1421,
+              "end": 1545,
+              "span_sha256": "ce76a77f8ca711a33a51d8a0c1f4f6e57f6f9a7daf9345666858b567882cdd55",
+              "parent_sha256": "611b09503260fd44d505ba7d82fe5e09311a07c1510acdfadbcad9ea78041f9a"
+            },
+            {
+              "parent_id": "agra-aggregate-motive",
+              "source": "agra",
+              "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+              "physical_page": 2,
+              "start": 1546,
+              "end": 1702,
+              "span_sha256": "a8d8e15098931572060f721c5be4cde9a1ab461bd4f6c6b6b813c833ef40afc9",
+              "parent_sha256": "611b09503260fd44d505ba7d82fe5e09311a07c1510acdfadbcad9ea78041f9a"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "Q02": {
+    "answerability": "supported",
+    "essential_propositions": [
+      {
+        "id": "P1",
+        "paraphrase": "A worker becomes eligible for reassignment once their own assigned role completes; other current roles need not be done.",
+        "support_or_of_and": [
+          [
+            {
+              "parent_id": "agra-early-release",
+              "source": "agra",
+              "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+              "physical_page": 21,
+              "start": 246,
+              "end": 430,
+              "span_sha256": "e3a3ed640fdce9edb58232517629ff108eac2792ae2bbdc9f6f3dec1884bce09",
+              "parent_sha256": "6c27aedaf355dfa18bbbba1b9a7b795e3979a3ccfc1c62def06a230d8c7f3da9"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "Q03": {
+    "answerability": "supported",
+    "essential_propositions": [
+      {
+        "id": "P1",
+        "paraphrase": "The exact procedure lists every feasible subset of members for each role, obeying both role size limits.",
+        "support_or_of_and": [
+          [
+            {
+              "parent_id": "agra-exact-solver",
+              "source": "agra",
+              "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+              "physical_page": 26,
+              "start": 1488,
+              "end": 1590,
+              "span_sha256": "7952ea13af55397f8d8c24ba66fe6f426188a762ed2736f68bd273558ebd0a10",
+              "parent_sha256": "7526722c652882ae465ebb432654f31c84632cda4ba25146682ecc6a8134b09d"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "P2",
+        "paraphrase": "Bitmask dynamic programming chooses mutually disjoint subsets across roles and minimizes the total duration objective.",
+        "support_or_of_and": [
+          [
+            {
+              "parent_id": "agra-exact-solver",
+              "source": "agra",
+              "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+              "physical_page": 26,
+              "start": 1591,
+              "end": 1741,
+              "span_sha256": "ff2b926f4614446599fa959e6d77f8ebd26b68807c36187a20a528820b542ef4",
+              "parent_sha256": "7526722c652882ae465ebb432654f31c84632cda4ba25146682ecc6a8134b09d"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "Q04": {
+    "answerability": "unsupported_in_supplied_bank",
+    "scope_note": "The supplied AGRA passages describe qualification-linked duration estimates and computational experiments but contain no historical-project predictive-validation procedure. This does not establish that the full publication contains none.",
+    "essential_propositions": []
+  },
+  "Q05": {
+    "answerability": "supported",
+    "essential_propositions": [
+      {
+        "id": "P1",
+        "paraphrase": "Each task chooses a candidate service, but one provider can supply candidate services to several tasks.",
+        "support_or_of_and": [
+          [
+            {
+              "parent_id": "privacy-assignment-type",
+              "source": "privacy",
+              "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+              "physical_page": 2,
+              "start": 3964,
+              "end": 4124,
+              "span_sha256": "ae5dd2440f76ed3231bb98dfa9025fa95102521429e973297a7b15deba5b6012",
+              "parent_sha256": "cdf367e3dc26bed70de2e4ad89bb530c62c7eac5dd8c7c61598213b3ae35dc99"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "Q06": {
+    "answerability": "supported",
+    "essential_propositions": [
+      {
+        "id": "P1",
+        "paraphrase": "Restricting the number of concurrent services supplied by a provider is intended to prevent excessive aggregation of personal data and the deductions that can be made from it.",
+        "support_or_of_and": [
+          [
+            {
+              "parent_id": "privacy-consumer-priorities",
+              "source": "privacy",
+              "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+              "physical_page": 4,
+              "start": 2981,
+              "end": 3161,
+              "span_sha256": "92b394b4756361c6e75e3bf143538eb5596edeb494f07fdcf1a95e3f6b2a87c7",
+              "parent_sha256": "fae24e2bf1168d000108c836d9d342063334784fdfdb916c4ca81126bd7635df"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "Q07": {
+    "answerability": "supported",
+    "essential_propositions": [
+      {
+        "id": "P1",
+        "paraphrase": "The two methods gave the same reported optimization result.",
+        "support_or_of_and": [
+          [
+            {
+              "parent_id": "privacy-comparative-performance",
+              "source": "privacy",
+              "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+              "physical_page": 27,
+              "start": 286,
+              "end": 363,
+              "span_sha256": "ba0b9739e0fc58a725a7051bc6581fea5296b71bcdd7711cbe3f1c8a554595e5",
+              "parent_sha256": "87eb1996a6e1e6de6547b6eee2e39737f0d1349b2f4ea6a4c8ff4e4e8138b35a"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "P2",
+        "paraphrase": "IKM required substantially less computation time.",
+        "support_or_of_and": [
+          [
+            {
+              "parent_id": "privacy-comparative-performance",
+              "source": "privacy",
+              "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+              "physical_page": 27,
+              "start": 364,
+              "end": 458,
+              "span_sha256": "c5d07525a8720e0481a351db3941ac99e43b119c5bb56559e40aae5c19bb9ebc",
+              "parent_sha256": "87eb1996a6e1e6de6547b6eee2e39737f0d1349b2f4ea6a4c8ff4e4e8138b35a"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "Q08": {
+    "answerability": "unsupported_in_supplied_bank",
+    "scope_note": "The supplied privacy passages indicate quantitative evaluation, mathematical formulation and comparative experiments, but do not specify an empirical disclosure-risk data collection or annotation procedure. No full-paper absence claim follows.",
+    "essential_propositions": []
+  },
+  "Q09": {
+    "answerability": "supported",
+    "essential_propositions": [
+      {
+        "id": "P1",
+        "paraphrase": "The authors represent competing objectives through fuzzy-theoretic satisfaction.",
+        "support_or_of_and": [
+          [
+            {
+              "parent_id": "maintenance-satisfaction-method",
+              "source": "maintenance",
+              "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+              "physical_page": 3,
+              "start": 1271,
+              "end": 1364,
+              "span_sha256": "e0f033d111fffa921bc5e202b04229ec4f1b2f29381c2fcdf87612de9f6865f5",
+              "parent_sha256": "927aa875a71072d8c82dec9383171c4be6acfe5f8942266c02672f32ed8e85b4"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "P2",
+        "paraphrase": "Instead of directly solving the multi-objective problem, they optimize satisfaction degree.",
+        "support_or_of_and": [
+          [
+            {
+              "parent_id": "maintenance-satisfaction-method",
+              "source": "maintenance",
+              "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+              "physical_page": 3,
+              "start": 1365,
+              "end": 1478,
+              "span_sha256": "52a43dd8274ef94d79aa96dd8cd31543443b8bacc50ee36390a2776ed4f11dd3",
+              "parent_sha256": "927aa875a71072d8c82dec9383171c4be6acfe5f8942266c02672f32ed8e85b4"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "Q10": {
+    "answerability": "supported",
+    "essential_propositions": [
+      {
+        "id": "P1",
+        "paraphrase": "Customers who need work finished sooner may accept a price premium for better resources that shorten the task.",
+        "support_or_of_and": [
+          [
+            {
+              "parent_id": "maintenance-speed-price",
+              "source": "maintenance",
+              "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+              "physical_page": 6,
+              "start": 2742,
+              "end": 2905,
+              "span_sha256": "caea3e7ddfbe7259fc941163e74a4506d82a231f8b0fc868ccec6872278f9b4c",
+              "parent_sha256": "3f195f03c4af4ddafe35f7b5fde4bfaec73b808f854d44afb004b78a250871aa"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "Q11": {
+    "answerability": "supported",
+    "essential_propositions": [
+      {
+        "id": "P1",
+        "paraphrase": "Customers prioritize maintenance completion time and the price charged.",
+        "support_or_of_and": [
+          [
+            {
+              "parent_id": "maintenance-separate-metrics",
+              "source": "maintenance",
+              "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+              "physical_page": 5,
+              "start": 1895,
+              "end": 2068,
+              "span_sha256": "07752ac11516cc349f93217ed3d70f847dba424844f6b01dd296899715eb67ee",
+              "parent_sha256": "69c70c472a8df70b1d28e5c76aa6af5c22c57822b85bbb322bb7e50ff51891c7"
+            }
+          ]
+        ]
+      },
+      {
+        "id": "P2",
+        "paraphrase": "The platform prioritizes its costs and maintenance completion time.",
+        "support_or_of_and": [
+          [
+            {
+              "parent_id": "maintenance-separate-metrics",
+              "source": "maintenance",
+              "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+              "physical_page": 5,
+              "start": 1895,
+              "end": 2068,
+              "span_sha256": "07752ac11516cc349f93217ed3d70f847dba424844f6b01dd296899715eb67ee",
+              "parent_sha256": "69c70c472a8df70b1d28e5c76aa6af5c22c57822b85bbb322bb7e50ff51891c7"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "Q12": {
+    "answerability": "unsupported_in_supplied_bank",
+    "scope_note": "The approved passages describe the pricing curve and its intended conversion of time, cost and price, but supply no observations used to calibrate curve parameters. This is a bank-scoped judgment, not a claim about the whole source.",
+    "essential_propositions": []
+  }
+}
