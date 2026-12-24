@@ -1,0 +1,145 @@
+{
+  "builds": 2,
+  "byte_identical": true,
+  "clean_linux_runs": [
+    {
+      "clean_venv": true,
+      "comparison": "J2 v1 frozen 2a643d90a214",
+      "console_smoke": {
+        "authorized_fetch_hashes_verified": 2,
+        "console_eof": true,
+        "empty_cwd_unchanged": true,
+        "empty_mode": true,
+        "incorrect_principal_empty": true,
+        "j2_common_contract_exact": true,
+        "j2_sdk_calls": 7,
+        "no_generic_app": true,
+        "no_source_pythonpath": true,
+        "other_item_preserved": true,
+        "overlong_rejected": true,
+        "platform": "linux",
+        "python": "3.12.16",
+        "raw_stdout_jsonrpc_messages": 2,
+        "revocation_rechecked": true,
+        "sdk": "2.4.1",
+        "source_commit": "a1ab8419c7e01830669e91cd74e4294fce7a26e3",
+        "status": "passed",
+        "synthetic_sample_sha256": "e0ab9a5cb3d80620b3097e929574a3a9b3f7d7215d57d24ae0aa9d5293b08973",
+        "unknown_doi_empty": true,
+        "unknown_id_denied": true,
+        "version": "1.0.0+git.a1ab8419c7e0",
+        "wheel_sdk_calls": 14
+      },
+      "distribution_name_version_sha256": "bbc3b13479b48a88b86afc60b04a0956201249d908805acc1a6d4a25e335859d",
+      "raw_freeze_sha256": "93c37554fe7f1f4389cc3087cebb6784afdcb396e1b9c69260200fa80ad78866",
+      "supplemental_k1_probe": {
+        "known_plus_unknown_rejected": true,
+        "literal_first_punctuation": true,
+        "official_sdk_calls": 5,
+        "status": "passed",
+        "two_known_rejected": true,
+        "unknown_scope_empty": true
+      },
+      "system_site_packages": false
+    },
+    {
+      "clean_venv": true,
+      "comparison": "J2 v2 frozen a1ab8419c7e0",
+      "console_smoke": {
+        "authorized_fetch_hashes_verified": 2,
+        "console_eof": true,
+        "empty_cwd_unchanged": true,
+        "empty_mode": true,
+        "incorrect_principal_empty": true,
+        "j2_common_contract_exact": true,
+        "j2_sdk_calls": 7,
+        "no_generic_app": true,
+        "no_source_pythonpath": true,
+        "other_item_preserved": true,
+        "overlong_rejected": true,
+        "platform": "linux",
+        "python": "3.12.16",
+        "raw_stdout_jsonrpc_messages": 2,
+        "revocation_rechecked": true,
+        "sdk": "2.4.1",
+        "source_commit": "a1ab8419c7e01830669e91cd74e4294fce7a26e3",
+        "status": "passed",
+        "synthetic_sample_sha256": "e0ab9a5cb3d80620b3097e929574a3a9b3f7d7215d57d24ae0aa9d5293b08973",
+        "unknown_doi_empty": true,
+        "unknown_id_denied": true,
+        "version": "1.0.0+git.a1ab8419c7e0",
+        "wheel_sdk_calls": 14
+      },
+      "distribution_name_version_sha256": "bbc3b13479b48a88b86afc60b04a0956201249d908805acc1a6d4a25e335859d",
+      "raw_freeze_sha256": "d7da3b7a03d2e5ed486d5ae55f5e7054afec8f2074f8002433a4c437c30ec110",
+      "supplemental_k1_probe": {
+        "known_plus_unknown_rejected": true,
+        "literal_first_punctuation": true,
+        "official_sdk_calls": 5,
+        "status": "passed",
+        "two_known_rejected": true,
+        "unknown_scope_empty": true
+      },
+      "system_site_packages": false
+    }
+  ],
+  "k1_probe_sha256": "dff91518c66a20ae6124e27ba2aae04b71ca17564d580929658ff57f6ccd029c",
+  "metadata_only": true,
+  "note": "Independent clean Linux 3.12 installs with offline wheel cache. No source PYTHONPATH or generic app namespace. Distribution name/version fingerprints identical; raw pip freeze hashes differ because local wheel direct-origin paths differ between builds, not a dependency-version difference. Old J2 comparison uses old launch convention separately. Post-build supplemental K1 probe is evaluation-only, not included in wheel/wrapper. No Windows/macOS execution asserted here.",
+  "pep517": {
+    "backend": "setuptools.build_meta",
+    "frontend": "pip wheel",
+    "no_network_during_build": true,
+    "setuptools": "80.9.0",
+    "wheel": "0.45.1"
+  },
+  "status": "passed",
+  "wheel_audit": {
+    "console_entrypoint": "ecargo-evidence-local",
+    "dependencies": [
+      "anyio==4.16.0",
+      "mcp==2.4.1",
+      "pydantic==2.14.4"
+    ],
+    "file_count": 14,
+    "namespace": "ecargo_evidence_local",
+    "pure_python": true,
+    "runtime_files_verified": 8,
+    "source_commit": "a1ab8419c7e01830669e91cd74e4294fce7a26e3",
+    "version": "1.0.0+git.a1ab8419c7e0",
+    "wheel_bytes": 16998,
+    "wheel_name": "ecargo_evidence_local-1.0.0+git.a1ab8419c7e0-py3-none-any.whl",
+    "wheel_record_verified": true,
+    "wheel_sha256": "007e300460466141661b9d05b511815650febe3739b9c5e92303a6863e8cb428"
+  },
+  "wrapper": {
+    "files": {
+      "README.md": {
+        "bytes": 1880,
+        "sha256": "891b11026dbc318f1aec2bb1f0be7275f6e4b830c0f1b1ce1610eb9a6edbf22b"
+      },
+      "SHA256SUMS.txt": {
+        "bytes": 367,
+        "sha256": "703a6b63e909cc66fcbdee2518f5172e6012afe6462ee452055a08686f63b3dc"
+      },
+      "constraints-py312.txt": {
+        "bytes": 724,
+        "sha256": "0097bfe634ce2d048f03a1dc4ee1ea992ac6c80561c21b3fdbcb63eb525c3d0b"
+      },
+      "ecargo_evidence_local-1.0.0+git.a1ab8419c7e0-py3-none-any.whl": {
+        "bytes": 16998,
+        "sha256": "007e300460466141661b9d05b511815650febe3739b9c5e92303a6863e8cb428"
+      },
+      "smoke.py": {
+        "bytes": 12584,
+        "sha256": "818d853e85a4fa150b0a4bdbf4562093f4691995aa89f4e73b9841b867c84fe7"
+      }
+    },
+    "source_commit": "a1ab8419c7e01830669e91cd74e4294fce7a26e3",
+    "wrapper": {
+      "bytes": 33181,
+      "name": "ecargo-local-wheel-test-a1ab8419c7e0.zip",
+      "sha256": "715f6c039bbe3f34c624fb7478e94bf1f0f02a546efe3d6aa7ac9b5bb5701856"
+    }
+  }
+}

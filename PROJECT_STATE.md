@@ -1,5 +1,26 @@
 # Project State ΓÇö Update After Every Session
 
+## Own-AI evidence service: new local delivery and corpus controls (December 24)
+
+- [Wheel](docs/mcp-local-wheel.md) and [portable source kit](docs/mcp-local-kit.md)
+  passed separate fresh Linux installations. Native Windows confirmation applies
+  only to the explicitly labeled snapshot in its receipt. The official
+  [Inspector CLI](evaluation/mcp_inspector_cli/README.md) separately performed ten
+  real local tool invocations; no commercial chat client was exercised.
+- Fixed source routing, not the language model: 45/79 on the former direct
+  implementation, 79/79 on the current direct service and 79/79 through the
+  actual authenticated SDK/PostgreSQL route. All 79 cases and the limits are in
+  [the diagnostic report](evaluation/mcp_identifier_resolution/RESULT.md).
+- L1 can pin support for additional individually approved excerpts; [L2](evaluation/mcp_catalog_rotation/README.md)
+  can rotate the reviewed catalog transactionally with explicit withdrawals. A
+  fresh independent native database rerun reproduced the 44-check / 21-command /
+  37-SDK-call receipt; an intentionally failed rotation left prior access intact.
+  This is a candidate, not an importer for or deployment to the live corpus.
+- The [label-collision audit](evaluation/mcp_listing_usability/README.md) found
+  distinct authorized passages can share paper, page and link. It did not alter
+  ranking, collapse those items or invent descriptive text.
+
+
 ## Single-principal local MCP trial (J1, December 24)
 
 The [stdio launcher](docs/mcp-local-stdio.md) uses only the evidence contract and a locally authorized pack, not a socket, database, model or user-provided API key. Two independent Linux official SDK runs each made 20 synthetic + five separately authorized real-excerpt calls. The clean model-free interpreter replay matched the first receipt byte-for-byte. Six pack guard tests also passed. The distributed example is fictional, and local users can retain copies of previously delivered material. The J2 [13-file source-only kit](docs/mcp-local-kit.md) built byte-identically twice. Two independent Linux clean installs each made 11 SDK calls plus two raw protocol messages; the full branch MCP regression returned 33 passed plus five subtests. An [independent Windows 3.12.14 clean install](evaluation/mcp_local_kit/observed-windows.json) exercised the same kit, 11 SDK calls and two raw messages; the synthetic sample and archive hashes matched Linux. No new website or hosted connector. Next: test the explicit-source selection fix and an operator-reviewed external catalog, and optionally reconstruct a small authorized academic trial locally.

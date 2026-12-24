@@ -8,6 +8,14 @@ The separate [local operator workflow](mcp-operator.md) can grant a new explicit
 
 The optional [local stdio profile](mcp-local-stdio.md) reuses the same two tools and evidence contract with a single-principal, operator-approved excerpt pack. Two Linux SDK runs each exercised 20 fictional and five permitted scholarly calls; no model, database or listener was used. It is not a web-host connector or an alternative to remote authentication.
 
+Two local onboarding choices are available: the [standard installable wheel](mcp-local-wheel.md)
+and the [portable source kit](mcp-local-kit.md). An actual [MCP Inspector CLI run](../evaluation/mcp_inspector_cli/README.md)
+checked both of its stdio modes. [Explicit identifier routing](../evaluation/mcp_identifier_resolution/RESULT.md)
+now passes 79/79 frozen diagnostic cases compared to the earlier in-memory 45/79.
+This is a source-resolution contract result, not 100% research-question accuracy.
+[Operator catalog review and rotation](../evaluation/mcp_catalog_rotation/README.md)
+keeps corpus changes separate from ordinary read-only clients.
+
 **Development branch:** `feature/mcp-server`. Retain the existing website and benchmark history; defer Solution Advisor development.
 
 ## 1. Product objective

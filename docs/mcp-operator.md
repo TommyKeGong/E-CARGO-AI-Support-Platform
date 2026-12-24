@@ -128,3 +128,8 @@ repository. This smoke does not validate a public OAuth host, all licensed
 corpora, performance of answer generation or production operations. It proves
 candidate CLI lifecycle and read-only SDK boundary in the dedicated harness;
 prior requests already completed by a client cannot be recalled.
+
+
+A separate [reviewed catalog rotation CLI](../evaluation/mcp_catalog_rotation/README.md)
+handles a changed policy without granting newly eligible content automatically.
+Live reader sessions see withdrawn results on subsequent calls.

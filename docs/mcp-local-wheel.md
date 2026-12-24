@@ -95,3 +95,17 @@ mode, raw stdout JSON-RPC framing and normal EOF. Optionally compare the older
 verified J2 source kit against common queries/fetches; the J2 comparator alone
 uses its historical PYTHONPATH launch. Results report aggregate counts/hashes,
 not payload. Actual Linux/Windows/Mac execution belongs in separate receipts.
+
+
+## Observed clean installation
+At reviewed commit `a1ab8419c7e01830669e91cd74e4294fce7a26e3`, the
+`py3-none-any` wheel was byte-identical across two builds (16,998 bytes;
+SHA-256 `007e300460466141661b9d05b511815650febe3739b9c5e92303a6863e8cb428`).
+Two independent clean Linux offline installs each completed 14 official wheel
+SDK calls, two raw JSON-RPC messages, and a separate five-call identifier
+probe. For comparison, seven shared calls produced exactly the same evidence
+results as the appropriate v1/v2 portable source kit. The installed server ran
+from an empty outside-repository directory with no PYTHONPATH. See [metadata-only
+receipt](../evaluation/mcp_local_wheel/observed-linux.json). These were fictional
+fixtures, not a commercial AI host. No package was uploaded to a public package
+index. The source kit has a separate platform acceptance record.

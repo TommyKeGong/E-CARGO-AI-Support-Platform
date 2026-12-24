@@ -36,3 +36,12 @@ operating system has been tested. See the kit README and licensing notice for
 permission and source-only redistribution constraints.
 
 [Windows acceptance](../evaluation/mcp_local_kit/observed-windows.json) used the exact same source archive and manifest as Linux, a fresh Windows CPython 3.12.14 virtual environment and explicit official PyPI binary installation. It passed 11 SDK calls and two raw JSON-RPC messages, including live withdrawal and scope checks on the invented sample. This verifies native Windows stdio, not commercial client registration, a remote site, Windows filesystem ACL policy or macOS.
+
+
+**Current v2 source package:** [Linux receipt](../evaluation/mcp_local_kit/observed-linux-v2.json).
+From commit `a1ab8419c7e01830669e91cd74e4294fce7a26e3`, two builds matched:
+63,116 bytes, SHA-256 `6a4afddf8fca13d9856475a642787532b998ca412e913d521433b9ec2cedde58`.
+The 14-file payload now includes the bounded identifier resolver. Two clean Linux
+offline installations each completed 13 actual SDK calls plus two raw JSON-RPC
+messages. The Windows v1 receipt above is not evidence about v2. A standard
+[local Python wheel](mcp-local-wheel.md) is a separate install option.

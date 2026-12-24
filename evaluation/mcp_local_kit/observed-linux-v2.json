@@ -1,0 +1,80 @@
+{
+  "archive": {
+    "byte_identical_builds": 2,
+    "bytes": 63116,
+    "filename": "ecargo-mcp-local-kit-v2-a1ab8419c7e0.zip",
+    "manifest_file_count": 14,
+    "sha256": "6a4afddf8fca13d9856475a642787532b998ca412e913d521433b9ec2cedde58",
+    "source_commit": "a1ab8419c7e01830669e91cd74e4294fce7a26e3"
+  },
+  "clean_linux_runs": [
+    {
+      "clean_venv": true,
+      "dependency_freeze_sha256": "3648fd5ee26c25764b0a60ebf3a96a530f4f2fff592d1d32d63d41d78f151531",
+      "install_mode": "offline-wheel-directory",
+      "package": {
+        "file_count": 14,
+        "kit_version": "2",
+        "manifest_sha256": "493a6a9ab76286620a751d0462d2a0d221f7303a7b66d4a942d7f5db63e021cb",
+        "manifest_verified": true,
+        "source_commit": "a1ab8419c7e01830669e91cd74e4294fce7a26e3"
+      },
+      "smoke": {
+        "authorized_fetch_hashes_verified": 1,
+        "authorized_search_listings": 1,
+        "denied_ids_checked": 1,
+        "empty_startup": true,
+        "incorrect_principal_empty": true,
+        "literal_first_punctuation": true,
+        "mcp": "2.4.1",
+        "multiple_sources_actionable": true,
+        "official_sdk_calls": 13,
+        "overlong_rejected": true,
+        "platform": "linux",
+        "python": "3.12.16",
+        "raw_stdout_jsonrpc_messages": 2,
+        "revocation_rechecked": true,
+        "status": "passed",
+        "synthetic_sample_sha256": "e0ab9a5cb3d80620b3097e929574a3a9b3f7d7215d57d24ae0aa9d5293b08973",
+        "unknown_doi_empty": true
+      },
+      "status": "passed",
+      "system_site_packages": false
+    },
+    {
+      "clean_venv": true,
+      "dependency_freeze_sha256": "3648fd5ee26c25764b0a60ebf3a96a530f4f2fff592d1d32d63d41d78f151531",
+      "install_mode": "offline-wheel-directory",
+      "package": {
+        "file_count": 14,
+        "kit_version": "2",
+        "manifest_sha256": "493a6a9ab76286620a751d0462d2a0d221f7303a7b66d4a942d7f5db63e021cb",
+        "manifest_verified": true,
+        "source_commit": "a1ab8419c7e01830669e91cd74e4294fce7a26e3"
+      },
+      "smoke": {
+        "authorized_fetch_hashes_verified": 1,
+        "authorized_search_listings": 1,
+        "denied_ids_checked": 1,
+        "empty_startup": true,
+        "incorrect_principal_empty": true,
+        "literal_first_punctuation": true,
+        "mcp": "2.4.1",
+        "multiple_sources_actionable": true,
+        "official_sdk_calls": 13,
+        "overlong_rejected": true,
+        "platform": "linux",
+        "python": "3.12.16",
+        "raw_stdout_jsonrpc_messages": 2,
+        "revocation_rechecked": true,
+        "status": "passed",
+        "synthetic_sample_sha256": "e0ab9a5cb3d80620b3097e929574a3a9b3f7d7215d57d24ae0aa9d5293b08973",
+        "unknown_doi_empty": true
+      },
+      "status": "passed",
+      "system_site_packages": false
+    }
+  ],
+  "note": "Independent clean temporary Python 3.12 venvs, official SDK and local offline wheels, synthetic only. No Windows/macOS execution asserted here.",
+  "status": "passed"
+}
