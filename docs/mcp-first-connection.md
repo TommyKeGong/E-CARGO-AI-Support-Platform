@@ -11,6 +11,8 @@ The service provides **evidence, not finished answers**. Your AI host searches a
 3. Use an authorized client to list the two tools, search an English question and fetch a returned ID. Verify the exact text, attribution, edition and page before citing. A publisher link may point to a newer file. The optional [receipt](mcp-evidence-receipt.md) is an authenticated record of what the tool actually returned. A normal browser tab without its own authenticated session gets 401.
 4. If no evidence answers the question, say so. A nonempty list can contain related material without proving a claim. For comparisons a host may call the same tools more than once, but more calls add cost; the measured single-search evaluation [failed to pack all evidence on many comparisons](../evaluation/mcp_multisource_retrieval/README.md).
 
+For an offline check that the published scholarly evaluation numbers really recompute, see the [evidence scorecard](mcp-evidence-scorecard.md). That check is not a model or website test.
+
 ## Before inviting someone in ChatGPT or Claude
 
 There is **no public MCP URL to paste yet**. A remote AI host cannot connect to an operator's `127.0.0.1`. Do not expose the test issuer, copy a bearer token into a URL, publish a private PDF, or point a test command at the website's database.

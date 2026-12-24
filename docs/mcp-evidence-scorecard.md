@@ -1,0 +1,31 @@
+# What the evidence MCP can and cannot do
+
+**Use today:** a compatible local client can search an operator-approved pack, fetch a passage, and receive its page, edition and source link. The [local installation](mcp-local-wheel.md) was exercised on Windows and Linux. It needs neither Docker nor a model API key. No public MCP URL or commercial-host login has been verified.
+
+**What a citation means:** a search result identifies a possible passage. A successful fetch establishes which text and version the authorized client actually received. It does **not** establish that the text answers the question. The tests below address that separate question.
+
+## Reproduce a real historical result without a GPU, database or paper files
+
+From a checkout of this branch with Python 3.12:
+
+```sh
+python scripts/verify_mcp_evidence_benchmark.py
+```
+
+For JSON instead add `--json`. The script verifies the frozen bytes of 13 public files that contain no original paper passages, including both scoring programs. It then recalculates four score tables from the two archived, independently executed native PostgreSQL + official SDK runs. It requires only the Python standard library and temporary local disk space; it does not install anything, send data anywhere, or change the repository. Normal Windows Git line-ending conversions are accepted only if conversion back to LF recovers the exact expected bytes. A changed question, label, score, ranking or scoring program stops the replay.
+
+This is a **score replay, not a fresh retrieval run**. Each historical run had 36 searches and 165 exact-ID fetches across the three methods. To repeat actual indexing and networked tool calls against an isolated database, use the [real-run protocol](../evaluation/mcp_scholarly_corpus/PROTOCOL-RUNNER.md) and its prerequisites, including exact licensed source versions.
+
+## One result, two ways to judge evidence
+
+The trial used 12 new non-formula English questions and 315 eligible excerpts from five licensed editions. Nine questions had answers in the full papers; three were deliberately unsupported controls. Each method returned at most five passages, from which at most three whole excerpts (2,400 Unicode characters total) were packed.
+
+| Method | Top five contain complete evidence: frozen exact labels | Top five: both masked readers judge support complete | Packed evidence: both readers judge support complete |
+| --- | ---: | ---: | ---: |
+| BM25 | 0/9 | 1/9 | 1/9 |
+| Dense, local encoder | 0/9 | 1/9 | 0/9 |
+| Hybrid | 0/9 | 1/9 | 1/9 |
+
+The [frozen evaluation](../evaluation/mcp_academic_scope/scoring/README.md) checked against pre-specified acceptable passages. Only six of nine answerable questions had all the designated evidence in the approved collection. Some required more evidence than the fixed budget allowed. A [separate masked review](../evaluation/mcp_pooled_support/README.md) checked whether other passages actually retrieved could support the same claims: two AI readers independently reviewed 136 question–passage pairs. They found one additional fully supported question per search method at Top 5. This does not replace the frozen scores, establish human expert agreement, or show that a chat model can answer those questions correctly.
+
+**Decision:** use the server for evidence discovery and source verification. Do not present it as a general E-CARGO question-answering benchmark winner or as a replacement for the 26-document website. Better source coverage and independently tested evidence selection are more urgent than a different chat front end.
