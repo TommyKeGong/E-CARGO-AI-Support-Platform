@@ -5,7 +5,7 @@
 ## 想先看效果：本机，不改线上
 
 1. 按 [Windows 快速说明](../evaluation/mcp_local_distribution/START-HERE.zh.md) 在独立 Python 3.12 环境安装已验证的版本。安装需要本机已有固定版本依赖，或经你同意从官方源下载。使用时不需要 Docker、数据库、Qwen、模型 Key 或互联网。
-2. 按 [人工试问步骤](../evaluation/mcp_local_evidence_try/README.md) 实际搜一个问题并选取一个结果。默认只含虚构材料，用于确认工具确实可用。对于真实论文，[已确认版次的两段开放论文流程](../evaluation/mcp_local_paper_trial/README.md) 与虚构包完全独立。不要把未审批的书或整个资料库拷进去。
+2. 按 [人工试问步骤](../evaluation/mcp_local_evidence_try/README.md) 实际搜一个问题并选取一个结果。默认只含虚构材料，用于确认工具确实可用。对于真实论文，优先使用 [仅本机人工试用 J5a（Windows/Linux 真实通过）](../evaluation/mcp_local_paper_manual/README.md)：核验两篇指定版次的 PDF，先 dry-run 核对摘要，再明确确认只在本机阅读；可以直接问不含 DOI 的自然语言问题并查看证据。它不生成可外转包，也不授权外部 AI 取证。[J3 的两段开放论文包流程](../evaluation/mcp_local_paper_trial/README.md) 是另一个事务，只有操作者另行审查并批准对应外部接收方时才可使用。不要把未审批的书或整个资料库拷进去。
 3. 核对实际取回的**原文、论文、物理页码、摘录范围与版次**。找到论文不等于找到答案。同一页的几段资料可以有同一个链接。该本地试用不会自动连接任何商业 AI，也不测其回答质量。
 
 ## 想让自己的 ChatGPT/Claude 查询：先确认四项
@@ -21,6 +21,6 @@
 
 ## 当前验证边界
 
-- **已验证：** Windows/Linux 的本地两工具、隔离 PostgreSQL/pgvector、官方客户端在本机测试身份下的认证/撤权。详情见[首连指南](mcp-first-connection.md)及[接收方权限候选](../evaluation/mcp_recipient_access/README.md)。
+- **已验证：** Windows/Linux 的本地两工具及两篇固定开放论文的 J5a 本机人工试用（每个平台 10/10 功能用例通过）、隔离 PostgreSQL/pgvector、官方客户端在本机测试身份下的认证/撤权。详情见[首连指南](mcp-first-connection.md)及[接收方权限候选](../evaluation/mcp_recipient_access/README.md)。
 - **未验证：** 真实商业宿主登录、教授账户与实际批准材料的远程访问、外部模型的真实回答质量和费用。测试站并未改成公开 MCP。
 - **证据质量不应夸大：** 六篇开放论文的小样本中，三种方法都能在 Top 5 找到指定论文 12/12，但实际固定三段预算下，BM25 仅 2/12、Dense 与 Hybrid 各 1/12 能完整覆盖独立复核的支持点。不是「模型回答正确率」；详见[固定预算诊断](../evaluation/mcp_candidate_depth/scoring/RESULTS.md)。

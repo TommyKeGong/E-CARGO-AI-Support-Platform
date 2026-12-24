@@ -1,0 +1,40 @@
+{
+  "platform": "Windows",
+  "python": "3.12.14",
+  "wheel": "1.0.0+git.d2b119bb1884",
+  "mcp_sdk": "2.4.1",
+  "pypdf": "6.21.4",
+  "pip_check": "passed",
+  "source_kit_sha256": "87285a3efc49df34dd3495984261bb17266044d7f5893eaace60051a660eb6de",
+  "cli_cases_passed": 9,
+  "same_session_cases_passed": 1,
+  "total_cases_passed": 10,
+  "failed": 0,
+  "exit_status": 0,
+  "natural_no_doi": [
+    {
+      "question": "How does adaptive group role assignment reduce project makespan?",
+      "evidence_id": "ev1_c4c94c847dcee50e9af085ded02d00dcd06d2b090712a86dcfa9ca53e6ca926f",
+      "physical_page": 1,
+      "locator": "p1:889-1273",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "excerpt_sha256": "9f26eacd274217868f5d1260487a9b3719f3d668d66196f59fca6d670e008c98"
+    },
+    {
+      "question": "How does training support construction personnel growth?",
+      "evidence_id": "ev1_4e2f9b17c1f2dba32b3332edbfd996ed1f3cb0df0e9bf43c6f666134cae64f6d",
+      "physical_page": 1,
+      "locator": "p1:1178-1638",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "excerpt_sha256": "8b042ce513a92b8f8077f2bfeafa52611145d48b55eb7ed8cdc9628077f670a9"
+    }
+  ],
+  "same_session_temporary_source_replacement_and_removal": "denied",
+  "ordinary_external_repository_visible_count": 0,
+  "original_pdf_sha256_unchanged": true,
+  "network_listener": false,
+  "external_transfer_approved": false,
+  "model_calls": 0,
+  "commercial_host_calls": 0,
+  "receipt_provenance": "Parent agent's isolated native Windows execution of J5a; no original text or private path retained in this record."
+}

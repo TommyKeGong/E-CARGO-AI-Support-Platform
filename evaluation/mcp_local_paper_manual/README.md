@@ -38,4 +38,15 @@ The installed wheel's real `EvidenceService` and official in-process MCP Client 
 ```sh
 python test_manual.py --agra-pdf /absolute/agra.pdf --training-pdf /absolute/training.pdf
 ```
-Ten actual Linux cases passed, including two natural-language questions without DOI (both selected the intended exact excerpt) and real same-session search followed by temporary PDF replacement/removal (subsequent fetch and search denied). The ordinary external repository continued returning zero evidence. Dependency pypdf 6.21.4 was copied from the separately verified installed local package to a temporary isolated import overlay; no network install occurred. Actual Windows trial of this helper not yet performed.
+Ten actual Linux cases passed, including two natural-language questions without DOI (both selected the intended exact excerpt) and real same-session search followed by temporary PDF replacement/removal (subsequent fetch and search denied). The ordinary external repository continued returning zero evidence. Dependency pypdf 6.21.4 was copied from the separately verified installed local package to a temporary isolated import overlay; no network install occurred.
+
+## Windows 实机复验（J5a）
+
+独立 Windows Python 3.12.14 venv，wheel、官方 MCP SDK 2.4.1 与 pypdf 6.21.4 版本相同，pip check 通过。父代理按照本页命令实测 9 个 CLI 用例和 1 个同会话用例，**10/10 通过，退出码 0**。两道不带 DOI 的自然问句为：
+
+- How does adaptive group role assignment reduce project makespan?
+- How does training support construction personnel growth?
+
+分别得到对应第一篇 p1:889-1273 与第二篇 p1:1178-1638，证据 ID、版次及文本摘要均校验成功。临时副本替换和移除后，同会话后续获取失败；普通外传可见数仍是 0，原 PDF 的 SHA-256 均不变。详见 [Windows 元数据回执](observed-windows.json)，Linux 原 [回执](observed.json) 保持不变。Windows 测试所用 J5a 源码包 SHA-256 为 `87285a3efc49df34dd3495984261bb17266044d7f5893eaace60051a660eb6de`；此回执不包含任何原文或用户路径。
+
+仅证明两段固定来源能在本机通过实装 MCP 工具检索与复核，不代表整篇论文覆盖、生成答案的正确率或任意外部 AI 宿主认证已完成。J3 是另一个需要明确外部接收方审批才能建立可转发包的工作流，不能以本机 J5a 的确认替代其审批。

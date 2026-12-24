@@ -1,5 +1,37 @@
 # Project State ΓÇö Update After Every Session
 
+## E-CARGO MCP: what a user can actually try (December 24)
+
+The [first-pilot decision sheet (中文)](docs/mcp-pilot-decision.zh.md) separates a
+working local evidence search from the hosted integration that still needs a
+specific user, recipient, rights decision, identity provider and protected HTTPS
+endpoint. No new public URL, production database write, commercial-host session,
+external inference or website deployment occurred in these branch tests.
+
+- **Local human search:** [Windows receipt](evaluation/mcp_local_paper_manual/observed-windows.json)
+  and [Linux receipt](evaluation/mcp_local_paper_manual/observed.json), 10 cases
+  per platform. With two previously approved exact CC BY paper versions, two
+  natural queries without identifiers returned the right local excerpt, physical
+  page, edition and digest. Replacing/removing the temporary source withdrew the
+  result even within the same session. No reusable export was created. This does
+  not test a generated answer or a real commercial AI client.
+- **Named host and reader authority:** the [operator-only lifecycle](evaluation/mcp_recipient_operator/README.md)
+  reproduced 16 recorded checks on two fresh isolated databases; a reader cannot
+  grant new rights. The existing live service and owner accounts are unchanged.
+- **Academic evidence quality:** the [frozen CPU reranker comparison](evaluation/mcp_frozen_reranker/README.md)
+  found the correct paper in the final pack in 8/8 instead of 7/8, **but complete
+  evidence stayed at 0/8** for both tested baselines and both independent
+  coordinate judgments. Reranking added roughly 0.58–0.91 seconds per query in
+  these local measurements; leave the default unchanged. The
+  [earlier corpus-boundary comparison](evaluation/mcp_boundary_comparison/STOP-REPORT.md)
+  stopped before retrieval because its declared fair comparison was infeasible;
+  do not report a quality gain.
+- **Next:** validate an independently installable protected-service distribution;
+  document the exact PDF reconstruction profile and keep content checks strict;
+  assess genuinely different source segments only under matched prior permissions
+  and a pre-registered budget. A real remote-host pilot remains a separate decision.
+
+
 ## Own-AI evidence service: new local delivery and corpus controls (December 24)
 
 - [Wheel](docs/mcp-local-wheel.md) and [portable source kit](docs/mcp-local-kit.md)
