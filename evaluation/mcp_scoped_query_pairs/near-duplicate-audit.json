@@ -1,0 +1,236 @@
+{
+  "prior_questions": 79,
+  "prior_sha256": {
+    "evaluation/mcp_licensed_retrieval/frozen/queries.jsonl": "ad220167f99e9dd9d2c56b6b533666e9ac094d25f9c9200625d65574e6697ac0",
+    "evaluation/mcp_multisource_retrieval/frozen/queries.jsonl": "4f86bb04ab9dc28775280e49af6db31b4fb8d1fe467b9727bb2c99da73b39bfe",
+    "evaluation/mcp_decomposed_search/frozen/questions.jsonl": "0c1d077ea89e022330fe367b3ebf8c41e2a5c7a621ff2a5d462581265ce3e712",
+    "evaluation/mcp_academic_scope/questions.jsonl": "2c189d4338fc6650ec9ba8d57694abd062c08c8fb7ffaafdd7cf1e54ff8aa617"
+  },
+  "method": "manual meaning/scope review; token-set Jaccard and character SequenceMatcher on CORE questions only; no sentence packaging counted as new family",
+  "rows": [
+    {
+      "id": "R01",
+      "max_prior_token_jaccard": 0.1765,
+      "nearest_prior": {
+        "file": "evaluation/mcp_decomposed_search/frozen/questions.jsonl",
+        "id": "I08"
+      },
+      "max_prior_character_sequence_ratio": 0.3596,
+      "nearest_new_family": {
+        "id": "R02",
+        "token_jaccard": 0.14
+      },
+      "manual": "Prior E2 A04 is solver reference; P1 P06 compares construction training and maintenance, not this AGRA staffing restriction."
+    },
+    {
+      "id": "R02",
+      "max_prior_token_jaccard": 0.1795,
+      "nearest_prior": {
+        "file": "evaluation/mcp_licensed_retrieval/frozen/queries.jsonl",
+        "id": "A08"
+      },
+      "max_prior_character_sequence_ratio": 0.3722,
+      "nearest_new_family": {
+        "id": "R03",
+        "token_jaccard": 0.1404
+      },
+      "manual": "E2 A01 asks recognition of executable roles and tied events; this asks retained state after partial progress, not event ties or prerequisite recognition."
+    },
+    {
+      "id": "R03",
+      "max_prior_token_jaccard": 0.1692,
+      "nearest_prior": {
+        "file": "evaluation/mcp_decomposed_search/frozen/questions.jsonl",
+        "id": "I01"
+      },
+      "max_prior_character_sequence_ratio": 0.3676,
+      "nearest_new_family": {
+        "id": "R02",
+        "token_jaccard": 0.1404
+      },
+      "manual": "E2 A02 asks whether local objective guarantees global completion; A06 asks comparative benefit. This concerns algorithmic layer/interface and work context."
+    },
+    {
+      "id": "R04",
+      "max_prior_token_jaccard": 0.1795,
+      "nearest_prior": {
+        "file": "evaluation/mcp_licensed_retrieval/frozen/queries.jsonl",
+        "id": "T07"
+      },
+      "max_prior_character_sequence_ratio": 0.3447,
+      "nearest_new_family": {
+        "id": "R07",
+        "token_jaccard": 0.1296
+      },
+      "manual": "E2 T02 asks training types for roles; T06 concerns duty states. This asks the hypothesized relation to starting capabilities, not occupations."
+    },
+    {
+      "id": "R05",
+      "max_prior_token_jaccard": 0.2105,
+      "nearest_prior": {
+        "file": "evaluation/mcp_licensed_retrieval/frozen/queries.jsonl",
+        "id": "T01"
+      },
+      "max_prior_character_sequence_ratio": 0.4464,
+      "nearest_new_family": {
+        "id": "R06",
+        "token_jaccard": 0.1569
+      },
+      "manual": "E2 T01 asks why training interrupts work, not time boundary for realized benefit; T07 asks high expense."
+    },
+    {
+      "id": "R06",
+      "max_prior_token_jaccard": 0.2424,
+      "nearest_prior": {
+        "file": "evaluation/mcp_decomposed_search/frozen/questions.jsonl",
+        "id": "I08"
+      },
+      "max_prior_character_sequence_ratio": 0.3571,
+      "nearest_new_family": {
+        "id": "R05",
+        "token_jaccard": 0.1569
+      },
+      "manual": "E2 T07 asks outcome when expense high; I1 I08 asks cost units; this asks inputs missing in older modeling, no numerical comparison."
+    },
+    {
+      "id": "R07",
+      "max_prior_token_jaccard": 0.1429,
+      "nearest_prior": {
+        "file": "evaluation/mcp_multisource_retrieval/frozen/queries.jsonl",
+        "id": "C07"
+      },
+      "max_prior_character_sequence_ratio": 0.3445,
+      "nearest_new_family": {
+        "id": "R11",
+        "token_jaccard": 0.1579
+      },
+      "manual": "E3 P08 asks joint privacy-benefit objective; P02 asks criteria of privacy risk. This asks scope of other quality dimensions."
+    },
+    {
+      "id": "R08",
+      "max_prior_token_jaccard": 0.1277,
+      "nearest_prior": {
+        "file": "evaluation/mcp_multisource_retrieval/frozen/queries.jsonl",
+        "id": "C07"
+      },
+      "max_prior_character_sequence_ratio": 0.3536,
+      "nearest_new_family": {
+        "id": "R11",
+        "token_jaccard": 0.1667
+      },
+      "manual": "E3 P01 asks older risk-policy limitations; I1 I05 asks benefit relationship with field count; this asks the difference in purposes of disclosure."
+    },
+    {
+      "id": "R09",
+      "max_prior_token_jaccard": 0.1556,
+      "nearest_prior": {
+        "file": "evaluation/mcp_multisource_retrieval/frozen/queries.jsonl",
+        "id": "P02"
+      },
+      "max_prior_character_sequence_ratio": 0.3846,
+      "nearest_new_family": {
+        "id": "R15",
+        "token_jaccard": 0.1346
+      },
+      "manual": "E3 P03 asks assignment capacity; P07 future real tool; P1 P07 provider multiplicity risk. This asks architectural planning and functional selection."
+    },
+    {
+      "id": "R10",
+      "max_prior_token_jaccard": 0.1875,
+      "nearest_prior": {
+        "file": "evaluation/mcp_multisource_retrieval/frozen/queries.jsonl",
+        "id": "C05"
+      },
+      "max_prior_character_sequence_ratio": 0.3706,
+      "nearest_new_family": {
+        "id": "R03",
+        "token_jaccard": 0.129
+      },
+      "manual": "E3 M07 asks valid encoding; C03 solver identity; C04 simulated vs deployed. This concerns what type of optimality claim the experiment warrants."
+    },
+    {
+      "id": "R11",
+      "max_prior_token_jaccard": 0.1538,
+      "nearest_prior": {
+        "file": "evaluation/mcp_decomposed_search/frozen/questions.jsonl",
+        "id": "I03"
+      },
+      "max_prior_character_sequence_ratio": 0.3927,
+      "nearest_new_family": {
+        "id": "R08",
+        "token_jaccard": 0.1667
+      },
+      "manual": "E3 M09 general real-production challenges; this asks specific possible extra constraints and whether modeled, not any claim of unreported guarantees."
+    },
+    {
+      "id": "R12",
+      "max_prior_token_jaccard": 0.1818,
+      "nearest_prior": {
+        "file": "evaluation/mcp_licensed_retrieval/frozen/queries.jsonl",
+        "id": "A10"
+      },
+      "max_prior_character_sequence_ratio": 0.386,
+      "nearest_new_family": {
+        "id": "R02",
+        "token_jaccard": 0.14
+      },
+      "manual": "E3 M01 asks role/agent correspondence; C03 compares algorithm names. This asks modeling and solution-stage responsibilities."
+    },
+    {
+      "id": "R13",
+      "max_prior_token_jaccard": 0.2093,
+      "nearest_prior": {
+        "file": "evaluation/mcp_academic_scope/questions.jsonl",
+        "id": "P05"
+      },
+      "max_prior_character_sequence_ratio": 0.4125,
+      "nearest_new_family": {
+        "id": "R03",
+        "token_jaccard": 0.1379
+      },
+      "manual": "P1 P08 asks reported time/cost comparison and P03 ordinary GMRA constraints. This asks preprocessing's algorithmic role, not speedup numbers."
+    },
+    {
+      "id": "R14",
+      "max_prior_token_jaccard": 0.119,
+      "nearest_prior": {
+        "file": "evaluation/mcp_multisource_retrieval/frozen/queries.jsonl",
+        "id": "U13"
+      },
+      "max_prior_character_sequence_ratio": 0.3487,
+      "nearest_new_family": {
+        "id": "R06",
+        "token_jaccard": 0.1296
+      },
+      "manual": "P1 P04 asks reliability, P03 broad GMRA limitation. This asks task indivisibility/lifecycle rather than backup instances or assignment constraints."
+    },
+    {
+      "id": "R15",
+      "max_prior_token_jaccard": 0.1429,
+      "nearest_prior": {
+        "file": "evaluation/mcp_multisource_retrieval/frozen/queries.jsonl",
+        "id": "M06"
+      },
+      "max_prior_character_sequence_ratio": 0.3695,
+      "nearest_new_family": {
+        "id": "R09",
+        "token_jaccard": 0.1346
+      },
+      "manual": "P1 P08 asks overall method cost/time trade-off; P03 broader constraints. This asks a per-task timeliness assumption rather than total comparison."
+    },
+    {
+      "id": "R16",
+      "max_prior_token_jaccard": 0.1579,
+      "nearest_prior": {
+        "file": "evaluation/mcp_decomposed_search/frozen/questions.jsonl",
+        "id": "I04"
+      },
+      "max_prior_character_sequence_ratio": 0.3807,
+      "nearest_new_family": {
+        "id": "R06",
+        "token_jaccard": 0.1538
+      },
+      "manual": "P1 P05 contrasts agent/role meaning across scheduling and offloading, not architectural rationale for edge/cloud collaboration."
+    }
+  ]
+}

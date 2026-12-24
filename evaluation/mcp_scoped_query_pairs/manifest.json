@@ -1,0 +1,27 @@
+{
+  "scope": "R1 independent question-family and method contract freeze; no retrieval/labels/score access or production changes",
+  "families": 16,
+  "wrappers_per_family": 2,
+  "wrapped_queries": 32,
+  "functional_controls": 18,
+  "paper_counts": {
+    "agra": 3,
+    "training": 3,
+    "privacy": 3,
+    "maintenance": 3,
+    "offload": 4
+  },
+  "prior_questions_screened": 79,
+  "scopes_sha256": "ee19dec9ea745bdd83749e74f24c3bd731766316ed8e6e02efa0545e1ee6de3c",
+  "frozen_files": {
+    "families.jsonl": "23422f5438a6c7be1a5f0a7f1788764c4f3d901dd07cc0c351e268507533bb00",
+    "queries.jsonl": "18495e9443efacc60c11cf0bdcd04cda3191fe1758d5fc5885f49f6675d80458",
+    "functional-controls.jsonl": "8bbfd843da920c1aceb74f83a2a1f8a5516e128c24aa49c0b6da0993ebcc24a7",
+    "synthetic-fixture-contract.json": "0cbf9dcedfd4c95f80e3b8fd3c72def2cff6064462fb0e0ec0d1dc63f1112f29",
+    "near-duplicate-audit.json": "8da7345c1a5738b0f924675f541aedba11ebd22ba81cd851ff706d7303e55943",
+    "PROTOCOL.md": "b5538d9bf790bfe2b3a02418001f1b2e5471d15b201554f30b13493f8d20143e"
+  },
+  "ranking_calls": 0,
+  "model_calls": 0,
+  "scoring_calls": 0
+}

@@ -1,0 +1,14 @@
+{
+  "purpose": "owned invented identifier controls only; no bibliographic assertion or book content",
+  "principal": "r1-local-reader",
+  "other_principal": "r1-other-reader",
+  "rows": [
+    {"label": "visible", "doi": "10.5555/r1-visible", "isbn": "9780000000002", "principal": "r1-local-reader", "external_transfer_test_local_only": true, "text": "Synthetic role assignment example. Fictional task and agent descriptions."},
+    {"label": "isbn10", "doi": null, "isbn": "000000006X", "principal": "r1-local-reader", "external_transfer_test_local_only": true, "text": "Synthetic task assignment and role example."},
+    {"label": "hidden", "doi": "10.5555/r1-hidden", "isbn": null, "principal": "r1-other-reader", "external_transfer_test_local_only": true, "text": "Synthetic role assignment method example."}
+  ],
+  "absent_doi": "10.5555/r1-unseen",
+  "invalid_isbn": "9780000000003",
+  "mixed_doi_isbn_equivalence": "not verified; same invented row is not evidence of canonical equivalence",
+  "note": "All strings are confined to owned local fixture test data. No outside identifier lookup, publication rights claim or actual book ingestion."
+}
