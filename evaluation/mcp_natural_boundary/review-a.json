@@ -1,0 +1,579 @@
+{
+  "N01": {
+    "status": "complete",
+    "points": [
+      {
+        "claim": "Instead of forcing one task at a time, AGRA exploits concurrent tasks allowed by their dependencies.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "agra-main-driver",
+              "start": 2518,
+              "end": 2952,
+              "sha256": "6994a3435a7cb6c7662e12a658a670394db071b51c874a31f43d67ec9e85c95b"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "Completion of an individual role frees its workers for other eligible roles without waiting for all parallel work to finish.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "agra-early-release",
+              "start": 175,
+              "end": 555,
+              "sha256": "6c27aedaf355dfa18bbbba1b9a7b795e3979a3ccfc1c62def06a230d8c7f3da9"
+            }
+          ],
+          [
+            {
+              "parent_id": "agra-early-release",
+              "start": 246,
+              "end": 430,
+              "sha256": "e3a3ed640fdce9edb58232517629ff108eac2792ae2bbdc9f6f3dec1884bce09"
+            },
+            {
+              "parent_id": "agra-advance-clock",
+              "start": 262,
+              "end": 462,
+              "sha256": "6d1fbe8c2cbf5ee6d67c98672e64f21961712af30bcb9d6d2cc7f3c34fcbfd51"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "Time estimates respond to workload, worker suitability and staffing rather than remaining fixed regardless of assignment.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "agra-assignment-estimate",
+              "start": 845,
+              "end": 1092,
+              "sha256": "fc869fa67d04496c1ed9ec86fb35be3420165fba1fb4cacaffbdcf296d87a354"
+            }
+          ]
+        ]
+      }
+    ],
+    "missing": []
+  },
+  "N02": {
+    "status": "complete",
+    "points": [
+      {
+        "claim": "The next role completion is the event that advances scheduling, rather than completion of an entire concurrent batch.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "agra-advance-clock",
+              "start": 262,
+              "end": 462,
+              "sha256": "6d1fbe8c2cbf5ee6d67c98672e64f21961712af30bcb9d6d2cc7f3c34fcbfd51"
+            },
+            {
+              "parent_id": "agra-early-release",
+              "start": 246,
+              "end": 430,
+              "sha256": "e3a3ed640fdce9edb58232517629ff108eac2792ae2bbdc9f6f3dec1884bce09"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "The method revises residual work and dependency eligibility after the event, then adapts assignments and estimated durations to the updated state.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "agra-advance-clock",
+              "start": 127,
+              "end": 595,
+              "sha256": "9eb0e86aedbf09b7daf05937fefb7aebfb80aa99a249b991771dcbf134f3b7d2"
+            }
+          ]
+        ]
+      }
+    ],
+    "missing": []
+  },
+  "N03": {
+    "status": "complete",
+    "points": [
+      {
+        "claim": "Random projects with varying dependency structures, including fork/join and sparse or dense directed acyclic graphs, are used to compare makespan against sequential GRA.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "agra-gap-setting",
+              "start": 898,
+              "end": 1007,
+              "sha256": "7c07758a4f6cf234bdaabbf440487edaac1798846bb862a526e219cb6763ec01"
+            },
+            {
+              "parent_id": "agra-nonchain-results",
+              "start": 1501,
+              "end": 1804,
+              "sha256": "adf219a8b7cb8db9016bedfe0ddd92a3fe57618b262b883fb996ee5776699f1f"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "Sequential GGRA provides a second reference under serial execution; both sequential procedures achieved identical makespans in this test.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "agra-main-driver",
+              "start": 2421,
+              "end": 2714,
+              "sha256": "1cbc732bc57ad3fce5c3213a99c325d5487fb0a3ca499b4c38a04392b57842db"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "The authors report a mean reduction of about 50 percent across non-chain settings, with variation and a paired confidence interval.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "agra-nonchain-results",
+              "start": 1608,
+              "end": 1913,
+              "sha256": "db9a39c3f1344c656d809c1e6d4f033bee18718d7dbb8069b55127b6d117b08a"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "A second experiment stresses lower-qualification tasks on a critical dependency chain, and ablations compare allocation solvers and workload/dependency update components.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "agra-gap-setting",
+              "start": 1008,
+              "end": 1328,
+              "sha256": "07d6c1743f13800f5d92fb816c89e751c6a7a18372f67ed7b1e1ec0eaf9d1c9f"
+            },
+            {
+              "parent_id": "agra-ablation-purpose",
+              "start": 3177,
+              "end": 3483,
+              "sha256": "20d1f5f2a3a3e6890d69290f76357211a9c7388763c618f6ad1a0f721ecbebab"
+            }
+          ]
+        ]
+      }
+    ],
+    "missing": []
+  },
+  "N04": {
+    "status": "complete",
+    "points": [
+      {
+        "claim": "The workflow is acyclic and a completed task is not executed again; dependencies permit both serial and concurrent execution.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "agra-rr-update",
+              "start": 1385,
+              "end": 1607,
+              "sha256": "4540021fd624f2db708b7296dff1c64b56e9c949896eef97b77b39c48178167a"
+            },
+            {
+              "parent_id": "agra-parallel-states",
+              "start": 58,
+              "end": 430,
+              "sha256": "74de6e5a8c14dca1a8e18037f188170a1ae6ad99b17033e461abb632b3501ae1"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "Work differs in difficulty, and task duration depends on workload, suitability and assigned worker count.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "agra-task-complexity",
+              "start": 1703,
+              "end": 1915,
+              "sha256": "aed825ec31ccefa9111c0a5fef82c02b351aa594edca63cb49a9a10cf4515b52"
+            },
+            {
+              "parent_id": "agra-assignment-estimate",
+              "start": 845,
+              "end": 1092,
+              "sha256": "fc869fa67d04496c1ed9ec86fb35be3420165fba1fb4cacaffbdcf296d87a354"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "Workers become available for new roles when their current role completes.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "agra-early-release",
+              "start": 246,
+              "end": 430,
+              "sha256": "e3a3ed640fdce9edb58232517629ff108eac2792ae2bbdc9f6f3dec1884bce09"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "The GGRA assignment component allocates disjoint eligible worker subsets within per-role staffing bounds.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "agra-exact-solver",
+              "start": 1332,
+              "end": 1741,
+              "sha256": "c07ad76f93fd0442645ccdd1ea3fccae0820a837f2a4e0fa79a5cde859a7041d"
+            }
+          ]
+        ]
+      }
+    ],
+    "missing": []
+  },
+  "N05": {
+    "status": "partial",
+    "points": [
+      {
+        "claim": "Risk concerns disclosure of private information, especially where a provider can combine or infer information from several services.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "privacy-consumer-priorities",
+              "start": 2618,
+              "end": 3161,
+              "sha256": "0a6ccc18e86c9f83aa6dad2a068282a1944ea502a35b27df42d3e121fbee61c8"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "Benefit represents improved personalization attainable by voluntarily disclosing private data.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "privacy-consumer-priorities",
+              "start": 2776,
+              "end": 2980,
+              "sha256": "abadd19125a7523babbfb04b4f23374e7315ff7ce3480e29327e59d090d80375"
+            }
+          ]
+        ]
+      }
+    ],
+    "missing": [
+      "The actual quantitative definitions for risk and benefit are not contained in the available passages, including how these values are calculated or aggregated across services."
+    ]
+  },
+  "N06": {
+    "status": "complete",
+    "points": [
+      {
+        "claim": "They estimate candidate services for both private-data exposure and personalization gains, and formulate joint selection as constrained integer optimization.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "privacy-conclusion-method",
+              "start": 776,
+              "end": 990,
+              "sha256": "86691dcac822c2cbd593f6f01dc4d6303f555bbfb3a43778297bfd39a52fcc3d"
+            }
+          ],
+          [
+            {
+              "parent_id": "privacy-approach",
+              "start": 3609,
+              "end": 3809,
+              "sha256": "2eb5f090292868be07e4686b4a2404fa6c0721f5a7894e4d33102b771eb5709c"
+            },
+            {
+              "parent_id": "privacy-conclusion-method",
+              "start": 776,
+              "end": 990,
+              "sha256": "86691dcac822c2cbd593f6f01dc4d6303f555bbfb3a43778297bfd39a52fcc3d"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "Users can seek low disclosure and high personalization and restrict the number of services from one provider to reduce data aggregation.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "privacy-consumer-priorities",
+              "start": 2618,
+              "end": 3161,
+              "sha256": "0a6ccc18e86c9f83aa6dad2a068282a1944ea502a35b27df42d3e121fbee61c8"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "An adapted KM algorithm addresses the multiple-task assignment structure and provider-offering constraints.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "privacy-approach",
+              "start": 3810,
+              "end": 4034,
+              "sha256": "e27c4c7b55655ea67461c21ef8f9df42fac63a21b95cb971edcf6715963e7028"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "The resulting balance lies between the two single-emphasis benchmarks in utility and usually has a better benefit-to-risk comparison.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "privacy-overall-results",
+              "start": 1153,
+              "end": 1423,
+              "sha256": "fd03ea7a5fcc0c6ef5be5ba66731157632ab70b1dc9e3c41b077664319660e87"
+            }
+          ],
+          [
+            {
+              "parent_id": "privacy-comparative-performance",
+              "start": 40,
+              "end": 285,
+              "sha256": "0edb0f7394ffaae720cf1da2d78109ecbbe5d799f3ce152b8b3bda535182275a"
+            }
+          ]
+        ]
+      }
+    ],
+    "missing": []
+  },
+  "N07": {
+    "status": "complete",
+    "points": [
+      {
+        "claim": "The improved assignment procedure is compared with MinR, MaxB and Cplex as benchmarks.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "privacy-conclusion-method",
+              "start": 991,
+              "end": 1181,
+              "sha256": "adc35810fdddf047962c8c6e12ea2972f68a3b346009b58e9ce585c982cc58e9"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "Comparison includes risk, benefit, combined utility, and their variation under different parameter settings.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "privacy-overall-results",
+              "start": 1153,
+              "end": 1423,
+              "sha256": "fd03ea7a5fcc0c6ef5be5ba66731157632ab70b1dc9e3c41b077664319660e87"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "The authors additionally compare execution time and solution agreement: Cplex matched the solution but took longer; time was comparable to the two other approaches.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "privacy-comparative-performance",
+              "start": 40,
+              "end": 458,
+              "sha256": "081c3a28bb5b12c3cde40ca4ea61f30ce8845737f77981eb88653ec566ab2ace"
+            }
+          ]
+        ]
+      }
+    ],
+    "missing": []
+  },
+  "N08": {
+    "status": "complete",
+    "points": [
+      {
+        "claim": "Yes: the disclosed-data requirements are formulated with users’ privacy preferences in mind.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "privacy-conclusion-method",
+              "start": 605,
+              "end": 775,
+              "sha256": "037b33bbf1606876be73f778091639150ae0ee75e8b4fba5a6a56a80b21b0a32"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "The example demonstrates personal requirements for lower disclosure, better personalization in exchange for some private data, and a cap on services from any one provider.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "privacy-consumer-priorities",
+              "start": 2618,
+              "end": 3161,
+              "sha256": "0a6ccc18e86c9f83aa6dad2a068282a1944ea502a35b27df42d3e121fbee61c8"
+            }
+          ]
+        ]
+      }
+    ],
+    "missing": []
+  },
+  "N09": {
+    "status": "complete",
+    "points": [
+      {
+        "claim": "The problem is scheduling and allocating equipment-maintenance services promptly on a cloud manufacturing platform while satisfying users and benefiting the platform.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "maintenance-goal",
+              "start": 1690,
+              "end": 2105,
+              "sha256": "f0fc74f3887ab2ce9ed1adc211f999cc8a5f125ff3298f7c2478b51adda7b526"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "The user prioritizes maintenance duration and price, whereas the platform prioritizes duration and its own costs.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "maintenance-separate-metrics",
+              "start": 1895,
+              "end": 2068,
+              "sha256": "07752ac11516cc349f93217ed3d70f847dba424844f6b01dd296899715eb67ee"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "It is formalized as a role-coordination resource allocation problem.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "maintenance-formalization",
+              "start": 3031,
+              "end": 3261,
+              "sha256": "72d07bc93409c8403ff45fe0318c6f2a5c60a10f4c6b9888b7c277d50ecec69e"
+            }
+          ]
+        ]
+      }
+    ],
+    "missing": []
+  },
+  "N10": {
+    "status": "complete",
+    "points": [
+      {
+        "claim": "The dynamic price function relates maintenance duration and cost to the price charged, using a symmetric curve design.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "maintenance-ecargo-pricing",
+              "start": 2432,
+              "end": 2571,
+              "sha256": "2a9b576e0ece35716fc255d0c42b68212f2b5c02fbe0569a254d641b01a3fcbc"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "Faster completion using higher-quality resources can justify a higher charge; lower-cost resources may lengthen maintenance.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "maintenance-speed-price",
+              "start": 2742,
+              "end": 3087,
+              "sha256": "f6fbba2d5e524e5cdaae21b4e9090a39077a99ddf7f7a96ec1da1b3cb711fbe6"
+            }
+          ]
+        ]
+      }
+    ],
+    "missing": []
+  },
+  "N11": {
+    "status": "complete",
+    "points": [
+      {
+        "claim": "The pricing approach exposes the relationship between service duration and price so customers can choose among trade-offs.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "maintenance-price-information",
+              "start": 862,
+              "end": 1289,
+              "sha256": "8a3d92c4a633add7c3ea92c19f66288af57d68c07f011331486539ee14b5e589"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "Urgent demand may draw premium, faster resources at a higher charge; budget-limited work may get cheaper resources with longer turnaround.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "maintenance-speed-price",
+              "start": 2742,
+              "end": 3198,
+              "sha256": "3f195f03c4af4ddafe35f7b5fde4bfaec73b808f854d44afb004b78a250871aa"
+            }
+          ]
+        ]
+      },
+      {
+        "claim": "The resource optimization seeks combined satisfaction across duration, price and cost for both parties, using fuzzy satisfaction as the optimization target.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "maintenance-fuzzy-genetic",
+              "start": 2572,
+              "end": 2798,
+              "sha256": "9da1526052c509119360c239ce7620cd3814fd3c5e4a478c041e4c262c983aaf"
+            },
+            {
+              "parent_id": "maintenance-satisfaction-method",
+              "start": 1271,
+              "end": 1478,
+              "sha256": "9ca657d319cee7f4e7818ca3cfe7ed373e7134c1b2de0f193d907397f37b352d"
+            }
+          ]
+        ]
+      }
+    ],
+    "missing": []
+  },
+  "N12": {
+    "status": "partial",
+    "points": [
+      {
+        "claim": "The authors report experiments using an improved genetic algorithm and say the pricing design and resulting allocation were viable.",
+        "alternatives": [
+          [
+            {
+              "parent_id": "maintenance-fuzzy-genetic",
+              "start": 2799,
+              "end": 3122,
+              "sha256": "7ca737ac20473903f99ec7ea83dd77ef6096e082d14bcfcf554e76009b0e7ae9"
+            }
+          ]
+        ]
+      }
+    ],
+    "missing": [
+      "No experimental instance description, comparator, measured outcome or numerical result is supplied by the available passages to substantiate the effectiveness claim."
+    ]
+  }
+}
