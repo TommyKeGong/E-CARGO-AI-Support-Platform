@@ -1,0 +1,98 @@
+{
+  "protocol_sha256": "8cc455259ee781ef2328ff3b4d7e2f403c703ab97da41fb82335f2d6a7199d2a",
+  "source_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+  "pypdf": "6.21.4",
+  "review_sha256": "5541edf96aee20639015f06f441bfeccd4bb43d43617d5c35e56469b9c54c92d",
+  "status": "independent AI-reviewed local benchmark only; not human/expert/production/external authorization",
+  "candidate_count": 114,
+  "accepted_count": 69,
+  "review_held_count": 45,
+  "mechanical_held_count": 135,
+  "mechanical_held_reasons": {
+    "leading_fragment_risk": 12,
+    "citation_or_attribution_risk": 30,
+    "length": 39,
+    "formula_or_missing_glyph_risk": 16,
+    "figure_table_heading_admin_contact_or_header": 26,
+    "boundary": 8,
+    "low_prose_density": 1,
+    "invalid_encoding": 3
+  },
+  "review_held_reasons": {
+    "section_roadmap_or_reference_to_missing_definition": 6,
+    "merged_section_heading_or_unreliable_boundary": 7,
+    "dependent_fragment_or_unclear_antecedent": 16,
+    "missing_formula_variable_or_equation": 8,
+    "related_work_or_attribution_ambiguity": 7,
+    "second_extractor_disagreement_and_attribution_risk": 1
+  },
+  "pages": {
+    "1": 8,
+    "2": 18,
+    "3": 4,
+    "4": 5,
+    "5": 3,
+    "6": 7,
+    "7": 3,
+    "8": 5,
+    "9": 4,
+    "10": 2,
+    "12": 1,
+    "13": 9
+  },
+  "excluded_regions": [
+    {
+      "page": 1,
+      "start_char": 0,
+      "end_char": 135,
+      "reason": "front_matter"
+    },
+    {
+      "page": 1,
+      "start_char": 1538,
+      "end_char": 3638,
+      "reason": "mixed_frontmatter_intro_contact_not_cleanly_separated"
+    },
+    {
+      "page": 13,
+      "start_char": 4433,
+      "end_char": 4607,
+      "reason": "acknowledgment_admin"
+    },
+    {
+      "page": 14,
+      "start_char": 0,
+      "end_char": 5729,
+      "reason": "references_admin_biography_page"
+    },
+    {
+      "page": 15,
+      "start_char": 0,
+      "end_char": 4431,
+      "reason": "references_admin_biography_page"
+    }
+  ],
+  "page_hashes": [
+    "c88e719c278d3a3c35490aaac4dedba76f9ea82c1109d836c0cb8d170a1b811c",
+    "5dd60292d6cfb3583098392bced843983fe55533ed86fbc612c384e8689c4870",
+    "cd3e97a213dbdd14a41e828e13403d6612fe0c3405fd79f5f6c5569f38d09eee",
+    "37d20500efa0e10bbcf52e0b3b1f8c8317fe6835efae96063ae448ad29604e0c",
+    "848728abf28349d64ac8fe0c8588b6db512971268c324c48854ab5ce4c6c4d7f",
+    "ce640b1b162fe7e61054abf9f52ecce63ae3765b1250ee25df4ca0c503ffef70",
+    "5226bafc8216b1e21138cf8428befed1125d3bc3a88c85259ea903d3be011a7e",
+    "2c11a86d46c1e28e300cb5e6981de87ccf7e4f6646c9244a88af66c36d075fcc",
+    "ec2032af37f3e1036c0894a5dd14eccfb01b5a52baab8fbcb0ba9a5911c248d3",
+    "f2456f83df5f619f266b8b88737c9626605b6ceb89231bf51b49fd88ef83e50a",
+    "43a0798bec190483a772989ed92582cb43c598981ef4470e210c1737643d41d5",
+    "19f61820997d92f734af9c232b29610b20807aea7476509b1b94b1f6aecf6746",
+    "e35a8b96acf7075979f32cbfb003425eebad422f61d7c1adeccf916fa988c0c9",
+    "a0bc8c53cc31ccb3a96e0fff8480eb6b7631c21e07b71773f437411a058e3d8f",
+    "3fd39238fef4fa671cd23aa13bedd7b2bf2514b3451cf870967e26b82e8a582b"
+  ],
+  "metadata_sha256": "97c79744b4fdf3de692421f05435481b6e57e180f46bb1f8f3314534c81855a4",
+  "private_sha256": "539248c57850e9a28faae049c77b0355583c30d4f07e540c5d5e63fb62e48b32",
+  "qrels_access": false,
+  "ranking_calls": 0,
+  "provider_calls": 0,
+  "source_fulltext_in_git": false
+}

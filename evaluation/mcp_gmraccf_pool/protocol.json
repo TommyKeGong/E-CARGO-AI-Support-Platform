@@ -1,0 +1,15 @@
+{
+ "scope":"P2 single GMRACCF paper; local benchmark-only; no question/qrels/ranking input; independent AI curation, not human/expert approval or external release",
+ "doi":"10.26599/TST.2023.9010145",
+ "publisher":"https://www.sciopen.com/article/10.26599/TST.2023.9010145",
+ "pdf_origin":"https://www.sciopen.com/local/article_pdf/10.26599/TST.2023.9010145.pdf",
+ "license_url":"https://creativecommons.org/licenses/by/4.0/",
+ "edition":"774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+ "physical_pages":15,
+ "printed_pages":"247–261",
+ "normalization":"pypdf 6.21.4 default extract_text; dehyphenation across newline between lowercase letters; Unicode NFKC; collapse whitespace; codepoint offsets within each physical page",
+ "candidate_unit":"scan every normalized physical page, structural author-body bounds only, split on terminal punctuation plus next capitalized word; retain self-contained contiguous complete sentence(s), max640 chars and preferably >=80; no cross-page fragments; nonoverlap; no selection by query",
+ "page_rule":"p1 author abstract body only before keywords, plus introduction if clearly isolated from contact/front matter; p2–12 body only, hold unclear leading/trailing fragments; p13 before Acknowledgment; p14–15 entirely references/admin/biography. Hold ambiguous layout and equation/table/figure regions even if prose-like.",
+ "exclusions":"author-written evidence only; no quoted third-party content or citation-attribution ambiguity, references, table/figure/caption, numbered formula or math glyphs, header/footer, contact details, unreadable encoding, duplicate/merged columns, incomplete sentences or ambiguous source boundaries; do not reconstruct missing characters",
+ "review":"mechanical risk filters identify candidates, then inspect every passing excerpt in order for page/structural integrity and readable author-written prose. Hold uncertain boundaries. Existing pypdf font warning is not proof of correct mathematical extraction. Public metadata only; full text outside repository. No claims of full article coverage."
+}

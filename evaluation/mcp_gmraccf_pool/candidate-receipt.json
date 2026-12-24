@@ -1,0 +1,1020 @@
+{
+  "protocol_sha256": "8cc455259ee781ef2328ff3b4d7e2f403c703ab97da41fb82335f2d6a7199d2a",
+  "source_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+  "pypdf": "6.21.4",
+  "status": "mechanically screened, NOT reviewed or approved",
+  "candidate_count": 114,
+  "mechanical_held_count": 135,
+  "held_reasons": {
+    "leading_fragment_risk": 12,
+    "citation_or_attribution_risk": 30,
+    "length": 39,
+    "formula_or_missing_glyph_risk": 16,
+    "figure_table_heading_admin_contact_or_header": 26,
+    "boundary": 8,
+    "low_prose_density": 1,
+    "invalid_encoding": 3
+  },
+  "mechanical_holds": [
+    {
+      "id": "gmraccf-p02-s001",
+      "page": 2,
+      "locator": "p2:0-80",
+      "sha256": "a8677285c7356df08a669a01bc9efa74fe9bd122e9fa0fbf47e0d678eb41a797",
+      "reason": "leading_fragment_risk"
+    },
+    {
+      "id": "gmraccf-p02-s006",
+      "page": 2,
+      "locator": "p2:569-697",
+      "sha256": "0c688cce0e2860b350ebc21316560624bd8f344bde919b4a601a9467b874a8a6",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p02-s015",
+      "page": 2,
+      "locator": "p2:2083-2144",
+      "sha256": "2b23296b561ecab9ee5a025de51d8fe9c8c17ff9d01bc76d94dbfbafa7185f1b",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p02-s019",
+      "page": 2,
+      "locator": "p2:2807-3343",
+      "sha256": "c765320ed9010c34eba8e35a5898605b0bf9b8386cc8bfb0f78319612a5450b2",
+      "reason": "formula_or_missing_glyph_risk"
+    },
+    {
+      "id": "gmraccf-p02-s021",
+      "page": 2,
+      "locator": "p2:3437-3474",
+      "sha256": "32409b8842abc1094dfe630f000a6bd05e738e88960e3efcd10c5c0217180c17",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p02-s022",
+      "page": 2,
+      "locator": "p2:3475-3548",
+      "sha256": "7caedb290d676ba3426dd55d66fdfd6f67b1258766ccd4cc0ed733421d199eda",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p02-s023",
+      "page": 2,
+      "locator": "p2:3549-3615",
+      "sha256": "bb7acefd65afe16bfe5ca4dd35b9ac39b6490d059906bffabb538d7e041133c5",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p02-s025",
+      "page": 2,
+      "locator": "p2:3720-3793",
+      "sha256": "3e7699743da1f9e0d1d3af2bb154a54fe8fc81688df21ff31e0d963d46c360ed",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p02-s026",
+      "page": 2,
+      "locator": "p2:3794-3841",
+      "sha256": "fad4f3d3cc30e769629ca4ba83b8e7f4c823d4b2f50c95603749328cc412b5c5",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p02-s029",
+      "page": 2,
+      "locator": "p2:4122-4180",
+      "sha256": "68883c160c130440afe50aa5fdd757c6e012e1b42e346a9cde9a72706ceebef3",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p02-s030",
+      "page": 2,
+      "locator": "p2:4181-4257",
+      "sha256": "d8e0ae11eb72ca160816fa1fd54b54c25ad5f1c50e4dad600c5231a9540f3f41",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p02-s031",
+      "page": 2,
+      "locator": "p2:4258-4366",
+      "sha256": "d6f5377d84d8e6466a67be93a2b4b4e045ea6f226d9166117a293826443d3dc4",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p02-s034",
+      "page": 2,
+      "locator": "p2:4535-4756",
+      "sha256": "7b1ab5f36f2fccfa93eda4f58edf5ee00741b904398260ee2c4d6d167c8f30e3",
+      "reason": "boundary"
+    },
+    {
+      "id": "gmraccf-p03-s001",
+      "page": 3,
+      "locator": "p3:0-320",
+      "sha256": "705996bf5ae993850dc2df9d04fa3ca5ab317c03574a318ce5de0ba1711a234e",
+      "reason": "leading_fragment_risk"
+    },
+    {
+      "id": "gmraccf-p03-s003",
+      "page": 3,
+      "locator": "p3:533-636",
+      "sha256": "201cb3e42343d45388837141759bfd5a71b4273c18601b5b00ba06a3500b136a",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p03-s007",
+      "page": 3,
+      "locator": "p3:1183-1286",
+      "sha256": "2377334d96596060ae03f89f5eaaa6bf1c3f1d5a848c3d66a78c0eeff1b674c6",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p03-s008",
+      "page": 3,
+      "locator": "p3:1287-1435",
+      "sha256": "7e707c8f4891a46c2b054bf1435adbbb37fc4c123c95ed63387f656e1cdf73a7",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p03-s009",
+      "page": 3,
+      "locator": "p3:1436-1503",
+      "sha256": "5f79e2257e07f91942717913143d101bdf83748dcb0017c3e98467e7906875dd",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p03-s010",
+      "page": 3,
+      "locator": "p3:1504-1726",
+      "sha256": "5e9cf2e4a02739c6ec812a61c0d9cadcd985b267353a365eeacabf380f6c8d62",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p03-s011",
+      "page": 3,
+      "locator": "p3:1727-1754",
+      "sha256": "1b1b249c88fd5c69318e2732f76cfa38858e105091b8a331e6c95623a49d464a",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p03-s012",
+      "page": 3,
+      "locator": "p3:1755-1817",
+      "sha256": "57334ce5866d42f33be0d8452f389e496957077828bf7947f47c41c9382b710e",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p03-s013",
+      "page": 3,
+      "locator": "p3:1818-1974",
+      "sha256": "cf3a2bc85bc2e3ff88a26393136ecf8b046d1081997c79d70cf24cf21d05905f",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p03-s014",
+      "page": 3,
+      "locator": "p3:1975-2072",
+      "sha256": "35a459631bd82f8d1aeaf22a33d85b0e51e40e1b5f61e91cb7c9575ddf3036d3",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p03-s015",
+      "page": 3,
+      "locator": "p3:2073-3538",
+      "sha256": "1dafec455b0f6e83952636e93a2eef155bba65badc516ae60b3635889089e19b",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p04-s001",
+      "page": 4,
+      "locator": "p4:0-102",
+      "sha256": "118355c9ba59418f13eabed84a8aaeeea6b18604e97ca805e659d36bc0854772",
+      "reason": "leading_fragment_risk"
+    },
+    {
+      "id": "gmraccf-p04-s003",
+      "page": 4,
+      "locator": "p4:236-317",
+      "sha256": "6f4ee09ac4665c4987bccd1fb2e493066acf37dc763a9a39e106d2b95cbc9b87",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p04-s010",
+      "page": 4,
+      "locator": "p4:1190-1354",
+      "sha256": "22470fd1d372163a44d8efaf4bb4bef5489ef7a22518eb5026d236e1f963a3ef",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p04-s012",
+      "page": 4,
+      "locator": "p4:1496-1573",
+      "sha256": "9036df3e9b558ddc509a06ce5acb197e675f34e8d45ee80326b9f5ebc7cbf55c",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p04-s014",
+      "page": 4,
+      "locator": "p4:1787-2372",
+      "sha256": "73855ec38d4085d0d17ebb66112cf6d3d229e89784ff4bbfe0eb7724b2ca6843",
+      "reason": "formula_or_missing_glyph_risk"
+    },
+    {
+      "id": "gmraccf-p04-s018",
+      "page": 4,
+      "locator": "p4:2875-3317",
+      "sha256": "15f0048a153c2f877f75b0103b700a88c364bb95bb5c57990189d997ccb604a8",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p04-s019",
+      "page": 4,
+      "locator": "p4:3318-3369",
+      "sha256": "49272932507d56d0acbc2d700a5683d71bd0bc2ba08bd4a5abc0702af45e5caf",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p04-s020",
+      "page": 4,
+      "locator": "p4:3370-3412",
+      "sha256": "2321aa20ff16ab260c14bb182f06656b683da7c62af398072a8431789a2e5cb7",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p04-s021",
+      "page": 4,
+      "locator": "p4:3413-3655",
+      "sha256": "e1a06fa248c5f3c41e747dac95f7a6b1b990c70a8a2b42ec6f0203659967af3e",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p04-s023",
+      "page": 4,
+      "locator": "p4:3814-3866",
+      "sha256": "d0222c6fdd3d14dc07e592f2d6ced8f33d7aa7a6c48b8e15330649448cee696d",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p04-s025",
+      "page": 4,
+      "locator": "p4:3996-4203",
+      "sha256": "8027db7748f6f16588b09ccf99dfdb3a0bb771631b43e889be5efecf108998a2",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p04-s026",
+      "page": 4,
+      "locator": "p4:4204-4279",
+      "sha256": "2f618cf7d017809e6658ba918192310aa3f74884c17e2d67117a50cba009923f",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p04-s027",
+      "page": 4,
+      "locator": "p4:4280-4547",
+      "sha256": "a3e6ddaa85c6aef177caab5f792cb1b730c5051bcda01c301e3b2e10aa455786",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p04-s028",
+      "page": 4,
+      "locator": "p4:4548-4710",
+      "sha256": "d4b57de2f290e5c2f6d0c1c5cabffe5850bcf534e21a42dd25bf4cd26e6e728b",
+      "reason": "boundary"
+    },
+    {
+      "id": "gmraccf-p05-s001",
+      "page": 5,
+      "locator": "p5:0-223",
+      "sha256": "4370c56123e4676b34352bf6e92eec13abdf4066f10bae5ef0c8ee0e70610972",
+      "reason": "leading_fragment_risk"
+    },
+    {
+      "id": "gmraccf-p05-s003",
+      "page": 5,
+      "locator": "p5:318-348",
+      "sha256": "a949634f8c39251c899d45852628e0f41ab7e528d47c31b16fc7dc34f1fd8d2f",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p05-s004",
+      "page": 5,
+      "locator": "p5:349-537",
+      "sha256": "30ddfb7622ccf2158550e48a917b68ae0183751069f449ba61bed5f96ba5f0d4",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p05-s005",
+      "page": 5,
+      "locator": "p5:538-603",
+      "sha256": "3bd1baeff1dddc446319578570a5a58bd043cc58e19316e528955d5fa2be4d09",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p05-s006",
+      "page": 5,
+      "locator": "p5:604-734",
+      "sha256": "eb9b56fd3b4332b37030f0bcd55fcfd052d999fa1d8f31da262f274437c76793",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p05-s007",
+      "page": 5,
+      "locator": "p5:735-870",
+      "sha256": "2e5c1cbe581d5b0a1515bdca908d39a20e0273b460cb1182298a653b7a4a350a",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p05-s008",
+      "page": 5,
+      "locator": "p5:871-1115",
+      "sha256": "29e8323c62e7759cebe468548240617d4780a6b0e9359570cc9dfe5f351a0e8d",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p05-s010",
+      "page": 5,
+      "locator": "p5:1325-1547",
+      "sha256": "893bcef9162721327b33ffafb5d7a6a6dd609232812ebc5231fbcdab332463ff",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p05-s011",
+      "page": 5,
+      "locator": "p5:1548-2403",
+      "sha256": "4af2ce02cab4cd56e80290e8dd01f5a680762d88b11a339ff077ad26c4461c64",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p05-s013",
+      "page": 5,
+      "locator": "p5:2505-2608",
+      "sha256": "579d99c17756a1aed31424e0fe6640e9f0bcdc9c1458c9ebc8a7aad31cfcca4e",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p05-s017",
+      "page": 5,
+      "locator": "p5:3145-3483",
+      "sha256": "e5babd296c47dcd02a60232bf25c9aff79565263d9d44fcd174cb1ad36b1d1c6",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p05-s018",
+      "page": 5,
+      "locator": "p5:3484-3541",
+      "sha256": "a5dcafd521248dc1505a46f7ee0c615f3b7fd6f60ae6a65c11e816ec1dbe3ff2",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p05-s019",
+      "page": 5,
+      "locator": "p5:3542-3776",
+      "sha256": "746f6ef54d6b1d9154947fd184bb32cd4b720988ff72c563981bc6e51330e265",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p05-s020",
+      "page": 5,
+      "locator": "p5:3777-3941",
+      "sha256": "cda198b9495e4786e34df63816cfe9da94d3227f0881efd0d77bdb638f1da1aa",
+      "reason": "formula_or_missing_glyph_risk"
+    },
+    {
+      "id": "gmraccf-p05-s021",
+      "page": 5,
+      "locator": "p5:3942-4874",
+      "sha256": "3db6fa1875457ed8696bc51bcae34d6f1fcd4a1276aa5363af425217c79a1c54",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p06-s001",
+      "page": 6,
+      "locator": "p6:0-242",
+      "sha256": "5eb834a2c9c977daf9485e82db7f05fa1ca1b15c1e5f9477711141cca36f6f6c",
+      "reason": "leading_fragment_risk"
+    },
+    {
+      "id": "gmraccf-p06-s002",
+      "page": 6,
+      "locator": "p6:243-651",
+      "sha256": "5eef68107f76c8675a8cec74db0f3bb839173355edf0ed0e3332480040369a77",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p06-s003",
+      "page": 6,
+      "locator": "p6:652-1547",
+      "sha256": "dc0f26d51a1c0d21476bbc26dea047e273be982c607c4aed728e3688c1ba09fd",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p06-s004",
+      "page": 6,
+      "locator": "p6:1548-1676",
+      "sha256": "d97c26873229ef2089d483f0293cdd230d4cf5f9cf3bdfc9af71ce1d3988ba35",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p06-s005",
+      "page": 6,
+      "locator": "p6:1677-1717",
+      "sha256": "0bde20ce92ef92ae5cdc34f02cc8130fa040ed519e89b97bb7e3d1c576225e69",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p06-s008",
+      "page": 6,
+      "locator": "p6:2052-2085",
+      "sha256": "d6ef61a8a3c91b1fe5b6acc0da0683b9dcc969ecf43dc1b104c7a7bd540a87b5",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p06-s012",
+      "page": 6,
+      "locator": "p6:2584-2719",
+      "sha256": "9aecf4859f154108f9a9a3f109e7e93ce2ebe43fab957b3f8d3d3862a2d46e6b",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p06-s018",
+      "page": 6,
+      "locator": "p6:3539-3673",
+      "sha256": "2661406a2641288a197b81532f53afb7e6631dbc438e89fca5c6d73b5d6b2403",
+      "reason": "boundary"
+    },
+    {
+      "id": "gmraccf-p07-s001",
+      "page": 7,
+      "locator": "p7:0-44",
+      "sha256": "a59b460ff5725f52934e1f5d9d9d45443c84897fad2b5d2064ec2bfd1eb6c1d6",
+      "reason": "leading_fragment_risk"
+    },
+    {
+      "id": "gmraccf-p07-s002",
+      "page": 7,
+      "locator": "p7:45-151",
+      "sha256": "c69a8736af0e6143cd98809e352f0f0a79138fe7c34b11baf88d7124c8c89ba0",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p07-s003",
+      "page": 7,
+      "locator": "p7:152-268",
+      "sha256": "cd8f6976ba369a7736b120cb5907f6f3f01bf67aa1b5cdcc3999ce06b320194a",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p07-s005",
+      "page": 7,
+      "locator": "p7:373-528",
+      "sha256": "f24f4439475f4a7bb25d305ec6e679eac76908ee8594e3420bc233a11b1cc053",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p07-s006",
+      "page": 7,
+      "locator": "p7:529-710",
+      "sha256": "ff7be9ff188fc87f8b9b862204cbc77e3bf32f46e117b9c5ca2022153ab361dc",
+      "reason": "formula_or_missing_glyph_risk"
+    },
+    {
+      "id": "gmraccf-p07-s007",
+      "page": 7,
+      "locator": "p7:711-1241",
+      "sha256": "a801b1e050ef21c98bd5fcc6802d8ce296348c51af0cc9382fa8fb5790d1cb04",
+      "reason": "formula_or_missing_glyph_risk"
+    },
+    {
+      "id": "gmraccf-p07-s009",
+      "page": 7,
+      "locator": "p7:1383-1482",
+      "sha256": "c300965952c4c2a8647e861b53590b208781af399fc3ed4844bf1d3ab5f3b7f8",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p07-s010",
+      "page": 7,
+      "locator": "p7:1483-1597",
+      "sha256": "b6da5dc98dab8e1e538181f40677f9ac78ff35d25c4786afa7b2712b82105789",
+      "reason": "low_prose_density"
+    },
+    {
+      "id": "gmraccf-p07-s011",
+      "page": 7,
+      "locator": "p7:1598-1643",
+      "sha256": "ce4b9463a90bf279686ab7c3683f13c15623db14225a9acb8b51334c74dcc09d",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p07-s012",
+      "page": 7,
+      "locator": "p7:1644-1813",
+      "sha256": "7f20e301038e1cdca7b5cea8fcf75b2edf732d051360531ca1b54c30e1bee45d",
+      "reason": "invalid_encoding"
+    },
+    {
+      "id": "gmraccf-p07-s018",
+      "page": 7,
+      "locator": "p7:2697-2778",
+      "sha256": "eb70ce61b9ec98cde37f92367eb8d43696c0246241c304c32ced3ab724449099",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p07-s019",
+      "page": 7,
+      "locator": "p7:2779-3189",
+      "sha256": "cbc4a9696e592c3bc0c4f4615b46f59b593e72ca639b8f6953065e55d1fb8040",
+      "reason": "formula_or_missing_glyph_risk"
+    },
+    {
+      "id": "gmraccf-p07-s020",
+      "page": 7,
+      "locator": "p7:3190-3520",
+      "sha256": "adc14ad00ccac8e72786705721d61e42959e3088c27c63f96c08abb8f2b87b57",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p07-s021",
+      "page": 7,
+      "locator": "p7:3521-4178",
+      "sha256": "7c75bf1da85c58e1d43c7148439365d485c60cf3e9694f9589156a9731b3810b",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p08-s001",
+      "page": 8,
+      "locator": "p8:0-618",
+      "sha256": "d7bf98efa5b9a06e19fb7310552c17c0d333e7e4e19519d47d295a4878a6bf0c",
+      "reason": "leading_fragment_risk"
+    },
+    {
+      "id": "gmraccf-p08-s003",
+      "page": 8,
+      "locator": "p8:701-1156",
+      "sha256": "18ce1b8756feeaeb9eb7ccbfa69d2e0b1688065e45ff10e18cfbcf99e2f2ad84",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p08-s005",
+      "page": 8,
+      "locator": "p8:1389-1754",
+      "sha256": "1c8d503db32052f5749bbec3b0a90893a83fc0fba84a28cd6e0873a6df84e550",
+      "reason": "formula_or_missing_glyph_risk"
+    },
+    {
+      "id": "gmraccf-p08-s007",
+      "page": 8,
+      "locator": "p8:1858-1993",
+      "sha256": "9a6631eafda1135f5ce3e1e2be198146cac95b9bb0fc3218c41fa72783c1e40f",
+      "reason": "formula_or_missing_glyph_risk"
+    },
+    {
+      "id": "gmraccf-p08-s008",
+      "page": 8,
+      "locator": "p8:1994-2028",
+      "sha256": "0d5e2203ab86a81a0bba7d09d03a4af80cef19a1d04eb304df1e4f7607e1fc4d",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p08-s009",
+      "page": 8,
+      "locator": "p8:2029-2073",
+      "sha256": "0a5f17c8ff6a441fc8a8818f0bff458887ce980d3c70d103c4ff6c34c37f57c0",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p08-s010",
+      "page": 8,
+      "locator": "p8:2074-2284",
+      "sha256": "236480c2e9064d5ea224f3a64d9378794c0852f129da3ab2034409791a95f5ba",
+      "reason": "formula_or_missing_glyph_risk"
+    },
+    {
+      "id": "gmraccf-p08-s013",
+      "page": 8,
+      "locator": "p8:2604-2937",
+      "sha256": "034eb636882ab9b61a12e7c9cd258d08dfcccefc5e2fa222c23a8665af307b29",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p08-s018",
+      "page": 8,
+      "locator": "p8:3458-3735",
+      "sha256": "8e7f2815091e35322f4c722c695cc9d5b8de16b4da08694caefebd6ce1d2378a",
+      "reason": "boundary"
+    },
+    {
+      "id": "gmraccf-p09-s001",
+      "page": 9,
+      "locator": "p9:0-181",
+      "sha256": "7b13cef08c92d28bbaf3b2b5bfa4bea6fa606ce36ecd7e2a9e86dae6f2526c30",
+      "reason": "leading_fragment_risk"
+    },
+    {
+      "id": "gmraccf-p09-s004",
+      "page": 9,
+      "locator": "p9:404-592",
+      "sha256": "f623526e5290cacb012b130e2b32819d7012be92c315c521beda30fd81803855",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p09-s006",
+      "page": 9,
+      "locator": "p9:756-831",
+      "sha256": "133cf3fef8b3ae9a5988898541ac29ca613eb7917177b1aba1453e7043b7b0b1",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p09-s008",
+      "page": 9,
+      "locator": "p9:999-1703",
+      "sha256": "acd81ace21cc1d53c86a87e3a3ce62e979126eaa82f46db64d706fa3c323c1c4",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p09-s009",
+      "page": 9,
+      "locator": "p9:1704-1849",
+      "sha256": "e98b544c4918205991f81352e56eb21e8d90cd34e383fd3661cb075fc1a22b9e",
+      "reason": "formula_or_missing_glyph_risk"
+    },
+    {
+      "id": "gmraccf-p09-s010",
+      "page": 9,
+      "locator": "p9:1850-2482",
+      "sha256": "a3953e84d06ecb75279c89b479a76195529af35c20c0ce5a2f7af96cda631a2a",
+      "reason": "formula_or_missing_glyph_risk"
+    },
+    {
+      "id": "gmraccf-p09-s012",
+      "page": 9,
+      "locator": "p9:2581-2797",
+      "sha256": "d66439f73dc73e7421096be5a9a0e269c97dc363fb22e74e3ca108fa8600516e",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p09-s013",
+      "page": 9,
+      "locator": "p9:2798-2842",
+      "sha256": "0a5f17c8ff6a441fc8a8818f0bff458887ce980d3c70d103c4ff6c34c37f57c0",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p09-s014",
+      "page": 9,
+      "locator": "p9:2843-3165",
+      "sha256": "ddee6447bc6104a69e400c1760855834a0e6d823c5678b087a8341dc83e327fe",
+      "reason": "formula_or_missing_glyph_risk"
+    },
+    {
+      "id": "gmraccf-p09-s015",
+      "page": 9,
+      "locator": "p9:3166-3450",
+      "sha256": "b5b3182e9c87e5634e0403ff4311f673cd23b128c1bb2f82fd0428de58b501dd",
+      "reason": "invalid_encoding"
+    },
+    {
+      "id": "gmraccf-p09-s018",
+      "page": 9,
+      "locator": "p9:3845-3947",
+      "sha256": "3d73bd67329d04f83162712fab885dd7a6f9d83edef95311df09cb22d19ca5c3",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p09-s019",
+      "page": 9,
+      "locator": "p9:3948-4054",
+      "sha256": "3c4bb6294a93c67874312e91828609334f9a0b69e351ef8fa7a29d44c91f9029",
+      "reason": "boundary"
+    },
+    {
+      "id": "gmraccf-p10-s001",
+      "page": 10,
+      "locator": "p10:0-288",
+      "sha256": "46b7e54a0756670579329460a59de7a95c93df7051762ffcde33f409ff6a4e5d",
+      "reason": "leading_fragment_risk"
+    },
+    {
+      "id": "gmraccf-p10-s003",
+      "page": 10,
+      "locator": "p10:416-561",
+      "sha256": "68ae95c149063c4d0942e22d841a41a60a53fe9bf5560385ce3285158127c07a",
+      "reason": "formula_or_missing_glyph_risk"
+    },
+    {
+      "id": "gmraccf-p10-s006",
+      "page": 10,
+      "locator": "p10:1029-1206",
+      "sha256": "7964b387133c3590a2e96950b42d236f9132157c82ef57bb17f2130e6b8ebda1",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p10-s007",
+      "page": 10,
+      "locator": "p10:1207-2093",
+      "sha256": "6bbf76979b3bc85ed0f731e3dfd48957c4581b1400b940418b739fb7d32c9cfc",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p10-s009",
+      "page": 10,
+      "locator": "p10:2188-2656",
+      "sha256": "4ebe9d7ae797856af7cfc260bb7c9e731bc55f72d7612e3bb259fa7d2442fd3a",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p10-s011",
+      "page": 10,
+      "locator": "p10:2779-2860",
+      "sha256": "5e249ce9af2a733bdcbb9f50d5e90c4b3e1ca15ee73a19dd8a001643fc26e03a",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p10-s012",
+      "page": 10,
+      "locator": "p10:2861-3469",
+      "sha256": "e10325d4b7c43740f2ae07334b1fa6869d5e9fa60e790746f0d2cc3750284dc1",
+      "reason": "invalid_encoding"
+    },
+    {
+      "id": "gmraccf-p10-s013",
+      "page": 10,
+      "locator": "p10:3470-3566",
+      "sha256": "f3bb7c4ca27ff31d9afc06a48bd9dc88e41d6628fa3c1dac3438bb443974d2ad",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p10-s015",
+      "page": 10,
+      "locator": "p10:3760-3852",
+      "sha256": "83b7eaa68fe497c3c5986f4606c7e4505d9960e31c1ee4aed3d60b1360aec98e",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p10-s016",
+      "page": 10,
+      "locator": "p10:3853-4013",
+      "sha256": "9390cac1170c24140ec249238a7aba26f072ac5890d7a012f4d93c5f6e95b732",
+      "reason": "boundary"
+    },
+    {
+      "id": "gmraccf-p11-s001",
+      "page": 11,
+      "locator": "p11:0-95",
+      "sha256": "e80dc4002158880fb096f6b5fa22343cdce0031faa68c8bfd3f0c7e078fd1e10",
+      "reason": "leading_fragment_risk"
+    },
+    {
+      "id": "gmraccf-p11-s002",
+      "page": 11,
+      "locator": "p11:96-205",
+      "sha256": "2c5d9d9423b9d904f2d9cad657a6bd979e7fde0909d46dc7795b1c9a3aeeeae2",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p11-s003",
+      "page": 11,
+      "locator": "p11:206-362",
+      "sha256": "277480a194d8c35c8d15f19f303e7d227296182cf52367b91bef5fdd5eb74560",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p11-s004",
+      "page": 11,
+      "locator": "p11:363-738",
+      "sha256": "0c9ca2c45b357443e33c8749b2a9b840d306fee8d7fc45df74c4e2c250a31e04",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p11-s005",
+      "page": 11,
+      "locator": "p11:739-1097",
+      "sha256": "bacb35c9a03cdbcdd9e61550869e52b0e63c456dde20cb915b22f8fa2e112adf",
+      "reason": "formula_or_missing_glyph_risk"
+    },
+    {
+      "id": "gmraccf-p11-s006",
+      "page": 11,
+      "locator": "p11:1098-1261",
+      "sha256": "0932426fed85a8cbfb18b5b3299fd769f452b4d7a089fabed6deded7262501b6",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p11-s007",
+      "page": 11,
+      "locator": "p11:1262-1728",
+      "sha256": "0e503d3ef755ddf6cd9dcb53bb844ba39877fe46ebc06bdc069e287c532e0163",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p11-s008",
+      "page": 11,
+      "locator": "p11:1729-1797",
+      "sha256": "2a13450199761043acb2b1561d2c2e56fb2c2d267da5833951e745bbb547a75c",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p11-s009",
+      "page": 11,
+      "locator": "p11:1798-2180",
+      "sha256": "4a60d24a0e5c12a2794cc154c37cb5b8ebacf8f0344538c3599d9d51eaa230a9",
+      "reason": "boundary"
+    },
+    {
+      "id": "gmraccf-p12-s001",
+      "page": 12,
+      "locator": "p12:0-43",
+      "sha256": "eb35447a9067580dd701ce0434c63a1bd77a5dd44b98bbb1c5bc2f433024f950",
+      "reason": "leading_fragment_risk"
+    },
+    {
+      "id": "gmraccf-p12-s003",
+      "page": 12,
+      "locator": "p12:282-944",
+      "sha256": "004b49739f148b608fe90149d0d834706f853f2b5334687bd2a8fc23ec5944de",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p12-s004",
+      "page": 12,
+      "locator": "p12:945-1150",
+      "sha256": "7faa804dd78f671991f99788e6bb4e081679bd77f193262987e2b4f03e7eba9b",
+      "reason": "formula_or_missing_glyph_risk"
+    },
+    {
+      "id": "gmraccf-p12-s005",
+      "page": 12,
+      "locator": "p12:1151-1509",
+      "sha256": "6b45f0ef557d91d192341b53d520f0d0e7bc37abe6fc3f6cb081d94569826846",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p12-s010",
+      "page": 12,
+      "locator": "p12:2073-2233",
+      "sha256": "39fa78135eeeff7f19efde49d9a802acca6e8d30262b63ada26a74e0a45cc64c",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p12-s012",
+      "page": 12,
+      "locator": "p12:2430-2760",
+      "sha256": "2c42fb0543379988bbb05e7d19ec56e4fede3cadd7ff6e96dc1a4d2bb5f69504",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p12-s013",
+      "page": 12,
+      "locator": "p12:2761-2917",
+      "sha256": "a71bad61d9d1ec83ae71b176537cf216140b165eb45f57f4664258647e839387",
+      "reason": "figure_table_heading_admin_contact_or_header"
+    },
+    {
+      "id": "gmraccf-p12-s014",
+      "page": 12,
+      "locator": "p12:2918-3057",
+      "sha256": "1e0d6712db77fa899df033e33ad798b4e41db1111f877c3d443438848ca20d71",
+      "reason": "boundary"
+    },
+    {
+      "id": "gmraccf-p13-s001",
+      "page": 13,
+      "locator": "p13:0-62",
+      "sha256": "ca2ad4c80d430052cb8c9ce930bc1cf315ad75fe7c8d5639a599e25fad992391",
+      "reason": "leading_fragment_risk"
+    },
+    {
+      "id": "gmraccf-p13-s004",
+      "page": 13,
+      "locator": "p13:383-523",
+      "sha256": "c7aa863dcb8a426d76f02bb916c2d5ac57e40bc1751271c751729b40dc9c793a",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p13-s005",
+      "page": 13,
+      "locator": "p13:524-645",
+      "sha256": "ab0ce6e4e6cfb20438874f1bc98d58a913c94f387545252f6e94515d125b4bd9",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p13-s006",
+      "page": 13,
+      "locator": "p13:646-725",
+      "sha256": "fda5d2e0f4e17cc4852662272fde70fa98c8e8351d8b832f57124801bad6b264",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p13-s007",
+      "page": 13,
+      "locator": "p13:726-897",
+      "sha256": "dd04efe8df19ab46ea0af43e3bd1822b484ca26c0ab859bfa2fb1c07abba1ab4",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p13-s011",
+      "page": 13,
+      "locator": "p13:1300-1348",
+      "sha256": "ee9fa6b72dbbd87f80148030ef677527ddb57e5f735d00be7f1082f625f87354",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p13-s013",
+      "page": 13,
+      "locator": "p13:1448-1594",
+      "sha256": "f8d1f12ac289117a22faf31f68476011f63301168348d9b08efacfc393bb56c4",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p13-s015",
+      "page": 13,
+      "locator": "p13:1798-1846",
+      "sha256": "a2f835ac981c75bbb27e4d8faf07dd7060eff692b3420b5573f87716462c38d2",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p13-s017",
+      "page": 13,
+      "locator": "p13:1994-2155",
+      "sha256": "23ed801c8e7e4207e0b9539ac3efc5c1d0c343718e1bfeec476b7268c7ccde9a",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p13-s018",
+      "page": 13,
+      "locator": "p13:2156-2296",
+      "sha256": "6f860749a5e6e0d15c2c0eba920cba2759805b68937bd08a87ec55c03f8f938e",
+      "reason": "citation_or_attribution_risk"
+    },
+    {
+      "id": "gmraccf-p13-s023",
+      "page": 13,
+      "locator": "p13:3171-3236",
+      "sha256": "ab71d500ceb7c910ae894bd4bd310fb140c68f7d9f636221b0a79ebb3948cc42",
+      "reason": "length"
+    },
+    {
+      "id": "gmraccf-p13-s028",
+      "page": 13,
+      "locator": "p13:3934-4432",
+      "sha256": "1add5945dda732d87aa4f08efcd696d8b55fa37939094281e3a96e51da3ce5cb",
+      "reason": "formula_or_missing_glyph_risk"
+    }
+  ],
+  "excluded_regions": [
+    {
+      "page": 1,
+      "start_char": 0,
+      "end_char": 135,
+      "reason": "front_matter"
+    },
+    {
+      "page": 1,
+      "start_char": 1538,
+      "end_char": 3638,
+      "reason": "mixed_frontmatter_intro_contact_not_cleanly_separated"
+    },
+    {
+      "page": 13,
+      "start_char": 4433,
+      "end_char": 4607,
+      "reason": "acknowledgment_admin"
+    },
+    {
+      "page": 14,
+      "start_char": 0,
+      "end_char": 5729,
+      "reason": "references_admin_biography_page"
+    },
+    {
+      "page": 15,
+      "start_char": 0,
+      "end_char": 4431,
+      "reason": "references_admin_biography_page"
+    }
+  ],
+  "page_hashes": [
+    "c88e719c278d3a3c35490aaac4dedba76f9ea82c1109d836c0cb8d170a1b811c",
+    "5dd60292d6cfb3583098392bced843983fe55533ed86fbc612c384e8689c4870",
+    "cd3e97a213dbdd14a41e828e13403d6612fe0c3405fd79f5f6c5569f38d09eee",
+    "37d20500efa0e10bbcf52e0b3b1f8c8317fe6835efae96063ae448ad29604e0c",
+    "848728abf28349d64ac8fe0c8588b6db512971268c324c48854ab5ce4c6c4d7f",
+    "ce640b1b162fe7e61054abf9f52ecce63ae3765b1250ee25df4ca0c503ffef70",
+    "5226bafc8216b1e21138cf8428befed1125d3bc3a88c85259ea903d3be011a7e",
+    "2c11a86d46c1e28e300cb5e6981de87ccf7e4f6646c9244a88af66c36d075fcc",
+    "ec2032af37f3e1036c0894a5dd14eccfb01b5a52baab8fbcb0ba9a5911c248d3",
+    "f2456f83df5f619f266b8b88737c9626605b6ceb89231bf51b49fd88ef83e50a",
+    "43a0798bec190483a772989ed92582cb43c598981ef4470e210c1737643d41d5",
+    "19f61820997d92f734af9c232b29610b20807aea7476509b1b94b1f6aecf6746",
+    "e35a8b96acf7075979f32cbfb003425eebad422f61d7c1adeccf916fa988c0c9",
+    "a0bc8c53cc31ccb3a96e0fff8480eb6b7631c21e07b71773f437411a058e3d8f",
+    "3fd39238fef4fa671cd23aa13bedd7b2bf2514b3451cf870967e26b82e8a582b"
+  ],
+  "metadata_sha256": "50037e273d9fe44e07166ea815078ec7e91b79fc5ca01767f7505eaf6e985fd9",
+  "private_sha256": "a297f88bfde6287e2ac24b5d6379df56cc944b75a07882e0b4bad80e878abc0b",
+  "qrels_access": false,
+  "ranking_calls": 0,
+  "provider_calls": 0,
+  "source_fulltext_in_git": false
+}

@@ -1,0 +1,926 @@
+{
+  "reviewer": "independent AI curater, not human/expert; question-blind; no targets or retrieval results examined",
+  "protocol_sha256": "8cc455259ee781ef2328ff3b4d7e2f403c703ab97da41fb82335f2d6a7199d2a",
+  "source_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+  "candidate_metadata_sha256": "50037e273d9fe44e07166ea815078ec7e91b79fc5ca01767f7505eaf6e985fd9",
+  "candidate_private_sha256": "a297f88bfde6287e2ac24b5d6379df56cc944b75a07882e0b4bad80e878abc0b",
+  "review_count": 114,
+  "second_extractor_matches": 113,
+  "accepted_count": 69,
+  "hold_count": 45,
+  "method": "read all passing candidates in original document order; corroborate text on same physical page via pdftotext -raw after NFKC and whitespace-only removal; preserve pypdf L1 offsets and hashes; never repair or replace text from second extractor",
+  "decisions": [
+    {
+      "id": "gmraccf-p01-s001",
+      "locator": "p1:136-234",
+      "sha256": "e24ca3642ad3e9a3daf6677cba782d0d002dc4742172e04f73524794ca177cf5",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p01-s002",
+      "locator": "p1:235-506",
+      "sha256": "164e1d49c8e55fc5f09d9ae2262011e1c800a0795c59e50ffdeb1ad14adcf43c",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p01-s003",
+      "locator": "p1:507-721",
+      "sha256": "096685b60371e79442c0864e8b5581172f7577199d399ca2a7061f8efbfdaa7d",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p01-s004",
+      "locator": "p1:722-879",
+      "sha256": "c46e4b43aef0764e56885532d10567aa517b6576904f8c3267d55cebe17810d8",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p01-s005",
+      "locator": "p1:880-1037",
+      "sha256": "5965f03adbf7d2ecead383344c0d9ec94b21b210eccf6e2138775294397b6318",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p01-s006",
+      "locator": "p1:1038-1264",
+      "sha256": "fdc05b0ed19b12e346e22f5e2762b619fb826f5d63d29bbc1c1e16f72dff673c",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p01-s007",
+      "locator": "p1:1265-1374",
+      "sha256": "a639646114a3e80ceb867ee707dbbc86115ec94ecbbcb7e4a16e27edec40ff10",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p01-s008",
+      "locator": "p1:1375-1537",
+      "sha256": "b9908048df820ac7f8c702252b93a6ae77a6b0e9cfbe1468be9b507882047a22",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s002",
+      "locator": "p2:81-228",
+      "sha256": "f6198bb4450a566472d0eb98cb4cf55d6043368b21e68020e70229f2afdbc4d3",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s003",
+      "locator": "p2:229-347",
+      "sha256": "e8cd880e775d1b7a238834d0b0fd1f841d52ff27a334fb4bc6e06e6fa453cd4e",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s004",
+      "locator": "p2:348-434",
+      "sha256": "9ee71e06d7ff088b714a20371414f143481d9ae781a8e37b65d970103d374000",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s005",
+      "locator": "p2:435-568",
+      "sha256": "7e09784758c9deab88b36a18dad81fc60b3b22043999836250375935a66b0e04",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s007",
+      "locator": "p2:698-1000",
+      "sha256": "7a8f90c3ec0e3cb18429d3004014c6cbf25b9742431dcb4b1d3016bbfe765309",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s008",
+      "locator": "p2:1001-1104",
+      "sha256": "1925b04e6619c33d0b4af5f04d3f1bd33076d423a80e7dba6ebe6bc58b014455",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s009",
+      "locator": "p2:1105-1342",
+      "sha256": "790746cc7b1d0e67956a80eaed88c379907588f5acd2f02aed4ad71cd1581e62",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s010",
+      "locator": "p2:1343-1504",
+      "sha256": "0a56434a28681f1ec2f3d1cc4e1d6f06b80706f72281a383b4af08eef55dbcf8",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s011",
+      "locator": "p2:1505-1653",
+      "sha256": "cecc492700853071e818723494b5a17e861c1bb851d659cc895aca3f4b9f4b67",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s012",
+      "locator": "p2:1654-1739",
+      "sha256": "26899537255e1458fdaba6347d707245fe3c3dfd16c00f6694825ec5f2c412ca",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s013",
+      "locator": "p2:1740-1948",
+      "sha256": "a3ba022497c8365a2c4bff2700a2ab273a536fcd766f7c9dab0764f75d25089d",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s014",
+      "locator": "p2:1949-2082",
+      "sha256": "97f86f25a3e1ac89bef81c9ed04c2dba798ca86eba9aab2415bec654f394eee0",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s016",
+      "locator": "p2:2145-2344",
+      "sha256": "a095065074a1e28099630b8007cae0d5c50d3b961592162f872863d52633bf1e",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s017",
+      "locator": "p2:2345-2545",
+      "sha256": "41d25635eaae5d79f15409f5674d4f4feea72b487ed4d910e5af88b1e2e4f70d",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s018",
+      "locator": "p2:2546-2806",
+      "sha256": "d4eb70c6aeed6717d071663dc06489e059c9e5282281677738465c07732f9a91",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s020",
+      "locator": "p2:3344-3436",
+      "sha256": "192e5c259e61d99b16b3dddcda5859d346bc2c1d4ef2f6428f3fea073e0239e0",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s024",
+      "locator": "p2:3616-3719",
+      "sha256": "b53867539c765c4714ff1ee9ee08051b710114a866ac65bca5e92c5034d9c614",
+      "status": "hold",
+      "reason": "section_roadmap_or_reference_to_missing_definition",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s027",
+      "locator": "p2:3842-4015",
+      "sha256": "4f7fe25c710b87da13de783a0e09fa3cfbbf904fafcf4f512b9a882090db60c4",
+      "status": "hold",
+      "reason": "merged_section_heading_or_unreliable_boundary",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s028",
+      "locator": "p2:4016-4121",
+      "sha256": "4a971ede558ad545190c5b80954a65b2ce721e01438afe16115249766e56d71b",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s032",
+      "locator": "p2:4367-4448",
+      "sha256": "1757ccaaa1103d2bdee27619cd2eb400c8b4d917688b0df99cc9cb8308198230",
+      "status": "hold",
+      "reason": "dependent_fragment_or_unclear_antecedent",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p02-s033",
+      "locator": "p2:4449-4534",
+      "sha256": "a6750ab24fa15a83b3cd47637b1b90ebe45c7d4442c0a1c14949bf89e2794e57",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p03-s002",
+      "locator": "p3:321-532",
+      "sha256": "d1c51f58657986b9eb3a2cf1d834a20f79949dbddb33abf3c925bee6d8282242",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p03-s004",
+      "locator": "p3:637-916",
+      "sha256": "16ff8f6b029b53f2b1ef90ac9d75873147d59dd8b1ce743108d306831a1fd3c2",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p03-s005",
+      "locator": "p3:917-1045",
+      "sha256": "c6ca61c5b8df7b02c648e3518667d074d71039ec74cc1c398eb30847f781d0d4",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p03-s006",
+      "locator": "p3:1046-1182",
+      "sha256": "6a038d5b8f9f9c7b5e3d3a92de643703f6f2706f0e3893bf2d13d188d80f9690",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p04-s002",
+      "locator": "p4:103-235",
+      "sha256": "6435fa9b241f48d5cfd5cf619767838e482811474b87e7a1fe0942cea7d546ed",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p04-s004",
+      "locator": "p4:318-539",
+      "sha256": "187f242550e1255feec3043779b8398b870c21cd283c30c514e72835adf8a079",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p04-s005",
+      "locator": "p4:540-636",
+      "sha256": "522aeafc02f9b0a4ae1957ac6d3e23c6d6603cdcfb6420b6ba35033fcceb332d",
+      "status": "hold",
+      "reason": "dependent_fragment_or_unclear_antecedent",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p04-s006",
+      "locator": "p4:637-762",
+      "sha256": "3cef696caf6ff13f650436f3147c2a60b19f9835ae85ae41122db19e3f875e0f",
+      "status": "hold",
+      "reason": "dependent_fragment_or_unclear_antecedent",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p04-s007",
+      "locator": "p4:763-903",
+      "sha256": "4cc1ad7557a69795cca1dbd29d0d1cec4ff6ce2c5db632338103137ecbb0ae9d",
+      "status": "hold",
+      "reason": "dependent_fragment_or_unclear_antecedent",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p04-s008",
+      "locator": "p4:904-1007",
+      "sha256": "b182dd695f479b312dc1b028925482424a19fb40bac3bcef85003c2fc09efae3",
+      "status": "hold",
+      "reason": "dependent_fragment_or_unclear_antecedent",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p04-s009",
+      "locator": "p4:1008-1189",
+      "sha256": "05d3a65800fd8585eee0c3ff583a25de3e89f3d9bca83f951b94a0f04dd9ec53",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p04-s011",
+      "locator": "p4:1355-1495",
+      "sha256": "50fd1180969b04972ef3f13f5744b7579defa97aee539e35d2849b0418b7ed39",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p04-s013",
+      "locator": "p4:1574-1786",
+      "sha256": "707dff2e6bf3d56a0d960315dfd21c984acb918a389010ba7ed102f4d71ea00b",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p04-s015",
+      "locator": "p4:2373-2486",
+      "sha256": "ad0a774ed8b7cbbf5e92e5cf50b620a82f50962275ce1a7c44ec97f435a53105",
+      "status": "hold",
+      "reason": "dependent_fragment_or_unclear_antecedent",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p04-s016",
+      "locator": "p4:2487-2767",
+      "sha256": "8dbc3b763adac00173442442b6ad610a4f8733d3a1a80db47d83602d3ef5afa4",
+      "status": "hold",
+      "reason": "merged_section_heading_or_unreliable_boundary",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p04-s017",
+      "locator": "p4:2768-2874",
+      "sha256": "d0c6455870ca140b4cc3ebde90b06cf9b6687f99f788bb8f7ca8312861b16061",
+      "status": "hold",
+      "reason": "section_roadmap_or_reference_to_missing_definition",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p04-s022",
+      "locator": "p4:3656-3813",
+      "sha256": "76f2ea30a697c1b352b70a7bee101ab670da9d10080fa9d650b8fa86ae964ed5",
+      "status": "hold",
+      "reason": "missing_formula_variable_or_equation",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p04-s024",
+      "locator": "p4:3867-3995",
+      "sha256": "e0aa5373cdc7614268591d7faabbe8a5b01d15e3ff763ce5c520a1f2f5dbe5e9",
+      "status": "hold",
+      "reason": "section_roadmap_or_reference_to_missing_definition",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p05-s002",
+      "locator": "p5:224-317",
+      "sha256": "ffb9fcb9e3c175e8ae1a1e971d12033c1b76fe881fd4fae87d6b345405a4d0e4",
+      "status": "hold",
+      "reason": "dependent_fragment_or_unclear_antecedent",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p05-s009",
+      "locator": "p5:1116-1324",
+      "sha256": "d69b37cfa09aab904acffb535dbc54ea1157f632d6c69e4f1525dfb7fe3220ad",
+      "status": "hold",
+      "reason": "dependent_fragment_or_unclear_antecedent",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p05-s012",
+      "locator": "p5:2404-2504",
+      "sha256": "a8378459d1e2c6686815cffc27a97978c03f32fc7f89677965ce9643fee94b84",
+      "status": "hold",
+      "reason": "dependent_fragment_or_unclear_antecedent",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p05-s014",
+      "locator": "p5:2609-2783",
+      "sha256": "cb5170b520ec2068e75d8f548c4b0181ee3722c8639024587c2a910946757ad8",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p05-s015",
+      "locator": "p5:2784-2997",
+      "sha256": "0dd9dcbe703f76a94fd50f85d07126bb67638d660a1923c81c00e8023503a9a1",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p05-s016",
+      "locator": "p5:2998-3144",
+      "sha256": "c3967fff05d0da4cac3bffad8c094f76bce32a3d82ce229f881901ce500a3fd6",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p06-s006",
+      "locator": "p6:1718-1929",
+      "sha256": "cbab37bbb610cc3dd46796e766d6afff55961d0548fc02c3899dc3361f0ba521",
+      "status": "hold",
+      "reason": "merged_section_heading_or_unreliable_boundary",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p06-s007",
+      "locator": "p6:1930-2051",
+      "sha256": "218cd170b2876aa8676c63848a3aa51d92b22030a1a1e455f37be37d331e84a4",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p06-s009",
+      "locator": "p6:2086-2274",
+      "sha256": "4c8e04c40eb61b84752051dec61a309f74302a7738dfcacdadabf3984381fb94",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p06-s010",
+      "locator": "p6:2275-2392",
+      "sha256": "4986cdc04ffda3fe407531f9a74286a82325e6461b628bd2afb409e274999a85",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p06-s011",
+      "locator": "p6:2393-2583",
+      "sha256": "6474e5d120412e4e279cdb033392e2c145eb8ece057a3a23d4e9d8258f6d788c",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p06-s013",
+      "locator": "p6:2720-2896",
+      "sha256": "9c8156afe4edcd18ad7866e1da8bf0b68b4a2304ecdae922a8a0231dedc103c8",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p06-s014",
+      "locator": "p6:2897-3153",
+      "sha256": "9562879fa3436d8fca6d181b31e3a61085bf3fac63cbd5ffd0ec62b952b33898",
+      "status": "hold",
+      "reason": "merged_section_heading_or_unreliable_boundary",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p06-s015",
+      "locator": "p6:3154-3240",
+      "sha256": "eba980457d7515ff0d5d6c8e32a94732e0bcdd4ff4bd66d0fd55ccef974498fa",
+      "status": "hold",
+      "reason": "dependent_fragment_or_unclear_antecedent",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p06-s016",
+      "locator": "p6:3241-3343",
+      "sha256": "5fa449615ec12dc1e0538946287b466488c8775e112d6879b672f000c59a15d7",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p06-s017",
+      "locator": "p6:3344-3538",
+      "sha256": "e936e3fa9660b4e9ebcda734f5b0c0265de5dd206acfe62b46784812b30957e3",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p07-s004",
+      "locator": "p7:269-372",
+      "sha256": "1ab7349746a9a602702261c496c3a6c995337bad5612ce87b39c31184111bc8a",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p07-s008",
+      "locator": "p7:1242-1382",
+      "sha256": "6ba217a8c636393825bb358f841a2e9bf6e8c827a208762a9dfd5e7fe09bf415",
+      "status": "hold",
+      "reason": "section_roadmap_or_reference_to_missing_definition",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p07-s013",
+      "locator": "p7:1814-1938",
+      "sha256": "783cff12173d8859e7da35dd16a9903db040d31a66d46fe4c98c4289658453cd",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p07-s014",
+      "locator": "p7:1939-2089",
+      "sha256": "71a3ed50543e5325ba3e1a2b635d14fb1c0877a97884b1580d5111ad20230da5",
+      "status": "hold",
+      "reason": "missing_formula_variable_or_equation",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p07-s015",
+      "locator": "p7:2090-2302",
+      "sha256": "b01c4b7fbe3b2922591ad6803e82339b9c847a1012087d730bac509e8327f507",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p07-s016",
+      "locator": "p7:2303-2611",
+      "sha256": "424a10588ebb3e31130d07d80a54ff75392d5ce1f9c771fbcbd35fd23c2ec4ff",
+      "status": "hold",
+      "reason": "merged_section_heading_or_unreliable_boundary",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p07-s017",
+      "locator": "p7:2612-2696",
+      "sha256": "c3d749be53381d6cc85ca2f6382800c720054e07caa4a7819a35579c34f1eac9",
+      "status": "hold",
+      "reason": "dependent_fragment_or_unclear_antecedent",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p08-s002",
+      "locator": "p8:619-700",
+      "sha256": "f0fa1648962a355e226a0ea386efe191e5cf821b3a1d57365d279bf126244843",
+      "status": "hold",
+      "reason": "missing_formula_variable_or_equation",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p08-s004",
+      "locator": "p8:1157-1388",
+      "sha256": "ea1cb5b3ee75e92235602799c99fd6d8a6dc227c6848e312194b6fc56ae2ffcd",
+      "status": "hold",
+      "reason": "missing_formula_variable_or_equation",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p08-s006",
+      "locator": "p8:1755-1857",
+      "sha256": "8d8a5862a77449d79b12ff7d91bde4d19c679211de28373498707751eab09393",
+      "status": "hold",
+      "reason": "section_roadmap_or_reference_to_missing_definition",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p08-s011",
+      "locator": "p8:2285-2487",
+      "sha256": "888b34390addb8b45b4f8844b1e33fbd847d87bea8041d989d588ee9046a23aa",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p08-s012",
+      "locator": "p8:2488-2603",
+      "sha256": "f96e38294d84cc308beb9acc873b6febda6b1aab0b0be34da6b4c300956b8313",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p08-s014",
+      "locator": "p8:2938-3130",
+      "sha256": "6fdfe593fcdd8ceff77c4a5be6520738ca8eabdaac5b21e079e8a25cb712396c",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p08-s015",
+      "locator": "p8:3131-3256",
+      "sha256": "b46efa869744e7accb55ecfed01aab667f29f1afeefc7263d5b93882bc4e7620",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p08-s016",
+      "locator": "p8:3257-3373",
+      "sha256": "d39fc9591724cb37d31133f2d253fcf770deda8b9bccfabbf877b2644ccbee5a",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p08-s017",
+      "locator": "p8:3374-3457",
+      "sha256": "92250b3b58b158712ec32dcaa67032bcd75f84877fa2cda7195e843fb440dead",
+      "status": "hold",
+      "reason": "dependent_fragment_or_unclear_antecedent",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p09-s002",
+      "locator": "p9:182-315",
+      "sha256": "bde677d439b4e513e9af7a4453a991b9c93435aea4b15322ce5b01bf1c8a7070",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p09-s003",
+      "locator": "p9:316-403",
+      "sha256": "517f7e51345b6191f490c6e448b3aec1d0fed21f67a90a0a0585b1ef63dacab5",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p09-s005",
+      "locator": "p9:593-755",
+      "sha256": "4dd311b6549907ffb5b691b835e360813c68a1b1ff60d7de875119691d039a86",
+      "status": "hold",
+      "reason": "missing_formula_variable_or_equation",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p09-s007",
+      "locator": "p9:832-998",
+      "sha256": "21552862109618a7ca0d120b25b10dd7dc1a43f149d10d354a0519ed090c5d07",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p09-s011",
+      "locator": "p9:2483-2580",
+      "sha256": "d5c8e47533a035d1cc718c37f57e3c485713bfcfbabdaf9b856eb97088a2c814",
+      "status": "hold",
+      "reason": "section_roadmap_or_reference_to_missing_definition",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p09-s016",
+      "locator": "p9:3451-3657",
+      "sha256": "6462d8b13fb134b67a35b4dd9fd37e25a183894b89eaa88358cca44fda7d7bcc",
+      "status": "hold",
+      "reason": "dependent_fragment_or_unclear_antecedent",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p09-s017",
+      "locator": "p9:3658-3844",
+      "sha256": "6028eef0ae5e6d72493178c19a81e4b9b839adbabf2aaad5324512c4c277f382",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p10-s002",
+      "locator": "p10:289-415",
+      "sha256": "4ee380e22e4720ce2e0ad153a187ea90a44b96209f805b8e7083b37d69f05c7f",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p10-s004",
+      "locator": "p10:562-739",
+      "sha256": "2148ac5d2942c964eb7eb0126bc51dd7dfac463357bc26337caa79c97d6b2ec3",
+      "status": "hold",
+      "reason": "missing_formula_variable_or_equation",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p10-s005",
+      "locator": "p10:740-1028",
+      "sha256": "6b995fa1861f27677d5ddcecb3c257cce258792108addccd662e727fbfe1a6ab",
+      "status": "hold",
+      "reason": "dependent_fragment_or_unclear_antecedent",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p10-s008",
+      "locator": "p10:2094-2187",
+      "sha256": "ebdffd1136b7770899d4b4eeb9aa1c531edbe24e908373bec7b58fa06e327a27",
+      "status": "hold",
+      "reason": "missing_formula_variable_or_equation",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p10-s010",
+      "locator": "p10:2657-2778",
+      "sha256": "aa8320cc919ac54bea96155d3dcb39cd51e49c98903aa2e90e95e44fc76d7271",
+      "status": "hold",
+      "reason": "missing_formula_variable_or_equation",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p10-s014",
+      "locator": "p10:3567-3759",
+      "sha256": "c5921b3bb6aa5f23f11afc92f7624ae4800078d9d5a288ba46e73a45d942c103",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p12-s002",
+      "locator": "p12:44-281",
+      "sha256": "85de882e5e9bfb955f0a2a7bc10908395fdcca161bf51955481edf93a21c7ecd",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p12-s006",
+      "locator": "p12:1510-1593",
+      "sha256": "f4f12cd701281bc12926e0499270b6e3feb06749bd31de29e96baa23dbb81a36",
+      "status": "hold",
+      "reason": "dependent_fragment_or_unclear_antecedent",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p12-s007",
+      "locator": "p12:1594-1719",
+      "sha256": "762fc3fcb79950b0f664f9b9fd28a3c48394a9978b885ceed124e48be971e306",
+      "status": "hold",
+      "reason": "dependent_fragment_or_unclear_antecedent",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p12-s008",
+      "locator": "p12:1720-1973",
+      "sha256": "f8d427ce706b87194633f51bf421913acc874f5eeb81a204c6a477c43684f523",
+      "status": "hold",
+      "reason": "merged_section_heading_or_unreliable_boundary",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p12-s009",
+      "locator": "p12:1974-2072",
+      "sha256": "212b0a0d178f50524d6c8e916e4a14b69e476249ea7fdcf2f3cc45a9050c8b14",
+      "status": "hold",
+      "reason": "related_work_or_attribution_ambiguity",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p12-s011",
+      "locator": "p12:2234-2429",
+      "sha256": "fa5ded1eff4f54d5404568bd44b3b2bbbf4cb4ecd1bd8417726018e88054d2a2",
+      "status": "hold",
+      "reason": "related_work_or_attribution_ambiguity",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p13-s002",
+      "locator": "p13:63-229",
+      "sha256": "c82d1e37928011667081500b2503b681790f26d0d29053dbfec1105078ad0921",
+      "status": "hold",
+      "reason": "related_work_or_attribution_ambiguity",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p13-s003",
+      "locator": "p13:230-382",
+      "sha256": "0dd0c1fffea0e32a5710073f1764563a58eb0da0fd06a2493284b61c3a862e6c",
+      "status": "hold",
+      "reason": "related_work_or_attribution_ambiguity",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p13-s008",
+      "locator": "p13:898-1036",
+      "sha256": "0857943de2e7789362f7716ffe164bf944f53a39582f96541d6ec997ed7982f6",
+      "status": "hold",
+      "reason": "related_work_or_attribution_ambiguity",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p13-s009",
+      "locator": "p13:1037-1184",
+      "sha256": "2d3e385998e70f808b6f94e3c781631a8015e65e043f04f1664ed4e2df42fd2d",
+      "status": "hold",
+      "reason": "related_work_or_attribution_ambiguity",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p13-s010",
+      "locator": "p13:1185-1299",
+      "sha256": "899da74ed8c3d053a06afdce2d1557522b8cfb7c71a487696cf284aff53f07ef",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p13-s012",
+      "locator": "p13:1349-1447",
+      "sha256": "3eac2e65651f6d5db6ee3d1be4c793c9f7f83604c14b1be8cefef01738557ff6",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p13-s014",
+      "locator": "p13:1595-1797",
+      "sha256": "c74ede8b6457cc3743f3df66e2247e4dca618ff2e16af665d5da5d6f7895662d",
+      "status": "hold",
+      "reason": "second_extractor_disagreement_and_attribution_risk",
+      "second_extractor_whitespace_insensitive_exact": false
+    },
+    {
+      "id": "gmraccf-p13-s016",
+      "locator": "p13:1847-1993",
+      "sha256": "0e9d261fdc5431c79a269a15014f7a3290985b9c2cbbeb58bde44e1ab591fe89",
+      "status": "hold",
+      "reason": "related_work_or_attribution_ambiguity",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p13-s019",
+      "locator": "p13:2297-2463",
+      "sha256": "daf418ff168aa5b4aaa99ea9ee94952e3b0a9a0f30cf25fbdb954a6fbd5add14",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p13-s020",
+      "locator": "p13:2464-2571",
+      "sha256": "771f86a92e514606be57f56394c578bdfb7c1feb8af10d5f8c2e0f676c4298bf",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p13-s021",
+      "locator": "p13:2572-2977",
+      "sha256": "9200f1b3d131357619e3a71101a5bd297c05a6c3b8be713798571ff4b9a924f9",
+      "status": "hold",
+      "reason": "merged_section_heading_or_unreliable_boundary",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p13-s022",
+      "locator": "p13:2978-3170",
+      "sha256": "6eedcfe8d0b208c2bcbf2e137c69e0b69434d61fbfac52c6cd325f863413e1b2",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p13-s024",
+      "locator": "p13:3237-3475",
+      "sha256": "6a4da6d5e7c22e8e126121cea6bda8d0ee8a15644e187657e7348ec56545da12",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p13-s025",
+      "locator": "p13:3476-3615",
+      "sha256": "b44967364f3ff453ec77a6a747e53d597bf1b9e95b16b043bfba5be9b6abf6a8",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p13-s026",
+      "locator": "p13:3616-3720",
+      "sha256": "8caa32f88bc71271e36d0b9318d32a8cff5d5b17c48759b14a6c53aca87e215e",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    },
+    {
+      "id": "gmraccf-p13-s027",
+      "locator": "p13:3721-3933",
+      "sha256": "867ecbf3687126b3a0a9928ba17e5afc6926ba121a4e7f802c4f1262a6b34506",
+      "status": "accepted-local-benchmark",
+      "reason": "readable author prose; intact sentence and corroborated same physical page in independent raw extractor",
+      "second_extractor_whitespace_insensitive_exact": true
+    }
+  ]
+}
