@@ -1,0 +1,22 @@
+{
+  "cases": [
+    "preexisting destination not newly written",
+    "broker closure after snapshot link",
+    "broker closure after review plan link",
+    "broker failure before publication",
+    "staging cleanup failure after link",
+    "staging cleanup failure before link",
+    "unexpected link exception without completed syscall",
+    "unexpected link exception after actual link",
+    "atomic link lost to competing publisher",
+    "keyboard interruption after actual link",
+    "same-second distinct UUID4 review plans"
+  ],
+  "core_sha256": "c9d367c1ff223caed3e1c908f1124ba1893f89071ff5d8b84ec871dc50004d25",
+  "functional_fault_injection_tests": 11,
+  "integration_harness_sha256": "e43142c3df176f24252a39c6b1da2d2f197489f03ef0f43136ab742369b5ed99",
+  "preserved_original_45_check_receipt_sha256": "75568c2d3826629449ae5591881708255216f7cbad107622e6616d06ba0f859c",
+  "scope": "Actual private filesystem and mocked broker/assembly; synthetic opaque bytes only; no network, real corpus or real database. Native PG regression is separate.",
+  "status": "passed",
+  "test_sha256": "4fb8bed5e2c0fe577081eab293834d68e2d188710432e941bca5ddb29e5ff4a2"
+}
