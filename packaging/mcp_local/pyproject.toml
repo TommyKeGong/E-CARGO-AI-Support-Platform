@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecargo-evidence-local"
+dynamic = ["version"]
+description = "Local-only read-only MCP evidence excerpt server"
+readme = "NOTICE.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mcp==2.4.1",
+    "anyio==4.16.0",
+    "pydantic==2.14.4",
+]
+
+[project.scripts]
+ecargo-evidence-local = "ecargo_evidence_local.stdio_pack:main"
+
+[tool.setuptools]
+packages = ["ecargo_evidence_local"]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {attr = "ecargo_evidence_local._version.__version__"}
+
+[tool.setuptools.package-data]
+ecargo_evidence_local = ["synthetic.json", "SOURCE_MANIFEST.json"]
