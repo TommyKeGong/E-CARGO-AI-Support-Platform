@@ -4,7 +4,7 @@ The service provides **evidence, not finished answers**. Your AI host searches a
 
 ## Test locally now
 
-**Shortest route for a desktop tool client:** use the [source-only portable kit](mcp-local-kit.md) or launch the [local stdio server](mcp-local-stdio.md) with the invented pack. The next numbered steps below are for the *separate HTTP/SQL service*. No remote hostname or login is involved in the stdio test; launching a command does not connect a commercial AI host.
+**Shortest route for a desktop tool client:** use the [source-only portable kit](mcp-local-kit.md) or launch the [local stdio server](mcp-local-stdio.md) with the invented pack. The same portable snapshot passed clean Windows and Linux SDK smoke tests, without any commercial host setup. The next numbered steps below are for the *separate HTTP/SQL service*. No remote hostname or login is involved in the stdio test; launching a command does not connect a commercial AI host.
 
 1. **For a protocol-only check:** run the [fictional-data preview](mcp-local-preview.md) or [three-client compatibility fixture](mcp-host-compatibility.md). Neither is the live scholarly index.
 2. **For real passages:** use the [closed-loop candidate acceptance test](../evaluation/mcp_candidate_smoke/README.md) on the explicitly permitted fixed-edition papers. For a small machine use the opt-in BM25 profile; no Qwen, ONNX weights or tokenizer is needed in its serving worker. The tested CLI listens on this computer only.

@@ -23,7 +23,7 @@ verify.py (strict extracted-file manifest check) and ci_smoke.py (platform-
 portable manual clean installation in a temporary directory; no system site
 packages or admin). The smoke uses Python 3.12 only and official MCP SDK 2.4.1
 with a transitive version constraint list sourced from installed Linux SDK
-dependencies. Windows-specific pywin32 311 must be verified on Windows. The
+dependencies. Windows-specific pywin32 311 is pinned for the Windows dependency closure; a separate Windows install is reported below. The
 constraints do not pin wheel hashes; they are a dependency-version constraint,
 not a supply-chain signature. Pinned versions may not have binaries on every OS
 or architecture, and the installation intentionally refuses source builds.
@@ -34,3 +34,5 @@ portable manual script.
 [Linux acceptance](../evaluation/mcp_local_kit/observed-linux.json): two identical 52,936-byte source archives from commit `2a643d90a21445b0e581ef269de04569a0b0cd66` (SHA-256 `d35151335082d1a5e0de6b1568a8536bf44f22e5ca3c7a607289d9abe59171dc`), two independent CPython 3.12.16 temporary virtual environments, each 11 actual SDK calls and two raw JSON-RPC messages. These exercised only deliberately invented data. The broader J1 test separately used two licensed real excerpts. The parent branch later may include additional changes; verify the exact kit commit in its manifest. Instructions for an operating system do not establish that
 operating system has been tested. See the kit README and licensing notice for
 permission and source-only redistribution constraints.
+
+[Windows acceptance](../evaluation/mcp_local_kit/observed-windows.json) used the exact same source archive and manifest as Linux, a fresh Windows CPython 3.12.14 virtual environment and explicit official PyPI binary installation. It passed 11 SDK calls and two raw JSON-RPC messages, including live withdrawal and scope checks on the invented sample. This verifies native Windows stdio, not commercial client registration, a remote site, Windows filesystem ACL policy or macOS.

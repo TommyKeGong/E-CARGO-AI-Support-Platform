@@ -1,0 +1,31 @@
+{
+  "clean_venv": true,
+  "dependency_freeze_sha256": "35d433dfe357c614ec5868b438e44c3b74d3bd61528c9e5897f5c727de84d22b",
+  "install_mode": "explicit-pypi",
+  "package": {
+    "file_count": 13,
+    "kit_version": "1",
+    "manifest_sha256": "10a557b9649ad96602edceeaa197547f7f2fdfb15a931f51e1cd868733f5ef3b",
+    "manifest_verified": true,
+    "source_commit": "2a643d90a21445b0e581ef269de04569a0b0cd66"
+  },
+  "smoke": {
+    "authorized_fetch_hashes_verified": 1,
+    "authorized_search_listings": 1,
+    "denied_ids_checked": 1,
+    "empty_startup": true,
+    "incorrect_principal_empty": true,
+    "mcp": "2.4.1",
+    "official_sdk_calls": 11,
+    "overlong_rejected": true,
+    "platform": "win32",
+    "python": "3.12.14",
+    "raw_stdout_jsonrpc_messages": 2,
+    "revocation_rechecked": true,
+    "status": "passed",
+    "synthetic_sample_sha256": "e0ab9a5cb3d80620b3097e929574a3a9b3f7d7215d57d24ae0aa9d5293b08973",
+    "unknown_doi_empty": true
+  },
+  "status": "passed",
+  "system_site_packages": false
+}
