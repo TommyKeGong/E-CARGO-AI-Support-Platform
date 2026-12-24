@@ -331,8 +331,22 @@ def build_change(conn, request):
             )
         }
     )
+    reviewed_history = None
+    if any(edit.approval is not None for edit in request.edits):
+        from .approval_history import ScanBudget, audit_fingerprints
+
+        reviewed_history = audit_fingerprints(conn, events, dead)
+        history_budget = ScanBudget()
     for edit in request.edits:
         e = edit.evidence
+        if ("content", e.source + "|" + e.edition + "|" + sha(e.text.encode())) in dead:
+            raise ValueError("Retired exact content")
+        if edit.approval is not None:
+            from .approval_history import reject_duplicate_withdrawn
+
+            reject_duplicate_withdrawn(
+                edit, reviewed_history, dead, retired, revoke, history_budget
+            )
         if (
             e.id in live
             or ("item", e.id) in dead

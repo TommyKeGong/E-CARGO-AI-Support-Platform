@@ -7,6 +7,14 @@ from dataclasses import dataclass
 
 from sqlalchemy import insert, select, text, update
 
+from .approval_history import (
+    ScanBudget,
+    audit_fingerprints,
+    exact_location,
+    includes_withdrawn,
+    overlap,
+    scope_key,
+)
 from .approval_input import evidence_for_entry
 from .operator_input import Request, canonical, exact_dict, hexhash, principals, sha, token, uid
 from .operator_runtime import (
@@ -177,6 +185,87 @@ def withdrawals(conn, old_catalog, new_catalog):
     return tuple(sorted(retiring)), tuple(sorted(revoking))
 
 
+def prove_continuations(conn, new_catalog, diff):
+    """Only omit automatic last-item version tombstone for proven independent spans."""
+    versions = {tuple(v) for v in diff["retire_versions"]}
+    next_scopes = {(entry.source_key, entry.artifact_sha) for entry in new_catalog.entries.values()}
+    continuing = versions & next_scopes
+    if not continuing:
+        return
+    dead = {(row.kind, row.key) for row in conn.execute(select(tombs))}
+    known = audit_fingerprints(conn, events, dead)
+    stored_chunks, _, releases, _ = live_state(conn)
+    retired = {key for kind, key in dead if kind == "item"} | set(diff["retire"])
+    tombstones = set()
+    proof = []
+    budget = ScanBudget()
+    for source, edition in sorted(continuing):
+        if ("version", source + "|" + edition) in dead:
+            raise ValueError("A permanently retired version cannot continue")
+        previous = []
+        for item in retired:
+            info = known.get(item)
+            if info is None:
+                raise ValueError("Missing audited retiring release")
+            if scope_key(info) != (source, edition):
+                continue
+            exact_location(info["location"])
+            if item in releases:
+                release = releases[item]
+                body = stored_chunks[release["chunk_id"]]["chunk_text"]
+                if (
+                    release["source_key"],
+                    release["edition"],
+                    release["locator"],
+                    sha(body.encode()),
+                ) != (source, edition, info["location"], info["text_sha256"]):
+                    raise ValueError("Audited current retirement differs from exact content")
+            previous.append(info)
+            tombstones.add(("content", source + "|" + edition + "|" + info["text_sha256"]))
+            for caller in info["callers"]:
+                tombstones.add(("grant", caller + "|" + item))
+        if not previous:
+            raise ValueError("Cannot establish retired historical span provenance")
+        independent = []
+        candidates = [
+            entry
+            for entry in new_catalog.entries.values()
+            if (entry.source_key, entry.artifact_sha) == (source, edition)
+        ]
+        if len(previous) * len(candidates) > 512:
+            raise ValueError("Continuation proof exceeds safe comparison bound")
+        for entry in candidates:
+            locator = f"p{entry.page}:{entry.low}-{entry.high}"
+            exact_location(locator)
+            # Exact new source extraction is the basis for preserving version,
+            # not just a caller's claimed range/hash. No grant yet.
+            body = new_catalog.text(entry)
+            if any(overlap(locator, prior["location"]) for prior in previous) or includes_withdrawn(
+                body, previous, budget
+            ):
+                raise ValueError("Newly reviewed span overlaps or duplicates withdrawn content")
+            independent.append(
+                {
+                    "approval_id": entry.approval_id,
+                    "excerpt_id": entry.excerpt_id,
+                    "location": locator,
+                    "text_sha256": entry.text_sha,
+                }
+            )
+        if not independent:
+            raise ValueError("No independently verified continuation span")
+        proof.append(
+            {
+                "source": source,
+                "edition": edition,
+                "new_spans": sorted(independent, key=lambda row: row["location"]),
+            }
+        )
+    diff["retire_versions"] = [list(v) for v in sorted(versions - continuing)]
+    diff["continuations"] = proof
+    diff["continuation_tombstones"] = [list(v) for v in sorted(tombstones - dead)]
+
+
 def plan_rotation(conn, old_target, new_target, old_catalog, new_catalog, rotation, manifest_sha):
     ensure_catalogs(old_target, new_target, old_catalog, new_catalog, rotation)
     marker = assert_target(conn, old_target)
@@ -203,6 +292,7 @@ def plan_rotation(conn, old_target, new_target, old_catalog, new_catalog, rotati
         (),
     )
     diff = build_change(conn, request)
+    prove_continuations(conn, new_catalog, diff)
     now = int(time.time())
     return {
         "format": 1,
@@ -269,6 +359,8 @@ def apply_rotation(
     )
     generation = marker["generation"] + 1
     mutate(conn, request, fresh["diff"], generation)
+    for kind, key in fresh["diff"].get("continuation_tombstones", ()):
+        conn.execute(insert(tombs).values(kind=kind, key=key, generation=generation))
     conn.execute(insert(tombs).values(kind="catalog", key=rotation.old_sha, generation=generation))
     # Fail the whole transaction if an unexpected grant remains or was added.
     _, _, _, after = live_state(conn)
