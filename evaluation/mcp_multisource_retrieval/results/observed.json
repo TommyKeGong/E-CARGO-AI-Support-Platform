@@ -1,0 +1,5832 @@
+{
+  "scope": "E3.1 four-paper pre-frozen single-reviewer designated-support retrieval diagnostic; no generation",
+  "papers": 4,
+  "passages": 265,
+  "answerable": 24,
+  "controls": 4,
+  "groups": 43,
+  "methods": [
+    "bm25",
+    "dense",
+    "hybrid",
+    "hybrid_round_robin20",
+    "hybrid_mmr20"
+  ],
+  "shared_budget": {
+    "results": 5,
+    "fetches": 5,
+    "packed_passages": 3,
+    "packed_unicode_chars": 2400
+  },
+  "per_run_sdk_tool_calls": 815,
+  "total_sdk_tool_calls_two_runs": 1630,
+  "private_clusters_stopped": 2,
+  "generation_calls": 0,
+  "external_ai_hosts": 0,
+  "identical_ranked_and_packed_rows": 140,
+  "vector_file_sha256": "d389e0d1a47169c0e1a92b707db02d0d63645e0a4c2a9ada826b8ee0e38670b1",
+  "frozen_manifest_sha256": "6be9bdf8bdff1a95faf43bce4c9a739bdfd9165429ba5e2d2e1b0dc0acadedea",
+  "protocol_sha256": "f6e4285724c202aedd500280ed97e6e7435b974c0afae6547124051ea32663d4",
+  "first_result_sha256": "54548c5923c7c26d1d6d7de55841418f115cfdcffa0c158756de3e4c16b55b3e",
+  "replay_result_sha256": "d45fc4034c7de8b6772d884eec646c74f833fd6ae7e3af8070e31f5c44f95e45",
+  "encoder_first": {
+    "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "variant": "model.onnx",
+    "input_file_sha256": "89e64f9d3e67958ee6621e3ae323d5bf81e154acb5accc325abb387f8cb312b5",
+    "vector_file_sha256": "d389e0d1a47169c0e1a92b707db02d0d63645e0a4c2a9ada826b8ee0e38670b1",
+    "license": "apache-2.0",
+    "dimension": 384,
+    "max_sequence_length": 128,
+    "pooling": "attention-mask mean + L2 normalization",
+    "runtime": "1.24.2",
+    "provider": "CPUExecutionProvider",
+    "local_only": true,
+    "batch_size": 8,
+    "threads": 2,
+    "n": 293,
+    "init_s": 6.250519245000078,
+    "encode_s": 19.94150386499996,
+    "max_rss_mb": 1155.96875,
+    "norm_range": [
+      0.9999998807907104,
+      1.0000001192092896
+    ]
+  },
+  "encoder_replay": {
+    "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "variant": "model.onnx",
+    "input_file_sha256": "89e64f9d3e67958ee6621e3ae323d5bf81e154acb5accc325abb387f8cb312b5",
+    "vector_file_sha256": "d389e0d1a47169c0e1a92b707db02d0d63645e0a4c2a9ada826b8ee0e38670b1",
+    "license": "apache-2.0",
+    "dimension": 384,
+    "max_sequence_length": 128,
+    "pooling": "attention-mask mean + L2 normalization",
+    "runtime": "1.24.2",
+    "provider": "CPUExecutionProvider",
+    "local_only": true,
+    "batch_size": 8,
+    "threads": 2,
+    "n": 293,
+    "init_s": 3.5101518799999667,
+    "encode_s": 18.9961419870001,
+    "max_rss_mb": 1155.94140625,
+    "norm_range": [
+      0.9999998807907104,
+      1.0000001192092896
+    ]
+  },
+  "pool_oracle_feasible_answerable": 23,
+  "pool_oracle_infeasible_ids": [
+    "C05"
+  ],
+  "paired_vs_bm25": [
+    {
+      "method": "bm25",
+      "baseline": "bm25",
+      "gained_complete_packed": [],
+      "lost_complete_packed": [],
+      "net": 0,
+      "difference_pp": 0.0
+    },
+    {
+      "method": "dense",
+      "baseline": "bm25",
+      "gained_complete_packed": [
+        "M02",
+        "P01"
+      ],
+      "lost_complete_packed": [
+        "M03",
+        "M08",
+        "P02",
+        "P03",
+        "P06"
+      ],
+      "net": -3,
+      "difference_pp": -12.5
+    },
+    {
+      "method": "hybrid",
+      "baseline": "bm25",
+      "gained_complete_packed": [
+        "M02",
+        "P01"
+      ],
+      "lost_complete_packed": [
+        "M03",
+        "P02",
+        "P03"
+      ],
+      "net": -1,
+      "difference_pp": -4.17
+    },
+    {
+      "method": "hybrid_round_robin20",
+      "baseline": "bm25",
+      "gained_complete_packed": [
+        "M02",
+        "P01"
+      ],
+      "lost_complete_packed": [
+        "M03",
+        "M08",
+        "P02",
+        "P03",
+        "P06"
+      ],
+      "net": -3,
+      "difference_pp": -12.5
+    },
+    {
+      "method": "hybrid_mmr20",
+      "baseline": "bm25",
+      "gained_complete_packed": [
+        "M02",
+        "P01"
+      ],
+      "lost_complete_packed": [
+        "P06"
+      ],
+      "net": 1,
+      "difference_pp": 4.17
+    }
+  ],
+  "summary": [
+    {
+      "method": "bm25",
+      "category": "all",
+      "answerable": 24,
+      "controls": 4,
+      "hit1": 13,
+      "hit5": 16,
+      "complete5": 12,
+      "packed_complete": 9,
+      "oracle_pack_possible": 12,
+      "groups_found": 21,
+      "groups_n": 43,
+      "packed_groups_found": 18,
+      "pool_oracle_pack_possible": 23,
+      "empty_controls": 1,
+      "mrr5": 0.5868,
+      "sdk_tool_calls": 163
+    },
+    {
+      "method": "bm25",
+      "category": "cross-paper-comparison",
+      "answerable": 7,
+      "controls": 0,
+      "hit1": 3,
+      "hit5": 3,
+      "complete5": 1,
+      "packed_complete": 0,
+      "oracle_pack_possible": 1,
+      "groups_found": 5,
+      "groups_n": 20,
+      "packed_groups_found": 4,
+      "pool_oracle_pack_possible": 6,
+      "empty_controls": 0,
+      "mrr5": 0.4286,
+      "sdk_tool_calls": 42
+    },
+    {
+      "method": "bm25",
+      "category": "same-paper-comparison",
+      "answerable": 5,
+      "controls": 0,
+      "hit1": 3,
+      "hit5": 5,
+      "complete5": 3,
+      "packed_complete": 2,
+      "oracle_pack_possible": 3,
+      "groups_found": 8,
+      "groups_n": 11,
+      "packed_groups_found": 7,
+      "pool_oracle_pack_possible": 5,
+      "empty_controls": 0,
+      "mrr5": 0.7667,
+      "sdk_tool_calls": 30
+    },
+    {
+      "method": "bm25",
+      "category": "single",
+      "answerable": 12,
+      "controls": 0,
+      "hit1": 7,
+      "hit5": 8,
+      "complete5": 8,
+      "packed_complete": 7,
+      "oracle_pack_possible": 8,
+      "groups_found": 8,
+      "groups_n": 12,
+      "packed_groups_found": 7,
+      "pool_oracle_pack_possible": 12,
+      "empty_controls": 0,
+      "mrr5": 0.6042,
+      "sdk_tool_calls": 72
+    },
+    {
+      "method": "bm25",
+      "category": "unanswerable-identifier",
+      "answerable": 0,
+      "controls": 1,
+      "hit1": 0,
+      "hit5": 0,
+      "complete5": 0,
+      "packed_complete": 0,
+      "oracle_pack_possible": 0,
+      "groups_found": 0,
+      "groups_n": 0,
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": 0,
+      "empty_controls": 1,
+      "mrr5": null,
+      "sdk_tool_calls": 1
+    },
+    {
+      "method": "bm25",
+      "category": "unanswerable-outside",
+      "answerable": 0,
+      "controls": 1,
+      "hit1": 0,
+      "hit5": 0,
+      "complete5": 0,
+      "packed_complete": 0,
+      "oracle_pack_possible": 0,
+      "groups_found": 0,
+      "groups_n": 0,
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": 0,
+      "empty_controls": 0,
+      "mrr5": null,
+      "sdk_tool_calls": 6
+    },
+    {
+      "method": "bm25",
+      "category": "unanswerable-topical",
+      "answerable": 0,
+      "controls": 2,
+      "hit1": 0,
+      "hit5": 0,
+      "complete5": 0,
+      "packed_complete": 0,
+      "oracle_pack_possible": 0,
+      "groups_found": 0,
+      "groups_n": 0,
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": 0,
+      "empty_controls": 0,
+      "mrr5": null,
+      "sdk_tool_calls": 12
+    },
+    {
+      "method": "dense",
+      "category": "all",
+      "answerable": 24,
+      "controls": 4,
+      "hit1": 6,
+      "hit5": 12,
+      "complete5": 7,
+      "packed_complete": 6,
+      "oracle_pack_possible": 7,
+      "groups_found": 13,
+      "groups_n": 43,
+      "packed_groups_found": 10,
+      "pool_oracle_pack_possible": 23,
+      "empty_controls": 1,
+      "mrr5": 0.3368,
+      "sdk_tool_calls": 163
+    },
+    {
+      "method": "dense",
+      "category": "cross-paper-comparison",
+      "answerable": 7,
+      "controls": 0,
+      "hit1": 0,
+      "hit5": 2,
+      "complete5": 0,
+      "packed_complete": 0,
+      "oracle_pack_possible": 0,
+      "groups_found": 2,
+      "groups_n": 20,
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": 6,
+      "empty_controls": 0,
+      "mrr5": 0.1071,
+      "sdk_tool_calls": 42
+    },
+    {
+      "method": "dense",
+      "category": "same-paper-comparison",
+      "answerable": 5,
+      "controls": 0,
+      "hit1": 2,
+      "hit5": 4,
+      "complete5": 1,
+      "packed_complete": 1,
+      "oracle_pack_possible": 1,
+      "groups_found": 5,
+      "groups_n": 11,
+      "packed_groups_found": 4,
+      "pool_oracle_pack_possible": 5,
+      "empty_controls": 0,
+      "mrr5": 0.55,
+      "sdk_tool_calls": 30
+    },
+    {
+      "method": "dense",
+      "category": "single",
+      "answerable": 12,
+      "controls": 0,
+      "hit1": 4,
+      "hit5": 6,
+      "complete5": 6,
+      "packed_complete": 5,
+      "oracle_pack_possible": 6,
+      "groups_found": 6,
+      "groups_n": 12,
+      "packed_groups_found": 5,
+      "pool_oracle_pack_possible": 12,
+      "empty_controls": 0,
+      "mrr5": 0.3819,
+      "sdk_tool_calls": 72
+    },
+    {
+      "method": "dense",
+      "category": "unanswerable-identifier",
+      "answerable": 0,
+      "controls": 1,
+      "hit1": 0,
+      "hit5": 0,
+      "complete5": 0,
+      "packed_complete": 0,
+      "oracle_pack_possible": 0,
+      "groups_found": 0,
+      "groups_n": 0,
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": 0,
+      "empty_controls": 1,
+      "mrr5": null,
+      "sdk_tool_calls": 1
+    },
+    {
+      "method": "dense",
+      "category": "unanswerable-outside",
+      "answerable": 0,
+      "controls": 1,
+      "hit1": 0,
+      "hit5": 0,
+      "complete5": 0,
+      "packed_complete": 0,
+      "oracle_pack_possible": 0,
+      "groups_found": 0,
+      "groups_n": 0,
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": 0,
+      "empty_controls": 0,
+      "mrr5": null,
+      "sdk_tool_calls": 6
+    },
+    {
+      "method": "dense",
+      "category": "unanswerable-topical",
+      "answerable": 0,
+      "controls": 2,
+      "hit1": 0,
+      "hit5": 0,
+      "complete5": 0,
+      "packed_complete": 0,
+      "oracle_pack_possible": 0,
+      "groups_found": 0,
+      "groups_n": 0,
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": 0,
+      "empty_controls": 0,
+      "mrr5": null,
+      "sdk_tool_calls": 12
+    },
+    {
+      "method": "hybrid",
+      "category": "all",
+      "answerable": 24,
+      "controls": 4,
+      "hit1": 10,
+      "hit5": 12,
+      "complete5": 9,
+      "packed_complete": 8,
+      "oracle_pack_possible": 9,
+      "groups_found": 16,
+      "groups_n": 43,
+      "packed_groups_found": 14,
+      "pool_oracle_pack_possible": 23,
+      "empty_controls": 1,
+      "mrr5": 0.4583,
+      "sdk_tool_calls": 163
+    },
+    {
+      "method": "hybrid",
+      "category": "cross-paper-comparison",
+      "answerable": 7,
+      "controls": 0,
+      "hit1": 1,
+      "hit5": 1,
+      "complete5": 0,
+      "packed_complete": 0,
+      "oracle_pack_possible": 0,
+      "groups_found": 2,
+      "groups_n": 20,
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": 6,
+      "empty_controls": 0,
+      "mrr5": 0.1429,
+      "sdk_tool_calls": 42
+    },
+    {
+      "method": "hybrid",
+      "category": "same-paper-comparison",
+      "answerable": 5,
+      "controls": 0,
+      "hit1": 5,
+      "hit5": 5,
+      "complete5": 3,
+      "packed_complete": 2,
+      "oracle_pack_possible": 3,
+      "groups_found": 8,
+      "groups_n": 11,
+      "packed_groups_found": 7,
+      "pool_oracle_pack_possible": 5,
+      "empty_controls": 0,
+      "mrr5": 1.0,
+      "sdk_tool_calls": 30
+    },
+    {
+      "method": "hybrid",
+      "category": "single",
+      "answerable": 12,
+      "controls": 0,
+      "hit1": 4,
+      "hit5": 6,
+      "complete5": 6,
+      "packed_complete": 6,
+      "oracle_pack_possible": 6,
+      "groups_found": 6,
+      "groups_n": 12,
+      "packed_groups_found": 6,
+      "pool_oracle_pack_possible": 12,
+      "empty_controls": 0,
+      "mrr5": 0.4167,
+      "sdk_tool_calls": 72
+    },
+    {
+      "method": "hybrid",
+      "category": "unanswerable-identifier",
+      "answerable": 0,
+      "controls": 1,
+      "hit1": 0,
+      "hit5": 0,
+      "complete5": 0,
+      "packed_complete": 0,
+      "oracle_pack_possible": 0,
+      "groups_found": 0,
+      "groups_n": 0,
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": 0,
+      "empty_controls": 1,
+      "mrr5": null,
+      "sdk_tool_calls": 1
+    },
+    {
+      "method": "hybrid",
+      "category": "unanswerable-outside",
+      "answerable": 0,
+      "controls": 1,
+      "hit1": 0,
+      "hit5": 0,
+      "complete5": 0,
+      "packed_complete": 0,
+      "oracle_pack_possible": 0,
+      "groups_found": 0,
+      "groups_n": 0,
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": 0,
+      "empty_controls": 0,
+      "mrr5": null,
+      "sdk_tool_calls": 6
+    },
+    {
+      "method": "hybrid",
+      "category": "unanswerable-topical",
+      "answerable": 0,
+      "controls": 2,
+      "hit1": 0,
+      "hit5": 0,
+      "complete5": 0,
+      "packed_complete": 0,
+      "oracle_pack_possible": 0,
+      "groups_found": 0,
+      "groups_n": 0,
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": 0,
+      "empty_controls": 0,
+      "mrr5": null,
+      "sdk_tool_calls": 12
+    },
+    {
+      "method": "hybrid_round_robin20",
+      "category": "all",
+      "answerable": 24,
+      "controls": 4,
+      "hit1": 10,
+      "hit5": 13,
+      "complete5": 10,
+      "packed_complete": 6,
+      "oracle_pack_possible": 10,
+      "groups_found": 17,
+      "groups_n": 43,
+      "packed_groups_found": 13,
+      "pool_oracle_pack_possible": 23,
+      "empty_controls": 1,
+      "mrr5": 0.4562,
+      "sdk_tool_calls": 163
+    },
+    {
+      "method": "hybrid_round_robin20",
+      "category": "cross-paper-comparison",
+      "answerable": 7,
+      "controls": 0,
+      "hit1": 1,
+      "hit5": 1,
+      "complete5": 0,
+      "packed_complete": 0,
+      "oracle_pack_possible": 0,
+      "groups_found": 2,
+      "groups_n": 20,
+      "packed_groups_found": 2,
+      "pool_oracle_pack_possible": 6,
+      "empty_controls": 0,
+      "mrr5": 0.1429,
+      "sdk_tool_calls": 42
+    },
+    {
+      "method": "hybrid_round_robin20",
+      "category": "same-paper-comparison",
+      "answerable": 5,
+      "controls": 0,
+      "hit1": 5,
+      "hit5": 5,
+      "complete5": 3,
+      "packed_complete": 1,
+      "oracle_pack_possible": 3,
+      "groups_found": 8,
+      "groups_n": 11,
+      "packed_groups_found": 6,
+      "pool_oracle_pack_possible": 5,
+      "empty_controls": 0,
+      "mrr5": 1.0,
+      "sdk_tool_calls": 30
+    },
+    {
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": 12,
+      "controls": 0,
+      "hit1": 4,
+      "hit5": 7,
+      "complete5": 7,
+      "packed_complete": 5,
+      "oracle_pack_possible": 7,
+      "groups_found": 7,
+      "groups_n": 12,
+      "packed_groups_found": 5,
+      "pool_oracle_pack_possible": 12,
+      "empty_controls": 0,
+      "mrr5": 0.4125,
+      "sdk_tool_calls": 72
+    },
+    {
+      "method": "hybrid_round_robin20",
+      "category": "unanswerable-identifier",
+      "answerable": 0,
+      "controls": 1,
+      "hit1": 0,
+      "hit5": 0,
+      "complete5": 0,
+      "packed_complete": 0,
+      "oracle_pack_possible": 0,
+      "groups_found": 0,
+      "groups_n": 0,
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": 0,
+      "empty_controls": 1,
+      "mrr5": null,
+      "sdk_tool_calls": 1
+    },
+    {
+      "method": "hybrid_round_robin20",
+      "category": "unanswerable-outside",
+      "answerable": 0,
+      "controls": 1,
+      "hit1": 0,
+      "hit5": 0,
+      "complete5": 0,
+      "packed_complete": 0,
+      "oracle_pack_possible": 0,
+      "groups_found": 0,
+      "groups_n": 0,
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": 0,
+      "empty_controls": 0,
+      "mrr5": null,
+      "sdk_tool_calls": 6
+    },
+    {
+      "method": "hybrid_round_robin20",
+      "category": "unanswerable-topical",
+      "answerable": 0,
+      "controls": 2,
+      "hit1": 0,
+      "hit5": 0,
+      "complete5": 0,
+      "packed_complete": 0,
+      "oracle_pack_possible": 0,
+      "groups_found": 0,
+      "groups_n": 0,
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": 0,
+      "empty_controls": 0,
+      "mrr5": null,
+      "sdk_tool_calls": 12
+    },
+    {
+      "method": "hybrid_mmr20",
+      "category": "all",
+      "answerable": 24,
+      "controls": 4,
+      "hit1": 10,
+      "hit5": 14,
+      "complete5": 11,
+      "packed_complete": 10,
+      "oracle_pack_possible": 11,
+      "groups_found": 18,
+      "groups_n": 43,
+      "packed_groups_found": 16,
+      "pool_oracle_pack_possible": 23,
+      "empty_controls": 1,
+      "mrr5": 0.4792,
+      "sdk_tool_calls": 163
+    },
+    {
+      "method": "hybrid_mmr20",
+      "category": "cross-paper-comparison",
+      "answerable": 7,
+      "controls": 0,
+      "hit1": 1,
+      "hit5": 1,
+      "complete5": 0,
+      "packed_complete": 0,
+      "oracle_pack_possible": 0,
+      "groups_found": 2,
+      "groups_n": 20,
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": 6,
+      "empty_controls": 0,
+      "mrr5": 0.1429,
+      "sdk_tool_calls": 42
+    },
+    {
+      "method": "hybrid_mmr20",
+      "category": "same-paper-comparison",
+      "answerable": 5,
+      "controls": 0,
+      "hit1": 5,
+      "hit5": 5,
+      "complete5": 3,
+      "packed_complete": 2,
+      "oracle_pack_possible": 3,
+      "groups_found": 8,
+      "groups_n": 11,
+      "packed_groups_found": 7,
+      "pool_oracle_pack_possible": 5,
+      "empty_controls": 0,
+      "mrr5": 1.0,
+      "sdk_tool_calls": 30
+    },
+    {
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": 12,
+      "controls": 0,
+      "hit1": 4,
+      "hit5": 8,
+      "complete5": 8,
+      "packed_complete": 8,
+      "oracle_pack_possible": 8,
+      "groups_found": 8,
+      "groups_n": 12,
+      "packed_groups_found": 8,
+      "pool_oracle_pack_possible": 12,
+      "empty_controls": 0,
+      "mrr5": 0.4583,
+      "sdk_tool_calls": 72
+    },
+    {
+      "method": "hybrid_mmr20",
+      "category": "unanswerable-identifier",
+      "answerable": 0,
+      "controls": 1,
+      "hit1": 0,
+      "hit5": 0,
+      "complete5": 0,
+      "packed_complete": 0,
+      "oracle_pack_possible": 0,
+      "groups_found": 0,
+      "groups_n": 0,
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": 0,
+      "empty_controls": 1,
+      "mrr5": null,
+      "sdk_tool_calls": 1
+    },
+    {
+      "method": "hybrid_mmr20",
+      "category": "unanswerable-outside",
+      "answerable": 0,
+      "controls": 1,
+      "hit1": 0,
+      "hit5": 0,
+      "complete5": 0,
+      "packed_complete": 0,
+      "oracle_pack_possible": 0,
+      "groups_found": 0,
+      "groups_n": 0,
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": 0,
+      "empty_controls": 0,
+      "mrr5": null,
+      "sdk_tool_calls": 6
+    },
+    {
+      "method": "hybrid_mmr20",
+      "category": "unanswerable-topical",
+      "answerable": 0,
+      "controls": 2,
+      "hit1": 0,
+      "hit5": 0,
+      "complete5": 0,
+      "packed_complete": 0,
+      "oracle_pack_possible": 0,
+      "groups_found": 0,
+      "groups_n": 0,
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": 0,
+      "empty_controls": 0,
+      "mrr5": null,
+      "sdk_tool_calls": 12
+    }
+  ],
+  "rows": [
+    {
+      "id": "C01",
+      "method": "bm25",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-exclusive-allocation",
+        "maintenance-service-groups",
+        "maintenance-roles-agents",
+        "maintenance-allocations",
+        "maintenance-physical-virtual"
+      ],
+      "packed": [
+        "maintenance-exclusive-allocation",
+        "maintenance-service-groups",
+        "maintenance-roles-agents"
+      ],
+      "packed_chars": 824,
+      "oracle_pack_possible": false,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        2
+      ],
+      "packed_group_indices": [
+        2
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 678.15,
+      "replay_search_and_fetch_ms": 671.79
+    },
+    {
+      "id": "C02",
+      "method": "bm25",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-model-simplification",
+        "maintenance-balance",
+        "privacy-benefit-gap",
+        "training-training-threshold",
+        "maintenance-pay-per-use"
+      ],
+      "packed": [
+        "maintenance-model-simplification",
+        "maintenance-balance",
+        "privacy-benefit-gap"
+      ],
+      "packed_chars": 1363,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 351.55,
+      "replay_search_and_fetch_ms": 360.63
+    },
+    {
+      "id": "C03",
+      "method": "bm25",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "training-high-order",
+        "agra-qpdem",
+        "training-prior-balance",
+        "agra-pert-investment",
+        "training-last-mile"
+      ],
+      "packed": [
+        "training-high-order",
+        "agra-qpdem",
+        "training-prior-balance"
+      ],
+      "packed_chars": 835,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 392.07,
+      "replay_search_and_fetch_ms": 367.63
+    },
+    {
+      "id": "C04",
+      "method": "bm25",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-real-tool",
+        "maintenance-future-differences",
+        "maintenance-pay-per-use",
+        "agra-case-reallocation",
+        "maintenance-simulation"
+      ],
+      "packed": [
+        "privacy-future-real-tool",
+        "maintenance-future-differences",
+        "maintenance-pay-per-use"
+      ],
+      "packed_chars": 904,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 3,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1,
+        2,
+        3
+      ],
+      "packed_group_indices": [
+        1,
+        3
+      ],
+      "packed_groups_found": 2,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 391.33,
+      "replay_search_and_fetch_ms": 355.84
+    },
+    {
+      "id": "C05",
+      "method": "bm25",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-pay-per-use",
+        "privacy-tolerance",
+        "maintenance-model-simplification",
+        "maintenance-objectives",
+        "privacy-quality-gap"
+      ],
+      "packed": [
+        "maintenance-pay-per-use",
+        "privacy-tolerance",
+        "maintenance-model-simplification"
+      ],
+      "packed_chars": 1300,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 4,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": false,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 420.49,
+      "replay_search_and_fetch_ms": 340.19
+    },
+    {
+      "id": "C06",
+      "method": "bm25",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-balance",
+        "maintenance-dynamic-cost",
+        "agra-sequential-negative",
+        "agra-gap-why",
+        "agra-parallel-states"
+      ],
+      "packed": [
+        "maintenance-balance",
+        "maintenance-dynamic-cost",
+        "agra-sequential-negative"
+      ],
+      "packed_chars": 1220,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 395.44,
+      "replay_search_and_fetch_ms": 335.26
+    },
+    {
+      "id": "C07",
+      "method": "bm25",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-centralized",
+        "privacy-multiprovision",
+        "agra-parallel-tradeoff",
+        "maintenance-resource-types",
+        "agra-resource-layer"
+      ],
+      "packed": [
+        "maintenance-centralized",
+        "privacy-multiprovision",
+        "agra-parallel-tradeoff"
+      ],
+      "packed_chars": 1205,
+      "oracle_pack_possible": false,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        3
+      ],
+      "packed_group_indices": [
+        3
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 360.1,
+      "replay_search_and_fetch_ms": 340.52
+    },
+    {
+      "id": "M01",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-ecargo-framework",
+        "maintenance-task-arrival",
+        "maintenance-formalization",
+        "maintenance-balance",
+        "maintenance-model-contributions"
+      ],
+      "packed": [
+        "maintenance-ecargo-framework",
+        "maintenance-task-arrival",
+        "maintenance-formalization"
+      ],
+      "packed_chars": 1510,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 376.85,
+      "replay_search_and_fetch_ms": 463.73
+    },
+    {
+      "id": "M02",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-time-evaluation",
+        "maintenance-task-arrival",
+        "maintenance-model-contributions",
+        "maintenance-objectives",
+        "maintenance-cost-evaluation"
+      ],
+      "packed": [
+        "maintenance-time-evaluation",
+        "maintenance-task-arrival",
+        "maintenance-model-contributions"
+      ],
+      "packed_chars": 1414,
+      "oracle_pack_possible": true,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.25,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 342.82,
+      "replay_search_and_fetch_ms": 359.36
+    },
+    {
+      "id": "M03",
+      "method": "bm25",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-physical-virtual",
+        "maintenance-resource-types",
+        "maintenance-price-floor",
+        "maintenance-price-evaluation",
+        "maintenance-price-information"
+      ],
+      "packed": [
+        "maintenance-physical-virtual",
+        "maintenance-resource-types",
+        "maintenance-price-floor"
+      ],
+      "packed_chars": 1122,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1,
+        2
+      ],
+      "packed_group_indices": [
+        1,
+        2
+      ],
+      "packed_groups_found": 2,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 328.04,
+      "replay_search_and_fetch_ms": 332.53
+    },
+    {
+      "id": "M04",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-exclusive-allocation",
+        "maintenance-task-arrival",
+        "agra-parallel-tradeoff",
+        "agra-task-complexity",
+        "agra-project-role-model"
+      ],
+      "packed": [
+        "maintenance-exclusive-allocation",
+        "maintenance-task-arrival",
+        "agra-parallel-tradeoff"
+      ],
+      "packed_chars": 1252,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 361.87,
+      "replay_search_and_fetch_ms": 355.03
+    },
+    {
+      "id": "M05",
+      "method": "bm25",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-future-model",
+        "maintenance-limitations",
+        "maintenance-market-constraints",
+        "maintenance-scenario",
+        "maintenance-pay-per-use"
+      ],
+      "packed": [
+        "maintenance-future-model",
+        "maintenance-limitations",
+        "maintenance-market-constraints"
+      ],
+      "packed_chars": 983,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.3333333333333333,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 386.3,
+      "replay_search_and_fetch_ms": 382.21
+    },
+    {
+      "id": "M06",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-satisfaction-scale",
+        "maintenance-balance",
+        "maintenance-satisfaction-method",
+        "maintenance-future-model",
+        "maintenance-objectives"
+      ],
+      "packed": [
+        "maintenance-satisfaction-scale",
+        "maintenance-balance",
+        "maintenance-satisfaction-method"
+      ],
+      "packed_chars": 1171,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 456.25,
+      "replay_search_and_fetch_ms": 374.98
+    },
+    {
+      "id": "M07",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-feasible-coding",
+        "maintenance-metaheuristic",
+        "privacy-assignment-type",
+        "maintenance-nonlinear-decision",
+        "privacy-approach"
+      ],
+      "packed": [
+        "maintenance-feasible-coding",
+        "maintenance-metaheuristic",
+        "privacy-assignment-type"
+      ],
+      "packed_chars": 1237,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 379.9,
+      "replay_search_and_fetch_ms": 411.53
+    },
+    {
+      "id": "M08",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-speed-price",
+        "agra-greedy-scale",
+        "maintenance-user-price-gap",
+        "training-future-stakeholder",
+        "privacy-utility"
+      ],
+      "packed": [
+        "maintenance-speed-price",
+        "agra-greedy-scale",
+        "maintenance-user-price-gap"
+      ],
+      "packed_chars": 976,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 383.73,
+      "replay_search_and_fetch_ms": 372.6
+    },
+    {
+      "id": "M09",
+      "method": "bm25",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-future-differences",
+        "training-limitations",
+        "training-experiment1",
+        "maintenance-simulation",
+        "maintenance-evaluation"
+      ],
+      "packed": [
+        "maintenance-future-differences",
+        "training-limitations",
+        "training-experiment1"
+      ],
+      "packed_chars": 1318,
+      "oracle_pack_possible": false,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        2
+      ],
+      "packed_group_indices": [
+        2
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 524.55,
+      "replay_search_and_fetch_ms": 364.02
+    },
+    {
+      "id": "P01",
+      "method": "bm25",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-data-benefit",
+        "privacy-storage-gap",
+        "privacy-benefit-gap",
+        "privacy-qualitative-gap",
+        "privacy-future-other-apps"
+      ],
+      "packed": [
+        "privacy-data-benefit",
+        "privacy-storage-gap",
+        "privacy-benefit-gap"
+      ],
+      "packed_chars": 1367,
+      "oracle_pack_possible": true,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.5,
+      "top5_group_indices": [
+        1,
+        2
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 348.19,
+      "replay_search_and_fetch_ms": 414.78
+    },
+    {
+      "id": "P02",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-risk-indicators",
+        "privacy-privacy-dilemma",
+        "privacy-risk-factors",
+        "privacy-utility",
+        "privacy-quality-gap"
+      ],
+      "packed": [
+        "privacy-risk-indicators",
+        "privacy-privacy-dilemma",
+        "privacy-risk-factors"
+      ],
+      "packed_chars": 1145,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 394.99,
+      "replay_search_and_fetch_ms": 388.48
+    },
+    {
+      "id": "P03",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-assignment-constraints",
+        "privacy-multiprovision",
+        "privacy-random-simulation",
+        "privacy-utility",
+        "maintenance-pay-per-use"
+      ],
+      "packed": [
+        "privacy-assignment-constraints",
+        "privacy-multiprovision",
+        "privacy-random-simulation"
+      ],
+      "packed_chars": 1019,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 387.94,
+      "replay_search_and_fetch_ms": 488.29
+    },
+    {
+      "id": "P04",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-conclusion-method",
+        "privacy-qualitative-gap",
+        "maintenance-decision-system",
+        "maintenance-fitness-fallback",
+        "maintenance-physical-virtual"
+      ],
+      "packed": [
+        "privacy-conclusion-method",
+        "privacy-qualitative-gap",
+        "maintenance-decision-system"
+      ],
+      "packed_chars": 1120,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 441.92,
+      "replay_search_and_fetch_ms": 368.24
+    },
+    {
+      "id": "P05",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-capacity-privacy",
+        "privacy-data-preferences",
+        "privacy-risk-factors",
+        "privacy-future-interface",
+        "privacy-assignment-constraints"
+      ],
+      "packed": [
+        "privacy-capacity-privacy",
+        "privacy-data-preferences",
+        "privacy-risk-factors"
+      ],
+      "packed_chars": 798,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 392.06,
+      "replay_search_and_fetch_ms": 383.2
+    },
+    {
+      "id": "P06",
+      "method": "bm25",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-adaptive",
+        "privacy-future-real-tool",
+        "privacy-future-cost",
+        "agra-resource-layer",
+        "training-future-dynamic"
+      ],
+      "packed": [
+        "privacy-future-adaptive",
+        "privacy-future-real-tool",
+        "privacy-future-cost"
+      ],
+      "packed_chars": 923,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1,
+        2
+      ],
+      "packed_group_indices": [
+        1,
+        2
+      ],
+      "packed_groups_found": 2,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 399.55,
+      "replay_search_and_fetch_ms": 397.21
+    },
+    {
+      "id": "P07",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-real-tool",
+        "privacy-future-cost",
+        "agra-parallel-tradeoff",
+        "privacy-future-adaptive",
+        "privacy-utility"
+      ],
+      "packed": [
+        "privacy-future-real-tool",
+        "privacy-future-cost",
+        "agra-parallel-tradeoff"
+      ],
+      "packed_chars": 1171,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 404.39,
+      "replay_search_and_fetch_ms": 362.79
+    },
+    {
+      "id": "P08",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-benefit-gap",
+        "privacy-consumer-priorities",
+        "training-performance-metric",
+        "privacy-privacy-calculus",
+        "privacy-privacy-dilemma"
+      ],
+      "packed": [
+        "privacy-benefit-gap",
+        "privacy-consumer-priorities",
+        "training-performance-metric"
+      ],
+      "packed_chars": 1660,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 433.35,
+      "replay_search_and_fetch_ms": 401.43
+    },
+    {
+      "id": "U11",
+      "method": "bm25",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "maintenance-decision-system",
+        "privacy-solution",
+        "privacy-approach",
+        "agra-adaptive-collaboration",
+        "privacy-conclusion-method"
+      ],
+      "packed": [
+        "maintenance-decision-system",
+        "privacy-solution",
+        "privacy-approach"
+      ],
+      "packed_chars": 1302,
+      "oracle_pack_possible": null,
+      "empty": false,
+      "n": 5,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 460.14,
+      "replay_search_and_fetch_ms": 383.55
+    },
+    {
+      "id": "U12",
+      "method": "bm25",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "maintenance-pay-per-use",
+        "maintenance-decision-system",
+        "maintenance-dynamic-cost",
+        "agra-adaptive-collaboration",
+        "maintenance-model-contributions"
+      ],
+      "packed": [
+        "maintenance-pay-per-use",
+        "maintenance-decision-system",
+        "maintenance-dynamic-cost"
+      ],
+      "packed_chars": 1265,
+      "oracle_pack_possible": null,
+      "empty": false,
+      "n": 5,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 392.9,
+      "replay_search_and_fetch_ms": 383.72
+    },
+    {
+      "id": "U13",
+      "method": "bm25",
+      "category": "unanswerable-identifier",
+      "answerable": false,
+      "ranked": [],
+      "packed": [],
+      "packed_chars": 0,
+      "oracle_pack_possible": null,
+      "empty": true,
+      "n": 0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 1,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 59.35,
+      "replay_search_and_fetch_ms": 55.28
+    },
+    {
+      "id": "U14",
+      "method": "bm25",
+      "category": "unanswerable-outside",
+      "answerable": false,
+      "ranked": [
+        "training-working-days",
+        "agra-adaptive-collaboration",
+        "training-reassign",
+        "training-prior-balance",
+        "maintenance-conclusion"
+      ],
+      "packed": [
+        "training-working-days",
+        "agra-adaptive-collaboration",
+        "training-reassign"
+      ],
+      "packed_chars": 1355,
+      "oracle_pack_possible": null,
+      "empty": false,
+      "n": 5,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 383.89,
+      "replay_search_and_fetch_ms": 444.17
+    },
+    {
+      "id": "C01",
+      "method": "dense",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-service-groups",
+        "maintenance-physical-virtual",
+        "maintenance-objectives",
+        "maintenance-task-arrival",
+        "maintenance-resource-types"
+      ],
+      "packed": [
+        "maintenance-service-groups",
+        "maintenance-physical-virtual",
+        "maintenance-objectives"
+      ],
+      "packed_chars": 1051,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 550.2,
+      "replay_search_and_fetch_ms": 628.6
+    },
+    {
+      "id": "C02",
+      "method": "dense",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-ecargo-pricing",
+        "maintenance-balance",
+        "maintenance-formalization",
+        "maintenance-pricing-gap",
+        "maintenance-model-contributions"
+      ],
+      "packed": [
+        "maintenance-ecargo-pricing",
+        "maintenance-balance",
+        "maintenance-formalization"
+      ],
+      "packed_chars": 1496,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 687.58,
+      "replay_search_and_fetch_ms": 508.32
+    },
+    {
+      "id": "C03",
+      "method": "dense",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "training-prior-balance",
+        "training-high-order",
+        "training-prior-correlation",
+        "privacy-benchmarks",
+        "training-experiment1"
+      ],
+      "packed": [
+        "training-prior-balance",
+        "training-high-order",
+        "training-prior-correlation"
+      ],
+      "packed_chars": 742,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 532.54,
+      "replay_search_and_fetch_ms": 482.42
+    },
+    {
+      "id": "C04",
+      "method": "dense",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-ecargo-pricing",
+        "maintenance-simulation",
+        "maintenance-formalization",
+        "maintenance-limitations",
+        "maintenance-pricing-gap"
+      ],
+      "packed": [
+        "maintenance-ecargo-pricing",
+        "maintenance-simulation",
+        "maintenance-formalization"
+      ],
+      "packed_chars": 1316,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.5,
+      "top5_group_indices": [
+        2
+      ],
+      "packed_group_indices": [
+        2
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 503.88,
+      "replay_search_and_fetch_ms": 497.7
+    },
+    {
+      "id": "C05",
+      "method": "dense",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-qualitative-gap",
+        "maintenance-service-groups",
+        "maintenance-dynamic-cost",
+        "privacy-future-adaptive",
+        "maintenance-research-gap"
+      ],
+      "packed": [
+        "privacy-qualitative-gap",
+        "maintenance-service-groups",
+        "maintenance-dynamic-cost"
+      ],
+      "packed_chars": 1004,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 4,
+      "packed_complete": false,
+      "rr5": 0.25,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": false,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 659.87,
+      "replay_search_and_fetch_ms": 511.05
+    },
+    {
+      "id": "C06",
+      "method": "dense",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-preference-gaps",
+        "maintenance-expectation",
+        "privacy-benefit-gap",
+        "agra-paired-analysis",
+        "privacy-privacy-calculus"
+      ],
+      "packed": [
+        "privacy-preference-gaps",
+        "maintenance-expectation",
+        "privacy-benefit-gap"
+      ],
+      "packed_chars": 1299,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 519.31,
+      "replay_search_and_fetch_ms": 620.72
+    },
+    {
+      "id": "C07",
+      "method": "dense",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-earlier-work",
+        "privacy-benefit-gap",
+        "maintenance-exclusive-allocation",
+        "maintenance-user-price-gap",
+        "training-contributions"
+      ],
+      "packed": [
+        "privacy-earlier-work",
+        "privacy-benefit-gap",
+        "maintenance-exclusive-allocation"
+      ],
+      "packed_chars": 1660,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 423.23,
+      "replay_search_and_fetch_ms": 473.05
+    },
+    {
+      "id": "M01",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-requests",
+        "maintenance-model-contributions",
+        "maintenance-cloud-description",
+        "maintenance-goal",
+        "maintenance-formalization"
+      ],
+      "packed": [
+        "maintenance-requests",
+        "maintenance-model-contributions",
+        "maintenance-cloud-description"
+      ],
+      "packed_chars": 1618,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 669.45,
+      "replay_search_and_fetch_ms": 489.29
+    },
+    {
+      "id": "M02",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-separate-metrics",
+        "maintenance-resources-complexity",
+        "maintenance-time-evaluation",
+        "agra-workload-units",
+        "maintenance-cost-evaluation"
+      ],
+      "packed": [
+        "maintenance-separate-metrics",
+        "maintenance-resources-complexity",
+        "maintenance-time-evaluation"
+      ],
+      "packed_chars": 1252,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 615.16,
+      "replay_search_and_fetch_ms": 490.76
+    },
+    {
+      "id": "M03",
+      "method": "dense",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-dynamic-cost",
+        "maintenance-price-evaluation",
+        "maintenance-conclusion",
+        "maintenance-physical-virtual",
+        "maintenance-cost-evaluation"
+      ],
+      "packed": [
+        "maintenance-dynamic-cost",
+        "maintenance-price-evaluation",
+        "maintenance-conclusion"
+      ],
+      "packed_chars": 1050,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.25,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 406.37,
+      "replay_search_and_fetch_ms": 457.25
+    },
+    {
+      "id": "M04",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-exclusive-allocation",
+        "agra-parallel-tradeoff",
+        "agra-task-complexity",
+        "maintenance-allocations",
+        "agra-time-difference"
+      ],
+      "packed": [
+        "maintenance-exclusive-allocation",
+        "agra-parallel-tradeoff",
+        "agra-task-complexity"
+      ],
+      "packed_chars": 1346,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 421.8,
+      "replay_search_and_fetch_ms": 492.25
+    },
+    {
+      "id": "M05",
+      "method": "dense",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "agra-scope-robustness",
+        "agra-skill-scheduling",
+        "agra-msrcpsp",
+        "training-training-objective",
+        "agra-task-complexity"
+      ],
+      "packed": [
+        "agra-scope-robustness",
+        "agra-skill-scheduling",
+        "agra-msrcpsp"
+      ],
+      "packed_chars": 1041,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 473.77,
+      "replay_search_and_fetch_ms": 455.53
+    },
+    {
+      "id": "M06",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-satisfaction-scale",
+        "maintenance-fuzzy-genetic",
+        "maintenance-satisfaction-method",
+        "maintenance-decision-system",
+        "maintenance-conclusion"
+      ],
+      "packed": [
+        "maintenance-satisfaction-scale",
+        "maintenance-fuzzy-genetic",
+        "maintenance-satisfaction-method"
+      ],
+      "packed_chars": 1275,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 588.41,
+      "replay_search_and_fetch_ms": 403.94
+    },
+    {
+      "id": "M07",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-adaptation",
+        "maintenance-metaheuristic",
+        "maintenance-feasible-coding",
+        "maintenance-genetic-why",
+        "maintenance-nonlinear-decision"
+      ],
+      "packed": [
+        "maintenance-adaptation",
+        "maintenance-metaheuristic",
+        "maintenance-feasible-coding"
+      ],
+      "packed_chars": 1131,
+      "oracle_pack_possible": true,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.3333333333333333,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 444.49,
+      "replay_search_and_fetch_ms": 438.05
+    },
+    {
+      "id": "M08",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-user-price-gap",
+        "maintenance-scarcity",
+        "agra-skill-scheduling",
+        "maintenance-expectation",
+        "maintenance-speed-price"
+      ],
+      "packed": [
+        "maintenance-user-price-gap",
+        "maintenance-scarcity",
+        "agra-skill-scheduling"
+      ],
+      "packed_chars": 1062,
+      "oracle_pack_possible": true,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.25,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 409.65,
+      "replay_search_and_fetch_ms": 426.73
+    },
+    {
+      "id": "M09",
+      "method": "dense",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-future-differences",
+        "training-limitations",
+        "training-experiment1",
+        "training-simulated",
+        "training-cost-sensitivity"
+      ],
+      "packed": [
+        "maintenance-future-differences",
+        "training-limitations",
+        "training-experiment1"
+      ],
+      "packed_chars": 1318,
+      "oracle_pack_possible": false,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        2
+      ],
+      "packed_group_indices": [
+        2
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 458.09,
+      "replay_search_and_fetch_ms": 474.1
+    },
+    {
+      "id": "P01",
+      "method": "dense",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-qualitative-gap",
+        "privacy-storage-gap",
+        "privacy-quality-gap",
+        "privacy-preference-attributes",
+        "privacy-privacy-calculus"
+      ],
+      "packed": [
+        "privacy-qualitative-gap",
+        "privacy-storage-gap",
+        "privacy-quality-gap"
+      ],
+      "packed_chars": 743,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1,
+        2
+      ],
+      "packed_group_indices": [
+        1,
+        2
+      ],
+      "packed_groups_found": 2,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 452.28,
+      "replay_search_and_fetch_ms": 465.13
+    },
+    {
+      "id": "P02",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-quality-gap",
+        "privacy-earlier-work",
+        "privacy-assignment-type",
+        "privacy-conclusion-method",
+        "privacy-selection-objective"
+      ],
+      "packed": [
+        "privacy-quality-gap",
+        "privacy-earlier-work",
+        "privacy-assignment-type"
+      ],
+      "packed_chars": 1507,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 444.36,
+      "replay_search_and_fetch_ms": 535.85
+    },
+    {
+      "id": "P03",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-quantified-platform",
+        "maintenance-resource-types",
+        "maintenance-pay-per-use",
+        "maintenance-centralized",
+        "maintenance-task-arrival"
+      ],
+      "packed": [
+        "maintenance-quantified-platform",
+        "maintenance-resource-types",
+        "maintenance-pay-per-use"
+      ],
+      "packed_chars": 1372,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 451.14,
+      "replay_search_and_fetch_ms": 456.43
+    },
+    {
+      "id": "P04",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "agra-paired-analysis",
+        "maintenance-adaptation",
+        "agra-exact-solver",
+        "agra-future-baselines",
+        "agra-greedy-effect"
+      ],
+      "packed": [
+        "agra-paired-analysis",
+        "maintenance-adaptation",
+        "agra-exact-solver"
+      ],
+      "packed_chars": 1206,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 609.87,
+      "replay_search_and_fetch_ms": 479.92
+    },
+    {
+      "id": "P05",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-benefit-gap",
+        "privacy-quality-gap",
+        "privacy-difference",
+        "privacy-qualitative-gap",
+        "privacy-future-cost"
+      ],
+      "packed": [
+        "privacy-benefit-gap",
+        "privacy-quality-gap",
+        "privacy-difference"
+      ],
+      "packed_chars": 1226,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 611.14,
+      "replay_search_and_fetch_ms": 548.29
+    },
+    {
+      "id": "P06",
+      "method": "dense",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "training-future-dynamic",
+        "privacy-future-cost",
+        "agra-greedy-accept",
+        "agra-future-relations",
+        "agra-scope-robustness"
+      ],
+      "packed": [
+        "training-future-dynamic",
+        "privacy-future-cost",
+        "agra-greedy-accept"
+      ],
+      "packed_chars": 1244,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.5,
+      "top5_group_indices": [
+        2
+      ],
+      "packed_group_indices": [
+        2
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 731.92,
+      "replay_search_and_fetch_ms": 494.44
+    },
+    {
+      "id": "P07",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-real-tool",
+        "privacy-future-interface",
+        "privacy-benefit-gap",
+        "privacy-future-adaptive",
+        "training-contributions"
+      ],
+      "packed": [
+        "privacy-future-real-tool",
+        "privacy-future-interface",
+        "privacy-benefit-gap"
+      ],
+      "packed_chars": 1572,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 472.94,
+      "replay_search_and_fetch_ms": 547.32
+    },
+    {
+      "id": "P08",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-benefit-gap",
+        "privacy-privacy-dilemma",
+        "privacy-quality-gap",
+        "maintenance-user-price-gap",
+        "agra-scope-robustness"
+      ],
+      "packed": [
+        "privacy-benefit-gap",
+        "privacy-privacy-dilemma",
+        "privacy-quality-gap"
+      ],
+      "packed_chars": 1330,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 564.67,
+      "replay_search_and_fetch_ms": 652.59
+    },
+    {
+      "id": "U11",
+      "method": "dense",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "privacy-benefit-gap",
+        "privacy-quality-gap",
+        "privacy-future-adaptive",
+        "privacy-conclusion-method",
+        "privacy-future-cost"
+      ],
+      "packed": [
+        "privacy-benefit-gap",
+        "privacy-quality-gap",
+        "privacy-future-adaptive"
+      ],
+      "packed_chars": 1183,
+      "oracle_pack_possible": null,
+      "empty": false,
+      "n": 5,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 518.24,
+      "replay_search_and_fetch_ms": 472.08
+    },
+    {
+      "id": "U12",
+      "method": "dense",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "maintenance-history-pricing",
+        "maintenance-conclusion",
+        "maintenance-general-equipment",
+        "agra-ties",
+        "maintenance-dynamic-cost"
+      ],
+      "packed": [
+        "maintenance-history-pricing",
+        "maintenance-conclusion",
+        "maintenance-general-equipment"
+      ],
+      "packed_chars": 956,
+      "oracle_pack_possible": null,
+      "empty": false,
+      "n": 5,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 558.31,
+      "replay_search_and_fetch_ms": 432.24
+    },
+    {
+      "id": "U13",
+      "method": "dense",
+      "category": "unanswerable-identifier",
+      "answerable": false,
+      "ranked": [],
+      "packed": [],
+      "packed_chars": 0,
+      "oracle_pack_possible": null,
+      "empty": true,
+      "n": 0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 1,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 81.07,
+      "replay_search_and_fetch_ms": 51.49
+    },
+    {
+      "id": "U14",
+      "method": "dense",
+      "category": "unanswerable-outside",
+      "answerable": false,
+      "ranked": [
+        "agra-cpm-estimate",
+        "agra-future-baselines",
+        "agra-fixed-rule",
+        "agra-parallel-makespan",
+        "training-sustainability"
+      ],
+      "packed": [
+        "agra-cpm-estimate",
+        "agra-future-baselines",
+        "agra-fixed-rule"
+      ],
+      "packed_chars": 1052,
+      "oracle_pack_possible": null,
+      "empty": false,
+      "n": 5,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 502.28,
+      "replay_search_and_fetch_ms": 464.98
+    },
+    {
+      "id": "C01",
+      "method": "hybrid",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-service-groups",
+        "maintenance-physical-virtual",
+        "maintenance-task-arrival",
+        "maintenance-resource-types",
+        "maintenance-cloud-description"
+      ],
+      "packed": [
+        "maintenance-service-groups",
+        "maintenance-physical-virtual",
+        "maintenance-task-arrival"
+      ],
+      "packed_chars": 1045,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 656.79,
+      "replay_search_and_fetch_ms": 536.44
+    },
+    {
+      "id": "C02",
+      "method": "hybrid",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-balance",
+        "maintenance-pay-per-use",
+        "maintenance-formalization",
+        "maintenance-model-simplification",
+        "maintenance-pricing-gap"
+      ],
+      "packed": [
+        "maintenance-balance",
+        "maintenance-pay-per-use",
+        "maintenance-formalization"
+      ],
+      "packed_chars": 1444,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 383.76,
+      "replay_search_and_fetch_ms": 507.39
+    },
+    {
+      "id": "C03",
+      "method": "hybrid",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "training-high-order",
+        "training-prior-balance",
+        "privacy-benchmarks",
+        "training-prior-correlation",
+        "training-last-mile"
+      ],
+      "packed": [
+        "training-high-order",
+        "training-prior-balance",
+        "privacy-benchmarks"
+      ],
+      "packed_chars": 1159,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 529.52,
+      "replay_search_and_fetch_ms": 432.03
+    },
+    {
+      "id": "C04",
+      "method": "hybrid",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-simulation",
+        "maintenance-ecargo-pricing",
+        "maintenance-requests",
+        "maintenance-pay-per-use",
+        "privacy-future-real-tool"
+      ],
+      "packed": [
+        "maintenance-simulation",
+        "maintenance-ecargo-pricing",
+        "maintenance-requests"
+      ],
+      "packed_chars": 1230,
+      "oracle_pack_possible": false,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 2,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1,
+        2
+      ],
+      "packed_group_indices": [
+        2
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 533.29,
+      "replay_search_and_fetch_ms": 515.88
+    },
+    {
+      "id": "C05",
+      "method": "hybrid",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-objectives",
+        "privacy-quality-gap",
+        "privacy-privacy-dilemma",
+        "maintenance-pay-per-use",
+        "maintenance-balance"
+      ],
+      "packed": [
+        "maintenance-objectives",
+        "privacy-quality-gap",
+        "privacy-privacy-dilemma"
+      ],
+      "packed_chars": 1178,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 4,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": false,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 468.14,
+      "replay_search_and_fetch_ms": 435.84
+    },
+    {
+      "id": "C06",
+      "method": "hybrid",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-privacy-calculus",
+        "privacy-benefit-mapping",
+        "agra-paired-analysis",
+        "privacy-data-benefit",
+        "maintenance-balance"
+      ],
+      "packed": [
+        "privacy-privacy-calculus",
+        "privacy-benefit-mapping",
+        "agra-paired-analysis"
+      ],
+      "packed_chars": 1395,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 656.08,
+      "replay_search_and_fetch_ms": 456.95
+    },
+    {
+      "id": "C07",
+      "method": "hybrid",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-multiprovision",
+        "privacy-benefit-gap",
+        "privacy-assignment-type",
+        "maintenance-physical-virtual",
+        "maintenance-resource-types"
+      ],
+      "packed": [
+        "privacy-multiprovision",
+        "privacy-benefit-gap",
+        "privacy-assignment-type"
+      ],
+      "packed_chars": 1273,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 435.5,
+      "replay_search_and_fetch_ms": 451.52
+    },
+    {
+      "id": "M01",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-model-contributions",
+        "maintenance-requests",
+        "maintenance-formalization",
+        "maintenance-balance",
+        "maintenance-task-arrival"
+      ],
+      "packed": [
+        "maintenance-model-contributions",
+        "maintenance-requests",
+        "maintenance-formalization"
+      ],
+      "packed_chars": 1791,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 412.25,
+      "replay_search_and_fetch_ms": 542.91
+    },
+    {
+      "id": "M02",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-time-evaluation",
+        "maintenance-separate-metrics",
+        "maintenance-cost-evaluation",
+        "maintenance-objectives",
+        "maintenance-service-groups"
+      ],
+      "packed": [
+        "maintenance-time-evaluation",
+        "maintenance-separate-metrics",
+        "maintenance-cost-evaluation"
+      ],
+      "packed_chars": 881,
+      "oracle_pack_possible": true,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.5,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 464.89,
+      "replay_search_and_fetch_ms": 532.56
+    },
+    {
+      "id": "M03",
+      "method": "hybrid",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-physical-virtual",
+        "maintenance-price-evaluation",
+        "maintenance-dynamic-cost",
+        "maintenance-price-floor",
+        "maintenance-price-information"
+      ],
+      "packed": [
+        "maintenance-physical-virtual",
+        "maintenance-price-evaluation",
+        "maintenance-dynamic-cost"
+      ],
+      "packed_chars": 1043,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1,
+        2
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 474.66,
+      "replay_search_and_fetch_ms": 452.3
+    },
+    {
+      "id": "M04",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-exclusive-allocation",
+        "agra-parallel-tradeoff",
+        "agra-task-complexity",
+        "maintenance-allocations",
+        "agra-project-role-model"
+      ],
+      "packed": [
+        "maintenance-exclusive-allocation",
+        "agra-parallel-tradeoff",
+        "agra-task-complexity"
+      ],
+      "packed_chars": 1346,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 435.97,
+      "replay_search_and_fetch_ms": 467.79
+    },
+    {
+      "id": "M05",
+      "method": "hybrid",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-market-constraints",
+        "maintenance-exclusive-allocation",
+        "agra-scope-robustness",
+        "agra-skill-scheduling",
+        "agra-msrcpsp"
+      ],
+      "packed": [
+        "maintenance-market-constraints",
+        "maintenance-exclusive-allocation",
+        "agra-scope-robustness"
+      ],
+      "packed_chars": 848,
+      "oracle_pack_possible": false,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 443.43,
+      "replay_search_and_fetch_ms": 427.96
+    },
+    {
+      "id": "M06",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-satisfaction-scale",
+        "maintenance-satisfaction-method",
+        "maintenance-balance",
+        "maintenance-fuzzy-genetic",
+        "maintenance-decision-system"
+      ],
+      "packed": [
+        "maintenance-satisfaction-scale",
+        "maintenance-satisfaction-method",
+        "maintenance-balance"
+      ],
+      "packed_chars": 1171,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 545.1,
+      "replay_search_and_fetch_ms": 416.21
+    },
+    {
+      "id": "M07",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-feasible-coding",
+        "maintenance-metaheuristic",
+        "maintenance-nonlinear-decision",
+        "maintenance-genetic-why",
+        "maintenance-adaptation"
+      ],
+      "packed": [
+        "maintenance-feasible-coding",
+        "maintenance-metaheuristic",
+        "maintenance-nonlinear-decision"
+      ],
+      "packed_chars": 1167,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 523.58,
+      "replay_search_and_fetch_ms": 451.73
+    },
+    {
+      "id": "M08",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-user-price-gap",
+        "maintenance-speed-price",
+        "agra-greedy-scale",
+        "maintenance-expectation",
+        "agra-skill-scheduling"
+      ],
+      "packed": [
+        "maintenance-user-price-gap",
+        "maintenance-speed-price",
+        "agra-greedy-scale"
+      ],
+      "packed_chars": 976,
+      "oracle_pack_possible": true,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.5,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 456.83,
+      "replay_search_and_fetch_ms": 415.73
+    },
+    {
+      "id": "M09",
+      "method": "hybrid",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-future-differences",
+        "training-limitations",
+        "training-experiment1",
+        "maintenance-simulation",
+        "training-simulated"
+      ],
+      "packed": [
+        "maintenance-future-differences",
+        "training-limitations",
+        "training-experiment1"
+      ],
+      "packed_chars": 1318,
+      "oracle_pack_possible": false,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        2
+      ],
+      "packed_group_indices": [
+        2
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 526.64,
+      "replay_search_and_fetch_ms": 428.27
+    },
+    {
+      "id": "P01",
+      "method": "hybrid",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-storage-gap",
+        "privacy-qualitative-gap",
+        "privacy-benefit-gap",
+        "privacy-privacy-calculus",
+        "privacy-preference-attributes"
+      ],
+      "packed": [
+        "privacy-storage-gap",
+        "privacy-qualitative-gap",
+        "privacy-benefit-gap"
+      ],
+      "packed_chars": 1064,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1,
+        2
+      ],
+      "packed_group_indices": [
+        1,
+        2
+      ],
+      "packed_groups_found": 2,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 540.61,
+      "replay_search_and_fetch_ms": 424.02
+    },
+    {
+      "id": "P02",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-quality-gap",
+        "privacy-privacy-dilemma",
+        "privacy-assignment-type",
+        "privacy-risk-factors",
+        "privacy-earlier-work"
+      ],
+      "packed": [
+        "privacy-quality-gap",
+        "privacy-privacy-dilemma",
+        "privacy-assignment-type"
+      ],
+      "packed_chars": 1156,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 462.24,
+      "replay_search_and_fetch_ms": 428.3
+    },
+    {
+      "id": "P03",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-pay-per-use",
+        "privacy-multiprovision",
+        "privacy-future-interface",
+        "maintenance-centralized",
+        "privacy-lockin"
+      ],
+      "packed": [
+        "maintenance-pay-per-use",
+        "privacy-multiprovision",
+        "privacy-future-interface"
+      ],
+      "packed_chars": 1342,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 469.59,
+      "replay_search_and_fetch_ms": 543.26
+    },
+    {
+      "id": "P04",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "agra-no-parallel-benefit",
+        "agra-gra-two-stage",
+        "maintenance-decision-system",
+        "agra-exact-solver",
+        "agra-rule-selection"
+      ],
+      "packed": [
+        "agra-no-parallel-benefit",
+        "agra-gra-two-stage",
+        "maintenance-decision-system"
+      ],
+      "packed_chars": 751,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 492.32,
+      "replay_search_and_fetch_ms": 393.12
+    },
+    {
+      "id": "P05",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-quality-gap",
+        "privacy-future-interface",
+        "privacy-earlier-work",
+        "privacy-benefit-gap",
+        "privacy-capacity-privacy"
+      ],
+      "packed": [
+        "privacy-quality-gap",
+        "privacy-future-interface",
+        "privacy-earlier-work"
+      ],
+      "packed_chars": 1775,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 489.11,
+      "replay_search_and_fetch_ms": 438.81
+    },
+    {
+      "id": "P06",
+      "method": "hybrid",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-cost",
+        "training-future-dynamic",
+        "privacy-future-adaptive",
+        "privacy-future-real-tool",
+        "agra-resource-layer"
+      ],
+      "packed": [
+        "privacy-future-cost",
+        "training-future-dynamic",
+        "privacy-future-adaptive"
+      ],
+      "packed_chars": 887,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1,
+        2
+      ],
+      "packed_group_indices": [
+        1,
+        2
+      ],
+      "packed_groups_found": 2,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 430.27,
+      "replay_search_and_fetch_ms": 387.63
+    },
+    {
+      "id": "P07",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-real-tool",
+        "privacy-future-adaptive",
+        "privacy-future-interface",
+        "maintenance-limitations",
+        "privacy-future-cost"
+      ],
+      "packed": [
+        "privacy-future-real-tool",
+        "privacy-future-adaptive",
+        "privacy-future-interface"
+      ],
+      "packed_chars": 1240,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 447.86,
+      "replay_search_and_fetch_ms": 399.94
+    },
+    {
+      "id": "P08",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-benefit-gap",
+        "privacy-privacy-dilemma",
+        "privacy-privacy-calculus",
+        "privacy-consumer-priorities",
+        "privacy-conclusion-method"
+      ],
+      "packed": [
+        "privacy-benefit-gap",
+        "privacy-privacy-dilemma",
+        "privacy-privacy-calculus"
+      ],
+      "packed_chars": 1523,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 444.23,
+      "replay_search_and_fetch_ms": 580.6
+    },
+    {
+      "id": "U11",
+      "method": "hybrid",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "privacy-conclusion-method",
+        "privacy-benefit-gap",
+        "privacy-future-adaptive",
+        "privacy-approach",
+        "privacy-earlier-work"
+      ],
+      "packed": [
+        "privacy-conclusion-method",
+        "privacy-benefit-gap",
+        "privacy-future-adaptive"
+      ],
+      "packed_chars": 1468,
+      "oracle_pack_possible": null,
+      "empty": false,
+      "n": 5,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 431.46,
+      "replay_search_and_fetch_ms": 434.07
+    },
+    {
+      "id": "U12",
+      "method": "hybrid",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "maintenance-conclusion",
+        "maintenance-dynamic-cost",
+        "maintenance-decision-system",
+        "maintenance-general-equipment",
+        "maintenance-model-contributions"
+      ],
+      "packed": [
+        "maintenance-conclusion",
+        "maintenance-dynamic-cost",
+        "maintenance-decision-system"
+      ],
+      "packed_chars": 1158,
+      "oracle_pack_possible": null,
+      "empty": false,
+      "n": 5,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 441.23,
+      "replay_search_and_fetch_ms": 429.73
+    },
+    {
+      "id": "U13",
+      "method": "hybrid",
+      "category": "unanswerable-identifier",
+      "answerable": false,
+      "ranked": [],
+      "packed": [],
+      "packed_chars": 0,
+      "oracle_pack_possible": null,
+      "empty": true,
+      "n": 0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 1,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 54.27,
+      "replay_search_and_fetch_ms": 63.39
+    },
+    {
+      "id": "U14",
+      "method": "hybrid",
+      "category": "unanswerable-outside",
+      "answerable": false,
+      "ranked": [
+        "training-working-days",
+        "privacy-random-simulation",
+        "agra-next-event",
+        "agra-fixed-rule",
+        "training-cost-basis"
+      ],
+      "packed": [
+        "training-working-days",
+        "privacy-random-simulation",
+        "agra-next-event"
+      ],
+      "packed_chars": 1139,
+      "oracle_pack_possible": null,
+      "empty": false,
+      "n": 5,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 424.91,
+      "replay_search_and_fetch_ms": 468.44
+    },
+    {
+      "id": "C01",
+      "method": "hybrid_round_robin20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-service-groups",
+        "privacy-benchmarks",
+        "maintenance-physical-virtual",
+        "maintenance-task-arrival",
+        "maintenance-resource-types"
+      ],
+      "packed": [
+        "maintenance-service-groups",
+        "privacy-benchmarks",
+        "maintenance-physical-virtual"
+      ],
+      "packed_chars": 1241,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 655.24,
+      "replay_search_and_fetch_ms": 597.91
+    },
+    {
+      "id": "C02",
+      "method": "hybrid_round_robin20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-balance",
+        "privacy-benefit-gap",
+        "training-training-threshold",
+        "maintenance-pay-per-use",
+        "privacy-cloud-composition"
+      ],
+      "packed": [
+        "maintenance-balance",
+        "privacy-benefit-gap",
+        "training-training-threshold"
+      ],
+      "packed_chars": 1652,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 458.52,
+      "replay_search_and_fetch_ms": 526.92
+    },
+    {
+      "id": "C03",
+      "method": "hybrid_round_robin20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "training-high-order",
+        "privacy-benchmarks",
+        "agra-paired-analysis",
+        "maintenance-genetic-why",
+        "training-prior-balance"
+      ],
+      "packed": [
+        "training-high-order",
+        "privacy-benchmarks",
+        "agra-paired-analysis"
+      ],
+      "packed_chars": 1263,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 426.03,
+      "replay_search_and_fetch_ms": 444.43
+    },
+    {
+      "id": "C04",
+      "method": "hybrid_round_robin20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-simulation",
+        "privacy-future-real-tool",
+        "training-limitations",
+        "maintenance-ecargo-pricing",
+        "privacy-benchmarks"
+      ],
+      "packed": [
+        "maintenance-simulation",
+        "privacy-future-real-tool",
+        "training-limitations"
+      ],
+      "packed_chars": 1106,
+      "oracle_pack_possible": false,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 2,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1,
+        2
+      ],
+      "packed_group_indices": [
+        1,
+        2
+      ],
+      "packed_groups_found": 2,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 435.9,
+      "replay_search_and_fetch_ms": 428.26
+    },
+    {
+      "id": "C05",
+      "method": "hybrid_round_robin20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-objectives",
+        "privacy-quality-gap",
+        "maintenance-pay-per-use",
+        "privacy-privacy-dilemma",
+        "maintenance-balance"
+      ],
+      "packed": [
+        "maintenance-objectives",
+        "privacy-quality-gap",
+        "maintenance-pay-per-use"
+      ],
+      "packed_chars": 1164,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 4,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": false,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 555.58,
+      "replay_search_and_fetch_ms": 496.01
+    },
+    {
+      "id": "C06",
+      "method": "hybrid_round_robin20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-privacy-calculus",
+        "agra-paired-analysis",
+        "maintenance-balance",
+        "training-future-dynamic",
+        "privacy-benefit-mapping"
+      ],
+      "packed": [
+        "privacy-privacy-calculus",
+        "agra-paired-analysis",
+        "maintenance-balance"
+      ],
+      "packed_chars": 1289,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 426.04,
+      "replay_search_and_fetch_ms": 501.33
+    },
+    {
+      "id": "C07",
+      "method": "hybrid_round_robin20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-multiprovision",
+        "maintenance-physical-virtual",
+        "agra-time-difference",
+        "training-contributions",
+        "privacy-benefit-gap"
+      ],
+      "packed": [
+        "privacy-multiprovision",
+        "maintenance-physical-virtual",
+        "agra-time-difference"
+      ],
+      "packed_chars": 825,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 415.47,
+      "replay_search_and_fetch_ms": 469.36
+    },
+    {
+      "id": "M01",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-model-contributions",
+        "maintenance-requests",
+        "maintenance-formalization",
+        "maintenance-balance",
+        "maintenance-task-arrival"
+      ],
+      "packed": [
+        "maintenance-model-contributions",
+        "maintenance-requests",
+        "maintenance-formalization"
+      ],
+      "packed_chars": 1791,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 468.04,
+      "replay_search_and_fetch_ms": 491.91
+    },
+    {
+      "id": "M02",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-time-evaluation",
+        "maintenance-separate-metrics",
+        "maintenance-cost-evaluation",
+        "maintenance-objectives",
+        "maintenance-service-groups"
+      ],
+      "packed": [
+        "maintenance-time-evaluation",
+        "maintenance-separate-metrics",
+        "maintenance-cost-evaluation"
+      ],
+      "packed_chars": 881,
+      "oracle_pack_possible": true,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.5,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 529.58,
+      "replay_search_and_fetch_ms": 647.35
+    },
+    {
+      "id": "M03",
+      "method": "hybrid_round_robin20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-physical-virtual",
+        "agra-msrcpsp-difference",
+        "maintenance-price-evaluation",
+        "maintenance-dynamic-cost",
+        "maintenance-price-floor"
+      ],
+      "packed": [
+        "maintenance-physical-virtual",
+        "agra-msrcpsp-difference",
+        "maintenance-price-evaluation"
+      ],
+      "packed_chars": 815,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1,
+        2
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 436.92,
+      "replay_search_and_fetch_ms": 526.66
+    },
+    {
+      "id": "M04",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-exclusive-allocation",
+        "agra-parallel-tradeoff",
+        "maintenance-allocations",
+        "agra-task-complexity",
+        "maintenance-separate-metrics"
+      ],
+      "packed": [
+        "maintenance-exclusive-allocation",
+        "agra-parallel-tradeoff",
+        "maintenance-allocations"
+      ],
+      "packed_chars": 1327,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 439.44,
+      "replay_search_and_fetch_ms": 475.2
+    },
+    {
+      "id": "M05",
+      "method": "hybrid_round_robin20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-market-constraints",
+        "agra-scope-robustness",
+        "training-training-objective",
+        "maintenance-exclusive-allocation",
+        "agra-skill-scheduling"
+      ],
+      "packed": [
+        "maintenance-market-constraints",
+        "agra-scope-robustness",
+        "training-training-objective"
+      ],
+      "packed_chars": 988,
+      "oracle_pack_possible": false,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 413.72,
+      "replay_search_and_fetch_ms": 395.41
+    },
+    {
+      "id": "M06",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-satisfaction-scale",
+        "training-construction-team",
+        "maintenance-satisfaction-method",
+        "maintenance-balance",
+        "maintenance-fuzzy-genetic"
+      ],
+      "packed": [
+        "maintenance-satisfaction-scale",
+        "training-construction-team",
+        "maintenance-satisfaction-method"
+      ],
+      "packed_chars": 1190,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 417.67,
+      "replay_search_and_fetch_ms": 396.06
+    },
+    {
+      "id": "M07",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-feasible-coding",
+        "privacy-assignment-type",
+        "agra-gra-baseline",
+        "training-training-threshold",
+        "maintenance-metaheuristic"
+      ],
+      "packed": [
+        "maintenance-feasible-coding",
+        "privacy-assignment-type",
+        "agra-gra-baseline"
+      ],
+      "packed_chars": 1117,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 491.9,
+      "replay_search_and_fetch_ms": 419.02
+    },
+    {
+      "id": "M08",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-user-price-gap",
+        "agra-greedy-scale",
+        "privacy-storage-gap",
+        "training-future-stakeholder",
+        "maintenance-speed-price"
+      ],
+      "packed": [
+        "maintenance-user-price-gap",
+        "agra-greedy-scale",
+        "privacy-storage-gap"
+      ],
+      "packed_chars": 770,
+      "oracle_pack_possible": true,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.2,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 432.9,
+      "replay_search_and_fetch_ms": 504.86
+    },
+    {
+      "id": "M09",
+      "method": "hybrid_round_robin20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-future-differences",
+        "training-limitations",
+        "agra-exact-solver",
+        "privacy-benchmarks",
+        "maintenance-simulation"
+      ],
+      "packed": [
+        "maintenance-future-differences",
+        "training-limitations",
+        "agra-exact-solver"
+      ],
+      "packed_chars": 1338,
+      "oracle_pack_possible": false,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        2
+      ],
+      "packed_group_indices": [
+        2
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 483.19,
+      "replay_search_and_fetch_ms": 412.21
+    },
+    {
+      "id": "P01",
+      "method": "hybrid_round_robin20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-storage-gap",
+        "privacy-qualitative-gap",
+        "privacy-benefit-gap",
+        "privacy-privacy-calculus",
+        "privacy-preference-attributes"
+      ],
+      "packed": [
+        "privacy-storage-gap",
+        "privacy-qualitative-gap",
+        "privacy-benefit-gap"
+      ],
+      "packed_chars": 1064,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1,
+        2
+      ],
+      "packed_group_indices": [
+        1,
+        2
+      ],
+      "packed_groups_found": 2,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 423.89,
+      "replay_search_and_fetch_ms": 419.67
+    },
+    {
+      "id": "P02",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-quality-gap",
+        "privacy-privacy-dilemma",
+        "privacy-assignment-type",
+        "privacy-risk-factors",
+        "privacy-earlier-work"
+      ],
+      "packed": [
+        "privacy-quality-gap",
+        "privacy-privacy-dilemma",
+        "privacy-assignment-type"
+      ],
+      "packed_chars": 1156,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 436.58,
+      "replay_search_and_fetch_ms": 390.0
+    },
+    {
+      "id": "P03",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-pay-per-use",
+        "privacy-multiprovision",
+        "maintenance-centralized",
+        "privacy-future-interface",
+        "maintenance-definition"
+      ],
+      "packed": [
+        "maintenance-pay-per-use",
+        "privacy-multiprovision",
+        "maintenance-centralized"
+      ],
+      "packed_chars": 1090,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 459.68,
+      "replay_search_and_fetch_ms": 421.21
+    },
+    {
+      "id": "P04",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "agra-no-parallel-benefit",
+        "maintenance-decision-system",
+        "training-experiment1",
+        "privacy-benchmarks",
+        "agra-gra-two-stage"
+      ],
+      "packed": [
+        "agra-no-parallel-benefit",
+        "maintenance-decision-system",
+        "training-experiment1"
+      ],
+      "packed_chars": 1010,
+      "oracle_pack_possible": true,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.25,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 435.68,
+      "replay_search_and_fetch_ms": 476.62
+    },
+    {
+      "id": "P05",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-quality-gap",
+        "privacy-future-interface",
+        "privacy-earlier-work",
+        "privacy-benefit-gap",
+        "privacy-capacity-privacy"
+      ],
+      "packed": [
+        "privacy-quality-gap",
+        "privacy-future-interface",
+        "privacy-earlier-work"
+      ],
+      "packed_chars": 1775,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 475.57,
+      "replay_search_and_fetch_ms": 371.73
+    },
+    {
+      "id": "P06",
+      "method": "hybrid_round_robin20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-cost",
+        "training-future-dynamic",
+        "agra-resource-layer",
+        "maintenance-model-contributions",
+        "privacy-future-adaptive"
+      ],
+      "packed": [
+        "privacy-future-cost",
+        "training-future-dynamic",
+        "agra-resource-layer"
+      ],
+      "packed_chars": 975,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1,
+        2
+      ],
+      "packed_group_indices": [
+        2
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 464.67,
+      "replay_search_and_fetch_ms": 379.65
+    },
+    {
+      "id": "P07",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-real-tool",
+        "maintenance-limitations",
+        "training-simulated",
+        "agra-resource-layer",
+        "privacy-future-adaptive"
+      ],
+      "packed": [
+        "privacy-future-real-tool",
+        "maintenance-limitations",
+        "training-simulated"
+      ],
+      "packed_chars": 895,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 459.45,
+      "replay_search_and_fetch_ms": 368.33
+    },
+    {
+      "id": "P08",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-benefit-gap",
+        "maintenance-user-price-gap",
+        "privacy-privacy-dilemma",
+        "maintenance-pay-per-use",
+        "privacy-privacy-calculus"
+      ],
+      "packed": [
+        "privacy-benefit-gap",
+        "maintenance-user-price-gap",
+        "privacy-privacy-dilemma"
+      ],
+      "packed_chars": 1281,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 469.13,
+      "replay_search_and_fetch_ms": 400.35
+    },
+    {
+      "id": "U11",
+      "method": "hybrid_round_robin20",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "privacy-conclusion-method",
+        "maintenance-decision-system",
+        "privacy-benefit-gap",
+        "privacy-future-adaptive",
+        "privacy-approach"
+      ],
+      "packed": [
+        "privacy-conclusion-method",
+        "maintenance-decision-system",
+        "privacy-benefit-gap"
+      ],
+      "packed_chars": 1530,
+      "oracle_pack_possible": null,
+      "empty": false,
+      "n": 5,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 410.85,
+      "replay_search_and_fetch_ms": 683.93
+    },
+    {
+      "id": "U12",
+      "method": "hybrid_round_robin20",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "maintenance-conclusion",
+        "agra-next-event",
+        "maintenance-dynamic-cost",
+        "agra-ties",
+        "maintenance-decision-system"
+      ],
+      "packed": [
+        "maintenance-conclusion",
+        "agra-next-event",
+        "maintenance-dynamic-cost"
+      ],
+      "packed_chars": 1146,
+      "oracle_pack_possible": null,
+      "empty": false,
+      "n": 5,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 414.05,
+      "replay_search_and_fetch_ms": 407.43
+    },
+    {
+      "id": "U13",
+      "method": "hybrid_round_robin20",
+      "category": "unanswerable-identifier",
+      "answerable": false,
+      "ranked": [],
+      "packed": [],
+      "packed_chars": 0,
+      "oracle_pack_possible": null,
+      "empty": true,
+      "n": 0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 1,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 53.75,
+      "replay_search_and_fetch_ms": 47.87
+    },
+    {
+      "id": "U14",
+      "method": "hybrid_round_robin20",
+      "category": "unanswerable-outside",
+      "answerable": false,
+      "ranked": [
+        "training-working-days",
+        "privacy-random-simulation",
+        "agra-next-event",
+        "training-cost-basis",
+        "privacy-assignment-constraints"
+      ],
+      "packed": [
+        "training-working-days",
+        "privacy-random-simulation",
+        "agra-next-event"
+      ],
+      "packed_chars": 1139,
+      "oracle_pack_possible": null,
+      "empty": false,
+      "n": 5,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 484.23,
+      "replay_search_and_fetch_ms": 392.3
+    },
+    {
+      "id": "C01",
+      "method": "hybrid_mmr20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-service-groups",
+        "maintenance-pricing-gap",
+        "privacy-benchmarks",
+        "maintenance-resource-types",
+        "maintenance-physical-virtual"
+      ],
+      "packed": [
+        "maintenance-service-groups",
+        "maintenance-pricing-gap",
+        "privacy-benchmarks"
+      ],
+      "packed_chars": 1185,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 552.74,
+      "replay_search_and_fetch_ms": 474.19
+    },
+    {
+      "id": "C02",
+      "method": "hybrid_mmr20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-balance",
+        "maintenance-model-simplification",
+        "maintenance-pay-per-use",
+        "training-training-threshold",
+        "privacy-benefit-gap"
+      ],
+      "packed": [
+        "maintenance-balance",
+        "maintenance-model-simplification",
+        "maintenance-pay-per-use"
+      ],
+      "packed_chars": 1164,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 450.04,
+      "replay_search_and_fetch_ms": 568.16
+    },
+    {
+      "id": "C03",
+      "method": "hybrid_mmr20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "training-high-order",
+        "privacy-benchmarks",
+        "training-prior-balance",
+        "agra-paired-analysis",
+        "training-prior-correlation"
+      ],
+      "packed": [
+        "training-high-order",
+        "privacy-benchmarks",
+        "training-prior-balance"
+      ],
+      "packed_chars": 1159,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 476.43,
+      "replay_search_and_fetch_ms": 416.15
+    },
+    {
+      "id": "C04",
+      "method": "hybrid_mmr20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-simulation",
+        "maintenance-pay-per-use",
+        "maintenance-ecargo-pricing",
+        "training-limitations",
+        "privacy-future-real-tool"
+      ],
+      "packed": [
+        "maintenance-simulation",
+        "maintenance-pay-per-use",
+        "maintenance-ecargo-pricing"
+      ],
+      "packed_chars": 1144,
+      "oracle_pack_possible": false,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 2,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1,
+        2
+      ],
+      "packed_group_indices": [
+        2
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 511.32,
+      "replay_search_and_fetch_ms": 403.85
+    },
+    {
+      "id": "C05",
+      "method": "hybrid_mmr20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-objectives",
+        "privacy-quality-gap",
+        "maintenance-balance",
+        "privacy-qualitative-gap",
+        "maintenance-resources-complexity"
+      ],
+      "packed": [
+        "maintenance-objectives",
+        "privacy-quality-gap",
+        "maintenance-balance"
+      ],
+      "packed_chars": 1197,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 4,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": false,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 523.53,
+      "replay_search_and_fetch_ms": 388.6
+    },
+    {
+      "id": "C06",
+      "method": "hybrid_mmr20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-privacy-calculus",
+        "agra-paired-analysis",
+        "maintenance-balance",
+        "privacy-benefit-mapping",
+        "maintenance-expectation"
+      ],
+      "packed": [
+        "privacy-privacy-calculus",
+        "agra-paired-analysis",
+        "maintenance-balance"
+      ],
+      "packed_chars": 1289,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 510.86,
+      "replay_search_and_fetch_ms": 411.26
+    },
+    {
+      "id": "C07",
+      "method": "hybrid_mmr20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-multiprovision",
+        "privacy-benefit-gap",
+        "maintenance-physical-virtual",
+        "privacy-assignment-type",
+        "maintenance-user-price-gap"
+      ],
+      "packed": [
+        "privacy-multiprovision",
+        "privacy-benefit-gap",
+        "maintenance-physical-virtual"
+      ],
+      "packed_chars": 1134,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 400.58,
+      "replay_search_and_fetch_ms": 480.41
+    },
+    {
+      "id": "M01",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-model-contributions",
+        "maintenance-requests",
+        "maintenance-formalization",
+        "maintenance-balance",
+        "maintenance-general-equipment"
+      ],
+      "packed": [
+        "maintenance-model-contributions",
+        "maintenance-requests",
+        "maintenance-formalization"
+      ],
+      "packed_chars": 1791,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 531.05,
+      "replay_search_and_fetch_ms": 407.44
+    },
+    {
+      "id": "M02",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-time-evaluation",
+        "maintenance-physical-virtual",
+        "maintenance-separate-metrics",
+        "maintenance-cost-evaluation",
+        "maintenance-objectives"
+      ],
+      "packed": [
+        "maintenance-time-evaluation",
+        "maintenance-physical-virtual",
+        "maintenance-separate-metrics"
+      ],
+      "packed_chars": 946,
+      "oracle_pack_possible": true,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.3333333333333333,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 575.67,
+      "replay_search_and_fetch_ms": 384.09
+    },
+    {
+      "id": "M03",
+      "method": "hybrid_mmr20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-physical-virtual",
+        "maintenance-price-evaluation",
+        "maintenance-price-floor",
+        "maintenance-conclusion",
+        "maintenance-dynamic-cost"
+      ],
+      "packed": [
+        "maintenance-physical-virtual",
+        "maintenance-price-evaluation",
+        "maintenance-price-floor"
+      ],
+      "packed_chars": 742,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1,
+        2
+      ],
+      "packed_group_indices": [
+        1,
+        2
+      ],
+      "packed_groups_found": 2,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 645.15,
+      "replay_search_and_fetch_ms": 367.8
+    },
+    {
+      "id": "M04",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-exclusive-allocation",
+        "agra-parallel-tradeoff",
+        "maintenance-allocations",
+        "agra-project-role-model",
+        "agra-task-complexity"
+      ],
+      "packed": [
+        "maintenance-exclusive-allocation",
+        "agra-parallel-tradeoff",
+        "maintenance-allocations"
+      ],
+      "packed_chars": 1327,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 403.91,
+      "replay_search_and_fetch_ms": 371.87
+    },
+    {
+      "id": "M05",
+      "method": "hybrid_mmr20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-market-constraints",
+        "maintenance-exclusive-allocation",
+        "agra-scope-robustness",
+        "maintenance-price-floor",
+        "agra-rule-selection"
+      ],
+      "packed": [
+        "maintenance-market-constraints",
+        "maintenance-exclusive-allocation",
+        "agra-scope-robustness"
+      ],
+      "packed_chars": 848,
+      "oracle_pack_possible": false,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 452.05,
+      "replay_search_and_fetch_ms": 440.18
+    },
+    {
+      "id": "M06",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-satisfaction-scale",
+        "maintenance-balance",
+        "maintenance-fuzzy-genetic",
+        "maintenance-satisfaction-method",
+        "maintenance-future-model"
+      ],
+      "packed": [
+        "maintenance-satisfaction-scale",
+        "maintenance-balance",
+        "maintenance-fuzzy-genetic"
+      ],
+      "packed_chars": 1406,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 383.76,
+      "replay_search_and_fetch_ms": 395.95
+    },
+    {
+      "id": "M07",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-feasible-coding",
+        "privacy-assignment-type",
+        "maintenance-metaheuristic",
+        "maintenance-nonlinear-decision",
+        "maintenance-adaptation"
+      ],
+      "packed": [
+        "maintenance-feasible-coding",
+        "privacy-assignment-type",
+        "maintenance-metaheuristic"
+      ],
+      "packed_chars": 1237,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 404.09,
+      "replay_search_and_fetch_ms": 404.11
+    },
+    {
+      "id": "M08",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-user-price-gap",
+        "agra-greedy-scale",
+        "maintenance-expectation",
+        "maintenance-speed-price",
+        "agra-skill-scheduling"
+      ],
+      "packed": [
+        "maintenance-user-price-gap",
+        "agra-greedy-scale",
+        "maintenance-expectation"
+      ],
+      "packed_chars": 906,
+      "oracle_pack_possible": true,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.3333333333333333,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 440.46,
+      "replay_search_and_fetch_ms": 407.74
+    },
+    {
+      "id": "M09",
+      "method": "hybrid_mmr20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-future-differences",
+        "training-experiment1",
+        "maintenance-simulation",
+        "training-limitations",
+        "maintenance-cost-evaluation"
+      ],
+      "packed": [
+        "maintenance-future-differences",
+        "training-experiment1",
+        "maintenance-simulation"
+      ],
+      "packed_chars": 998,
+      "oracle_pack_possible": false,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        2
+      ],
+      "packed_group_indices": [
+        2
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 440.34,
+      "replay_search_and_fetch_ms": 416.09
+    },
+    {
+      "id": "P01",
+      "method": "hybrid_mmr20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-storage-gap",
+        "privacy-qualitative-gap",
+        "privacy-privacy-calculus",
+        "privacy-benefit-gap",
+        "privacy-preference-gaps"
+      ],
+      "packed": [
+        "privacy-storage-gap",
+        "privacy-qualitative-gap",
+        "privacy-privacy-calculus"
+      ],
+      "packed_chars": 936,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1,
+        2
+      ],
+      "packed_group_indices": [
+        1,
+        2
+      ],
+      "packed_groups_found": 2,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 441.13,
+      "replay_search_and_fetch_ms": 508.1
+    },
+    {
+      "id": "P02",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-quality-gap",
+        "privacy-risk-indicators",
+        "privacy-privacy-dilemma",
+        "privacy-selection-objective",
+        "privacy-assignment-type"
+      ],
+      "packed": [
+        "privacy-quality-gap",
+        "privacy-risk-indicators",
+        "privacy-privacy-dilemma"
+      ],
+      "packed_chars": 1174,
+      "oracle_pack_possible": true,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.5,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 477.6,
+      "replay_search_and_fetch_ms": 412.0
+    },
+    {
+      "id": "P03",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-pay-per-use",
+        "privacy-multiprovision",
+        "privacy-assignment-constraints",
+        "privacy-future-interface",
+        "privacy-quality-gap"
+      ],
+      "packed": [
+        "maintenance-pay-per-use",
+        "privacy-multiprovision",
+        "privacy-assignment-constraints"
+      ],
+      "packed_chars": 1010,
+      "oracle_pack_possible": true,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.3333333333333333,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 500.79,
+      "replay_search_and_fetch_ms": 368.03
+    },
+    {
+      "id": "P04",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "agra-no-parallel-benefit",
+        "maintenance-decision-system",
+        "training-experiment1",
+        "agra-gra-baseline",
+        "agra-gra-two-stage"
+      ],
+      "packed": [
+        "agra-no-parallel-benefit",
+        "maintenance-decision-system",
+        "training-experiment1"
+      ],
+      "packed_chars": 1010,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 388.99,
+      "replay_search_and_fetch_ms": 384.45
+    },
+    {
+      "id": "P05",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-quality-gap",
+        "privacy-future-interface",
+        "privacy-random-simulation",
+        "privacy-earlier-work",
+        "privacy-privacy-calculus"
+      ],
+      "packed": [
+        "privacy-quality-gap",
+        "privacy-future-interface",
+        "privacy-random-simulation"
+      ],
+      "packed_chars": 1419,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 426.06,
+      "replay_search_and_fetch_ms": 356.27
+    },
+    {
+      "id": "P06",
+      "method": "hybrid_mmr20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-cost",
+        "training-future-dynamic",
+        "privacy-future-real-tool",
+        "agra-resource-layer",
+        "privacy-future-adaptive"
+      ],
+      "packed": [
+        "privacy-future-cost",
+        "training-future-dynamic",
+        "privacy-future-real-tool"
+      ],
+      "packed_chars": 861,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1,
+        2
+      ],
+      "packed_group_indices": [
+        2
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 529.39,
+      "replay_search_and_fetch_ms": 475.06
+    },
+    {
+      "id": "P07",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-real-tool",
+        "maintenance-limitations",
+        "privacy-future-interface",
+        "privacy-future-adaptive",
+        "privacy-solution"
+      ],
+      "packed": [
+        "privacy-future-real-tool",
+        "maintenance-limitations",
+        "privacy-future-interface"
+      ],
+      "packed_chars": 1298,
+      "oracle_pack_possible": true,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0,
+      "top5_group_indices": [
+        1
+      ],
+      "packed_group_indices": [
+        1
+      ],
+      "packed_groups_found": 1,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 446.83,
+      "replay_search_and_fetch_ms": 400.5
+    },
+    {
+      "id": "P08",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-benefit-gap",
+        "privacy-privacy-dilemma",
+        "privacy-privacy-calculus",
+        "privacy-consumer-priorities",
+        "privacy-approach"
+      ],
+      "packed": [
+        "privacy-benefit-gap",
+        "privacy-privacy-dilemma",
+        "privacy-privacy-calculus"
+      ],
+      "packed_chars": 1523,
+      "oracle_pack_possible": false,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": true,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 425.2,
+      "replay_search_and_fetch_ms": 380.15
+    },
+    {
+      "id": "U11",
+      "method": "hybrid_mmr20",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "privacy-conclusion-method",
+        "privacy-benefit-gap",
+        "privacy-future-adaptive",
+        "privacy-quality-gap",
+        "maintenance-decision-system"
+      ],
+      "packed": [
+        "privacy-conclusion-method",
+        "privacy-benefit-gap",
+        "privacy-future-adaptive"
+      ],
+      "packed_chars": 1468,
+      "oracle_pack_possible": null,
+      "empty": false,
+      "n": 5,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 430.21,
+      "replay_search_and_fetch_ms": 390.23
+    },
+    {
+      "id": "U12",
+      "method": "hybrid_mmr20",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "maintenance-conclusion",
+        "maintenance-decision-system",
+        "maintenance-dynamic-cost",
+        "maintenance-general-equipment",
+        "maintenance-model-contributions"
+      ],
+      "packed": [
+        "maintenance-conclusion",
+        "maintenance-decision-system",
+        "maintenance-dynamic-cost"
+      ],
+      "packed_chars": 1158,
+      "oracle_pack_possible": null,
+      "empty": false,
+      "n": 5,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 408.04,
+      "replay_search_and_fetch_ms": 389.33
+    },
+    {
+      "id": "U13",
+      "method": "hybrid_mmr20",
+      "category": "unanswerable-identifier",
+      "answerable": false,
+      "ranked": [],
+      "packed": [],
+      "packed_chars": 0,
+      "oracle_pack_possible": null,
+      "empty": true,
+      "n": 0,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 1,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 67.68,
+      "replay_search_and_fetch_ms": 59.21
+    },
+    {
+      "id": "U14",
+      "method": "hybrid_mmr20",
+      "category": "unanswerable-outside",
+      "answerable": false,
+      "ranked": [
+        "training-working-days",
+        "privacy-random-simulation",
+        "agra-fixed-rule",
+        "agra-next-event",
+        "training-sustainability"
+      ],
+      "packed": [
+        "training-working-days",
+        "privacy-random-simulation",
+        "agra-fixed-rule"
+      ],
+      "packed_chars": 1211,
+      "oracle_pack_possible": null,
+      "empty": false,
+      "n": 5,
+      "top5_group_indices": [],
+      "packed_group_indices": [],
+      "packed_groups_found": 0,
+      "pool_oracle_pack_possible": null,
+      "sdk_tool_calls": 6,
+      "replay_matched": true,
+      "first_search_and_fetch_ms": 380.36,
+      "replay_search_and_fetch_ms": 395.93
+    }
+  ],
+  "metadata_reconstruction": {
+    "passages": 265,
+    "sha256": "f2d76d51c5d316a3963674c008bb12312d8d15f749f8c0c7c67c98ecbb5ad3c6",
+    "new_sha256": "b253b89e55e80753fa72f201e3f23577f9703eb4a9e712200985e0f44340d1c4",
+    "distractor_sha256": "cacf45f2c9d2446391256ed60949fc89b076bc6879c6c61df1c61684cdd7ed6d",
+    "edition_checks": 4,
+    "disjoint": true
+  }
+}

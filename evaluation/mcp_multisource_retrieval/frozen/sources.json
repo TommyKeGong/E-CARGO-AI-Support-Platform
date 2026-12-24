@@ -1,0 +1,7 @@
+{
+ "license_url":"https://creativecommons.org/licenses/by/4.0/",
+ "articles":[
+ {"key":"privacy","title":"Balancing Privacy Risk and Benefit in Service Selection for Multiprovision Cloud Service Composition","authors":"Linyuan Liu, Haibin Zhu & Shenglei Chen","year":2022,"doi":"10.3390/math10101675","publisher":"https://www.mdpi.com/2227-7390/10/10/1675","pdf_origin":"https://mdpi-res.com/d_attachment/mathematics/mathematics-10-01675/article_deploy/mathematics-10-01675.pdf","version_notes":"https://www.mdpi.com/2227-7390/10/10/1675/notes","record_pdf_date":"2022-05-13","latest_html_update":"2026-08-22","note":"Publisher Version Notes list one PDF Version of Record and later HTML updates only. PDF metadata date and physical pages match; pinned by hash."},
+ {"key":"maintenance","title":"Resource Scheduling Method for Equipment Maintenance Based on Dynamic Pricing Model in Cloud Manufacturing","authors":"Ying Wu, Xianzhong Zhou, Qingfeng Xia & Lisha Peng","year":2023,"doi":"10.3390/app132212483","publisher":"https://www.mdpi.com/2076-3417/13/22/12483","pdf_origin":"https://mdpi-res.com/d_attachment/applsci/applsci-13-12483/article_deploy/applsci-13-12483.pdf","version_notes":"https://www.mdpi.com/2076-3417/13/22/12483/notes","record_pdf_date":"2023-11-18","latest_html_update":"2026-08-27","note":"Publisher Version Notes list one PDF Version of Record and later HTML update only. PDF metadata date and physical pages match; pinned by hash."}
+ ]
+}

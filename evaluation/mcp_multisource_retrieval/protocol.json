@@ -1,0 +1,19 @@
+{
+  "protocol": "E3.1",
+  "frozen_before_any_E3_ranking": true,
+  "scope": "New independently authored, provisional questions from two previously unused CC BY sources in a four-paper candidate pool including the fixed 153 E2 distractor passages. This is an evaluation-only retrieval comparison with no claims about answer quality, production experiments or expert-reviewed qrels.",
+  "inputs": "exact licensed PDF edition, physical page, range, text and provenance hash for every eligible excerpt; frozen anonymous evidence groups, no answer-reference, subquery or group label is available to a retriever",
+  "control": "unknown exact DOI returns nothing, nonempty off-topic controls are not answers; source-constrained questions have one eligible source and no diversification toward other sources",
+  "encoder": "same official pinned local fp32 ONNX 384d as E2; only text and queries, no private data or generation",
+  "shared_budget": {"max_search_results": 5, "max_fetches": 5, "max_packed": 3, "max_packed_unicode_chars": 2400},
+  "baselines": ["bm25: existing lexical ranker (title+excerpt+identifiers)", "dense: exact cosine on normalized released excerpt only, same profile", "hybrid: existing equal-weight reciprocal rank fusion, constant 60, no new weights"],
+  "comparators": [
+    "hybrid_round_robin20: take the leading 20 RRF results, ordered queues by paper, interleave 1 per paper each cycle in first-appearance order; truncate to five",
+    "hybrid_mmr20: within the leading 20 RRF results, fix first result, then choose highest 0.7 * original reciprocal-fusion score normalized by maximum candidate score minus 0.3 * highest nonnegative cosine similarity to selected excerpts; lexicographic evidence-ID tie break; truncate to five"
+  ],
+  "packing": "Same rank-order whole excerpts under both budgets, skipping if too large. Additionally compute oracle packable complete support among the same five, subject to identical cardinality/characters, ONLY post-hoc to separate top-five absence from packing loss; oracle is not an available product policy.",
+  "primary": "questions with all designated evidence groups in packed contexts; secondary: all groups within 5, any at 1/5, group hits, cross-/same-/single-source breakdown, no-support controls, true upper bound for feasible packed answer",
+  "decision": "Do not propose replacing the default from these data alone. Flag as tentative only if a new method beats the best simple baseline on the primary endpoint, improves the comparison subset and does not materially reduce single-question coverage; describe paired individual differences/sample uncertainty even if positive. No new weights, labels, mode switching, synonym lists or queries after ranking.",
+  "references": ["https://doi.org/10.1145/290941.291025", "https://eprints.gla.ac.uk/44352/"],
+  "interpretation": "Simple source round-robin is not xQuAD or E-CARGO. MMR is a labeled fixed instantiation using RRF relevance. Diversity cannot repair missing candidates and may actively hurt single-paper questions."
+}

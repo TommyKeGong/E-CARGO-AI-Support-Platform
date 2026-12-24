@@ -1,0 +1,8 @@
+{
+  "passages": 265,
+  "sha256": "f2d76d51c5d316a3963674c008bb12312d8d15f749f8c0c7c67c98ecbb5ad3c6",
+  "new_sha256": "b253b89e55e80753fa72f201e3f23577f9703eb4a9e712200985e0f44340d1c4",
+  "distractor_sha256": "cacf45f2c9d2446391256ed60949fc89b076bc6879c6c61df1c61684cdd7ed6d",
+  "edition_checks": 4,
+  "disjoint": true
+}

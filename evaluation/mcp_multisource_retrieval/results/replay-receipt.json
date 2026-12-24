@@ -1,0 +1,4290 @@
+{
+  "methods": {
+    "bm25": {
+      "all": {
+        "hit1": 13,
+        "hit5": 16,
+        "complete5": 12,
+        "packed_complete": 9,
+        "oracle_pack_possible": 12,
+        "groups_found": 21,
+        "groups_n": 43,
+        "n": 24,
+        "controls": 4,
+        "empty_controls": 1,
+        "mrr5": 0.5868
+      },
+      "by_category": {
+        "cross-paper-comparison": {
+          "hit1": 3,
+          "hit5": 3,
+          "complete5": 1,
+          "packed_complete": 0,
+          "oracle_pack_possible": 1,
+          "groups_found": 5,
+          "groups_n": 20,
+          "n": 7,
+          "controls": 0,
+          "empty_controls": 0,
+          "mrr5": 0.4286
+        },
+        "same-paper-comparison": {
+          "hit1": 3,
+          "hit5": 5,
+          "complete5": 3,
+          "packed_complete": 2,
+          "oracle_pack_possible": 3,
+          "groups_found": 8,
+          "groups_n": 11,
+          "n": 5,
+          "controls": 0,
+          "empty_controls": 0,
+          "mrr5": 0.7667
+        },
+        "single": {
+          "hit1": 7,
+          "hit5": 8,
+          "complete5": 8,
+          "packed_complete": 7,
+          "oracle_pack_possible": 8,
+          "groups_found": 8,
+          "groups_n": 12,
+          "n": 12,
+          "controls": 0,
+          "empty_controls": 0,
+          "mrr5": 0.6042
+        },
+        "unanswerable-identifier": {
+          "hit1": 0,
+          "hit5": 0,
+          "complete5": 0,
+          "packed_complete": 0,
+          "oracle_pack_possible": 0,
+          "groups_found": 0,
+          "groups_n": 0,
+          "n": 0,
+          "controls": 1,
+          "empty_controls": 1,
+          "mrr5": null
+        },
+        "unanswerable-outside": {
+          "hit1": 0,
+          "hit5": 0,
+          "complete5": 0,
+          "packed_complete": 0,
+          "oracle_pack_possible": 0,
+          "groups_found": 0,
+          "groups_n": 0,
+          "n": 0,
+          "controls": 1,
+          "empty_controls": 0,
+          "mrr5": null
+        },
+        "unanswerable-topical": {
+          "hit1": 0,
+          "hit5": 0,
+          "complete5": 0,
+          "packed_complete": 0,
+          "oracle_pack_possible": 0,
+          "groups_found": 0,
+          "groups_n": 0,
+          "n": 0,
+          "controls": 2,
+          "empty_controls": 0,
+          "mrr5": null
+        }
+      }
+    },
+    "dense": {
+      "all": {
+        "hit1": 6,
+        "hit5": 12,
+        "complete5": 7,
+        "packed_complete": 6,
+        "oracle_pack_possible": 7,
+        "groups_found": 13,
+        "groups_n": 43,
+        "n": 24,
+        "controls": 4,
+        "empty_controls": 1,
+        "mrr5": 0.3368
+      },
+      "by_category": {
+        "cross-paper-comparison": {
+          "hit1": 0,
+          "hit5": 2,
+          "complete5": 0,
+          "packed_complete": 0,
+          "oracle_pack_possible": 0,
+          "groups_found": 2,
+          "groups_n": 20,
+          "n": 7,
+          "controls": 0,
+          "empty_controls": 0,
+          "mrr5": 0.1071
+        },
+        "same-paper-comparison": {
+          "hit1": 2,
+          "hit5": 4,
+          "complete5": 1,
+          "packed_complete": 1,
+          "oracle_pack_possible": 1,
+          "groups_found": 5,
+          "groups_n": 11,
+          "n": 5,
+          "controls": 0,
+          "empty_controls": 0,
+          "mrr5": 0.55
+        },
+        "single": {
+          "hit1": 4,
+          "hit5": 6,
+          "complete5": 6,
+          "packed_complete": 5,
+          "oracle_pack_possible": 6,
+          "groups_found": 6,
+          "groups_n": 12,
+          "n": 12,
+          "controls": 0,
+          "empty_controls": 0,
+          "mrr5": 0.3819
+        },
+        "unanswerable-identifier": {
+          "hit1": 0,
+          "hit5": 0,
+          "complete5": 0,
+          "packed_complete": 0,
+          "oracle_pack_possible": 0,
+          "groups_found": 0,
+          "groups_n": 0,
+          "n": 0,
+          "controls": 1,
+          "empty_controls": 1,
+          "mrr5": null
+        },
+        "unanswerable-outside": {
+          "hit1": 0,
+          "hit5": 0,
+          "complete5": 0,
+          "packed_complete": 0,
+          "oracle_pack_possible": 0,
+          "groups_found": 0,
+          "groups_n": 0,
+          "n": 0,
+          "controls": 1,
+          "empty_controls": 0,
+          "mrr5": null
+        },
+        "unanswerable-topical": {
+          "hit1": 0,
+          "hit5": 0,
+          "complete5": 0,
+          "packed_complete": 0,
+          "oracle_pack_possible": 0,
+          "groups_found": 0,
+          "groups_n": 0,
+          "n": 0,
+          "controls": 2,
+          "empty_controls": 0,
+          "mrr5": null
+        }
+      }
+    },
+    "hybrid": {
+      "all": {
+        "hit1": 10,
+        "hit5": 12,
+        "complete5": 9,
+        "packed_complete": 8,
+        "oracle_pack_possible": 9,
+        "groups_found": 16,
+        "groups_n": 43,
+        "n": 24,
+        "controls": 4,
+        "empty_controls": 1,
+        "mrr5": 0.4583
+      },
+      "by_category": {
+        "cross-paper-comparison": {
+          "hit1": 1,
+          "hit5": 1,
+          "complete5": 0,
+          "packed_complete": 0,
+          "oracle_pack_possible": 0,
+          "groups_found": 2,
+          "groups_n": 20,
+          "n": 7,
+          "controls": 0,
+          "empty_controls": 0,
+          "mrr5": 0.1429
+        },
+        "same-paper-comparison": {
+          "hit1": 5,
+          "hit5": 5,
+          "complete5": 3,
+          "packed_complete": 2,
+          "oracle_pack_possible": 3,
+          "groups_found": 8,
+          "groups_n": 11,
+          "n": 5,
+          "controls": 0,
+          "empty_controls": 0,
+          "mrr5": 1.0
+        },
+        "single": {
+          "hit1": 4,
+          "hit5": 6,
+          "complete5": 6,
+          "packed_complete": 6,
+          "oracle_pack_possible": 6,
+          "groups_found": 6,
+          "groups_n": 12,
+          "n": 12,
+          "controls": 0,
+          "empty_controls": 0,
+          "mrr5": 0.4167
+        },
+        "unanswerable-identifier": {
+          "hit1": 0,
+          "hit5": 0,
+          "complete5": 0,
+          "packed_complete": 0,
+          "oracle_pack_possible": 0,
+          "groups_found": 0,
+          "groups_n": 0,
+          "n": 0,
+          "controls": 1,
+          "empty_controls": 1,
+          "mrr5": null
+        },
+        "unanswerable-outside": {
+          "hit1": 0,
+          "hit5": 0,
+          "complete5": 0,
+          "packed_complete": 0,
+          "oracle_pack_possible": 0,
+          "groups_found": 0,
+          "groups_n": 0,
+          "n": 0,
+          "controls": 1,
+          "empty_controls": 0,
+          "mrr5": null
+        },
+        "unanswerable-topical": {
+          "hit1": 0,
+          "hit5": 0,
+          "complete5": 0,
+          "packed_complete": 0,
+          "oracle_pack_possible": 0,
+          "groups_found": 0,
+          "groups_n": 0,
+          "n": 0,
+          "controls": 2,
+          "empty_controls": 0,
+          "mrr5": null
+        }
+      }
+    },
+    "hybrid_round_robin20": {
+      "all": {
+        "hit1": 10,
+        "hit5": 13,
+        "complete5": 10,
+        "packed_complete": 6,
+        "oracle_pack_possible": 10,
+        "groups_found": 17,
+        "groups_n": 43,
+        "n": 24,
+        "controls": 4,
+        "empty_controls": 1,
+        "mrr5": 0.4562
+      },
+      "by_category": {
+        "cross-paper-comparison": {
+          "hit1": 1,
+          "hit5": 1,
+          "complete5": 0,
+          "packed_complete": 0,
+          "oracle_pack_possible": 0,
+          "groups_found": 2,
+          "groups_n": 20,
+          "n": 7,
+          "controls": 0,
+          "empty_controls": 0,
+          "mrr5": 0.1429
+        },
+        "same-paper-comparison": {
+          "hit1": 5,
+          "hit5": 5,
+          "complete5": 3,
+          "packed_complete": 1,
+          "oracle_pack_possible": 3,
+          "groups_found": 8,
+          "groups_n": 11,
+          "n": 5,
+          "controls": 0,
+          "empty_controls": 0,
+          "mrr5": 1.0
+        },
+        "single": {
+          "hit1": 4,
+          "hit5": 7,
+          "complete5": 7,
+          "packed_complete": 5,
+          "oracle_pack_possible": 7,
+          "groups_found": 7,
+          "groups_n": 12,
+          "n": 12,
+          "controls": 0,
+          "empty_controls": 0,
+          "mrr5": 0.4125
+        },
+        "unanswerable-identifier": {
+          "hit1": 0,
+          "hit5": 0,
+          "complete5": 0,
+          "packed_complete": 0,
+          "oracle_pack_possible": 0,
+          "groups_found": 0,
+          "groups_n": 0,
+          "n": 0,
+          "controls": 1,
+          "empty_controls": 1,
+          "mrr5": null
+        },
+        "unanswerable-outside": {
+          "hit1": 0,
+          "hit5": 0,
+          "complete5": 0,
+          "packed_complete": 0,
+          "oracle_pack_possible": 0,
+          "groups_found": 0,
+          "groups_n": 0,
+          "n": 0,
+          "controls": 1,
+          "empty_controls": 0,
+          "mrr5": null
+        },
+        "unanswerable-topical": {
+          "hit1": 0,
+          "hit5": 0,
+          "complete5": 0,
+          "packed_complete": 0,
+          "oracle_pack_possible": 0,
+          "groups_found": 0,
+          "groups_n": 0,
+          "n": 0,
+          "controls": 2,
+          "empty_controls": 0,
+          "mrr5": null
+        }
+      }
+    },
+    "hybrid_mmr20": {
+      "all": {
+        "hit1": 10,
+        "hit5": 14,
+        "complete5": 11,
+        "packed_complete": 10,
+        "oracle_pack_possible": 11,
+        "groups_found": 18,
+        "groups_n": 43,
+        "n": 24,
+        "controls": 4,
+        "empty_controls": 1,
+        "mrr5": 0.4792
+      },
+      "by_category": {
+        "cross-paper-comparison": {
+          "hit1": 1,
+          "hit5": 1,
+          "complete5": 0,
+          "packed_complete": 0,
+          "oracle_pack_possible": 0,
+          "groups_found": 2,
+          "groups_n": 20,
+          "n": 7,
+          "controls": 0,
+          "empty_controls": 0,
+          "mrr5": 0.1429
+        },
+        "same-paper-comparison": {
+          "hit1": 5,
+          "hit5": 5,
+          "complete5": 3,
+          "packed_complete": 2,
+          "oracle_pack_possible": 3,
+          "groups_found": 8,
+          "groups_n": 11,
+          "n": 5,
+          "controls": 0,
+          "empty_controls": 0,
+          "mrr5": 1.0
+        },
+        "single": {
+          "hit1": 4,
+          "hit5": 8,
+          "complete5": 8,
+          "packed_complete": 8,
+          "oracle_pack_possible": 8,
+          "groups_found": 8,
+          "groups_n": 12,
+          "n": 12,
+          "controls": 0,
+          "empty_controls": 0,
+          "mrr5": 0.4583
+        },
+        "unanswerable-identifier": {
+          "hit1": 0,
+          "hit5": 0,
+          "complete5": 0,
+          "packed_complete": 0,
+          "oracle_pack_possible": 0,
+          "groups_found": 0,
+          "groups_n": 0,
+          "n": 0,
+          "controls": 1,
+          "empty_controls": 1,
+          "mrr5": null
+        },
+        "unanswerable-outside": {
+          "hit1": 0,
+          "hit5": 0,
+          "complete5": 0,
+          "packed_complete": 0,
+          "oracle_pack_possible": 0,
+          "groups_found": 0,
+          "groups_n": 0,
+          "n": 0,
+          "controls": 1,
+          "empty_controls": 0,
+          "mrr5": null
+        },
+        "unanswerable-topical": {
+          "hit1": 0,
+          "hit5": 0,
+          "complete5": 0,
+          "packed_complete": 0,
+          "oracle_pack_possible": 0,
+          "groups_found": 0,
+          "groups_n": 0,
+          "n": 0,
+          "controls": 2,
+          "empty_controls": 0,
+          "mrr5": null
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "C01",
+      "method": "bm25",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-exclusive-allocation",
+        "maintenance-service-groups",
+        "maintenance-roles-agents",
+        "maintenance-allocations",
+        "maintenance-physical-virtual"
+      ],
+      "packed": [
+        "maintenance-exclusive-allocation",
+        "maintenance-service-groups",
+        "maintenance-roles-agents"
+      ],
+      "packed_chars": 824,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 671.79,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "C02",
+      "method": "bm25",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-model-simplification",
+        "maintenance-balance",
+        "privacy-benefit-gap",
+        "training-training-threshold",
+        "maintenance-pay-per-use"
+      ],
+      "packed": [
+        "maintenance-model-simplification",
+        "maintenance-balance",
+        "privacy-benefit-gap"
+      ],
+      "packed_chars": 1363,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 360.63,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C03",
+      "method": "bm25",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "training-high-order",
+        "agra-qpdem",
+        "training-prior-balance",
+        "agra-pert-investment",
+        "training-last-mile"
+      ],
+      "packed": [
+        "training-high-order",
+        "agra-qpdem",
+        "training-prior-balance"
+      ],
+      "packed_chars": 835,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 367.63,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C04",
+      "method": "bm25",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-real-tool",
+        "maintenance-future-differences",
+        "maintenance-pay-per-use",
+        "agra-case-reallocation",
+        "maintenance-simulation"
+      ],
+      "packed": [
+        "privacy-future-real-tool",
+        "maintenance-future-differences",
+        "maintenance-pay-per-use"
+      ],
+      "packed_chars": 904,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 355.84,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 3,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "C05",
+      "method": "bm25",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-pay-per-use",
+        "privacy-tolerance",
+        "maintenance-model-simplification",
+        "maintenance-objectives",
+        "privacy-quality-gap"
+      ],
+      "packed": [
+        "maintenance-pay-per-use",
+        "privacy-tolerance",
+        "maintenance-model-simplification"
+      ],
+      "packed_chars": 1300,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 340.19,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 4,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C06",
+      "method": "bm25",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-balance",
+        "maintenance-dynamic-cost",
+        "agra-sequential-negative",
+        "agra-gap-why",
+        "agra-parallel-states"
+      ],
+      "packed": [
+        "maintenance-balance",
+        "maintenance-dynamic-cost",
+        "agra-sequential-negative"
+      ],
+      "packed_chars": 1220,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 335.26,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C07",
+      "method": "bm25",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-centralized",
+        "privacy-multiprovision",
+        "agra-parallel-tradeoff",
+        "maintenance-resource-types",
+        "agra-resource-layer"
+      ],
+      "packed": [
+        "maintenance-centralized",
+        "privacy-multiprovision",
+        "agra-parallel-tradeoff"
+      ],
+      "packed_chars": 1205,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 340.52,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "M01",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-ecargo-framework",
+        "maintenance-task-arrival",
+        "maintenance-formalization",
+        "maintenance-balance",
+        "maintenance-model-contributions"
+      ],
+      "packed": [
+        "maintenance-ecargo-framework",
+        "maintenance-task-arrival",
+        "maintenance-formalization"
+      ],
+      "packed_chars": 1510,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 463.73,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "M02",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-time-evaluation",
+        "maintenance-task-arrival",
+        "maintenance-model-contributions",
+        "maintenance-objectives",
+        "maintenance-cost-evaluation"
+      ],
+      "packed": [
+        "maintenance-time-evaluation",
+        "maintenance-task-arrival",
+        "maintenance-model-contributions"
+      ],
+      "packed_chars": 1414,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 359.36,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.25
+    },
+    {
+      "id": "M03",
+      "method": "bm25",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-physical-virtual",
+        "maintenance-resource-types",
+        "maintenance-price-floor",
+        "maintenance-price-evaluation",
+        "maintenance-price-information"
+      ],
+      "packed": [
+        "maintenance-physical-virtual",
+        "maintenance-resource-types",
+        "maintenance-price-floor"
+      ],
+      "packed_chars": 1122,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 332.53,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "M04",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-exclusive-allocation",
+        "maintenance-task-arrival",
+        "agra-parallel-tradeoff",
+        "agra-task-complexity",
+        "agra-project-role-model"
+      ],
+      "packed": [
+        "maintenance-exclusive-allocation",
+        "maintenance-task-arrival",
+        "agra-parallel-tradeoff"
+      ],
+      "packed_chars": 1252,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 355.03,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "M05",
+      "method": "bm25",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-future-model",
+        "maintenance-limitations",
+        "maintenance-market-constraints",
+        "maintenance-scenario",
+        "maintenance-pay-per-use"
+      ],
+      "packed": [
+        "maintenance-future-model",
+        "maintenance-limitations",
+        "maintenance-market-constraints"
+      ],
+      "packed_chars": 983,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 382.21,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.3333333333333333
+    },
+    {
+      "id": "M06",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-satisfaction-scale",
+        "maintenance-balance",
+        "maintenance-satisfaction-method",
+        "maintenance-future-model",
+        "maintenance-objectives"
+      ],
+      "packed": [
+        "maintenance-satisfaction-scale",
+        "maintenance-balance",
+        "maintenance-satisfaction-method"
+      ],
+      "packed_chars": 1171,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 374.98,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "M07",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-feasible-coding",
+        "maintenance-metaheuristic",
+        "privacy-assignment-type",
+        "maintenance-nonlinear-decision",
+        "privacy-approach"
+      ],
+      "packed": [
+        "maintenance-feasible-coding",
+        "maintenance-metaheuristic",
+        "privacy-assignment-type"
+      ],
+      "packed_chars": 1237,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 411.53,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "M08",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-speed-price",
+        "agra-greedy-scale",
+        "maintenance-user-price-gap",
+        "training-future-stakeholder",
+        "privacy-utility"
+      ],
+      "packed": [
+        "maintenance-speed-price",
+        "agra-greedy-scale",
+        "maintenance-user-price-gap"
+      ],
+      "packed_chars": 976,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 372.6,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "M09",
+      "method": "bm25",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-future-differences",
+        "training-limitations",
+        "training-experiment1",
+        "maintenance-simulation",
+        "maintenance-evaluation"
+      ],
+      "packed": [
+        "maintenance-future-differences",
+        "training-limitations",
+        "training-experiment1"
+      ],
+      "packed_chars": 1318,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 364.02,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "P01",
+      "method": "bm25",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-data-benefit",
+        "privacy-storage-gap",
+        "privacy-benefit-gap",
+        "privacy-qualitative-gap",
+        "privacy-future-other-apps"
+      ],
+      "packed": [
+        "privacy-data-benefit",
+        "privacy-storage-gap",
+        "privacy-benefit-gap"
+      ],
+      "packed_chars": 1367,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 414.78,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.5
+    },
+    {
+      "id": "P02",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-risk-indicators",
+        "privacy-privacy-dilemma",
+        "privacy-risk-factors",
+        "privacy-utility",
+        "privacy-quality-gap"
+      ],
+      "packed": [
+        "privacy-risk-indicators",
+        "privacy-privacy-dilemma",
+        "privacy-risk-factors"
+      ],
+      "packed_chars": 1145,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 388.48,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "P03",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-assignment-constraints",
+        "privacy-multiprovision",
+        "privacy-random-simulation",
+        "privacy-utility",
+        "maintenance-pay-per-use"
+      ],
+      "packed": [
+        "privacy-assignment-constraints",
+        "privacy-multiprovision",
+        "privacy-random-simulation"
+      ],
+      "packed_chars": 1019,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 488.29,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "P04",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-conclusion-method",
+        "privacy-qualitative-gap",
+        "maintenance-decision-system",
+        "maintenance-fitness-fallback",
+        "maintenance-physical-virtual"
+      ],
+      "packed": [
+        "privacy-conclusion-method",
+        "privacy-qualitative-gap",
+        "maintenance-decision-system"
+      ],
+      "packed_chars": 1120,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 368.24,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "P05",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-capacity-privacy",
+        "privacy-data-preferences",
+        "privacy-risk-factors",
+        "privacy-future-interface",
+        "privacy-assignment-constraints"
+      ],
+      "packed": [
+        "privacy-capacity-privacy",
+        "privacy-data-preferences",
+        "privacy-risk-factors"
+      ],
+      "packed_chars": 798,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 383.2,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "P06",
+      "method": "bm25",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-adaptive",
+        "privacy-future-real-tool",
+        "privacy-future-cost",
+        "agra-resource-layer",
+        "training-future-dynamic"
+      ],
+      "packed": [
+        "privacy-future-adaptive",
+        "privacy-future-real-tool",
+        "privacy-future-cost"
+      ],
+      "packed_chars": 923,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 397.21,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "P07",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-real-tool",
+        "privacy-future-cost",
+        "agra-parallel-tradeoff",
+        "privacy-future-adaptive",
+        "privacy-utility"
+      ],
+      "packed": [
+        "privacy-future-real-tool",
+        "privacy-future-cost",
+        "agra-parallel-tradeoff"
+      ],
+      "packed_chars": 1171,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 362.79,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "P08",
+      "method": "bm25",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-benefit-gap",
+        "privacy-consumer-priorities",
+        "training-performance-metric",
+        "privacy-privacy-calculus",
+        "privacy-privacy-dilemma"
+      ],
+      "packed": [
+        "privacy-benefit-gap",
+        "privacy-consumer-priorities",
+        "training-performance-metric"
+      ],
+      "packed_chars": 1660,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 401.43,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "U11",
+      "method": "bm25",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "maintenance-decision-system",
+        "privacy-solution",
+        "privacy-approach",
+        "agra-adaptive-collaboration",
+        "privacy-conclusion-method"
+      ],
+      "packed": [
+        "maintenance-decision-system",
+        "privacy-solution",
+        "privacy-approach"
+      ],
+      "packed_chars": 1302,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 383.55,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "U12",
+      "method": "bm25",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "maintenance-pay-per-use",
+        "maintenance-decision-system",
+        "maintenance-dynamic-cost",
+        "agra-adaptive-collaboration",
+        "maintenance-model-contributions"
+      ],
+      "packed": [
+        "maintenance-pay-per-use",
+        "maintenance-decision-system",
+        "maintenance-dynamic-cost"
+      ],
+      "packed_chars": 1265,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 383.72,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "U13",
+      "method": "bm25",
+      "category": "unanswerable-identifier",
+      "answerable": false,
+      "ranked": [],
+      "packed": [],
+      "packed_chars": 0,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 55.28,
+      "empty": true,
+      "n": 0
+    },
+    {
+      "id": "U14",
+      "method": "bm25",
+      "category": "unanswerable-outside",
+      "answerable": false,
+      "ranked": [
+        "training-working-days",
+        "agra-adaptive-collaboration",
+        "training-reassign",
+        "training-prior-balance",
+        "maintenance-conclusion"
+      ],
+      "packed": [
+        "training-working-days",
+        "agra-adaptive-collaboration",
+        "training-reassign"
+      ],
+      "packed_chars": 1355,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 444.17,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "C01",
+      "method": "dense",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-service-groups",
+        "maintenance-physical-virtual",
+        "maintenance-objectives",
+        "maintenance-task-arrival",
+        "maintenance-resource-types"
+      ],
+      "packed": [
+        "maintenance-service-groups",
+        "maintenance-physical-virtual",
+        "maintenance-objectives"
+      ],
+      "packed_chars": 1051,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 628.6,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C02",
+      "method": "dense",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-ecargo-pricing",
+        "maintenance-balance",
+        "maintenance-formalization",
+        "maintenance-pricing-gap",
+        "maintenance-model-contributions"
+      ],
+      "packed": [
+        "maintenance-ecargo-pricing",
+        "maintenance-balance",
+        "maintenance-formalization"
+      ],
+      "packed_chars": 1496,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 508.32,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C03",
+      "method": "dense",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "training-prior-balance",
+        "training-high-order",
+        "training-prior-correlation",
+        "privacy-benchmarks",
+        "training-experiment1"
+      ],
+      "packed": [
+        "training-prior-balance",
+        "training-high-order",
+        "training-prior-correlation"
+      ],
+      "packed_chars": 742,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 482.42,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C04",
+      "method": "dense",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-ecargo-pricing",
+        "maintenance-simulation",
+        "maintenance-formalization",
+        "maintenance-limitations",
+        "maintenance-pricing-gap"
+      ],
+      "packed": [
+        "maintenance-ecargo-pricing",
+        "maintenance-simulation",
+        "maintenance-formalization"
+      ],
+      "packed_chars": 1316,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 497.7,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.5
+    },
+    {
+      "id": "C05",
+      "method": "dense",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-qualitative-gap",
+        "maintenance-service-groups",
+        "maintenance-dynamic-cost",
+        "privacy-future-adaptive",
+        "maintenance-research-gap"
+      ],
+      "packed": [
+        "privacy-qualitative-gap",
+        "maintenance-service-groups",
+        "maintenance-dynamic-cost"
+      ],
+      "packed_chars": 1004,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 511.05,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 4,
+      "packed_complete": false,
+      "rr5": 0.25
+    },
+    {
+      "id": "C06",
+      "method": "dense",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-preference-gaps",
+        "maintenance-expectation",
+        "privacy-benefit-gap",
+        "agra-paired-analysis",
+        "privacy-privacy-calculus"
+      ],
+      "packed": [
+        "privacy-preference-gaps",
+        "maintenance-expectation",
+        "privacy-benefit-gap"
+      ],
+      "packed_chars": 1299,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 620.72,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C07",
+      "method": "dense",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-earlier-work",
+        "privacy-benefit-gap",
+        "maintenance-exclusive-allocation",
+        "maintenance-user-price-gap",
+        "training-contributions"
+      ],
+      "packed": [
+        "privacy-earlier-work",
+        "privacy-benefit-gap",
+        "maintenance-exclusive-allocation"
+      ],
+      "packed_chars": 1660,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 473.05,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "M01",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-requests",
+        "maintenance-model-contributions",
+        "maintenance-cloud-description",
+        "maintenance-goal",
+        "maintenance-formalization"
+      ],
+      "packed": [
+        "maintenance-requests",
+        "maintenance-model-contributions",
+        "maintenance-cloud-description"
+      ],
+      "packed_chars": 1618,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 489.29,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "M02",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-separate-metrics",
+        "maintenance-resources-complexity",
+        "maintenance-time-evaluation",
+        "agra-workload-units",
+        "maintenance-cost-evaluation"
+      ],
+      "packed": [
+        "maintenance-separate-metrics",
+        "maintenance-resources-complexity",
+        "maintenance-time-evaluation"
+      ],
+      "packed_chars": 1252,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 490.76,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "M03",
+      "method": "dense",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-dynamic-cost",
+        "maintenance-price-evaluation",
+        "maintenance-conclusion",
+        "maintenance-physical-virtual",
+        "maintenance-cost-evaluation"
+      ],
+      "packed": [
+        "maintenance-dynamic-cost",
+        "maintenance-price-evaluation",
+        "maintenance-conclusion"
+      ],
+      "packed_chars": 1050,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 457.25,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.25
+    },
+    {
+      "id": "M04",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-exclusive-allocation",
+        "agra-parallel-tradeoff",
+        "agra-task-complexity",
+        "maintenance-allocations",
+        "agra-time-difference"
+      ],
+      "packed": [
+        "maintenance-exclusive-allocation",
+        "agra-parallel-tradeoff",
+        "agra-task-complexity"
+      ],
+      "packed_chars": 1346,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 492.25,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "M05",
+      "method": "dense",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "agra-scope-robustness",
+        "agra-skill-scheduling",
+        "agra-msrcpsp",
+        "training-training-objective",
+        "agra-task-complexity"
+      ],
+      "packed": [
+        "agra-scope-robustness",
+        "agra-skill-scheduling",
+        "agra-msrcpsp"
+      ],
+      "packed_chars": 1041,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 455.53,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "M06",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-satisfaction-scale",
+        "maintenance-fuzzy-genetic",
+        "maintenance-satisfaction-method",
+        "maintenance-decision-system",
+        "maintenance-conclusion"
+      ],
+      "packed": [
+        "maintenance-satisfaction-scale",
+        "maintenance-fuzzy-genetic",
+        "maintenance-satisfaction-method"
+      ],
+      "packed_chars": 1275,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 403.94,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "M07",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-adaptation",
+        "maintenance-metaheuristic",
+        "maintenance-feasible-coding",
+        "maintenance-genetic-why",
+        "maintenance-nonlinear-decision"
+      ],
+      "packed": [
+        "maintenance-adaptation",
+        "maintenance-metaheuristic",
+        "maintenance-feasible-coding"
+      ],
+      "packed_chars": 1131,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 438.05,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.3333333333333333
+    },
+    {
+      "id": "M08",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-user-price-gap",
+        "maintenance-scarcity",
+        "agra-skill-scheduling",
+        "maintenance-expectation",
+        "maintenance-speed-price"
+      ],
+      "packed": [
+        "maintenance-user-price-gap",
+        "maintenance-scarcity",
+        "agra-skill-scheduling"
+      ],
+      "packed_chars": 1062,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 426.73,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.25
+    },
+    {
+      "id": "M09",
+      "method": "dense",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-future-differences",
+        "training-limitations",
+        "training-experiment1",
+        "training-simulated",
+        "training-cost-sensitivity"
+      ],
+      "packed": [
+        "maintenance-future-differences",
+        "training-limitations",
+        "training-experiment1"
+      ],
+      "packed_chars": 1318,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 474.1,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "P01",
+      "method": "dense",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-qualitative-gap",
+        "privacy-storage-gap",
+        "privacy-quality-gap",
+        "privacy-preference-attributes",
+        "privacy-privacy-calculus"
+      ],
+      "packed": [
+        "privacy-qualitative-gap",
+        "privacy-storage-gap",
+        "privacy-quality-gap"
+      ],
+      "packed_chars": 743,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 465.13,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "P02",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-quality-gap",
+        "privacy-earlier-work",
+        "privacy-assignment-type",
+        "privacy-conclusion-method",
+        "privacy-selection-objective"
+      ],
+      "packed": [
+        "privacy-quality-gap",
+        "privacy-earlier-work",
+        "privacy-assignment-type"
+      ],
+      "packed_chars": 1507,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 535.85,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "P03",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-quantified-platform",
+        "maintenance-resource-types",
+        "maintenance-pay-per-use",
+        "maintenance-centralized",
+        "maintenance-task-arrival"
+      ],
+      "packed": [
+        "maintenance-quantified-platform",
+        "maintenance-resource-types",
+        "maintenance-pay-per-use"
+      ],
+      "packed_chars": 1372,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 456.43,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "P04",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "agra-paired-analysis",
+        "maintenance-adaptation",
+        "agra-exact-solver",
+        "agra-future-baselines",
+        "agra-greedy-effect"
+      ],
+      "packed": [
+        "agra-paired-analysis",
+        "maintenance-adaptation",
+        "agra-exact-solver"
+      ],
+      "packed_chars": 1206,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 479.92,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "P05",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-benefit-gap",
+        "privacy-quality-gap",
+        "privacy-difference",
+        "privacy-qualitative-gap",
+        "privacy-future-cost"
+      ],
+      "packed": [
+        "privacy-benefit-gap",
+        "privacy-quality-gap",
+        "privacy-difference"
+      ],
+      "packed_chars": 1226,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 548.29,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "P06",
+      "method": "dense",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "training-future-dynamic",
+        "privacy-future-cost",
+        "agra-greedy-accept",
+        "agra-future-relations",
+        "agra-scope-robustness"
+      ],
+      "packed": [
+        "training-future-dynamic",
+        "privacy-future-cost",
+        "agra-greedy-accept"
+      ],
+      "packed_chars": 1244,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 494.44,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.5
+    },
+    {
+      "id": "P07",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-real-tool",
+        "privacy-future-interface",
+        "privacy-benefit-gap",
+        "privacy-future-adaptive",
+        "training-contributions"
+      ],
+      "packed": [
+        "privacy-future-real-tool",
+        "privacy-future-interface",
+        "privacy-benefit-gap"
+      ],
+      "packed_chars": 1572,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 547.32,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "P08",
+      "method": "dense",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-benefit-gap",
+        "privacy-privacy-dilemma",
+        "privacy-quality-gap",
+        "maintenance-user-price-gap",
+        "agra-scope-robustness"
+      ],
+      "packed": [
+        "privacy-benefit-gap",
+        "privacy-privacy-dilemma",
+        "privacy-quality-gap"
+      ],
+      "packed_chars": 1330,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 652.59,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "U11",
+      "method": "dense",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "privacy-benefit-gap",
+        "privacy-quality-gap",
+        "privacy-future-adaptive",
+        "privacy-conclusion-method",
+        "privacy-future-cost"
+      ],
+      "packed": [
+        "privacy-benefit-gap",
+        "privacy-quality-gap",
+        "privacy-future-adaptive"
+      ],
+      "packed_chars": 1183,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 472.08,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "U12",
+      "method": "dense",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "maintenance-history-pricing",
+        "maintenance-conclusion",
+        "maintenance-general-equipment",
+        "agra-ties",
+        "maintenance-dynamic-cost"
+      ],
+      "packed": [
+        "maintenance-history-pricing",
+        "maintenance-conclusion",
+        "maintenance-general-equipment"
+      ],
+      "packed_chars": 956,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 432.24,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "U13",
+      "method": "dense",
+      "category": "unanswerable-identifier",
+      "answerable": false,
+      "ranked": [],
+      "packed": [],
+      "packed_chars": 0,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 51.49,
+      "empty": true,
+      "n": 0
+    },
+    {
+      "id": "U14",
+      "method": "dense",
+      "category": "unanswerable-outside",
+      "answerable": false,
+      "ranked": [
+        "agra-cpm-estimate",
+        "agra-future-baselines",
+        "agra-fixed-rule",
+        "agra-parallel-makespan",
+        "training-sustainability"
+      ],
+      "packed": [
+        "agra-cpm-estimate",
+        "agra-future-baselines",
+        "agra-fixed-rule"
+      ],
+      "packed_chars": 1052,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 464.98,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "C01",
+      "method": "hybrid",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-service-groups",
+        "maintenance-physical-virtual",
+        "maintenance-task-arrival",
+        "maintenance-resource-types",
+        "maintenance-cloud-description"
+      ],
+      "packed": [
+        "maintenance-service-groups",
+        "maintenance-physical-virtual",
+        "maintenance-task-arrival"
+      ],
+      "packed_chars": 1045,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 536.44,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C02",
+      "method": "hybrid",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-balance",
+        "maintenance-pay-per-use",
+        "maintenance-formalization",
+        "maintenance-model-simplification",
+        "maintenance-pricing-gap"
+      ],
+      "packed": [
+        "maintenance-balance",
+        "maintenance-pay-per-use",
+        "maintenance-formalization"
+      ],
+      "packed_chars": 1444,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 507.39,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C03",
+      "method": "hybrid",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "training-high-order",
+        "training-prior-balance",
+        "privacy-benchmarks",
+        "training-prior-correlation",
+        "training-last-mile"
+      ],
+      "packed": [
+        "training-high-order",
+        "training-prior-balance",
+        "privacy-benchmarks"
+      ],
+      "packed_chars": 1159,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 432.03,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C04",
+      "method": "hybrid",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-simulation",
+        "maintenance-ecargo-pricing",
+        "maintenance-requests",
+        "maintenance-pay-per-use",
+        "privacy-future-real-tool"
+      ],
+      "packed": [
+        "maintenance-simulation",
+        "maintenance-ecargo-pricing",
+        "maintenance-requests"
+      ],
+      "packed_chars": 1230,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 515.88,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 2,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "C05",
+      "method": "hybrid",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-objectives",
+        "privacy-quality-gap",
+        "privacy-privacy-dilemma",
+        "maintenance-pay-per-use",
+        "maintenance-balance"
+      ],
+      "packed": [
+        "maintenance-objectives",
+        "privacy-quality-gap",
+        "privacy-privacy-dilemma"
+      ],
+      "packed_chars": 1178,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 435.84,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 4,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C06",
+      "method": "hybrid",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-privacy-calculus",
+        "privacy-benefit-mapping",
+        "agra-paired-analysis",
+        "privacy-data-benefit",
+        "maintenance-balance"
+      ],
+      "packed": [
+        "privacy-privacy-calculus",
+        "privacy-benefit-mapping",
+        "agra-paired-analysis"
+      ],
+      "packed_chars": 1395,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 456.95,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C07",
+      "method": "hybrid",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-multiprovision",
+        "privacy-benefit-gap",
+        "privacy-assignment-type",
+        "maintenance-physical-virtual",
+        "maintenance-resource-types"
+      ],
+      "packed": [
+        "privacy-multiprovision",
+        "privacy-benefit-gap",
+        "privacy-assignment-type"
+      ],
+      "packed_chars": 1273,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 451.52,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "M01",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-model-contributions",
+        "maintenance-requests",
+        "maintenance-formalization",
+        "maintenance-balance",
+        "maintenance-task-arrival"
+      ],
+      "packed": [
+        "maintenance-model-contributions",
+        "maintenance-requests",
+        "maintenance-formalization"
+      ],
+      "packed_chars": 1791,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 542.91,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "M02",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-time-evaluation",
+        "maintenance-separate-metrics",
+        "maintenance-cost-evaluation",
+        "maintenance-objectives",
+        "maintenance-service-groups"
+      ],
+      "packed": [
+        "maintenance-time-evaluation",
+        "maintenance-separate-metrics",
+        "maintenance-cost-evaluation"
+      ],
+      "packed_chars": 881,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 532.56,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.5
+    },
+    {
+      "id": "M03",
+      "method": "hybrid",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-physical-virtual",
+        "maintenance-price-evaluation",
+        "maintenance-dynamic-cost",
+        "maintenance-price-floor",
+        "maintenance-price-information"
+      ],
+      "packed": [
+        "maintenance-physical-virtual",
+        "maintenance-price-evaluation",
+        "maintenance-dynamic-cost"
+      ],
+      "packed_chars": 1043,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 452.3,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "M04",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-exclusive-allocation",
+        "agra-parallel-tradeoff",
+        "agra-task-complexity",
+        "maintenance-allocations",
+        "agra-project-role-model"
+      ],
+      "packed": [
+        "maintenance-exclusive-allocation",
+        "agra-parallel-tradeoff",
+        "agra-task-complexity"
+      ],
+      "packed_chars": 1346,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 467.79,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "M05",
+      "method": "hybrid",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-market-constraints",
+        "maintenance-exclusive-allocation",
+        "agra-scope-robustness",
+        "agra-skill-scheduling",
+        "agra-msrcpsp"
+      ],
+      "packed": [
+        "maintenance-market-constraints",
+        "maintenance-exclusive-allocation",
+        "agra-scope-robustness"
+      ],
+      "packed_chars": 848,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 427.96,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "M06",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-satisfaction-scale",
+        "maintenance-satisfaction-method",
+        "maintenance-balance",
+        "maintenance-fuzzy-genetic",
+        "maintenance-decision-system"
+      ],
+      "packed": [
+        "maintenance-satisfaction-scale",
+        "maintenance-satisfaction-method",
+        "maintenance-balance"
+      ],
+      "packed_chars": 1171,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 416.21,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "M07",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-feasible-coding",
+        "maintenance-metaheuristic",
+        "maintenance-nonlinear-decision",
+        "maintenance-genetic-why",
+        "maintenance-adaptation"
+      ],
+      "packed": [
+        "maintenance-feasible-coding",
+        "maintenance-metaheuristic",
+        "maintenance-nonlinear-decision"
+      ],
+      "packed_chars": 1167,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 451.73,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "M08",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-user-price-gap",
+        "maintenance-speed-price",
+        "agra-greedy-scale",
+        "maintenance-expectation",
+        "agra-skill-scheduling"
+      ],
+      "packed": [
+        "maintenance-user-price-gap",
+        "maintenance-speed-price",
+        "agra-greedy-scale"
+      ],
+      "packed_chars": 976,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 415.73,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.5
+    },
+    {
+      "id": "M09",
+      "method": "hybrid",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-future-differences",
+        "training-limitations",
+        "training-experiment1",
+        "maintenance-simulation",
+        "training-simulated"
+      ],
+      "packed": [
+        "maintenance-future-differences",
+        "training-limitations",
+        "training-experiment1"
+      ],
+      "packed_chars": 1318,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 428.27,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "P01",
+      "method": "hybrid",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-storage-gap",
+        "privacy-qualitative-gap",
+        "privacy-benefit-gap",
+        "privacy-privacy-calculus",
+        "privacy-preference-attributes"
+      ],
+      "packed": [
+        "privacy-storage-gap",
+        "privacy-qualitative-gap",
+        "privacy-benefit-gap"
+      ],
+      "packed_chars": 1064,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 424.02,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "P02",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-quality-gap",
+        "privacy-privacy-dilemma",
+        "privacy-assignment-type",
+        "privacy-risk-factors",
+        "privacy-earlier-work"
+      ],
+      "packed": [
+        "privacy-quality-gap",
+        "privacy-privacy-dilemma",
+        "privacy-assignment-type"
+      ],
+      "packed_chars": 1156,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 428.3,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "P03",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-pay-per-use",
+        "privacy-multiprovision",
+        "privacy-future-interface",
+        "maintenance-centralized",
+        "privacy-lockin"
+      ],
+      "packed": [
+        "maintenance-pay-per-use",
+        "privacy-multiprovision",
+        "privacy-future-interface"
+      ],
+      "packed_chars": 1342,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 543.26,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "P04",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "agra-no-parallel-benefit",
+        "agra-gra-two-stage",
+        "maintenance-decision-system",
+        "agra-exact-solver",
+        "agra-rule-selection"
+      ],
+      "packed": [
+        "agra-no-parallel-benefit",
+        "agra-gra-two-stage",
+        "maintenance-decision-system"
+      ],
+      "packed_chars": 751,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 393.12,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "P05",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-quality-gap",
+        "privacy-future-interface",
+        "privacy-earlier-work",
+        "privacy-benefit-gap",
+        "privacy-capacity-privacy"
+      ],
+      "packed": [
+        "privacy-quality-gap",
+        "privacy-future-interface",
+        "privacy-earlier-work"
+      ],
+      "packed_chars": 1775,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 438.81,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "P06",
+      "method": "hybrid",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-cost",
+        "training-future-dynamic",
+        "privacy-future-adaptive",
+        "privacy-future-real-tool",
+        "agra-resource-layer"
+      ],
+      "packed": [
+        "privacy-future-cost",
+        "training-future-dynamic",
+        "privacy-future-adaptive"
+      ],
+      "packed_chars": 887,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 387.63,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "P07",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-real-tool",
+        "privacy-future-adaptive",
+        "privacy-future-interface",
+        "maintenance-limitations",
+        "privacy-future-cost"
+      ],
+      "packed": [
+        "privacy-future-real-tool",
+        "privacy-future-adaptive",
+        "privacy-future-interface"
+      ],
+      "packed_chars": 1240,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 399.94,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "P08",
+      "method": "hybrid",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-benefit-gap",
+        "privacy-privacy-dilemma",
+        "privacy-privacy-calculus",
+        "privacy-consumer-priorities",
+        "privacy-conclusion-method"
+      ],
+      "packed": [
+        "privacy-benefit-gap",
+        "privacy-privacy-dilemma",
+        "privacy-privacy-calculus"
+      ],
+      "packed_chars": 1523,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 580.6,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "U11",
+      "method": "hybrid",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "privacy-conclusion-method",
+        "privacy-benefit-gap",
+        "privacy-future-adaptive",
+        "privacy-approach",
+        "privacy-earlier-work"
+      ],
+      "packed": [
+        "privacy-conclusion-method",
+        "privacy-benefit-gap",
+        "privacy-future-adaptive"
+      ],
+      "packed_chars": 1468,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 434.07,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "U12",
+      "method": "hybrid",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "maintenance-conclusion",
+        "maintenance-dynamic-cost",
+        "maintenance-decision-system",
+        "maintenance-general-equipment",
+        "maintenance-model-contributions"
+      ],
+      "packed": [
+        "maintenance-conclusion",
+        "maintenance-dynamic-cost",
+        "maintenance-decision-system"
+      ],
+      "packed_chars": 1158,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 429.73,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "U13",
+      "method": "hybrid",
+      "category": "unanswerable-identifier",
+      "answerable": false,
+      "ranked": [],
+      "packed": [],
+      "packed_chars": 0,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 63.39,
+      "empty": true,
+      "n": 0
+    },
+    {
+      "id": "U14",
+      "method": "hybrid",
+      "category": "unanswerable-outside",
+      "answerable": false,
+      "ranked": [
+        "training-working-days",
+        "privacy-random-simulation",
+        "agra-next-event",
+        "agra-fixed-rule",
+        "training-cost-basis"
+      ],
+      "packed": [
+        "training-working-days",
+        "privacy-random-simulation",
+        "agra-next-event"
+      ],
+      "packed_chars": 1139,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 468.44,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "C01",
+      "method": "hybrid_round_robin20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-service-groups",
+        "privacy-benchmarks",
+        "maintenance-physical-virtual",
+        "maintenance-task-arrival",
+        "maintenance-resource-types"
+      ],
+      "packed": [
+        "maintenance-service-groups",
+        "privacy-benchmarks",
+        "maintenance-physical-virtual"
+      ],
+      "packed_chars": 1241,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 597.91,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C02",
+      "method": "hybrid_round_robin20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-balance",
+        "privacy-benefit-gap",
+        "training-training-threshold",
+        "maintenance-pay-per-use",
+        "privacy-cloud-composition"
+      ],
+      "packed": [
+        "maintenance-balance",
+        "privacy-benefit-gap",
+        "training-training-threshold"
+      ],
+      "packed_chars": 1652,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 526.92,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C03",
+      "method": "hybrid_round_robin20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "training-high-order",
+        "privacy-benchmarks",
+        "agra-paired-analysis",
+        "maintenance-genetic-why",
+        "training-prior-balance"
+      ],
+      "packed": [
+        "training-high-order",
+        "privacy-benchmarks",
+        "agra-paired-analysis"
+      ],
+      "packed_chars": 1263,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 444.43,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C04",
+      "method": "hybrid_round_robin20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-simulation",
+        "privacy-future-real-tool",
+        "training-limitations",
+        "maintenance-ecargo-pricing",
+        "privacy-benchmarks"
+      ],
+      "packed": [
+        "maintenance-simulation",
+        "privacy-future-real-tool",
+        "training-limitations"
+      ],
+      "packed_chars": 1106,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 428.26,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 2,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "C05",
+      "method": "hybrid_round_robin20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-objectives",
+        "privacy-quality-gap",
+        "maintenance-pay-per-use",
+        "privacy-privacy-dilemma",
+        "maintenance-balance"
+      ],
+      "packed": [
+        "maintenance-objectives",
+        "privacy-quality-gap",
+        "maintenance-pay-per-use"
+      ],
+      "packed_chars": 1164,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 496.01,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 4,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C06",
+      "method": "hybrid_round_robin20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-privacy-calculus",
+        "agra-paired-analysis",
+        "maintenance-balance",
+        "training-future-dynamic",
+        "privacy-benefit-mapping"
+      ],
+      "packed": [
+        "privacy-privacy-calculus",
+        "agra-paired-analysis",
+        "maintenance-balance"
+      ],
+      "packed_chars": 1289,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 501.33,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C07",
+      "method": "hybrid_round_robin20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-multiprovision",
+        "maintenance-physical-virtual",
+        "agra-time-difference",
+        "training-contributions",
+        "privacy-benefit-gap"
+      ],
+      "packed": [
+        "privacy-multiprovision",
+        "maintenance-physical-virtual",
+        "agra-time-difference"
+      ],
+      "packed_chars": 825,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 469.36,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "M01",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-model-contributions",
+        "maintenance-requests",
+        "maintenance-formalization",
+        "maintenance-balance",
+        "maintenance-task-arrival"
+      ],
+      "packed": [
+        "maintenance-model-contributions",
+        "maintenance-requests",
+        "maintenance-formalization"
+      ],
+      "packed_chars": 1791,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 491.91,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "M02",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-time-evaluation",
+        "maintenance-separate-metrics",
+        "maintenance-cost-evaluation",
+        "maintenance-objectives",
+        "maintenance-service-groups"
+      ],
+      "packed": [
+        "maintenance-time-evaluation",
+        "maintenance-separate-metrics",
+        "maintenance-cost-evaluation"
+      ],
+      "packed_chars": 881,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 647.35,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.5
+    },
+    {
+      "id": "M03",
+      "method": "hybrid_round_robin20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-physical-virtual",
+        "agra-msrcpsp-difference",
+        "maintenance-price-evaluation",
+        "maintenance-dynamic-cost",
+        "maintenance-price-floor"
+      ],
+      "packed": [
+        "maintenance-physical-virtual",
+        "agra-msrcpsp-difference",
+        "maintenance-price-evaluation"
+      ],
+      "packed_chars": 815,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 526.66,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "M04",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-exclusive-allocation",
+        "agra-parallel-tradeoff",
+        "maintenance-allocations",
+        "agra-task-complexity",
+        "maintenance-separate-metrics"
+      ],
+      "packed": [
+        "maintenance-exclusive-allocation",
+        "agra-parallel-tradeoff",
+        "maintenance-allocations"
+      ],
+      "packed_chars": 1327,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 475.2,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "M05",
+      "method": "hybrid_round_robin20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-market-constraints",
+        "agra-scope-robustness",
+        "training-training-objective",
+        "maintenance-exclusive-allocation",
+        "agra-skill-scheduling"
+      ],
+      "packed": [
+        "maintenance-market-constraints",
+        "agra-scope-robustness",
+        "training-training-objective"
+      ],
+      "packed_chars": 988,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 395.41,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "M06",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-satisfaction-scale",
+        "training-construction-team",
+        "maintenance-satisfaction-method",
+        "maintenance-balance",
+        "maintenance-fuzzy-genetic"
+      ],
+      "packed": [
+        "maintenance-satisfaction-scale",
+        "training-construction-team",
+        "maintenance-satisfaction-method"
+      ],
+      "packed_chars": 1190,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 396.06,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "M07",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-feasible-coding",
+        "privacy-assignment-type",
+        "agra-gra-baseline",
+        "training-training-threshold",
+        "maintenance-metaheuristic"
+      ],
+      "packed": [
+        "maintenance-feasible-coding",
+        "privacy-assignment-type",
+        "agra-gra-baseline"
+      ],
+      "packed_chars": 1117,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 419.02,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "M08",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-user-price-gap",
+        "agra-greedy-scale",
+        "privacy-storage-gap",
+        "training-future-stakeholder",
+        "maintenance-speed-price"
+      ],
+      "packed": [
+        "maintenance-user-price-gap",
+        "agra-greedy-scale",
+        "privacy-storage-gap"
+      ],
+      "packed_chars": 770,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 504.86,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.2
+    },
+    {
+      "id": "M09",
+      "method": "hybrid_round_robin20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-future-differences",
+        "training-limitations",
+        "agra-exact-solver",
+        "privacy-benchmarks",
+        "maintenance-simulation"
+      ],
+      "packed": [
+        "maintenance-future-differences",
+        "training-limitations",
+        "agra-exact-solver"
+      ],
+      "packed_chars": 1338,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 412.21,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "P01",
+      "method": "hybrid_round_robin20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-storage-gap",
+        "privacy-qualitative-gap",
+        "privacy-benefit-gap",
+        "privacy-privacy-calculus",
+        "privacy-preference-attributes"
+      ],
+      "packed": [
+        "privacy-storage-gap",
+        "privacy-qualitative-gap",
+        "privacy-benefit-gap"
+      ],
+      "packed_chars": 1064,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 419.67,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "P02",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-quality-gap",
+        "privacy-privacy-dilemma",
+        "privacy-assignment-type",
+        "privacy-risk-factors",
+        "privacy-earlier-work"
+      ],
+      "packed": [
+        "privacy-quality-gap",
+        "privacy-privacy-dilemma",
+        "privacy-assignment-type"
+      ],
+      "packed_chars": 1156,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 390.0,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "P03",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-pay-per-use",
+        "privacy-multiprovision",
+        "maintenance-centralized",
+        "privacy-future-interface",
+        "maintenance-definition"
+      ],
+      "packed": [
+        "maintenance-pay-per-use",
+        "privacy-multiprovision",
+        "maintenance-centralized"
+      ],
+      "packed_chars": 1090,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 421.21,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "P04",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "agra-no-parallel-benefit",
+        "maintenance-decision-system",
+        "training-experiment1",
+        "privacy-benchmarks",
+        "agra-gra-two-stage"
+      ],
+      "packed": [
+        "agra-no-parallel-benefit",
+        "maintenance-decision-system",
+        "training-experiment1"
+      ],
+      "packed_chars": 1010,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 476.62,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.25
+    },
+    {
+      "id": "P05",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-quality-gap",
+        "privacy-future-interface",
+        "privacy-earlier-work",
+        "privacy-benefit-gap",
+        "privacy-capacity-privacy"
+      ],
+      "packed": [
+        "privacy-quality-gap",
+        "privacy-future-interface",
+        "privacy-earlier-work"
+      ],
+      "packed_chars": 1775,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 371.73,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "P06",
+      "method": "hybrid_round_robin20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-cost",
+        "training-future-dynamic",
+        "agra-resource-layer",
+        "maintenance-model-contributions",
+        "privacy-future-adaptive"
+      ],
+      "packed": [
+        "privacy-future-cost",
+        "training-future-dynamic",
+        "agra-resource-layer"
+      ],
+      "packed_chars": 975,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 379.65,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "P07",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-real-tool",
+        "maintenance-limitations",
+        "training-simulated",
+        "agra-resource-layer",
+        "privacy-future-adaptive"
+      ],
+      "packed": [
+        "privacy-future-real-tool",
+        "maintenance-limitations",
+        "training-simulated"
+      ],
+      "packed_chars": 895,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 368.33,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "P08",
+      "method": "hybrid_round_robin20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-benefit-gap",
+        "maintenance-user-price-gap",
+        "privacy-privacy-dilemma",
+        "maintenance-pay-per-use",
+        "privacy-privacy-calculus"
+      ],
+      "packed": [
+        "privacy-benefit-gap",
+        "maintenance-user-price-gap",
+        "privacy-privacy-dilemma"
+      ],
+      "packed_chars": 1281,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 400.35,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "U11",
+      "method": "hybrid_round_robin20",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "privacy-conclusion-method",
+        "maintenance-decision-system",
+        "privacy-benefit-gap",
+        "privacy-future-adaptive",
+        "privacy-approach"
+      ],
+      "packed": [
+        "privacy-conclusion-method",
+        "maintenance-decision-system",
+        "privacy-benefit-gap"
+      ],
+      "packed_chars": 1530,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 683.93,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "U12",
+      "method": "hybrid_round_robin20",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "maintenance-conclusion",
+        "agra-next-event",
+        "maintenance-dynamic-cost",
+        "agra-ties",
+        "maintenance-decision-system"
+      ],
+      "packed": [
+        "maintenance-conclusion",
+        "agra-next-event",
+        "maintenance-dynamic-cost"
+      ],
+      "packed_chars": 1146,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 407.43,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "U13",
+      "method": "hybrid_round_robin20",
+      "category": "unanswerable-identifier",
+      "answerable": false,
+      "ranked": [],
+      "packed": [],
+      "packed_chars": 0,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 47.87,
+      "empty": true,
+      "n": 0
+    },
+    {
+      "id": "U14",
+      "method": "hybrid_round_robin20",
+      "category": "unanswerable-outside",
+      "answerable": false,
+      "ranked": [
+        "training-working-days",
+        "privacy-random-simulation",
+        "agra-next-event",
+        "training-cost-basis",
+        "privacy-assignment-constraints"
+      ],
+      "packed": [
+        "training-working-days",
+        "privacy-random-simulation",
+        "agra-next-event"
+      ],
+      "packed_chars": 1139,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 392.3,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "C01",
+      "method": "hybrid_mmr20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-service-groups",
+        "maintenance-pricing-gap",
+        "privacy-benchmarks",
+        "maintenance-resource-types",
+        "maintenance-physical-virtual"
+      ],
+      "packed": [
+        "maintenance-service-groups",
+        "maintenance-pricing-gap",
+        "privacy-benchmarks"
+      ],
+      "packed_chars": 1185,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 474.19,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C02",
+      "method": "hybrid_mmr20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-balance",
+        "maintenance-model-simplification",
+        "maintenance-pay-per-use",
+        "training-training-threshold",
+        "privacy-benefit-gap"
+      ],
+      "packed": [
+        "maintenance-balance",
+        "maintenance-model-simplification",
+        "maintenance-pay-per-use"
+      ],
+      "packed_chars": 1164,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 568.16,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C03",
+      "method": "hybrid_mmr20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "training-high-order",
+        "privacy-benchmarks",
+        "training-prior-balance",
+        "agra-paired-analysis",
+        "training-prior-correlation"
+      ],
+      "packed": [
+        "training-high-order",
+        "privacy-benchmarks",
+        "training-prior-balance"
+      ],
+      "packed_chars": 1159,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 416.15,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C04",
+      "method": "hybrid_mmr20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-simulation",
+        "maintenance-pay-per-use",
+        "maintenance-ecargo-pricing",
+        "training-limitations",
+        "privacy-future-real-tool"
+      ],
+      "packed": [
+        "maintenance-simulation",
+        "maintenance-pay-per-use",
+        "maintenance-ecargo-pricing"
+      ],
+      "packed_chars": 1144,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 403.85,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 2,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "C05",
+      "method": "hybrid_mmr20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-objectives",
+        "privacy-quality-gap",
+        "maintenance-balance",
+        "privacy-qualitative-gap",
+        "maintenance-resources-complexity"
+      ],
+      "packed": [
+        "maintenance-objectives",
+        "privacy-quality-gap",
+        "maintenance-balance"
+      ],
+      "packed_chars": 1197,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 388.6,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 4,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C06",
+      "method": "hybrid_mmr20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-privacy-calculus",
+        "agra-paired-analysis",
+        "maintenance-balance",
+        "privacy-benefit-mapping",
+        "maintenance-expectation"
+      ],
+      "packed": [
+        "privacy-privacy-calculus",
+        "agra-paired-analysis",
+        "maintenance-balance"
+      ],
+      "packed_chars": 1289,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 411.26,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "C07",
+      "method": "hybrid_mmr20",
+      "category": "cross-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-multiprovision",
+        "privacy-benefit-gap",
+        "maintenance-physical-virtual",
+        "privacy-assignment-type",
+        "maintenance-user-price-gap"
+      ],
+      "packed": [
+        "privacy-multiprovision",
+        "privacy-benefit-gap",
+        "maintenance-physical-virtual"
+      ],
+      "packed_chars": 1134,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 480.41,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "M01",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-model-contributions",
+        "maintenance-requests",
+        "maintenance-formalization",
+        "maintenance-balance",
+        "maintenance-general-equipment"
+      ],
+      "packed": [
+        "maintenance-model-contributions",
+        "maintenance-requests",
+        "maintenance-formalization"
+      ],
+      "packed_chars": 1791,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 407.44,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "M02",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-time-evaluation",
+        "maintenance-physical-virtual",
+        "maintenance-separate-metrics",
+        "maintenance-cost-evaluation",
+        "maintenance-objectives"
+      ],
+      "packed": [
+        "maintenance-time-evaluation",
+        "maintenance-physical-virtual",
+        "maintenance-separate-metrics"
+      ],
+      "packed_chars": 946,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 384.09,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.3333333333333333
+    },
+    {
+      "id": "M03",
+      "method": "hybrid_mmr20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-physical-virtual",
+        "maintenance-price-evaluation",
+        "maintenance-price-floor",
+        "maintenance-conclusion",
+        "maintenance-dynamic-cost"
+      ],
+      "packed": [
+        "maintenance-physical-virtual",
+        "maintenance-price-evaluation",
+        "maintenance-price-floor"
+      ],
+      "packed_chars": 742,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 367.8,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "M04",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-exclusive-allocation",
+        "agra-parallel-tradeoff",
+        "maintenance-allocations",
+        "agra-project-role-model",
+        "agra-task-complexity"
+      ],
+      "packed": [
+        "maintenance-exclusive-allocation",
+        "agra-parallel-tradeoff",
+        "maintenance-allocations"
+      ],
+      "packed_chars": 1327,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 371.87,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "M05",
+      "method": "hybrid_mmr20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-market-constraints",
+        "maintenance-exclusive-allocation",
+        "agra-scope-robustness",
+        "maintenance-price-floor",
+        "agra-rule-selection"
+      ],
+      "packed": [
+        "maintenance-market-constraints",
+        "maintenance-exclusive-allocation",
+        "agra-scope-robustness"
+      ],
+      "packed_chars": 848,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 440.18,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "M06",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-satisfaction-scale",
+        "maintenance-balance",
+        "maintenance-fuzzy-genetic",
+        "maintenance-satisfaction-method",
+        "maintenance-future-model"
+      ],
+      "packed": [
+        "maintenance-satisfaction-scale",
+        "maintenance-balance",
+        "maintenance-fuzzy-genetic"
+      ],
+      "packed_chars": 1406,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 395.95,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "M07",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-feasible-coding",
+        "privacy-assignment-type",
+        "maintenance-metaheuristic",
+        "maintenance-nonlinear-decision",
+        "maintenance-adaptation"
+      ],
+      "packed": [
+        "maintenance-feasible-coding",
+        "privacy-assignment-type",
+        "maintenance-metaheuristic"
+      ],
+      "packed_chars": 1237,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 404.11,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "M08",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-user-price-gap",
+        "agra-greedy-scale",
+        "maintenance-expectation",
+        "maintenance-speed-price",
+        "agra-skill-scheduling"
+      ],
+      "packed": [
+        "maintenance-user-price-gap",
+        "agra-greedy-scale",
+        "maintenance-expectation"
+      ],
+      "packed_chars": 906,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 407.74,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.3333333333333333
+    },
+    {
+      "id": "M09",
+      "method": "hybrid_mmr20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "maintenance-future-differences",
+        "training-experiment1",
+        "maintenance-simulation",
+        "training-limitations",
+        "maintenance-cost-evaluation"
+      ],
+      "packed": [
+        "maintenance-future-differences",
+        "training-experiment1",
+        "maintenance-simulation"
+      ],
+      "packed_chars": 998,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 416.09,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "P01",
+      "method": "hybrid_mmr20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-storage-gap",
+        "privacy-qualitative-gap",
+        "privacy-privacy-calculus",
+        "privacy-benefit-gap",
+        "privacy-preference-gaps"
+      ],
+      "packed": [
+        "privacy-storage-gap",
+        "privacy-qualitative-gap",
+        "privacy-privacy-calculus"
+      ],
+      "packed_chars": 936,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 508.1,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "P02",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-quality-gap",
+        "privacy-risk-indicators",
+        "privacy-privacy-dilemma",
+        "privacy-selection-objective",
+        "privacy-assignment-type"
+      ],
+      "packed": [
+        "privacy-quality-gap",
+        "privacy-risk-indicators",
+        "privacy-privacy-dilemma"
+      ],
+      "packed_chars": 1174,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 412.0,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.5
+    },
+    {
+      "id": "P03",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "maintenance-pay-per-use",
+        "privacy-multiprovision",
+        "privacy-assignment-constraints",
+        "privacy-future-interface",
+        "privacy-quality-gap"
+      ],
+      "packed": [
+        "maintenance-pay-per-use",
+        "privacy-multiprovision",
+        "privacy-assignment-constraints"
+      ],
+      "packed_chars": 1010,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 368.03,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.3333333333333333
+    },
+    {
+      "id": "P04",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "agra-no-parallel-benefit",
+        "maintenance-decision-system",
+        "training-experiment1",
+        "agra-gra-baseline",
+        "agra-gra-two-stage"
+      ],
+      "packed": [
+        "agra-no-parallel-benefit",
+        "maintenance-decision-system",
+        "training-experiment1"
+      ],
+      "packed_chars": 1010,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 384.45,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "P05",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-quality-gap",
+        "privacy-future-interface",
+        "privacy-random-simulation",
+        "privacy-earlier-work",
+        "privacy-privacy-calculus"
+      ],
+      "packed": [
+        "privacy-quality-gap",
+        "privacy-future-interface",
+        "privacy-random-simulation"
+      ],
+      "packed_chars": 1419,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 356.27,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "P06",
+      "method": "hybrid_mmr20",
+      "category": "same-paper-comparison",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-cost",
+        "training-future-dynamic",
+        "privacy-future-real-tool",
+        "agra-resource-layer",
+        "privacy-future-adaptive"
+      ],
+      "packed": [
+        "privacy-future-cost",
+        "training-future-dynamic",
+        "privacy-future-real-tool"
+      ],
+      "packed_chars": 861,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 475.06,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "P07",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-future-real-tool",
+        "maintenance-limitations",
+        "privacy-future-interface",
+        "privacy-future-adaptive",
+        "privacy-solution"
+      ],
+      "packed": [
+        "privacy-future-real-tool",
+        "maintenance-limitations",
+        "privacy-future-interface"
+      ],
+      "packed_chars": 1298,
+      "oracle_pack_possible": true,
+      "search_and_fetch_ms": 400.5,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "P08",
+      "method": "hybrid_mmr20",
+      "category": "single",
+      "answerable": true,
+      "ranked": [
+        "privacy-benefit-gap",
+        "privacy-privacy-dilemma",
+        "privacy-privacy-calculus",
+        "privacy-consumer-priorities",
+        "privacy-approach"
+      ],
+      "packed": [
+        "privacy-benefit-gap",
+        "privacy-privacy-dilemma",
+        "privacy-privacy-calculus"
+      ],
+      "packed_chars": 1523,
+      "oracle_pack_possible": false,
+      "search_and_fetch_ms": 380.15,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "U11",
+      "method": "hybrid_mmr20",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "privacy-conclusion-method",
+        "privacy-benefit-gap",
+        "privacy-future-adaptive",
+        "privacy-quality-gap",
+        "maintenance-decision-system"
+      ],
+      "packed": [
+        "privacy-conclusion-method",
+        "privacy-benefit-gap",
+        "privacy-future-adaptive"
+      ],
+      "packed_chars": 1468,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 390.23,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "U12",
+      "method": "hybrid_mmr20",
+      "category": "unanswerable-topical",
+      "answerable": false,
+      "ranked": [
+        "maintenance-conclusion",
+        "maintenance-decision-system",
+        "maintenance-dynamic-cost",
+        "maintenance-general-equipment",
+        "maintenance-model-contributions"
+      ],
+      "packed": [
+        "maintenance-conclusion",
+        "maintenance-decision-system",
+        "maintenance-dynamic-cost"
+      ],
+      "packed_chars": 1158,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 389.33,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "U13",
+      "method": "hybrid_mmr20",
+      "category": "unanswerable-identifier",
+      "answerable": false,
+      "ranked": [],
+      "packed": [],
+      "packed_chars": 0,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 59.21,
+      "empty": true,
+      "n": 0
+    },
+    {
+      "id": "U14",
+      "method": "hybrid_mmr20",
+      "category": "unanswerable-outside",
+      "answerable": false,
+      "ranked": [
+        "training-working-days",
+        "privacy-random-simulation",
+        "agra-fixed-rule",
+        "agra-next-event",
+        "training-sustainability"
+      ],
+      "packed": [
+        "training-working-days",
+        "privacy-random-simulation",
+        "agra-fixed-rule"
+      ],
+      "packed_chars": 1211,
+      "oracle_pack_possible": null,
+      "search_and_fetch_ms": 395.93,
+      "empty": false,
+      "n": 5
+    }
+  ],
+  "tool_calls": {
+    "bm25": 163,
+    "dense": 163,
+    "hybrid": 163,
+    "hybrid_round_robin20": 163,
+    "hybrid_mmr20": 163
+  },
+  "papers": 4,
+  "passages": 265,
+  "questions": 28,
+  "generation_calls": 0,
+  "external_ai_hosts": 0,
+  "private_cluster_stopped": true,
+  "encoder": {
+    "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "variant": "model.onnx",
+    "input_file_sha256": "89e64f9d3e67958ee6621e3ae323d5bf81e154acb5accc325abb387f8cb312b5",
+    "vector_file_sha256": "d389e0d1a47169c0e1a92b707db02d0d63645e0a4c2a9ada826b8ee0e38670b1",
+    "license": "apache-2.0",
+    "dimension": 384,
+    "max_sequence_length": 128,
+    "pooling": "attention-mask mean + L2 normalization",
+    "runtime": "1.24.2",
+    "provider": "CPUExecutionProvider",
+    "local_only": true,
+    "batch_size": 8,
+    "threads": 2,
+    "n": 293,
+    "init_s": 3.5101518799999667,
+    "encode_s": 18.9961419870001,
+    "max_rss_mb": 1155.94140625,
+    "norm_range": [
+      0.9999998807907104,
+      1.0000001192092896
+    ]
+  },
+  "protocol_sha256": "f6e4285724c202aedd500280ed97e6e7435b974c0afae6547124051ea32663d4",
+  "frozen_query_sha256": "4f86bb04ab9dc28775280e49af6db31b4fb8d1fe467b9727bb2c99da73b39bfe"
+}
