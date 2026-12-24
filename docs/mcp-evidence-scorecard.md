@@ -34,3 +34,10 @@ The [frozen evaluation](../evaluation/mcp_academic_scope/scoring/README.md) chec
 ## Do more consistent rankings improve evidence coverage?
 
 In a [separate paired study](../evaluation/mcp_scoped_query_pairs/scoring/README.md), 16 independent research questions were each asked with two equivalent ways of specifying an exact source. Removing the already-resolved source identifier from the text used for ranking made all 16 pairs agree on the dense and hybrid Top-5 order (previously 2 and 3 pairs respectively). But the number of questions with complete evidence at Top 5 did not increase under any method, and the final three-passage packs sometimes lost supporting material. **The default ranker was not changed.** The 192 quality requests per run were method and wording combinations of 16 questions, not 192 independent research problems.
+
+
+The offline score replay was also independently executed on Windows using a clean checkout and `py -3.12 -I -B scripts/verify_mcp_evidence_benchmark.py --json`. All 13 frozen inputs verified after canonicalizing Windows checkout line endings; all four tables exactly matched the Linux replay. No new model, search, or fetch was run on Windows by this command.
+
+## Should we just send more text to the model?
+
+A [metadata-only retrospective diagnosis](../evaluation/mcp_packing_oracle/README.md) kept the 16 paired R1 families, the actual Top 5 results and the same three-excerpt/2,400-character limit. Of 192 method/wording/condition observations, 74 packs already had every designated evidence group. A perfect selector that knew the answer labels could recover 10 more, concentrated in three question families. For 72 observations the returned five were missing a necessary source passage, and for 36 the operator-approved corpus itself was missing it. In this small study the next useful question is whether a deeper *internal candidate pool* actually contains the missing evidence, not whether a larger prompt should be sent to a user. The hindsight selector is not a deployable feature or a measure of a model’s answers.

@@ -1,0 +1,7 @@
+method,level,paired_rows,both_complete,raw_only,stripped_only,neither
+bm25,actual,32,10,0,0,22
+bm25,oracle,32,12,0,0,20
+dense,actual,32,11,2,1,18
+dense,oracle,32,14,0,0,18
+hybrid,actual,32,14,1,0,17
+hybrid,oracle,32,16,0,0,16

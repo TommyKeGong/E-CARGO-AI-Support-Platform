@@ -1,0 +1,2 @@
+# Preserve the frozen RFC 4180 export bytes on every platform.
+results/*.csv -text whitespace=cr-at-eol
