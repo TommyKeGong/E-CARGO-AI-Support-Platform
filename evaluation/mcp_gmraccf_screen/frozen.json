@@ -1,0 +1,488 @@
+{
+  "format": "p2-gmraccf-screen-v1",
+  "freeze_status": "before-ranking; one reviewer and no independent gold labels",
+  "scope_policy": "Broad queries are natural topic prompts; narrow questions bind exactly this DOI and publisher artifact. No tests executed or ranking observed.",
+  "source": {
+    "title": "Improve GMRACCF Qualifications via Collaborative Filtering in Vehicle Sales Chain",
+    "authors": [
+      "Beiteng Yang",
+      "Haibin Zhu",
+      "Dongning Liu"
+    ],
+    "doi": "10.26599/TST.2023.9010145",
+    "publisher": "Tsinghua University Press",
+    "journal": "Tsinghua Science and Technology",
+    "volume": 30,
+    "issue": 1,
+    "online_date": "2024-09-11",
+    "issue_date": "2025-02",
+    "printed_pages": [
+      247,
+      261
+    ],
+    "physical_pages": 15,
+    "sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+    "bytes": 1603104,
+    "official_url": "https://www.sciopen.com/article/10.26599/TST.2023.9010145",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "rights": "Publisher article/license and local first-page notice agree on CC BY 4.0. Candidate authorial prose only; excluded contact blocks, tables, images, pseudocode, references, and any third-party credited material. Not actual operator external-transfer authorization."
+  },
+  "normalization": "pypdf 6.21.4 extract_text, NFKC, lowercase line hyphen repair, whitespace collapse; physical page and Unicode char range, exact SHA",
+  "spans": [
+    {
+      "id": "S01",
+      "physical_pdf_page": 2,
+      "printed_page": 248,
+      "start_char": 0,
+      "end_char": 434,
+      "locator": "p2:0-434",
+      "sha256": "e85abc9e07b09f7faa168f856f3cd9a4fa09a2c615d0cd33e74af8baece72259",
+      "normalized_page_sha256": "5dd60292d6cfb3583098392bced843983fe55533ed86fbc612c384e8689c4870",
+      "section": "Introduction",
+      "review_note": "Business entities, many-to-many matching and differing preferences/relationships."
+    },
+    {
+      "id": "S02",
+      "physical_pdf_page": 2,
+      "printed_page": 248,
+      "start_char": 435,
+      "end_char": 905,
+      "locator": "p2:435-905",
+      "sha256": "8adc358c70763471b7057eb8d0935132261e4776aa0d89b3e22dafbacffdf143",
+      "normalized_page_sha256": "5dd60292d6cfb3583098392bced843983fe55533ed86fbc612c384e8689c4870",
+      "section": "Introduction",
+      "review_note": "GMRACCF extension and remaining practical bottlenecks."
+    },
+    {
+      "id": "S03",
+      "physical_pdf_page": 2,
+      "printed_page": 248,
+      "start_char": 906,
+      "end_char": 1342,
+      "locator": "p2:906-1342",
+      "sha256": "b55692d7d66d24245950436abc0794d07e6b39c9871f72749b01f257f7e2ad90",
+      "normalized_page_sha256": "5dd60292d6cfb3583098392bced843983fe55533ed86fbc612c384e8689c4870",
+      "section": "Introduction",
+      "review_note": "Proposed use of KD45 to infer missing cooperation/conflict relations."
+    },
+    {
+      "id": "S04",
+      "physical_pdf_page": 2,
+      "printed_page": 248,
+      "start_char": 1343,
+      "end_char": 2144,
+      "locator": "p2:1343-2144",
+      "sha256": "be752bb2565fb6af6f373fe8bfbdd9a037660882398eac34312ed129f3b07dcd",
+      "normalized_page_sha256": "5dd60292d6cfb3583098392bced843983fe55533ed86fbc612c384e8689c4870",
+      "section": "Introduction",
+      "review_note": "Past bilateral cooperation scales and adjustable relative importance."
+    },
+    {
+      "id": "S05",
+      "physical_pdf_page": 6,
+      "printed_page": 252,
+      "start_char": 1815,
+      "end_char": 3014,
+      "locator": "p6:1815-3014",
+      "sha256": "c4485ab37e2550ca8cc2b01bbfadcc774db2cc082782015af1a79457e68b7d26",
+      "normalized_page_sha256": "ce640b1b162fe7e61054abf9f52ecce63ae3765b1250ee25df4ca0c503ffef70",
+      "section": "Extended model",
+      "review_note": "Why baseline is limited and three extensions are proposed."
+    },
+    {
+      "id": "S06",
+      "physical_pdf_page": 6,
+      "printed_page": 252,
+      "start_char": 3040,
+      "end_char": 3538,
+      "locator": "p6:3040-3538",
+      "sha256": "bcf724b99c687db1df051e4059a007d27adf9fcadcce4d858c35572db4c99e53",
+      "normalized_page_sha256": "ce640b1b162fe7e61054abf9f52ecce63ae3765b1250ee25df4ca0c503ffef70",
+      "section": "KD45 reasoning",
+      "review_note": "Voluntary questionnaire limitations and why completing matrix is useful."
+    },
+    {
+      "id": "S07",
+      "physical_pdf_page": 7,
+      "printed_page": 253,
+      "start_char": 152,
+      "end_char": 372,
+      "locator": "p7:152-372",
+      "sha256": "6a01fb9f2b6f570d831b7f8143602dbae3465c068617f6d0234c3095e8cd5d1b",
+      "normalized_page_sha256": "5226bafc8216b1e21138cf8428befed1125d3bc3a88c85259ea903d3be011a7e",
+      "section": "KD45 reasoning",
+      "review_note": "Reasoning about multi-agent latent relationships."
+    },
+    {
+      "id": "S08",
+      "physical_pdf_page": 7,
+      "printed_page": 253,
+      "start_char": 843,
+      "end_char": 1241,
+      "locator": "p7:843-1241",
+      "sha256": "27ab084a49ee243a7ecbf43134adc5bc5bb62ee887319e128de17f46613a7892",
+      "normalized_page_sha256": "5226bafc8216b1e21138cf8428befed1125d3bc3a88c85259ea903d3be011a7e",
+      "section": "KD45 reasoning",
+      "review_note": "Describes two relation-inference rules in prose; excludes formal table and algorithm."
+    },
+    {
+      "id": "S09",
+      "physical_pdf_page": 10,
+      "printed_page": 256,
+      "start_char": 3567,
+      "end_char": 3813,
+      "locator": "p10:3567-3813",
+      "sha256": "4aa9e8c4dc770770731a8cdfa1852df3174152cee6342818175561286c032e69",
+      "normalized_page_sha256": "f2456f83df5f619f266b8b88737c9626605b6ceb89231bf51b49fd88ef83e50a",
+      "section": "Simulation",
+      "review_note": "Sentence begins comparison of KD45-only stability and further extension, continues next physical page."
+    },
+    {
+      "id": "S10",
+      "physical_pdf_page": 11,
+      "printed_page": 257,
+      "start_char": 0,
+      "end_char": 95,
+      "locator": "p11:0-95",
+      "sha256": "e80dc4002158880fb096f6b5fa22343cdce0031faa68c8bfd3f0c7e078fd1e10",
+      "normalized_page_sha256": "43a0798bec190483a772989ed92582cb43c598981ef4470e210c1737643d41d5",
+      "section": "Simulation",
+      "review_note": "Continuation of preceding physical page; join with S09 for complete finding."
+    },
+    {
+      "id": "S11",
+      "physical_pdf_page": 13,
+      "printed_page": 259,
+      "start_char": 1185,
+      "end_char": 1447,
+      "locator": "p13:1185-1447",
+      "sha256": "c125fba7598f57a4fbeff2328932660e1f703f4eb25065c43bf1158ad8719032",
+      "normalized_page_sha256": "e35a8b96acf7075979f32cbfb003425eebad422f61d7c1adeccf916fa988c0c9",
+      "section": "Related work",
+      "review_note": "Plain GMRA insufficient because inter-manufacturer cooperation and competition."
+    },
+    {
+      "id": "S12",
+      "physical_pdf_page": 13,
+      "printed_page": 259,
+      "start_char": 1798,
+      "end_char": 2685,
+      "locator": "p13:1798-2685",
+      "sha256": "744b75661530fcafb8f2bd5750b4fef9726864441e73795e46f8e6c8a88c2b2d",
+      "normalized_page_sha256": "e35a8b96acf7075979f32cbfb003425eebad422f61d7c1adeccf916fa988c0c9",
+      "section": "Related work",
+      "review_note": "Preceding methods neglect partnership scale and downstream commercial factors."
+    },
+    {
+      "id": "S13",
+      "physical_pdf_page": 9,
+      "printed_page": 255,
+      "start_char": 3275,
+      "end_char": 3844,
+      "locator": "p9:3275-3844",
+      "sha256": "2a979743e3824f7a9d1ab32684bff4a1fa96a55e49e360f5ef8774ca4278aafd",
+      "normalized_page_sha256": "ec2032af37f3e1036c0894a5dd14eccfb01b5a52baab8fbcb0ba9a5911c248d3",
+      "section": "Semantic modification",
+      "review_note": "Stricter threshold direction, performance trade-off, policy flexibility."
+    },
+    {
+      "id": "S14",
+      "physical_pdf_page": 10,
+      "printed_page": 256,
+      "start_char": 136,
+      "end_char": 493,
+      "locator": "p10:136-493",
+      "sha256": "4e8979243071dc7dec3101e15da5bffd21662c1143165b6ef18f3c6868917d37",
+      "normalized_page_sha256": "f2456f83df5f619f266b8b88737c9626605b6ceb89231bf51b49fd88ef83e50a",
+      "section": "Simulation",
+      "review_note": "Validation is random simulation on specified hardware, not field deployment."
+    },
+    {
+      "id": "S15",
+      "physical_pdf_page": 13,
+      "printed_page": 259,
+      "start_char": 3616,
+      "end_char": 3933,
+      "locator": "p13:3616-3933",
+      "sha256": "7d506c2765119e569fe177e6bed825e2d95dc0874f88c441405871398c938a44",
+      "normalized_page_sha256": "e35a8b96acf7075979f32cbfb003425eebad422f61d7c1adeccf916fa988c0c9",
+      "section": "Conclusion",
+      "review_note": "Claimed example/simulation feasibility and decision-support scope."
+    },
+    {
+      "id": "S16",
+      "physical_pdf_page": 13,
+      "printed_page": 259,
+      "start_char": 4043,
+      "end_char": 4164,
+      "locator": "p13:4043-4164",
+      "sha256": "ff5a56bafcede1afd671a9ba07e45c39b48631215148cd66ab0dddc8a803a382",
+      "normalized_page_sha256": "e35a8b96acf7075979f32cbfb003425eebad422f61d7c1adeccf916fa988c0c9",
+      "section": "Conclusion future work",
+      "review_note": "Future refinement of the relation-matrix input method."
+    },
+    {
+      "id": "S17",
+      "physical_pdf_page": 13,
+      "printed_page": 259,
+      "start_char": 4348,
+      "end_char": 4432,
+      "locator": "p13:4348-4432",
+      "sha256": "ac4f32ac0961b42716afbf4e221d1dc968c4a7e91bf67ee1743a2e840d6abe33",
+      "normalized_page_sha256": "e35a8b96acf7075979f32cbfb003425eebad422f61d7c1adeccf916fa988c0c9",
+      "section": "Conclusion future work",
+      "review_note": "Equilibrium work is framed as a future direction."
+    },
+    {
+      "id": "S18",
+      "physical_pdf_page": 8,
+      "printed_page": 254,
+      "start_char": 312,
+      "end_char": 618,
+      "locator": "p8:312-618",
+      "sha256": "3d7cb50a4ff2c3154b919f505d3cc2df986d570f67ff7b1a34799dffd4641ed4",
+      "normalized_page_sha256": "2c11a86d46c1e28e300cb5e6981de87ccf7e4f6646c9244a88af66c36d075fcc",
+      "section": "Collaborative filtering",
+      "review_note": "Maps manufacturers to agents and city dealerships to roles, and identifies scale as affecting realized performance."
+    }
+  ],
+  "questions": [
+    {
+      "id": "P2-01",
+      "family": "mapping",
+      "answerable": true,
+      "broad_query": "Why would a car manufacturer and dealer allocation problem need more than a simple matching model?",
+      "narrow_question": "In Yang, Zhu and Liu’s vehicle allocation study (DOI 10.26599/TST.2023.9010145), who are the two types of participants, how are they matched, and why does ordinary group multi-role assignment miss an important aspect of this market?",
+      "required_claims": [
+        {
+          "id": "G1",
+          "target": "Manufacturers are agents and city dealers are roles; the allocation is many-to-many.",
+          "evidence_sets": [
+            [
+              "S01",
+              "S18"
+            ]
+          ]
+        },
+        {
+          "id": "G2",
+          "target": "Market preferences differ and manufacturers can cooperate or compete; plain GMRA omits those relations, motivating the CCF extension.",
+          "evidence_sets": [
+            [
+              "S01",
+              "S11"
+            ],
+            [
+              "S01",
+              "S02",
+              "S05"
+            ]
+          ]
+        }
+      ],
+      "draft_reference": "Manufacturers can serve several local distributors, and a distributor can be supplied by several manufacturers. The study maps those participants to agents and roles. Since they may favor different markets and their business interactions can be mutually helpful or antagonistic, the basic assignment model is extended to account for those effects."
+    },
+    {
+      "id": "P2-02",
+      "family": "incomplete-reports",
+      "answerable": true,
+      "broad_query": "If business partners report only some of their relationships, how could an allocation model account for the missing information?",
+      "narrow_question": "In Yang, Zhu and Liu’s vehicle allocation study (DOI 10.26599/TST.2023.9010145), why are the survey reports incomplete, how does the proposed inference step help with missing relationships, and what limitation did the authors observe when relying on that step alone?",
+      "required_claims": [
+        {
+          "id": "G1",
+          "target": "Voluntary survey produces sparse, local, asymmetric observations.",
+          "evidence_sets": [
+            [
+              "S06"
+            ]
+          ]
+        },
+        {
+          "id": "G2",
+          "target": "KD45 reasons about unobserved relationships using relation inference (transitivity and Euclidean property).",
+          "evidence_sets": [
+            [
+              "S07",
+              "S08"
+            ]
+          ]
+        },
+        {
+          "id": "G3",
+          "target": "The KD45-only gain is not consistently stable in random experimental scenarios.",
+          "evidence_sets": [
+            [
+              "S09"
+            ]
+          ]
+        }
+      ],
+      "draft_reference": "The elicitation is voluntary and yields an incomplete, locally reported and non-symmetric relation matrix. KD45 is used to infer latent connections, exploiting transitive and Euclidean relation properties. The simulations report improvement from filling the matrix, but the improvement from that step alone is not consistently reliable."
+    },
+    {
+      "id": "P2-03",
+      "family": "incomplete-reports",
+      "answerable": true,
+      "broad_query": "When a manufacturer leaves some business connections out of a questionnaire, does deducing extra connections always make the distribution plan better?",
+      "narrow_question": "In Yang, Zhu and Liu’s vehicle allocation study (DOI 10.26599/TST.2023.9010145), what is incomplete about the original elicitation, what relationship deduction is applied, and how dependable was that deduction by itself in the paper’s simulation?",
+      "required_claims": [
+        {
+          "id": "G1",
+          "target": "Voluntary survey produces sparse, local, asymmetric observations.",
+          "evidence_sets": [
+            [
+              "S06"
+            ]
+          ]
+        },
+        {
+          "id": "G2",
+          "target": "KD45 reasons about unobserved relationships using relation inference (transitivity and Euclidean property).",
+          "evidence_sets": [
+            [
+              "S07",
+              "S08"
+            ]
+          ]
+        },
+        {
+          "id": "G3",
+          "target": "The KD45-only gain is not consistently stable in random experimental scenarios.",
+          "evidence_sets": [
+            [
+              "S09"
+            ]
+          ]
+        }
+      ],
+      "draft_reference": "Unreported relations remain missing when questionnaire participation is voluntary; the observations can also be uneven and asymmetric. The proposed approach derives additional links with KD45 relation closure. Improvements from that extension alone were not consistently stable in the reported simulations.",
+      "paraphrase_of": "P2-02",
+      "not_independent_family": true
+    },
+    {
+      "id": "P2-04",
+      "family": "partnership-history",
+      "answerable": true,
+      "broad_query": "Why might a long-standing partnership matter to an allocation decision independently of whether the companies cooperate or compete?",
+      "narrow_question": "In Yang, Zhu and Liu’s vehicle allocation study (DOI 10.26599/TST.2023.9010145), why is the historical size of the relationship between a manufacturer and its dealers included separately, and how can administrators decide its relative importance?",
+      "required_claims": [
+        {
+          "id": "G1",
+          "target": "Size of past manufacturer-dealer partnership affects supply/concessions and also price or inventory, beyond inter-manufacturer relationships.",
+          "evidence_sets": [
+            [
+              "S04",
+              "S12"
+            ]
+          ]
+        },
+        {
+          "id": "G2",
+          "target": "Administrator adjusts relative influence of inter-manufacturer CCF and manufacturer-dealer cooperation scale according to commercial priorities and market preference.",
+          "evidence_sets": [
+            [
+              "S04"
+            ]
+          ]
+        }
+      ],
+      "draft_reference": "The paper treats the established volume of bilateral business as a separate commercial consideration because long-standing larger partnerships may influence favorable terms and supply; it also notes price and inventory consequences. Decision makers vary the contribution of relationship factors versus partnership scale in accordance with commercial support and different markets."
+    },
+    {
+      "id": "P2-05",
+      "family": "policy-strictness",
+      "answerable": true,
+      "broad_query": "How could decision makers trade off a more selective partnership policy against the quality of a distribution plan?",
+      "narrow_question": "In Yang, Zhu and Liu’s vehicle allocation study (DOI 10.26599/TST.2023.9010145), what happens to reported group performance when the cooperation selectivity is increased, and how is that adjustment supposed to help administrators choose a distribution policy?",
+      "required_claims": [
+        {
+          "id": "G1",
+          "target": "Higher selectivity/cooperation coefficient produced lower group performance under the reported semantic-adjustment experiment; result is contextual, not universal.",
+          "evidence_sets": [
+            [
+              "S13"
+            ]
+          ]
+        },
+        {
+          "id": "G2",
+          "target": "Changing the relationship cutoff lets administrators configure a more aggressive/open or conservative allocation policy.",
+          "evidence_sets": [
+            [
+              "S13"
+            ]
+          ]
+        }
+      ],
+      "draft_reference": "The reported simulation trend is that requiring stronger or more selective relationships lowers the group-performance measure under that semantic adjustment, although the authors report an advantage over considering relationship factors alone. Managers tune the cutoff to favor a more open or restrictive distribution strategy instead of accepting a fixed policy."
+    },
+    {
+      "id": "P2-06",
+      "family": "validation-limits",
+      "answerable": true,
+      "broad_query": "What kind of evidence would justify calling a new distribution model practical, and what research may still be missing?",
+      "narrow_question": "In Yang, Zhu and Liu’s vehicle allocation study (DOI 10.26599/TST.2023.9010145), what validation did the authors actually report, and which two proposed next steps concern improving collection of the relationship matrix and studying strategic equilibrium?",
+      "required_claims": [
+        {
+          "id": "G1",
+          "target": "Validation rests on an illustrative case and randomized simulation, not a demonstrated live deployment.",
+          "evidence_sets": [
+            [
+              "S14",
+              "S15"
+            ]
+          ]
+        },
+        {
+          "id": "G2",
+          "target": "Proposed future work includes more systematic indicator-based collection of compact cooperation/conflict matrix and finding Nash equilibrium.",
+          "evidence_sets": [
+            [
+              "S16",
+              "S17"
+            ]
+          ]
+        }
+      ],
+      "draft_reference": "The evidence reported is an example and randomized simulations supporting decision assistance. The authors separately propose improving the method by which the compact relationship matrix is gathered and studying a game-theoretic equilibrium in future work; these are directions, not completed results."
+    },
+    {
+      "id": "P2-07",
+      "family": "missing-field-effect",
+      "answerable": false,
+      "broad_query": "How much extra profit did dealers actually earn after using an allocation system?",
+      "narrow_question": "In Yang, Zhu and Liu’s vehicle allocation study (DOI 10.26599/TST.2023.9010145), what percentage increase in realized annual dealer profit was measured in a controlled on-the-ground deployment of the model?",
+      "required_claims": [
+        {
+          "id": "G1",
+          "target": "Observed numerical change in real dealer profit under controlled field deployment",
+          "evidence_sets": []
+        }
+      ],
+      "bounded_insufficiency": "The designated article describes an example and randomized simulation using group-performance measures; it does not establish a controlled deployment with realized annual profit as the stated outcome. Do not substitute a modeled score or conclude the effect is zero.",
+      "scope_boundary_evidence": [
+        "S14",
+        "S15"
+      ]
+    },
+    {
+      "id": "P2-08",
+      "family": "future-equilibrium",
+      "answerable": false,
+      "broad_query": "What stable strategic outcome did the allocation method find when each business could change its own strategy?",
+      "narrow_question": "In Yang, Zhu and Liu’s vehicle allocation study (DOI 10.26599/TST.2023.9010145), what specific Nash equilibrium was computed and empirically verified for the competing manufacturers using the proposed extensions?",
+      "required_claims": [
+        {
+          "id": "G1",
+          "target": "Computed and validated specific Nash equilibrium for the proposed extended model",
+          "evidence_sets": []
+        }
+      ],
+      "bounded_insufficiency": "The authors list finding an equilibrium as a possible future research direction. The question's requested computed and empirically verified equilibrium is not established by this particular paper.",
+      "scope_boundary_evidence": [
+        "S17"
+      ]
+    }
+  ]
+}

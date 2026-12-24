@@ -1,0 +1,9 @@
+{
+  "frozen_sha256": "6fe569e0d34dafcacb4d7bfa949a6a0a8a1191409c0edd573536ffcb1da2f5b7",
+  "source_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+  "source_pages": 15,
+  "spans_verified": 18,
+  "distinct_physical_pages": 8,
+  "question_count": 8,
+  "no_source_text_emitted": true
+}

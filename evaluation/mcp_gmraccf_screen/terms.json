@@ -1,0 +1,58 @@
+[
+  {
+    "term": "VAP",
+    "meaning": "Vehicle allocation problem, matching manufacturers and city distributors in both directions.",
+    "evidence": [
+      "S01"
+    ]
+  },
+  {
+    "term": "GMRACCF",
+    "meaning": "Group multi-role assignment with cooperation and conflict factors; extension of ordinary GMRA.",
+    "evidence": [
+      "S02",
+      "S11"
+    ]
+  },
+  {
+    "term": "CCF",
+    "meaning": "Cooperation and conflict factors between participating manufacturers and assignments.",
+    "evidence": [
+      "S05",
+      "S06"
+    ]
+  },
+  {
+    "term": "CS",
+    "meaning": "Cooperation scale, established manufacturer-to-dealer business magnitude distinct from peer relationships.",
+    "evidence": [
+      "S04",
+      "S12",
+      "S18"
+    ]
+  },
+  {
+    "term": "KD45",
+    "meaning": "Modal-logic relation inference for previously unobserved links.",
+    "evidence": [
+      "S07",
+      "S08"
+    ]
+  },
+  {
+    "term": "collaborative filtering (study-specific)",
+    "meaning": "Evaluation method for weighting relationship effects versus historical cooperation scale; not a claim about generic recommender architectures.",
+    "evidence": [
+      "S04",
+      "S05"
+    ]
+  },
+  {
+    "term": "semantic modification (study-specific)",
+    "meaning": "Adjusting cooperation/conflict cutoffs to change allocation policy and resolve problematic relation effects.",
+    "evidence": [
+      "S05",
+      "S13"
+    ]
+  }
+]
