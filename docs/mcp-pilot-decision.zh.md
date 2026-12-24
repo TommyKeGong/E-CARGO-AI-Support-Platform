@@ -10,7 +10,7 @@
 
 ## 想让自己的 ChatGPT/Claude 查询：先确认四项
 
-若已有 Cloudflare Access、Auth0 或 Keycloak，可先看[身份服务选择与验证缺口](mcp-issuer-choice.zh.md)。已有网站登录并不代表授权服务器能可靠识别调用 MCP 的 AI。
+若已有 Cloudflare Access、Auth0 或 Keycloak，可先看[身份服务选择与验证缺口](mcp-issuer-choice.zh.md)。已有网站登录并不代表授权服务器能可靠识别调用 MCP 的 AI。 选定候选之后，可用[离线公共 metadata 审阅器与实际验收清单](mcp-remote-pilot-audit.zh.md)发现配置缺口；静态相容并非真实连接。
 
 | 你需要决定什么 | 第一次私测的最小选择 |
 | --- | --- |

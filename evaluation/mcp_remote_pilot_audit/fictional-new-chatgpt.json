@@ -1,0 +1,82 @@
+{
+  "profile": "remote-pilot-introspection-v1",
+  "case_kind": "fictional_fixture",
+  "selected_host": "chatgpt",
+  "resource": "https://mcp.example.invalid/mcp",
+  "issuer": "https://issuer.example.invalid/tenant",
+  "metadata_url": "https://mcp.example.invalid/.well-known/oauth-protected-resource/mcp",
+  "resource_metadata": {
+    "resource": "https://mcp.example.invalid/mcp",
+    "authorization_servers": [
+      "https://issuer.example.invalid/tenant"
+    ],
+    "scopes_supported": [
+      "evidence:read"
+    ]
+  },
+  "challenge": {
+    "status": 401,
+    "scheme": "Bearer",
+    "resource_metadata": "https://mcp.example.invalid/.well-known/oauth-protected-resource/mcp",
+    "scope": [
+      "evidence:read"
+    ]
+  },
+  "issuer_metadata": {
+    "issuer": "https://issuer.example.invalid/tenant",
+    "authorization_endpoint": "https://issuer.example.invalid/tenant/authorize",
+    "token_endpoint": "https://issuer.example.invalid/tenant/token",
+    "introspection_endpoint": "https://issuer.example.invalid/tenant/introspect",
+    "registration_endpoint": "https://issuer.example.invalid/tenant/register",
+    "authorization_response_iss_parameter_supported": true,
+    "client_id_metadata_document_supported": true,
+    "response_types_supported": [
+      "code"
+    ],
+    "grant_types_supported": [
+      "authorization_code",
+      "refresh_token"
+    ],
+    "token_endpoint_auth_methods_supported": [
+      "none",
+      "private_key_jwt",
+      "client_secret_basic"
+    ],
+    "introspection_endpoint_auth_methods_supported": [
+      "client_secret_basic"
+    ],
+    "code_challenge_methods_supported": [
+      "S256"
+    ],
+    "scopes_supported": [
+      "openid",
+      "evidence:read"
+    ]
+  },
+  "client": {
+    "registration_mode": "cimd",
+    "client_id": "https://chatgpt.com/oauth/client.json",
+    "configured_redirect_uri": "https://chatgpt.com/connector_platform_oauth_redirect",
+    "registered_redirect_uris": [
+      "https://chatgpt.com/connector_platform_oauth_redirect"
+    ],
+    "token_auth_method": "private_key_jwt",
+    "selected_scopes": [
+      "evidence:read"
+    ],
+    "recipient_profile": "recipient-bound-v1",
+    "planned_excerpt_limit": 2,
+    "published_cimd": {
+      "client_id": "https://chatgpt.com/oauth/client.json",
+      "redirect_uris": [
+        "https://chatgpt.com/connector_platform_oauth_redirect"
+      ],
+      "token_endpoint_auth_methods_supported": [
+        "none",
+        "private_key_jwt"
+      ],
+      "token_endpoint_auth_method": "private_key_jwt",
+      "jwks_uri": "https://chatgpt.com/oauth/jwks.json"
+    }
+  }
+}
