@@ -1,0 +1,37 @@
+{
+  "scope": "official SDK loopback HTTP; synthetic fixture only; no real account",
+  "versions": {
+    "mcp": "2.4.1",
+    "httpx2": "2.18.2",
+    "PyJWT": "2.15.1",
+    "cryptography": "51.0.1",
+    "starlette": "1.11.2",
+    "uvicorn": "0.58.0"
+  },
+  "observed": {
+    "anonymous_401_discovery_challenge": true,
+    "dynamic_registration_disabled": true,
+    "missing_blocked": "expired",
+    "denied_blocked": "access_denied",
+    "callback_mismatch_blocked": "redirect_uri_mismatch",
+    "sdk_discovery_exact_resource_issuer_and_pkce": true,
+    "unregistered_redirect_uri_rejected": 400,
+    "official_sdk_search_fetch_and_acl": true,
+    "signed_canonical_audience": true,
+    "sdk_refresh_and_read": true,
+    "previous_access_withdrawn_after_rotation": 401,
+    "sdk_revocation_next_bearer_denied": 401,
+    "reauthorization_required_after_revocation": true,
+    "withdrawn_refresh_denied": 400,
+    "sdk_protocol_requests_observed": true,
+    "approval_count": 2,
+    "denial_count": 1,
+    "authorization_code_exchanges": 1,
+    "refresh_exchanges": 1,
+    "revocations": 1,
+    "no_fixture_credentials_in_captured_logs": true,
+    "both_servers_stopped": true
+  },
+  "external_hosts": 0,
+  "model_calls": 0
+}
