@@ -1,0 +1,868 @@
+{
+  "methods": [
+    "bm25",
+    "dense",
+    "hybrid"
+  ],
+  "budget": {
+    "max_search_results": 5,
+    "max_fetches": 5,
+    "max_packed": 3,
+    "max_packed_unicode_chars": 2400
+  },
+  "rows": [
+    {
+      "method": "bm25",
+      "question_id": "S01",
+      "question_sha256": "b1601f694b9d336c35fc456de5697dfde5e1b1ce4e8c40766fb6cb763aba91c7",
+      "search_calls": 1,
+      "fetch_calls": 5,
+      "search_results": [
+        {
+          "evidence_id": "ev1_ee4a2bbd41ec0347527258705c33e76b6b14f8e5f866262c40ecaf06ee75f1a0",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-1",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "37c3cf904137a54c30e9b1439774c8e1d7bf47e87bb44b934cf81783d3b5efc8",
+          "unicode_chars": 2700
+        },
+        {
+          "evidence_id": "ev1_6b470fabe828a903ea55cdd4edbf8caa64509585dbc963375e8491a0cc005f02",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-2",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "a3b9c707b5450fb605c6d06cb4813f1312824d9fdf3ca792e5cae36c55e9ed9a",
+          "unicode_chars": 1500
+        },
+        {
+          "evidence_id": "ev1_ab65dd765921a8a412a27b9380168c22a3643c701031b100999e634cb80f9b3c",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-3",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "dee9cbe977dd4836538f9eee0f3f7848a55e809428d6767b5e553dc7889eb3ca",
+          "unicode_chars": 1199
+        },
+        {
+          "evidence_id": "ev1_0542b8b09555d8c1260d20f0e78c7b4d42dc675e3c646d7dc0c211b605ad73ed",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-4",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "485a4e21f9dce3cc22736f111f0c358801ca546c3a9ab74f8bb14c92d3437935",
+          "unicode_chars": 900
+        },
+        {
+          "evidence_id": "ev1_a5feab4e028ed8e97d0ab9611f6a71c49cabcd13dc1609325bffdcbdd84e3461",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-5",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "f1f4b470578af0ee409b17b43ad788a69eb984de02546123244557be9bf2efc9",
+          "unicode_chars": 800
+        }
+      ],
+      "fetch_results": [
+        {
+          "evidence_id": "ev1_ee4a2bbd41ec0347527258705c33e76b6b14f8e5f866262c40ecaf06ee75f1a0",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-1",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "37c3cf904137a54c30e9b1439774c8e1d7bf47e87bb44b934cf81783d3b5efc8",
+          "unicode_chars": 2700,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_6b470fabe828a903ea55cdd4edbf8caa64509585dbc963375e8491a0cc005f02",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-2",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "a3b9c707b5450fb605c6d06cb4813f1312824d9fdf3ca792e5cae36c55e9ed9a",
+          "unicode_chars": 1500,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_ab65dd765921a8a412a27b9380168c22a3643c701031b100999e634cb80f9b3c",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-3",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "dee9cbe977dd4836538f9eee0f3f7848a55e809428d6767b5e553dc7889eb3ca",
+          "unicode_chars": 1199,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_0542b8b09555d8c1260d20f0e78c7b4d42dc675e3c646d7dc0c211b605ad73ed",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-4",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "485a4e21f9dce3cc22736f111f0c358801ca546c3a9ab74f8bb14c92d3437935",
+          "unicode_chars": 900,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_a5feab4e028ed8e97d0ab9611f6a71c49cabcd13dc1609325bffdcbdd84e3461",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-5",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "f1f4b470578af0ee409b17b43ad788a69eb984de02546123244557be9bf2efc9",
+          "unicode_chars": 800,
+          "status": "verified"
+        }
+      ],
+      "packed_evidence_ids": [
+        "ev1_6b470fabe828a903ea55cdd4edbf8caa64509585dbc963375e8491a0cc005f02",
+        "ev1_0542b8b09555d8c1260d20f0e78c7b4d42dc675e3c646d7dc0c211b605ad73ed"
+      ],
+      "packed_excerpt_ids": [
+        "long-2",
+        "long-4"
+      ],
+      "packed_unicode_chars": 2400,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "method": "bm25",
+      "question_id": "S02",
+      "question_sha256": "f9b0078b5df596d2ea19010c001bbd009e651de2c57e8fb7e355f31eb9d3f739",
+      "search_calls": 1,
+      "fetch_calls": 5,
+      "search_results": [
+        {
+          "evidence_id": "ev1_122df4f33b691a8c1fae2dc36f68e3adecd4748e1d523792b4deee19e8d60837",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-4",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "129b28a6fe35fcc08eddc4d768033e7236e1d23d1844c939e2e216812206bef8",
+          "unicode_chars": 110
+        },
+        {
+          "evidence_id": "ev1_429018a4499eb0bb44936c561d09892ce22369af160b18d988d35a4d03c01756",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-5",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "50303baf7546b6fd55eaabf6046937c8ab884fee50108ae016425962d71f9dfd",
+          "unicode_chars": 119
+        },
+        {
+          "evidence_id": "ev1_1170db26207d290e8dadcf2dae960117826e9c16722659d698b0868707886db2",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-2",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "f09a5d0d27679276acfce7d5542a3782aabb42f1d18d49c7ebe6f08f51bd593a",
+          "unicode_chars": 90
+        },
+        {
+          "evidence_id": "ev1_87459ffc48298d8aa55af94bf629218283a80a2884d420774258e965538de136",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-3",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "511526793c7c7752753019b0d0303f71260ba8364f35bf6565385fa5ce48b586",
+          "unicode_chars": 99
+        },
+        {
+          "evidence_id": "ev1_157442f85c32618bcae5308922e4030b5c0382db9ee7c226bd58017d45caeb15",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-1",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "0ad6aa774511d18bfe4d3d6c9c614b06908f4caa8c3ce29c1834b075fe432142",
+          "unicode_chars": 79
+        }
+      ],
+      "fetch_results": [
+        {
+          "evidence_id": "ev1_122df4f33b691a8c1fae2dc36f68e3adecd4748e1d523792b4deee19e8d60837",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-4",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "129b28a6fe35fcc08eddc4d768033e7236e1d23d1844c939e2e216812206bef8",
+          "unicode_chars": 110,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_429018a4499eb0bb44936c561d09892ce22369af160b18d988d35a4d03c01756",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-5",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "50303baf7546b6fd55eaabf6046937c8ab884fee50108ae016425962d71f9dfd",
+          "unicode_chars": 119,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_1170db26207d290e8dadcf2dae960117826e9c16722659d698b0868707886db2",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-2",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "f09a5d0d27679276acfce7d5542a3782aabb42f1d18d49c7ebe6f08f51bd593a",
+          "unicode_chars": 90,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_87459ffc48298d8aa55af94bf629218283a80a2884d420774258e965538de136",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-3",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "511526793c7c7752753019b0d0303f71260ba8364f35bf6565385fa5ce48b586",
+          "unicode_chars": 99,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_157442f85c32618bcae5308922e4030b5c0382db9ee7c226bd58017d45caeb15",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-1",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "0ad6aa774511d18bfe4d3d6c9c614b06908f4caa8c3ce29c1834b075fe432142",
+          "unicode_chars": 79,
+          "status": "verified"
+        }
+      ],
+      "packed_evidence_ids": [
+        "ev1_122df4f33b691a8c1fae2dc36f68e3adecd4748e1d523792b4deee19e8d60837",
+        "ev1_429018a4499eb0bb44936c561d09892ce22369af160b18d988d35a4d03c01756",
+        "ev1_1170db26207d290e8dadcf2dae960117826e9c16722659d698b0868707886db2"
+      ],
+      "packed_excerpt_ids": [
+        "short-4",
+        "short-5",
+        "short-2"
+      ],
+      "packed_unicode_chars": 319,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "method": "bm25",
+      "question_id": "S03",
+      "question_sha256": "142c30ab5c566895de4041eb69b66a58729f1b85e63eb5933cc08f04e96e009d",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null
+    },
+    {
+      "method": "dense",
+      "question_id": "S01",
+      "question_sha256": "b1601f694b9d336c35fc456de5697dfde5e1b1ce4e8c40766fb6cb763aba91c7",
+      "search_calls": 1,
+      "fetch_calls": 5,
+      "search_results": [
+        {
+          "evidence_id": "ev1_0542b8b09555d8c1260d20f0e78c7b4d42dc675e3c646d7dc0c211b605ad73ed",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-4",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "485a4e21f9dce3cc22736f111f0c358801ca546c3a9ab74f8bb14c92d3437935",
+          "unicode_chars": 900
+        },
+        {
+          "evidence_id": "ev1_6b470fabe828a903ea55cdd4edbf8caa64509585dbc963375e8491a0cc005f02",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-2",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "a3b9c707b5450fb605c6d06cb4813f1312824d9fdf3ca792e5cae36c55e9ed9a",
+          "unicode_chars": 1500
+        },
+        {
+          "evidence_id": "ev1_a5feab4e028ed8e97d0ab9611f6a71c49cabcd13dc1609325bffdcbdd84e3461",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-5",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "f1f4b470578af0ee409b17b43ad788a69eb984de02546123244557be9bf2efc9",
+          "unicode_chars": 800
+        },
+        {
+          "evidence_id": "ev1_ab65dd765921a8a412a27b9380168c22a3643c701031b100999e634cb80f9b3c",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-3",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "dee9cbe977dd4836538f9eee0f3f7848a55e809428d6767b5e553dc7889eb3ca",
+          "unicode_chars": 1199
+        },
+        {
+          "evidence_id": "ev1_ee4a2bbd41ec0347527258705c33e76b6b14f8e5f866262c40ecaf06ee75f1a0",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-1",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "37c3cf904137a54c30e9b1439774c8e1d7bf47e87bb44b934cf81783d3b5efc8",
+          "unicode_chars": 2700
+        }
+      ],
+      "fetch_results": [
+        {
+          "evidence_id": "ev1_0542b8b09555d8c1260d20f0e78c7b4d42dc675e3c646d7dc0c211b605ad73ed",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-4",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "485a4e21f9dce3cc22736f111f0c358801ca546c3a9ab74f8bb14c92d3437935",
+          "unicode_chars": 900,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_6b470fabe828a903ea55cdd4edbf8caa64509585dbc963375e8491a0cc005f02",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-2",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "a3b9c707b5450fb605c6d06cb4813f1312824d9fdf3ca792e5cae36c55e9ed9a",
+          "unicode_chars": 1500,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_a5feab4e028ed8e97d0ab9611f6a71c49cabcd13dc1609325bffdcbdd84e3461",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-5",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "f1f4b470578af0ee409b17b43ad788a69eb984de02546123244557be9bf2efc9",
+          "unicode_chars": 800,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_ab65dd765921a8a412a27b9380168c22a3643c701031b100999e634cb80f9b3c",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-3",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "dee9cbe977dd4836538f9eee0f3f7848a55e809428d6767b5e553dc7889eb3ca",
+          "unicode_chars": 1199,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_ee4a2bbd41ec0347527258705c33e76b6b14f8e5f866262c40ecaf06ee75f1a0",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-1",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "37c3cf904137a54c30e9b1439774c8e1d7bf47e87bb44b934cf81783d3b5efc8",
+          "unicode_chars": 2700,
+          "status": "verified"
+        }
+      ],
+      "packed_evidence_ids": [
+        "ev1_0542b8b09555d8c1260d20f0e78c7b4d42dc675e3c646d7dc0c211b605ad73ed",
+        "ev1_6b470fabe828a903ea55cdd4edbf8caa64509585dbc963375e8491a0cc005f02"
+      ],
+      "packed_excerpt_ids": [
+        "long-4",
+        "long-2"
+      ],
+      "packed_unicode_chars": 2400,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "method": "dense",
+      "question_id": "S02",
+      "question_sha256": "f9b0078b5df596d2ea19010c001bbd009e651de2c57e8fb7e355f31eb9d3f739",
+      "search_calls": 1,
+      "fetch_calls": 5,
+      "search_results": [
+        {
+          "evidence_id": "ev1_1170db26207d290e8dadcf2dae960117826e9c16722659d698b0868707886db2",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-2",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "f09a5d0d27679276acfce7d5542a3782aabb42f1d18d49c7ebe6f08f51bd593a",
+          "unicode_chars": 90
+        },
+        {
+          "evidence_id": "ev1_157442f85c32618bcae5308922e4030b5c0382db9ee7c226bd58017d45caeb15",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-1",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "0ad6aa774511d18bfe4d3d6c9c614b06908f4caa8c3ce29c1834b075fe432142",
+          "unicode_chars": 79
+        },
+        {
+          "evidence_id": "ev1_87459ffc48298d8aa55af94bf629218283a80a2884d420774258e965538de136",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-3",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "511526793c7c7752753019b0d0303f71260ba8364f35bf6565385fa5ce48b586",
+          "unicode_chars": 99
+        },
+        {
+          "evidence_id": "ev1_122df4f33b691a8c1fae2dc36f68e3adecd4748e1d523792b4deee19e8d60837",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-4",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "129b28a6fe35fcc08eddc4d768033e7236e1d23d1844c939e2e216812206bef8",
+          "unicode_chars": 110
+        },
+        {
+          "evidence_id": "ev1_429018a4499eb0bb44936c561d09892ce22369af160b18d988d35a4d03c01756",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-5",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "50303baf7546b6fd55eaabf6046937c8ab884fee50108ae016425962d71f9dfd",
+          "unicode_chars": 119
+        }
+      ],
+      "fetch_results": [
+        {
+          "evidence_id": "ev1_1170db26207d290e8dadcf2dae960117826e9c16722659d698b0868707886db2",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-2",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "f09a5d0d27679276acfce7d5542a3782aabb42f1d18d49c7ebe6f08f51bd593a",
+          "unicode_chars": 90,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_157442f85c32618bcae5308922e4030b5c0382db9ee7c226bd58017d45caeb15",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-1",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "0ad6aa774511d18bfe4d3d6c9c614b06908f4caa8c3ce29c1834b075fe432142",
+          "unicode_chars": 79,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_87459ffc48298d8aa55af94bf629218283a80a2884d420774258e965538de136",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-3",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "511526793c7c7752753019b0d0303f71260ba8364f35bf6565385fa5ce48b586",
+          "unicode_chars": 99,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_122df4f33b691a8c1fae2dc36f68e3adecd4748e1d523792b4deee19e8d60837",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-4",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "129b28a6fe35fcc08eddc4d768033e7236e1d23d1844c939e2e216812206bef8",
+          "unicode_chars": 110,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_429018a4499eb0bb44936c561d09892ce22369af160b18d988d35a4d03c01756",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-5",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "50303baf7546b6fd55eaabf6046937c8ab884fee50108ae016425962d71f9dfd",
+          "unicode_chars": 119,
+          "status": "verified"
+        }
+      ],
+      "packed_evidence_ids": [
+        "ev1_1170db26207d290e8dadcf2dae960117826e9c16722659d698b0868707886db2",
+        "ev1_157442f85c32618bcae5308922e4030b5c0382db9ee7c226bd58017d45caeb15",
+        "ev1_87459ffc48298d8aa55af94bf629218283a80a2884d420774258e965538de136"
+      ],
+      "packed_excerpt_ids": [
+        "short-2",
+        "short-1",
+        "short-3"
+      ],
+      "packed_unicode_chars": 268,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "method": "dense",
+      "question_id": "S03",
+      "question_sha256": "142c30ab5c566895de4041eb69b66a58729f1b85e63eb5933cc08f04e96e009d",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null
+    },
+    {
+      "method": "hybrid",
+      "question_id": "S01",
+      "question_sha256": "b1601f694b9d336c35fc456de5697dfde5e1b1ce4e8c40766fb6cb763aba91c7",
+      "search_calls": 1,
+      "fetch_calls": 5,
+      "search_results": [
+        {
+          "evidence_id": "ev1_6b470fabe828a903ea55cdd4edbf8caa64509585dbc963375e8491a0cc005f02",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-2",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "a3b9c707b5450fb605c6d06cb4813f1312824d9fdf3ca792e5cae36c55e9ed9a",
+          "unicode_chars": 1500
+        },
+        {
+          "evidence_id": "ev1_0542b8b09555d8c1260d20f0e78c7b4d42dc675e3c646d7dc0c211b605ad73ed",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-4",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "485a4e21f9dce3cc22736f111f0c358801ca546c3a9ab74f8bb14c92d3437935",
+          "unicode_chars": 900
+        },
+        {
+          "evidence_id": "ev1_ee4a2bbd41ec0347527258705c33e76b6b14f8e5f866262c40ecaf06ee75f1a0",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-1",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "37c3cf904137a54c30e9b1439774c8e1d7bf47e87bb44b934cf81783d3b5efc8",
+          "unicode_chars": 2700
+        },
+        {
+          "evidence_id": "ev1_ab65dd765921a8a412a27b9380168c22a3643c701031b100999e634cb80f9b3c",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-3",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "dee9cbe977dd4836538f9eee0f3f7848a55e809428d6767b5e553dc7889eb3ca",
+          "unicode_chars": 1199
+        },
+        {
+          "evidence_id": "ev1_a5feab4e028ed8e97d0ab9611f6a71c49cabcd13dc1609325bffdcbdd84e3461",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-5",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "f1f4b470578af0ee409b17b43ad788a69eb984de02546123244557be9bf2efc9",
+          "unicode_chars": 800
+        }
+      ],
+      "fetch_results": [
+        {
+          "evidence_id": "ev1_6b470fabe828a903ea55cdd4edbf8caa64509585dbc963375e8491a0cc005f02",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-2",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "a3b9c707b5450fb605c6d06cb4813f1312824d9fdf3ca792e5cae36c55e9ed9a",
+          "unicode_chars": 1500,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_0542b8b09555d8c1260d20f0e78c7b4d42dc675e3c646d7dc0c211b605ad73ed",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-4",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "485a4e21f9dce3cc22736f111f0c358801ca546c3a9ab74f8bb14c92d3437935",
+          "unicode_chars": 900,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_ee4a2bbd41ec0347527258705c33e76b6b14f8e5f866262c40ecaf06ee75f1a0",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-1",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "37c3cf904137a54c30e9b1439774c8e1d7bf47e87bb44b934cf81783d3b5efc8",
+          "unicode_chars": 2700,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_ab65dd765921a8a412a27b9380168c22a3643c701031b100999e634cb80f9b3c",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-3",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "dee9cbe977dd4836538f9eee0f3f7848a55e809428d6767b5e553dc7889eb3ca",
+          "unicode_chars": 1199,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_a5feab4e028ed8e97d0ab9611f6a71c49cabcd13dc1609325bffdcbdd84e3461",
+          "approval_id": "fixture-long",
+          "excerpt_id": "long-5",
+          "source": "reviewed-synthetic-p1-long",
+          "edition": "2196a9850cda0d38d1c5110cfd9b9db6b4da19723897f807f33fe8d22d9f9a3a",
+          "physical_page": 1,
+          "excerpt_sha256": "f1f4b470578af0ee409b17b43ad788a69eb984de02546123244557be9bf2efc9",
+          "unicode_chars": 800,
+          "status": "verified"
+        }
+      ],
+      "packed_evidence_ids": [
+        "ev1_6b470fabe828a903ea55cdd4edbf8caa64509585dbc963375e8491a0cc005f02",
+        "ev1_0542b8b09555d8c1260d20f0e78c7b4d42dc675e3c646d7dc0c211b605ad73ed"
+      ],
+      "packed_excerpt_ids": [
+        "long-2",
+        "long-4"
+      ],
+      "packed_unicode_chars": 2400,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "method": "hybrid",
+      "question_id": "S02",
+      "question_sha256": "f9b0078b5df596d2ea19010c001bbd009e651de2c57e8fb7e355f31eb9d3f739",
+      "search_calls": 1,
+      "fetch_calls": 5,
+      "search_results": [
+        {
+          "evidence_id": "ev1_1170db26207d290e8dadcf2dae960117826e9c16722659d698b0868707886db2",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-2",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "f09a5d0d27679276acfce7d5542a3782aabb42f1d18d49c7ebe6f08f51bd593a",
+          "unicode_chars": 90
+        },
+        {
+          "evidence_id": "ev1_122df4f33b691a8c1fae2dc36f68e3adecd4748e1d523792b4deee19e8d60837",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-4",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "129b28a6fe35fcc08eddc4d768033e7236e1d23d1844c939e2e216812206bef8",
+          "unicode_chars": 110
+        },
+        {
+          "evidence_id": "ev1_157442f85c32618bcae5308922e4030b5c0382db9ee7c226bd58017d45caeb15",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-1",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "0ad6aa774511d18bfe4d3d6c9c614b06908f4caa8c3ce29c1834b075fe432142",
+          "unicode_chars": 79
+        },
+        {
+          "evidence_id": "ev1_429018a4499eb0bb44936c561d09892ce22369af160b18d988d35a4d03c01756",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-5",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "50303baf7546b6fd55eaabf6046937c8ab884fee50108ae016425962d71f9dfd",
+          "unicode_chars": 119
+        },
+        {
+          "evidence_id": "ev1_87459ffc48298d8aa55af94bf629218283a80a2884d420774258e965538de136",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-3",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "511526793c7c7752753019b0d0303f71260ba8364f35bf6565385fa5ce48b586",
+          "unicode_chars": 99
+        }
+      ],
+      "fetch_results": [
+        {
+          "evidence_id": "ev1_1170db26207d290e8dadcf2dae960117826e9c16722659d698b0868707886db2",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-2",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "f09a5d0d27679276acfce7d5542a3782aabb42f1d18d49c7ebe6f08f51bd593a",
+          "unicode_chars": 90,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_122df4f33b691a8c1fae2dc36f68e3adecd4748e1d523792b4deee19e8d60837",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-4",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "129b28a6fe35fcc08eddc4d768033e7236e1d23d1844c939e2e216812206bef8",
+          "unicode_chars": 110,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_157442f85c32618bcae5308922e4030b5c0382db9ee7c226bd58017d45caeb15",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-1",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "0ad6aa774511d18bfe4d3d6c9c614b06908f4caa8c3ce29c1834b075fe432142",
+          "unicode_chars": 79,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_429018a4499eb0bb44936c561d09892ce22369af160b18d988d35a4d03c01756",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-5",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "50303baf7546b6fd55eaabf6046937c8ab884fee50108ae016425962d71f9dfd",
+          "unicode_chars": 119,
+          "status": "verified"
+        },
+        {
+          "evidence_id": "ev1_87459ffc48298d8aa55af94bf629218283a80a2884d420774258e965538de136",
+          "approval_id": "fixture-short",
+          "excerpt_id": "short-3",
+          "source": "reviewed-synthetic-p1-short",
+          "edition": "dd27a557a5899b5836620647dad08f5413d1f83990d31b614c1342f1c2322c21",
+          "physical_page": 1,
+          "excerpt_sha256": "511526793c7c7752753019b0d0303f71260ba8364f35bf6565385fa5ce48b586",
+          "unicode_chars": 99,
+          "status": "verified"
+        }
+      ],
+      "packed_evidence_ids": [
+        "ev1_1170db26207d290e8dadcf2dae960117826e9c16722659d698b0868707886db2",
+        "ev1_122df4f33b691a8c1fae2dc36f68e3adecd4748e1d523792b4deee19e8d60837",
+        "ev1_157442f85c32618bcae5308922e4030b5c0382db9ee7c226bd58017d45caeb15"
+      ],
+      "packed_excerpt_ids": [
+        "short-2",
+        "short-4",
+        "short-1"
+      ],
+      "packed_unicode_chars": 279,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "method": "hybrid",
+      "question_id": "S03",
+      "question_sha256": "142c30ab5c566895de4041eb69b66a58729f1b85e63eb5933cc08f04e96e009d",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null
+    }
+  ],
+  "eligible_count": 10,
+  "catalog_count": 11,
+  "protected_sdk": true,
+  "reader_read_only": true,
+  "exact_fetch_verified": true,
+  "encoder": {
+    "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2:onnx-fp32",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "dimension": 384,
+    "max_tokens": 128,
+    "provider": "CPUExecutionProvider",
+    "calls": {
+      "index": 10,
+      "query": 4
+    }
+  },
+  "external_ai_hosts": 0,
+  "generation_calls": 0,
+  "catalog_sha": "f9d53a67ca17fc5a20176b1fc3e44c97b934242aacdbe50569b804f3639f524d",
+  "manifest_sha": "ad2e375cef2bc1c9fe205318c81f2bb748fff462d4b3232195c83584a236b19c",
+  "cli_calls": 2,
+  "generation": 1,
+  "source_mode": "synthetic-L1-H1b",
+  "synthetic_caps_exercised": true,
+  "hidden_fetch_indistinguishable": true,
+  "question_set_sha256": "5bf14123f01a6d825ac120d43e9a9f7dc2a70d44ff861f6eca3a85ac063ef0d7",
+  "postgresql_version": "16.16",
+  "private_cluster_stopped": true,
+  "protocol_sha256": "2dd00a286b48265509040811fe439cde96d1e115cdda9ac775171ca258af1518",
+  "versions": {
+    "mcp": "2.4.1",
+    "httpx2": "2.18.2",
+    "SQLAlchemy": "2.1.10",
+    "psycopg": "3.3.2"
+  },
+  "implementation_sha256": {
+    "identifiers.py": "a23c90071596351046fac2372956cfea3446af5646fd74f5ca07b24db448cc1e",
+    "service.py": "c8e5338643a33e4ca2896fbe150f1616ddaefdcabd72034a4a000779c174973c",
+    "sql_repository.py": "3901998358bd44b82b95db17daffe46978881a2e31573296045053e03a289632",
+    "mcp_adapter.py": "4b8996daf0c42b40d351c03ec7a5300f2382fad0968370371b5062d53b78d953",
+    "onnx_encoder.py": "74458c763de0ef842760bb8279e716d68bb7a4bbf60d6b34fae8abe6861e43cc",
+    "excerpt_embeddings.py": "de627e0f2bc3278d79b459416b298336500b9b34c0943f1bcd9667286f8d59d7"
+  }
+}
