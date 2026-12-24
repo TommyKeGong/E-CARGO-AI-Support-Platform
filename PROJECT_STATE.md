@@ -3,8 +3,9 @@
 ## Own-AI evidence service: new local delivery and corpus controls (December 24)
 
 - [Wheel](docs/mcp-local-wheel.md) and [portable source kit](docs/mcp-local-kit.md)
-  passed separate fresh Linux installations. Native Windows confirmation applies
-  only to the explicitly labeled snapshot in its receipt. The official
+  passed clean Linux and native Windows installations for the same pinned source
+  snapshot. See the respective portable kit and wheel receipts; no proof of
+  macOS or hosted-client operation. The official
   [Inspector CLI](evaluation/mcp_inspector_cli/README.md) separately performed ten
   real local tool invocations; no commercial chat client was exercised.
 - Fixed source routing, not the language model: 45/79 on the former direct

@@ -43,5 +43,5 @@ From commit `a1ab8419c7e01830669e91cd74e4294fce7a26e3`, two builds matched:
 63,116 bytes, SHA-256 `6a4afddf8fca13d9856475a642787532b998ca412e913d521433b9ec2cedde58`.
 The 14-file payload now includes the bounded identifier resolver. Two clean Linux
 offline installations each completed 13 actual SDK calls plus two raw JSON-RPC
-messages. The Windows v1 receipt above is not evidence about v2. A standard
+messages. [Windows v2 confirmation](../evaluation/mcp_local_kit/observed-windows-v2.json) separately ran 13 SDK calls plus two raw messages on native Windows Python 3.12.14, using the exact same archive and manifest. A standard
 [local Python wheel](mcp-local-wheel.md) is a separate install option.

@@ -1,0 +1,37 @@
+{
+  "archive_sha256": "6a4afddf8fca13d9856475a642787532b998ca412e913d521433b9ec2cedde58",
+  "exit": 0,
+  "fresh_native_windows_venv": true,
+  "official_mcp": "2.4.1",
+  "official_pypi_binaries": true,
+  "pip_check": "passed",
+  "platform": "win32",
+  "python": "3.12.14",
+  "scope": "Same fresh native Windows virtual environment for both separate launches; synthetic material only. No commercial AI host, production deployment or live models.",
+  "smoke": {
+    "authorized_fetch_hashes_verified": 1,
+    "authorized_search_listings": 1,
+    "denied_ids_checked": 1,
+    "empty_startup": true,
+    "incorrect_principal_empty": true,
+    "literal_first_punctuation": true,
+    "mcp": "2.4.1",
+    "multiple_sources_actionable": true,
+    "official_sdk_calls": 13,
+    "overlong_rejected": true,
+    "platform": "win32",
+    "python": "3.12.14",
+    "raw_stdout_jsonrpc_messages": 2,
+    "revocation_rechecked": true,
+    "status": "passed",
+    "synthetic_sample_sha256": "e0ab9a5cb3d80620b3097e929574a3a9b3f7d7215d57d24ae0aa9d5293b08973",
+    "unknown_doi_empty": true
+  },
+  "source_commit": "a1ab8419c7e01830669e91cd74e4294fce7a26e3",
+  "synthetic_sample_sha256": "e0ab9a5cb3d80620b3097e929574a3a9b3f7d7215d57d24ae0aa9d5293b08973",
+  "verified_after_smoke": {
+    "file_count": 14,
+    "kit_version": "2",
+    "manifest_sha256": "493a6a9ab76286620a751d0462d2a0d221f7303a7b66d4a942d7f5db63e021cb"
+  }
+}

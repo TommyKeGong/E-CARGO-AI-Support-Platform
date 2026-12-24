@@ -109,3 +109,10 @@ from an empty outside-repository directory with no PYTHONPATH. See [metadata-onl
 receipt](../evaluation/mcp_local_wheel/observed-linux.json). These were fictional
 fixtures, not a commercial AI host. No package was uploaded to a public package
 index. The source kit has a separate platform acceptance record.
+
+
+A separate [native Windows receipt](../evaluation/mcp_local_wheel/observed-windows.json)
+confirms the same wheel, 14 actual SDK calls, two raw protocol messages and
+seven shared-contract comparisons with the v2 source kit. The Windows run used
+a fresh Python 3.12.14 virtualenv and official dependency binaries, without
+Docker or a model. Not a production host test.
