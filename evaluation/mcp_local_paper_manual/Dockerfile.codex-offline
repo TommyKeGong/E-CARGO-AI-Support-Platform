@@ -1,0 +1,16 @@
+FROM python:3.12-slim-bookworm@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
+
+COPY constraints-py312.txt ecargo_evidence_local-1.0.0+git.d2b119bb1884-py3-none-any.whl openai-codex-0.166.0-linux-x64.tgz /tmp/install/
+RUN cd /tmp/install \
+    && echo 'cbc00a26d3d0e2ceefc4be8891f8a81ef1e349b3b175bc0ae308762bc001fd93  openai-codex-0.166.0-linux-x64.tgz' | sha256sum -c - \
+    && echo 'dd54b84586a0339809e411a28b7b6e9aa3f90e311e1753e1bd87679c44f4e06e  ecargo_evidence_local-1.0.0+git.d2b119bb1884-py3-none-any.whl' | sha256sum -c - \
+    && python -m venv /opt/paper-test \
+    && /opt/paper-test/bin/pip install --index-url https://pypi.org/simple --no-cache-dir --only-binary=:all: --constraint constraints-py312.txt ./*.whl pypdf==6.21.4 \
+    && /opt/paper-test/bin/pip check \
+    && mkdir /opt/codex \
+    && tar -xzf openai-codex-0.166.0-linux-x64.tgz -C /opt/codex --strip-components=2 \
+    && cd / \
+    && rm -rf /tmp/install
+
+ENV PATH="/opt/paper-test/bin:/opt/codex/x86_64-unknown-linux-musl/bin:${PATH}" PYTHONDONTWRITEBYTECODE=1
+RUN codex --version

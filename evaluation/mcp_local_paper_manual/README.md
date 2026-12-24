@@ -50,3 +50,33 @@ Ten actual Linux cases passed, including two natural-language questions without 
 分别得到对应第一篇 p1:889-1273 与第二篇 p1:1178-1638，证据 ID、版次及文本摘要均校验成功。临时副本替换和移除后，同会话后续获取失败；普通外传可见数仍是 0，原 PDF 的 SHA-256 均不变。详见 [Windows 元数据回执](observed-windows.json)，Linux 原 [回执](observed.json) 保持不变。Windows 测试所用 J5a 源码包 SHA-256 为 `87285a3efc49df34dd3495984261bb17266044d7f5893eaace60051a660eb6de`；此回执不包含任何原文或用户路径。
 
 仅证明两段固定来源能在本机通过实装 MCP 工具检索与复核，不代表整篇论文覆盖、生成答案的正确率或任意外部 AI 宿主认证已完成。J3 是另一个需要明确外部接收方审批才能建立可转发包的工作流，不能以本机 J5a 的确认替代其审批。
+
+## 本机 Codex App Server 断网验收
+
+在本机 Docker Desktop 的断网 Linux 容器运行 Codex 0.166.0。App Server
+临时登记一个只提供 `search` 和 `fetch` 的 stdio MCP，使用同一份两段授权记录。
+它在临时线程通过 App Server API 直接调用 MCP，核对返回的 ID、文本摘要、PDF
+版次、物理页、段落范围、DOI、出版商链接、署名及授权。退出时结束临时进程。
+全局 Codex 配置和虚构资料入口不参与本次测试。容器要求仅存在回环网络接口，
+原件使用只读挂载，不会创建可转发的 JSON 证据包或调用模型。
+
+从仓库根为构建准备一个独立空目录。只放三个构建输入，切勿把 PDF 或资料目录作为构建上下文。
+
+- 按[本地 wheel 构建说明](../../docs/mcp-local-wheel.md)从
+  `d2b119bb1884370b2359f0b859f37ff9f139ad2b` 生成指定 wheel。
+- 用 `npm pack @openai/codex@0.166.0-linux-x64` 取得官方 Linux Codex 包。
+- 复制 `evaluation/mcp_local_kit/constraints-py312.txt`。
+
+```powershell
+$test = (Resolve-Path evaluation/mcp_local_paper_manual).Path
+$buildInputs = 'C:\path\to\three-build-inputs'
+$agra = 'C:\path\to\agra.pdf'
+$training = 'C:\path\to\training.pdf'
+docker build -f "$test/Dockerfile.codex-offline" -t ecargo-codex-paper-offline:0.166.0 $buildInputs
+docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,nodev --tmpfs /root/.codex:rw,nosuid,nodev,mode=0700 --mount "type=bind,source=$test,target=/test,readonly" --mount "type=bind,source=$agra,target=/input/agra.pdf,readonly" --mount "type=bind,source=$training,target=/input/training.pdf,readonly" ecargo-codex-paper-offline:0.166.0 python -B /test/codex_offline.py --agra-pdf /input/agra.pdf --training-pdf /input/training.pdf --approve-local-only
+```
+
+构建阶段只获取工具依赖。验收阶段有两次自然语言搜索、两次对应 fetch、
+一个未知 DOI 和一个未知 ID 对照。输出只含元数据与摘要，保留它即可复核。
+真实资料的试用范围限于本机直接调用。普通 Codex 对话可能调用外部模型，
+不要把此 MCP 入口登记给这类对话。

@@ -1,5 +1,36 @@
 # Project State ΓÇö Update After Every Session
 
+## Two approved real excerpts through offline Codex MCP (December 24)
+
+The local Windows workstation ran Codex App Server 0.166.0 in Docker Desktop
+using the [offline paper trial](evaluation/mcp_local_paper_manual/README.md).
+It used the previously reviewed CC BY 4.0 excerpts for DOI
+`10.3390/app162010298` (p1:889–1273) and `10.3390/buildings13020482`
+(p1:1178–1638). Both original PDF SHA-256 values matched the committed
+edition pins and matched their pre-run values after testing.
+
+- Native Windows `manual.py --dry-run` passed for both source editions with
+  the pinned `1.0.0+git.d2b119bb1884` wheel, MCP 2.4.1 and pypdf 6.21.4.
+- `docker run --rm --network none … python -B /test/codex_offline.py … --approve-local-only`
+  returned six actual App Server MCP calls. Two natural-language searches
+  and two fetches verified IDs, exact excerpt digests, edition, physical
+  page, locator, DOI, publisher PDF link, attribution and license. One
+  unknown DOI returned no results, and an unknown ID was denied. The same
+  container had only a loopback interface and was discarded after the run.
+  A second run with the checked-in Dockerfile reproduced the receipt.
+  A network-connected control with no PDFs mounted refused before source
+  loading. Targeted Ruff and `git diff --check` passed.
+- The original research database and installed Codex MCP configuration
+  stayed untouched. An ephemeral App Server thread called the two MCP tools
+  directly with no model turn. The worker used the existing local-display
+  repository with its external-transfer grant denied. No PDF, excerpt pack,
+  text log or raw fetch output was generated for delivery. The local receipt
+  contains metadata and hashes only.
+
+The test establishes exact retrieval and provenance for the two reviewed
+excerpts. Extending the approved set or enabling external-model consumption
+requires a separate scope decision.
+
 ## MCP takeover baseline recheck and local Codex installation (December 24)
 
 **Local Codex ready with synthetic evidence.** On Windows, built and audited
