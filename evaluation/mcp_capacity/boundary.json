@@ -1,0 +1,11 @@
+{
+  "top5_clamp": true,
+  "denied_content_perturbation_no_rank_change": true,
+  "forged_id_fetch_unavailable": true,
+  "forged_id_search_fails_closed": true,
+  "3001_scope_fails_closed": true,
+  "3001_narrow_scope_returns_five": true,
+  "3001_direct_fetch_available": true,
+  "empty_grants_wire": true,
+  "empty_grants_fetch_denied": true
+}

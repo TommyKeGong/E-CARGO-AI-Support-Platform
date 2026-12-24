@@ -1,0 +1,3028 @@
+{
+  "info": {
+    "pg": "16.16",
+    "pgvector": "0.8.7"
+  },
+  "synthetic": true,
+  "empty_grants_and_principal": true,
+  "results": [
+    {
+      "size": 500,
+      "mode": "cap500",
+      "measured": 50,
+      "success": 50,
+      "failures": 0,
+      "timeouts": 0,
+      "exact": 50,
+      "worker_peak_rss_kib": 117032,
+      "successful_ms": {
+        "p50": 80.241,
+        "p95": 125.1
+      },
+      "failed_ms": {
+        "p50": null,
+        "p95": null
+      },
+      "checks": {
+        "unknown_doi": true,
+        "unknown_id": true,
+        "deny_special0": true,
+        "deny_special1": true,
+        "deny_special2": true,
+        "deny_special3": true,
+        "partial_exact": true,
+        "overlong": true,
+        "whitespace": true,
+        "no_hit": true,
+        "revoked": true,
+        "revoked_search": true
+      },
+      "rows": [
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 125.1,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 114.942,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 83.398,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 83.531,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 86.992,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 82.052,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 56.184,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 49.938,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 64.698,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 62.72,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 90.273,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 82.844,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 80.425,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 75.726,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 77.233,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 79.678,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 55.977,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 53.815,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 56.014,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 55.516,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 80.057,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 76.503,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 102.535,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 102.328,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 93.841,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 127.278,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 58.099,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 56.113,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 56.722,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 52.017,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 107.628,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 92.561,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 82.362,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 82.924,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 84.03,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 81.069,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 57.099,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 53.822,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 72.085,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 54.789,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 93.859,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 233.06,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 87.992,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 100.194,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 92.588,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 100.688,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 60.116,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 57.172,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 56.594,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 63.101,
+          "exact": true
+        }
+      ]
+    },
+    {
+      "size": 500,
+      "mode": "cap2000",
+      "measured": 50,
+      "success": 50,
+      "failures": 0,
+      "timeouts": 0,
+      "exact": 50,
+      "worker_peak_rss_kib": 118568,
+      "successful_ms": {
+        "p50": 82.809,
+        "p95": 102.458
+      },
+      "failed_ms": {
+        "p50": null,
+        "p95": null
+      },
+      "checks": {
+        "unknown_doi": true,
+        "unknown_id": true,
+        "deny_special0": true,
+        "deny_special1": true,
+        "deny_special2": true,
+        "deny_special3": true,
+        "partial_exact": true,
+        "overlong": true,
+        "whitespace": true,
+        "no_hit": true,
+        "revoked": true,
+        "revoked_search": true
+      },
+      "rows": [
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 99.588,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 95.037,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 85.266,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 83.293,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 73.087,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 89.452,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 116.919,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 22.153,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 60.325,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 52.285,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 102.458,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 82.325,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 88.862,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 90.973,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 86.182,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 79.993,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 54.058,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 53.879,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 57.19,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 66.409,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 106.897,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 89.931,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 90.312,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 84.967,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 77.975,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 87.554,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 57.757,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 60.303,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 55.817,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 56.323,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 91.468,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 49.891,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 94.832,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 95.137,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 89.743,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 91.754,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 57.248,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 54.69,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 56.3,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 61.149,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 92.032,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 86.021,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 83.85,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 94.173,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 80.909,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 98.225,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 62.885,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 60.756,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 64.447,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 76.648,
+          "exact": true
+        }
+      ]
+    },
+    {
+      "size": 500,
+      "mode": "sql3000",
+      "measured": 50,
+      "success": 50,
+      "failures": 0,
+      "timeouts": 0,
+      "exact": 50,
+      "worker_peak_rss_kib": 118568,
+      "successful_ms": {
+        "p50": 79.261,
+        "p95": 191.374
+      },
+      "failed_ms": {
+        "p50": null,
+        "p95": null
+      },
+      "checks": {
+        "unknown_doi": true,
+        "unknown_id": true,
+        "deny_special0": true,
+        "deny_special1": true,
+        "deny_special2": true,
+        "deny_special3": true,
+        "partial_exact": true,
+        "overlong": true,
+        "whitespace": true,
+        "no_hit": true,
+        "revoked": true,
+        "revoked_search": true,
+        "modified_slice_fetch": true,
+        "modified_slice_search": true,
+        "id_scope": true,
+        "unknown_id_scope": true
+      },
+      "rows": [
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 191.374,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 52.176,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 83.267,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 122.969,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 69.471,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 140.674,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 67.1,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 64.283,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 75.571,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 59.756,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 89.669,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 85.19,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 74.7,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 77.839,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 67.82,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 108.299,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 72.663,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 56.681,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 80.365,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 53.325,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 98.212,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 90.318,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 200.742,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 76.57,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 64.508,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 127.408,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 85.275,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 52.897,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 83.969,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 61.048,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 83.783,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 106.504,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 78.697,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 87.535,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 63.938,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 109.289,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 79.825,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 53.034,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 66.571,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 58.405,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 114.647,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 87.095,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 73.387,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 214.867,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 84.091,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 148.681,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 93.889,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 62.129,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 69.318,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 68.438,
+          "exact": true
+        }
+      ]
+    },
+    {
+      "size": 1687,
+      "mode": "cap500",
+      "measured": 50,
+      "success": 20,
+      "failures": 30,
+      "timeouts": 0,
+      "exact": 20,
+      "worker_peak_rss_kib": 118568,
+      "successful_ms": {
+        "p50": 58.029,
+        "p95": 76.172
+      },
+      "failed_ms": {
+        "p50": 23.814,
+        "p95": 61.907
+      },
+      "checks": {
+        "unknown_doi": true,
+        "unknown_id": true,
+        "deny_special0": true,
+        "deny_special1": true,
+        "deny_special2": true,
+        "deny_special3": true,
+        "partial_exact": true,
+        "overlong": true,
+        "whitespace": true,
+        "no_hit": true,
+        "revoked": true,
+        "revoked_search": true
+      },
+      "rows": [
+        {
+          "query": "alpha beta",
+          "status": "error",
+          "ms": 63.365,
+          "exact": false
+        },
+        {
+          "query": "delta",
+          "status": "error",
+          "ms": 25.713,
+          "exact": false
+        },
+        {
+          "query": "rare invariant",
+          "status": "error",
+          "ms": 22.794,
+          "exact": false
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "error",
+          "ms": 24.288,
+          "exact": false
+        },
+        {
+          "query": "xylophone absent",
+          "status": "error",
+          "ms": 23.378,
+          "exact": false
+        },
+        {
+          "query": "common repeated",
+          "status": "error",
+          "ms": 24.25,
+          "exact": false
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 21.558,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 57.024,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 64.083,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 57.984,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "error",
+          "ms": 61.907,
+          "exact": false
+        },
+        {
+          "query": "delta",
+          "status": "error",
+          "ms": 41.311,
+          "exact": false
+        },
+        {
+          "query": "rare invariant",
+          "status": "error",
+          "ms": 31.918,
+          "exact": false
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "error",
+          "ms": 18.063,
+          "exact": false
+        },
+        {
+          "query": "xylophone absent",
+          "status": "error",
+          "ms": 18.635,
+          "exact": false
+        },
+        {
+          "query": "common repeated",
+          "status": "error",
+          "ms": 20.556,
+          "exact": false
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 34.163,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 70.237,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 76.172,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 56.11,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "error",
+          "ms": 58.727,
+          "exact": false
+        },
+        {
+          "query": "delta",
+          "status": "error",
+          "ms": 31.543,
+          "exact": false
+        },
+        {
+          "query": "rare invariant",
+          "status": "error",
+          "ms": 21.506,
+          "exact": false
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "error",
+          "ms": 27.232,
+          "exact": false
+        },
+        {
+          "query": "xylophone absent",
+          "status": "error",
+          "ms": 21.077,
+          "exact": false
+        },
+        {
+          "query": "common repeated",
+          "status": "error",
+          "ms": 28.654,
+          "exact": false
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 19.996,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 54.418,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 67.135,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 60.283,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "error",
+          "ms": 60.807,
+          "exact": false
+        },
+        {
+          "query": "delta",
+          "status": "error",
+          "ms": 16.256,
+          "exact": false
+        },
+        {
+          "query": "rare invariant",
+          "status": "error",
+          "ms": 39.575,
+          "exact": false
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "error",
+          "ms": 31.94,
+          "exact": false
+        },
+        {
+          "query": "xylophone absent",
+          "status": "error",
+          "ms": 23.315,
+          "exact": false
+        },
+        {
+          "query": "common repeated",
+          "status": "error",
+          "ms": 17.699,
+          "exact": false
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 25.702,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 58.075,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 65.67,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 59.776,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "error",
+          "ms": 60.74,
+          "exact": false
+        },
+        {
+          "query": "delta",
+          "status": "error",
+          "ms": 18.451,
+          "exact": false
+        },
+        {
+          "query": "rare invariant",
+          "status": "error",
+          "ms": 22.159,
+          "exact": false
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "error",
+          "ms": 20.08,
+          "exact": false
+        },
+        {
+          "query": "xylophone absent",
+          "status": "error",
+          "ms": 18.444,
+          "exact": false
+        },
+        {
+          "query": "common repeated",
+          "status": "error",
+          "ms": 17.4,
+          "exact": false
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 16.191,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 53.113,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 62.824,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 77.782,
+          "exact": true
+        }
+      ]
+    },
+    {
+      "size": 1687,
+      "mode": "cap2000",
+      "measured": 50,
+      "success": 50,
+      "failures": 0,
+      "timeouts": 0,
+      "exact": 50,
+      "worker_peak_rss_kib": 118568,
+      "successful_ms": {
+        "p50": 125.701,
+        "p95": 212.357
+      },
+      "failed_ms": {
+        "p50": null,
+        "p95": null
+      },
+      "checks": {
+        "unknown_doi": true,
+        "unknown_id": true,
+        "deny_special0": true,
+        "deny_special1": true,
+        "deny_special2": true,
+        "deny_special3": true,
+        "partial_exact": true,
+        "overlong": true,
+        "whitespace": true,
+        "no_hit": true,
+        "revoked": true,
+        "revoked_search": true
+      },
+      "rows": [
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 143.241,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 95.263,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 138.646,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 252.036,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 165.785,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 136.751,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 23.38,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 74.107,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 67.114,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 59.245,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 169.823,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 148.707,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 199.763,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 156.954,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 133.668,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 160.308,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 34.135,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 60.621,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 72.944,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 59.463,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 212.357,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 185.66,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 168.803,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 203.609,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 134.335,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 161.446,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 29.318,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 55.809,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 66.633,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 86.365,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 287.478,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 135.057,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 108.725,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 123.74,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 138.812,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 141.533,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 21.606,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 58.107,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 70.414,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 62.744,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 162.127,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 143.776,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 108.038,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 116.091,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 127.661,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 152.934,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 71.311,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 73.779,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 67.688,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 58.532,
+          "exact": true
+        }
+      ]
+    },
+    {
+      "size": 1687,
+      "mode": "sql3000",
+      "measured": 50,
+      "success": 50,
+      "failures": 0,
+      "timeouts": 0,
+      "exact": 50,
+      "worker_peak_rss_kib": 118568,
+      "successful_ms": {
+        "p50": 75.754,
+        "p95": 335.89
+      },
+      "failed_ms": {
+        "p50": null,
+        "p95": null
+      },
+      "checks": {
+        "unknown_doi": true,
+        "unknown_id": true,
+        "deny_special0": true,
+        "deny_special1": true,
+        "deny_special2": true,
+        "deny_special3": true,
+        "partial_exact": true,
+        "overlong": true,
+        "whitespace": true,
+        "no_hit": true,
+        "revoked": true,
+        "revoked_search": true,
+        "modified_slice_fetch": true,
+        "modified_slice_search": true,
+        "id_scope": true,
+        "unknown_id_scope": true
+      },
+      "rows": [
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 250.102,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 173.596,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 59.222,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 58.561,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 37.635,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 335.89,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 43.075,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 57.981,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 74.742,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 57.284,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 199.049,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 142.704,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 55.823,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 69.98,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 87.721,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 319.381,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 35.609,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 58.535,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 78.575,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 58.273,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 193.34,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 147.072,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 67.4,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 109.164,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 88.136,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 367.866,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 116.658,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 57.35,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 76.012,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 61.438,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 203.047,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 156.896,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 59.572,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 98.391,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 62.46,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 381.698,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 42.011,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 59.372,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 79.921,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 59.286,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 236.357,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 151.927,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 75.496,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 78.139,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 54.048,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 329.997,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 46.716,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 58.127,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 91.114,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 59.1,
+          "exact": true
+        }
+      ]
+    },
+    {
+      "size": 2001,
+      "mode": "cap500",
+      "measured": 50,
+      "success": 20,
+      "failures": 30,
+      "timeouts": 0,
+      "exact": 20,
+      "worker_peak_rss_kib": 118568,
+      "successful_ms": {
+        "p50": 53.94,
+        "p95": 69.606
+      },
+      "failed_ms": {
+        "p50": 19.702,
+        "p95": 64.133
+      },
+      "checks": {
+        "unknown_doi": true,
+        "unknown_id": true,
+        "deny_special0": true,
+        "deny_special1": true,
+        "deny_special2": true,
+        "deny_special3": true,
+        "partial_exact": true,
+        "overlong": true,
+        "whitespace": true,
+        "no_hit": true,
+        "revoked": true,
+        "revoked_search": true
+      },
+      "rows": [
+        {
+          "query": "alpha beta",
+          "status": "error",
+          "ms": 56.406,
+          "exact": false
+        },
+        {
+          "query": "delta",
+          "status": "error",
+          "ms": 17.974,
+          "exact": false
+        },
+        {
+          "query": "rare invariant",
+          "status": "error",
+          "ms": 19.35,
+          "exact": false
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "error",
+          "ms": 18.809,
+          "exact": false
+        },
+        {
+          "query": "xylophone absent",
+          "status": "error",
+          "ms": 16.445,
+          "exact": false
+        },
+        {
+          "query": "common repeated",
+          "status": "error",
+          "ms": 34.563,
+          "exact": false
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 22.043,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 56.265,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 73.812,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 53.63,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "error",
+          "ms": 64.133,
+          "exact": false
+        },
+        {
+          "query": "delta",
+          "status": "error",
+          "ms": 18.425,
+          "exact": false
+        },
+        {
+          "query": "rare invariant",
+          "status": "error",
+          "ms": 21.406,
+          "exact": false
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "error",
+          "ms": 20.054,
+          "exact": false
+        },
+        {
+          "query": "xylophone absent",
+          "status": "error",
+          "ms": 25.862,
+          "exact": false
+        },
+        {
+          "query": "common repeated",
+          "status": "error",
+          "ms": 17.979,
+          "exact": false
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 19.27,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 55.337,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 62.039,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 54.249,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "error",
+          "ms": 68.888,
+          "exact": false
+        },
+        {
+          "query": "delta",
+          "status": "error",
+          "ms": 36.184,
+          "exact": false
+        },
+        {
+          "query": "rare invariant",
+          "status": "error",
+          "ms": 27.106,
+          "exact": false
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "error",
+          "ms": 18.297,
+          "exact": false
+        },
+        {
+          "query": "xylophone absent",
+          "status": "error",
+          "ms": 18.423,
+          "exact": false
+        },
+        {
+          "query": "common repeated",
+          "status": "error",
+          "ms": 18.955,
+          "exact": false
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 30.32,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 55.371,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 60.56,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 51.575,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "error",
+          "ms": 62.043,
+          "exact": false
+        },
+        {
+          "query": "delta",
+          "status": "error",
+          "ms": 27.241,
+          "exact": false
+        },
+        {
+          "query": "rare invariant",
+          "status": "error",
+          "ms": 29.963,
+          "exact": false
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "error",
+          "ms": 23.149,
+          "exact": false
+        },
+        {
+          "query": "xylophone absent",
+          "status": "error",
+          "ms": 30.738,
+          "exact": false
+        },
+        {
+          "query": "common repeated",
+          "status": "error",
+          "ms": 16.864,
+          "exact": false
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 19.345,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 60.188,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 69.606,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 52.886,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "error",
+          "ms": 58.112,
+          "exact": false
+        },
+        {
+          "query": "delta",
+          "status": "error",
+          "ms": 14.154,
+          "exact": false
+        },
+        {
+          "query": "rare invariant",
+          "status": "error",
+          "ms": 15.872,
+          "exact": false
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "error",
+          "ms": 14.828,
+          "exact": false
+        },
+        {
+          "query": "xylophone absent",
+          "status": "error",
+          "ms": 16.16,
+          "exact": false
+        },
+        {
+          "query": "common repeated",
+          "status": "error",
+          "ms": 14.928,
+          "exact": false
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 15.644,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 51.664,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 62.569,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 51.643,
+          "exact": true
+        }
+      ]
+    },
+    {
+      "size": 2001,
+      "mode": "cap2000",
+      "measured": 50,
+      "success": 20,
+      "failures": 30,
+      "timeouts": 0,
+      "exact": 20,
+      "worker_peak_rss_kib": 131804,
+      "successful_ms": {
+        "p50": 51.049,
+        "p95": 61.744
+      },
+      "failed_ms": {
+        "p50": 38.731,
+        "p95": 84.886
+      },
+      "checks": {
+        "unknown_doi": true,
+        "unknown_id": true,
+        "deny_special0": true,
+        "deny_special1": true,
+        "deny_special2": true,
+        "deny_special3": true,
+        "partial_exact": true,
+        "overlong": true,
+        "whitespace": true,
+        "no_hit": true,
+        "revoked": true,
+        "revoked_search": true
+      },
+      "rows": [
+        {
+          "query": "alpha beta",
+          "status": "error",
+          "ms": 84.886,
+          "exact": false
+        },
+        {
+          "query": "delta",
+          "status": "error",
+          "ms": 49.286,
+          "exact": false
+        },
+        {
+          "query": "rare invariant",
+          "status": "error",
+          "ms": 51.895,
+          "exact": false
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "error",
+          "ms": 39.191,
+          "exact": false
+        },
+        {
+          "query": "xylophone absent",
+          "status": "error",
+          "ms": 71.696,
+          "exact": false
+        },
+        {
+          "query": "common repeated",
+          "status": "error",
+          "ms": 34.228,
+          "exact": false
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 13.72,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 50.155,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 60.203,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 48.7,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "error",
+          "ms": 81.618,
+          "exact": false
+        },
+        {
+          "query": "delta",
+          "status": "error",
+          "ms": 34.744,
+          "exact": false
+        },
+        {
+          "query": "rare invariant",
+          "status": "error",
+          "ms": 57.175,
+          "exact": false
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "error",
+          "ms": 37.826,
+          "exact": false
+        },
+        {
+          "query": "xylophone absent",
+          "status": "error",
+          "ms": 32.917,
+          "exact": false
+        },
+        {
+          "query": "common repeated",
+          "status": "error",
+          "ms": 35.001,
+          "exact": false
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 17.765,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 50.895,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 62.838,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 51.462,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "error",
+          "ms": 77.351,
+          "exact": false
+        },
+        {
+          "query": "delta",
+          "status": "error",
+          "ms": 34.994,
+          "exact": false
+        },
+        {
+          "query": "rare invariant",
+          "status": "error",
+          "ms": 47.666,
+          "exact": false
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "error",
+          "ms": 31.791,
+          "exact": false
+        },
+        {
+          "query": "xylophone absent",
+          "status": "error",
+          "ms": 34.95,
+          "exact": false
+        },
+        {
+          "query": "common repeated",
+          "status": "error",
+          "ms": 34.966,
+          "exact": false
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 27.002,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 54.475,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 61.744,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 50.053,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "error",
+          "ms": 74.601,
+          "exact": false
+        },
+        {
+          "query": "delta",
+          "status": "error",
+          "ms": 34.003,
+          "exact": false
+        },
+        {
+          "query": "rare invariant",
+          "status": "error",
+          "ms": 192.296,
+          "exact": false
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "error",
+          "ms": 39.641,
+          "exact": false
+        },
+        {
+          "query": "xylophone absent",
+          "status": "error",
+          "ms": 30.738,
+          "exact": false
+        },
+        {
+          "query": "common repeated",
+          "status": "error",
+          "ms": 30.924,
+          "exact": false
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 19.571,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 51.202,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 61.138,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 50.582,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "error",
+          "ms": 76.811,
+          "exact": false
+        },
+        {
+          "query": "delta",
+          "status": "error",
+          "ms": 38.272,
+          "exact": false
+        },
+        {
+          "query": "rare invariant",
+          "status": "error",
+          "ms": 42.266,
+          "exact": false
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "error",
+          "ms": 41.62,
+          "exact": false
+        },
+        {
+          "query": "xylophone absent",
+          "status": "error",
+          "ms": 34.416,
+          "exact": false
+        },
+        {
+          "query": "common repeated",
+          "status": "error",
+          "ms": 35.208,
+          "exact": false
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 18.357,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 52.379,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 59.897,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 53.398,
+          "exact": true
+        }
+      ]
+    },
+    {
+      "size": 2001,
+      "mode": "sql3000",
+      "measured": 50,
+      "success": 50,
+      "failures": 0,
+      "timeouts": 0,
+      "exact": 50,
+      "worker_peak_rss_kib": 118568,
+      "successful_ms": {
+        "p50": 68.867,
+        "p95": 412.693
+      },
+      "failed_ms": {
+        "p50": null,
+        "p95": null
+      },
+      "checks": {
+        "unknown_doi": true,
+        "unknown_id": true,
+        "deny_special0": true,
+        "deny_special1": true,
+        "deny_special2": true,
+        "deny_special3": true,
+        "partial_exact": true,
+        "overlong": true,
+        "whitespace": true,
+        "no_hit": true,
+        "revoked": true,
+        "revoked_search": true,
+        "modified_slice_fetch": true,
+        "modified_slice_search": true,
+        "id_scope": true,
+        "unknown_id_scope": true
+      },
+      "rows": [
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 222.84,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 166.981,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 59.617,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 82.579,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 54.612,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 446.217,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 30.582,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 52.161,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 66.314,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 53.33,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 295.579,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 177.761,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 70.564,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 98.604,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 44.757,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 384.044,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 30.065,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 54.319,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 72.834,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 52.974,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 242.682,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 220.969,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 76.623,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 87.031,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 61.038,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 412.693,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 28.289,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 54.572,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 70.258,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 52.236,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 250.296,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 173.972,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 64.449,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 115.934,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 82.824,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 411.336,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 28.504,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 54.924,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 66.679,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 50.986,
+          "exact": true
+        },
+        {
+          "query": "alpha beta",
+          "status": "ok",
+          "ms": 221.07,
+          "exact": true
+        },
+        {
+          "query": "delta",
+          "status": "ok",
+          "ms": 169.847,
+          "exact": true
+        },
+        {
+          "query": "rare invariant",
+          "status": "ok",
+          "ms": 57.782,
+          "exact": true
+        },
+        {
+          "query": "Stra\u00dfe caf\u00e9 \u4e2d\u6587",
+          "status": "ok",
+          "ms": 67.475,
+          "exact": true
+        },
+        {
+          "query": "xylophone absent",
+          "status": "ok",
+          "ms": 45.734,
+          "exact": true
+        },
+        {
+          "query": "common repeated",
+          "status": "ok",
+          "ms": 420.709,
+          "exact": true
+        },
+        {
+          "query": "10.5555/source7",
+          "status": "ok",
+          "ms": 49.885,
+          "exact": true
+        },
+        {
+          "query": "10.5555/unseen",
+          "status": "ok",
+          "ms": 51.92,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9781234567890",
+          "status": "ok",
+          "ms": 81.43,
+          "exact": true
+        },
+        {
+          "query": "ISBN 9999999999",
+          "status": "ok",
+          "ms": 50.031,
+          "exact": true
+        }
+      ]
+    }
+  ]
+}

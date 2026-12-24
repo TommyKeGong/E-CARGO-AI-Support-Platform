@@ -1,0 +1,9 @@
+{
+  "purpose": "Capacity feasibility only, synthetic ACL and exact evidence identity benchmark; no production deployment",
+  "sizes": [500, 1687, 2001], "candidate_max":3000,
+  "conditions": ["existing SQLRepository cap500 + Python BM25", "existing SQLRepository cap2000 + Python BM25", "experimental prevalidated Python-token projection + SQL BM25 arithmetic"],
+  "execution": "Sequential fresh spawned MCP server worker per size and condition, fixed PYTHONHASHSEED=0, isolated native PG16 loopback and vector extension, DB role read-only non-superuser; warm-up one pass, 5 measured passes of fixed query list",
+  "queries": ["alpha beta", "delta", "rare invariant", "Straße café 中文", "xylophone absent", "common repeated", "10.5555/source7", "10.5555/unseen", "ISBN 9781234567890", "ISBN 9999999999"],
+  "measure": "Per-call wall clock client including real MCP HTTP; count successful/failed/timeouts; p50/p95 (nearest rank), worker peak RSS via resource; record setup outside timing; compare against exhaustive lexical oracle under each visible set including DOI ISBN; exercise denied IDs, revocation, partial, stale, forged IDs, overlong, empty principal and no-hit.",
+  "guardrails": "No claims about hidden text timings or production data; SQL arithmetic uses ln and float8 rather than Python math.log1p and arbitrary iteration order; not guaranteed bitwise parity on arbitrary floating near-ties; no ranking from stale/incomplete projection (fail closed)."
+}
