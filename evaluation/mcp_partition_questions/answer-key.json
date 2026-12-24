@@ -1,0 +1,299 @@
+[
+  {
+    "id": "Q01",
+    "question_family_id": "paired-new-01",
+    "source": "agra",
+    "topic": "parallel duration measurement",
+    "case_type": "positive",
+    "claims": [
+      {
+        "expected_concept": "The measure accumulates elapsed role durations during concurrent execution, so matching project completion times need not imply matching summed durations.",
+        "required_spans": [
+          {
+            "parent_id": "agra-aggregate-motive",
+            "source": "agra",
+            "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+            "physical_page": 2,
+            "start": 1295,
+            "end": 1545,
+            "sha256": "2c1bb540273dd83c8bb5175360ea5c425eb20de33646f4826c42b5b9489cd720"
+          }
+        ],
+        "acceptable_alternatives": []
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "Q02",
+    "question_family_id": "paired-new-02",
+    "source": "agra",
+    "topic": "event-driven reassignment",
+    "case_type": "positive",
+    "claims": [
+      {
+        "expected_concept": "People become available for reassignment immediately on completion of their own role, without a synchronization barrier across active roles.",
+        "required_spans": [
+          {
+            "parent_id": "agra-early-release",
+            "source": "agra",
+            "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+            "physical_page": 21,
+            "start": 246,
+            "end": 430,
+            "sha256": "e3a3ed640fdce9edb58232517629ff108eac2792ae2bbdc9f6f3dec1884bce09"
+          }
+        ],
+        "acceptable_alternatives": []
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "Q03",
+    "question_family_id": "paired-new-03",
+    "source": "agra",
+    "topic": "exact reference assignment",
+    "case_type": "positive",
+    "claims": [
+      {
+        "expected_concept": "Enumerate candidate groups that meet each role’s minimum and maximum staffing requirements.",
+        "required_spans": [
+          {
+            "parent_id": "agra-exact-solver",
+            "source": "agra",
+            "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+            "physical_page": 26,
+            "start": 1488,
+            "end": 1590,
+            "sha256": "7952ea13af55397f8d8c24ba66fe6f426188a762ed2736f68bd273558ebd0a10"
+          }
+        ],
+        "acceptable_alternatives": []
+      },
+      {
+        "expected_concept": "Use bitmask dynamic programming to choose mutually disjoint groups across roles while minimizing the aggregate of role durations.",
+        "required_spans": [
+          {
+            "parent_id": "agra-exact-solver",
+            "source": "agra",
+            "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+            "physical_page": 26,
+            "start": 1591,
+            "end": 1741,
+            "sha256": "ff2b926f4614446599fa959e6d77f8ebd26b68807c36187a20a528820b542ef4"
+          }
+        ],
+        "acceptable_alternatives": []
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "Q04",
+    "question_family_id": "paired-new-04",
+    "source": "agra",
+    "topic": "empirical qualification validation",
+    "case_type": "scope_insufficient",
+    "claims": [],
+    "unsupported_reason": "The pool describes how qualifications enter duration estimation, synthetic settings, algorithm comparisons and workflow scheduling. It does not establish a historical-project validation protocol for individual qualification estimates or say whether one was performed."
+  },
+  {
+    "id": "Q05",
+    "question_family_id": "paired-new-05",
+    "source": "privacy",
+    "topic": "provider assignment structure",
+    "case_type": "positive",
+    "claims": [
+      {
+        "expected_concept": "Each requested task chooses a service, but one cloud provider can serve more than one requested task.",
+        "required_spans": [
+          {
+            "parent_id": "privacy-assignment-type",
+            "source": "privacy",
+            "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+            "physical_page": 2,
+            "start": 3964,
+            "end": 4248,
+            "sha256": "20be86ecd27c02753d6bc85d55f372dba7da92fc686e710161020ef5b6e99177"
+          }
+        ],
+        "acceptable_alternatives": []
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "Q06",
+    "question_family_id": "paired-new-06",
+    "source": "privacy",
+    "topic": "provider concentration constraint",
+    "case_type": "positive",
+    "claims": [
+      {
+        "expected_concept": "Limit a provider’s ability to combine personal data and draw further private conclusions from the information.",
+        "required_spans": [
+          {
+            "parent_id": "privacy-consumer-priorities",
+            "source": "privacy",
+            "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+            "physical_page": 4,
+            "start": 2981,
+            "end": 3161,
+            "sha256": "92b394b4756361c6e75e3bf143538eb5596edeb494f07fdcf1a95e3f6b2a87c7"
+          }
+        ],
+        "acceptable_alternatives": []
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "Q07",
+    "question_family_id": "paired-new-07",
+    "source": "privacy",
+    "topic": "solution agreement and overhead",
+    "case_type": "positive",
+    "claims": [
+      {
+        "expected_concept": "Their reported results agreed on the optimization problem.",
+        "required_spans": [
+          {
+            "parent_id": "privacy-comparative-performance",
+            "source": "privacy",
+            "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+            "physical_page": 27,
+            "start": 286,
+            "end": 363,
+            "sha256": "ba0b9739e0fc58a725a7051bc6581fea5296b71bcdd7711cbe3f1c8a554595e5"
+          }
+        ],
+        "acceptable_alternatives": []
+      },
+      {
+        "expected_concept": "IKM required substantially less runtime overhead.",
+        "required_spans": [
+          {
+            "parent_id": "privacy-comparative-performance",
+            "source": "privacy",
+            "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+            "physical_page": 27,
+            "start": 364,
+            "end": 458,
+            "sha256": "c5d07525a8720e0481a351db3941ac99e43b119c5bb56559e40aae5c19bb9ebc"
+          }
+        ],
+        "acceptable_alternatives": []
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "Q08",
+    "question_family_id": "paired-new-08",
+    "source": "privacy",
+    "topic": "empirical privacy measurement provenance",
+    "case_type": "scope_insufficient",
+    "claims": [],
+    "unsupported_reason": "The pool says that risk and benefit are assessed quantitatively, gives modeled priorities and reports comparative results. It provides no procedure or annotation source for collecting empirical disclosure-risk measurements."
+  },
+  {
+    "id": "Q09",
+    "question_family_id": "paired-new-09",
+    "source": "maintenance",
+    "topic": "fuzzy optimization target",
+    "case_type": "positive",
+    "claims": [
+      {
+        "expected_concept": "Fuzzy satisfaction provides a single optimization target in place of directly optimizing the multiple objectives.",
+        "required_spans": [
+          {
+            "parent_id": "maintenance-satisfaction-method",
+            "source": "maintenance",
+            "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+            "physical_page": 3,
+            "start": 1271,
+            "end": 1478,
+            "sha256": "9ca657d319cee7f4e7818ca3cfe7ed373e7134c1b2de0f193d907397f37b352d"
+          }
+        ],
+        "acceptable_alternatives": []
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "Q10",
+    "question_family_id": "paired-new-10",
+    "source": "maintenance",
+    "topic": "speed premium",
+    "case_type": "positive",
+    "claims": [
+      {
+        "expected_concept": "A customer prioritizing rapid completion can pay a higher price to obtain more capable resources and shorter maintenance time.",
+        "required_spans": [
+          {
+            "parent_id": "maintenance-speed-price",
+            "source": "maintenance",
+            "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+            "physical_page": 6,
+            "start": 2742,
+            "end": 2905,
+            "sha256": "caea3e7ddfbe7259fc941163e74a4506d82a231f8b0fc868ccec6872278f9b4c"
+          }
+        ],
+        "acceptable_alternatives": []
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "Q11",
+    "question_family_id": "paired-new-11",
+    "source": "maintenance",
+    "topic": "stakeholder objectives",
+    "case_type": "positive",
+    "claims": [
+      {
+        "expected_concept": "Customers focus chiefly on maintenance turnaround and the amount they pay.",
+        "required_spans": [
+          {
+            "parent_id": "maintenance-separate-metrics",
+            "source": "maintenance",
+            "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+            "physical_page": 5,
+            "start": 1895,
+            "end": 1972,
+            "sha256": "ee187bc1e9486291ca0a0d1d4a2eda068071f56bc01e44da80d3df1c7f08f7ba"
+          }
+        ],
+        "acceptable_alternatives": []
+      },
+      {
+        "expected_concept": "The platform focuses chiefly on resource expenditure and maintenance turnaround.",
+        "required_spans": [
+          {
+            "parent_id": "maintenance-separate-metrics",
+            "source": "maintenance",
+            "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+            "physical_page": 5,
+            "start": 1980,
+            "end": 2068,
+            "sha256": "3396d08421ca22ca9721e2033970052f38f5b9b25aa914f669d5af30a31e6c4d"
+          }
+        ],
+        "acceptable_alternatives": []
+      }
+    ],
+    "unsupported_reason": null
+  },
+  {
+    "id": "Q12",
+    "question_family_id": "paired-new-12",
+    "source": "maintenance",
+    "topic": "pricing calibration provenance",
+    "case_type": "scope_insufficient",
+    "claims": [],
+    "unsupported_reason": "The pool describes the curve, cost–price–time tradeoffs, and how the allocation is optimized. It does not identify observations used for parameter calibration or establish that an empirical calibration was performed."
+  }
+]

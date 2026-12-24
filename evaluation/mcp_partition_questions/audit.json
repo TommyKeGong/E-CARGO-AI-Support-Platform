@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "manifest_sha256": "5b02bef9b8aa57e0d270d11e715156ee152f58da63bebc474d737e9f6cb63442",
+  "verified_parents": 37,
+  "reviewed_parents_by_source": {
+    "agra": 17,
+    "privacy": 8,
+    "maintenance": 12
+  },
+  "count_by_source": {
+    "agra": {
+      "positive": 3,
+      "scope_insufficient": 1
+    },
+    "maintenance": {
+      "positive": 3,
+      "scope_insufficient": 1
+    },
+    "privacy": {
+      "positive": 3,
+      "scope_insufficient": 1
+    }
+  },
+  "positive_count": 9,
+  "control_count": 3,
+  "claim_count": 12,
+  "span_count": 12,
+  "scope": "Only verified 37-parent evidence pool; no retrieval executed.",
+  "review": "Independent AI editorial draft; not professor-reviewed or final gold."
+}

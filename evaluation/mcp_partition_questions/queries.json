@@ -1,0 +1,50 @@
+[
+  {
+    "id": "Q01",
+    "question": "Why can two project staffing plans with essentially the same finish time differ in AGRA’s aggregate duration measure?"
+  },
+  {
+    "id": "Q02",
+    "question": "In AGRA, can a team member be moved to another task as soon as their current role finishes, or must all active roles finish first?"
+  },
+  {
+    "id": "Q03",
+    "question": "When establishing an exact optimum for the GGRA comparison, how were candidate teams formed for individual roles, and how did the procedure combine those teams into an assignment?"
+  },
+  {
+    "id": "Q04",
+    "question": "What validation procedure, if any, did the AGRA authors use to check that their individual qualification estimates predict actual task completion times on historical projects?"
+  },
+  {
+    "id": "Q05",
+    "question": "Why is the cloud privacy service-selection assignment many-to-one rather than one-to-one?"
+  },
+  {
+    "id": "Q06",
+    "question": "What privacy problem is the cap on simultaneous service offerings from a single cloud provider intended to address?"
+  },
+  {
+    "id": "Q07",
+    "question": "In the cloud privacy service-selection evaluation, did IKM and Cplex reach different optimization outputs, and which had lower computation overhead?"
+  },
+  {
+    "id": "Q08",
+    "question": "What data collection and annotation procedure, if any, was used to obtain empirical measurements of privacy disclosure risk in the cloud service-selection study?"
+  },
+  {
+    "id": "Q09",
+    "question": "How does the cloud equipment-maintenance scheduling study turn the problem of optimizing several objectives into a different optimization target?"
+  },
+  {
+    "id": "Q10",
+    "question": "Why might a customer in the cloud maintenance pricing model accept paying more for a particular resource allocation?"
+  },
+  {
+    "id": "Q11",
+    "question": "Which measures does the cloud equipment-maintenance model prioritize for customers, and which measures does it prioritize for the manufacturing platform itself?"
+  },
+  {
+    "id": "Q12",
+    "question": "What empirical observations, if any, were used to calibrate the parameters of the dynamic maintenance pricing curve?"
+  }
+]
