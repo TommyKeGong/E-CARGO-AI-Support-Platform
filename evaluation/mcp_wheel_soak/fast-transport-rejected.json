@@ -1,0 +1,76 @@
+{
+  "actual_total_elapsed_seconds": 4.997,
+  "cluster_stopped": true,
+  "external_hosts": 0,
+  "finished_utc": "2026-12-24T10:06:32.307985+00:00",
+  "interval_s": 1,
+  "listener_loopback_only": true,
+  "max_samples": 6,
+  "model_calls": 0,
+  "protocol_sha256": "df938a4e2563e9e83ec737435089f91371b7fe5ca3c2e5b84b0ad53ea9b01d6f",
+  "reader_default_read_only": true,
+  "sample_loop_finished_utc": "2026-12-24T10:06:32.052388+00:00",
+  "samples": [
+    {
+      "calls": [],
+      "elapsed_s": 0.0,
+      "error_type": "ImportError",
+      "index": 1,
+      "pid": 69,
+      "status": "failed",
+      "utc": "2026-12-24T10:06:31.041538+00:00"
+    },
+    {
+      "calls": [],
+      "elapsed_s": 1.002,
+      "error_type": "ImportError",
+      "index": 2,
+      "pid": 69,
+      "status": "failed",
+      "utc": "2026-12-24T10:06:32.043280+00:00"
+    }
+  ],
+  "sampling_deadline_utc": "2026-12-24T10:06:57.308454+00:00",
+  "server_exit_code": -15,
+  "server_observed_uptime_seconds": 3.123,
+  "server_pid": 69,
+  "server_ready_utc": "2026-12-24T10:06:31.038517+00:00",
+  "server_stopped": true,
+  "started_utc": "2026-12-24T10:06:27.308470+00:00",
+  "startup_anonymous_denied": true,
+  "status": "aborted",
+  "summary": {
+    "attempted_samples": 2,
+    "expected_denials": 0,
+    "failed_samples": 2,
+    "first_rss_kib": null,
+    "first_sample_latency": {
+      "n": 0,
+      "p50_ms": null,
+      "p95_ms": null
+    },
+    "last_rss_kib": null,
+    "last_sample_latency": {
+      "n": 0,
+      "p50_ms": null,
+      "p95_ms": null
+    },
+    "latency": {
+      "n": 0,
+      "p50_ms": null,
+      "p95_ms": null
+    },
+    "observed_success_span_seconds": 0,
+    "peak_server_hwm_kib": 0,
+    "requests": 0,
+    "successful_denials": 0,
+    "successful_samples": 0,
+    "unexpected_call_errors": 0
+  },
+  "technical_fast": true,
+  "token_rotations": 0,
+  "unexpected_exit": false,
+  "unexpected_restarts": 0,
+  "version": "1.0.0+git.73cf201762f6",
+  "wheel_sha256": "fa31ab5730b0edecae16a1c1e3b818652d426b10b1eee8c9b225b80f24ca3f15"
+}

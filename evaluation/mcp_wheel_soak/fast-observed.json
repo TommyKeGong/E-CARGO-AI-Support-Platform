@@ -1,0 +1,355 @@
+{
+  "actual_total_elapsed_seconds": 9.72,
+  "cluster_stopped": true,
+  "external_hosts": 0,
+  "finished_utc": "2026-12-24T10:07:21.439354+00:00",
+  "interval_s": 1,
+  "listener_loopback_only": true,
+  "max_samples": 6,
+  "model_calls": 0,
+  "protocol_sha256": "df938a4e2563e9e83ec737435089f91371b7fe5ca3c2e5b84b0ad53ea9b01d6f",
+  "reader_default_read_only": true,
+  "revocation_committed_at_sample": 5,
+  "revocation_old_and_fresh_clients_pass": true,
+  "sample_loop_finished_utc": "2026-12-24T10:07:21.138428+00:00",
+  "samples": [
+    {
+      "calls": [
+        {
+          "expected_denial": false,
+          "kind": "health",
+          "ms": 31.172,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-a-search",
+          "ms": 132.482,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-a-fetch",
+          "ms": 24.051,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-b-search",
+          "ms": 17.757,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-b-fetch",
+          "ms": 14.68,
+          "ok": true
+        }
+      ],
+      "elapsed_s": 0.0,
+      "index": 1,
+      "negotiated_protocols": {
+        "subject-a": "2026-07-28",
+        "subject-b": "2026-07-28"
+      },
+      "pid": 70,
+      "status": "ok",
+      "utc": "2026-12-24T10:07:15.982431+00:00",
+      "vmhwm_kib": 107848,
+      "vmrss_kib": 107848
+    },
+    {
+      "calls": [
+        {
+          "expected_denial": false,
+          "kind": "health",
+          "ms": 39.08,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-a-search",
+          "ms": 12.376,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-a-fetch",
+          "ms": 17.03,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-b-search",
+          "ms": 11.742,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-b-fetch",
+          "ms": 11.476,
+          "ok": true
+        }
+      ],
+      "elapsed_s": 1.001,
+      "index": 2,
+      "negotiated_protocols": {
+        "subject-a": "2026-07-28",
+        "subject-b": "2026-07-28"
+      },
+      "pid": 70,
+      "status": "ok",
+      "utc": "2026-12-24T10:07:16.983693+00:00",
+      "vmhwm_kib": 107904,
+      "vmrss_kib": 107904
+    },
+    {
+      "calls": [
+        {
+          "expected_denial": false,
+          "kind": "health",
+          "ms": 28.417,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-a-search",
+          "ms": 11.359,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-a-fetch",
+          "ms": 11.237,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-b-search",
+          "ms": 14.818,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-b-fetch",
+          "ms": 16.685,
+          "ok": true
+        }
+      ],
+      "elapsed_s": 2.002,
+      "index": 3,
+      "negotiated_protocols": {
+        "subject-a": "2026-07-28",
+        "subject-b": "2026-07-28"
+      },
+      "pid": 70,
+      "status": "ok",
+      "utc": "2026-12-24T10:07:17.983993+00:00",
+      "vmhwm_kib": 107928,
+      "vmrss_kib": 107928
+    },
+    {
+      "calls": [
+        {
+          "expected_denial": false,
+          "kind": "health",
+          "ms": 30.85,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-a-search",
+          "ms": 19.888,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-a-fetch",
+          "ms": 13.892,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-b-search",
+          "ms": 15.101,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-b-fetch",
+          "ms": 72.58,
+          "ok": true
+        }
+      ],
+      "elapsed_s": 3.002,
+      "index": 4,
+      "negotiated_protocols": {
+        "subject-a": "2026-07-28",
+        "subject-b": "2026-07-28"
+      },
+      "pid": 70,
+      "status": "ok",
+      "utc": "2026-12-24T10:07:18.984286+00:00",
+      "vmhwm_kib": 107932,
+      "vmrss_kib": 107932
+    },
+    {
+      "calls": [
+        {
+          "expected_denial": false,
+          "kind": "health",
+          "ms": 36.921,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-a-search",
+          "ms": 10.814,
+          "ok": true
+        },
+        {
+          "expected_denial": true,
+          "kind": "existing-a-fetch",
+          "ms": 11.587,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-b-search",
+          "ms": 15.075,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-b-fetch",
+          "ms": 14.043,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "fresh-a-search",
+          "ms": 53.824,
+          "ok": true
+        },
+        {
+          "expected_denial": true,
+          "kind": "fresh-a-fetch",
+          "ms": 16.395,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "fresh-b-search",
+          "ms": 24.471,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "fresh-b-fetch",
+          "ms": 27.866,
+          "ok": true
+        }
+      ],
+      "elapsed_s": 4.001,
+      "index": 5,
+      "negotiated_protocols": {
+        "subject-a": "2026-07-28",
+        "subject-b": "2026-07-28"
+      },
+      "pid": 70,
+      "status": "ok",
+      "utc": "2026-12-24T10:07:19.983760+00:00",
+      "vmhwm_kib": 108024,
+      "vmrss_kib": 108024
+    },
+    {
+      "calls": [
+        {
+          "expected_denial": false,
+          "kind": "health",
+          "ms": 27.45,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-a-search",
+          "ms": 14.511,
+          "ok": true
+        },
+        {
+          "expected_denial": true,
+          "kind": "existing-a-fetch",
+          "ms": 9.808,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-b-search",
+          "ms": 18.139,
+          "ok": true
+        },
+        {
+          "expected_denial": false,
+          "kind": "existing-b-fetch",
+          "ms": 14.374,
+          "ok": true
+        }
+      ],
+      "elapsed_s": 5.011,
+      "index": 6,
+      "negotiated_protocols": {
+        "subject-a": "2026-07-28",
+        "subject-b": "2026-07-28"
+      },
+      "pid": 70,
+      "rotated": true,
+      "status": "ok",
+      "utc": "2026-12-24T10:07:20.993335+00:00",
+      "vmhwm_kib": 108052,
+      "vmrss_kib": 108052
+    }
+  ],
+  "sampling_deadline_utc": "2026-12-24T10:07:41.716343+00:00",
+  "server_exit_code": -15,
+  "server_observed_uptime_seconds": 7.328,
+  "server_pid": 70,
+  "server_ready_utc": "2026-12-24T10:07:15.979595+00:00",
+  "server_stopped": true,
+  "started_utc": "2026-12-24T10:07:11.716361+00:00",
+  "startup_anonymous_denied": true,
+  "status": "complete",
+  "summary": {
+    "attempted_samples": 6,
+    "expected_denials": 3,
+    "failed_samples": 0,
+    "first_rss_kib": 107848,
+    "first_sample_latency": {
+      "n": 5,
+      "p50_ms": 24.051,
+      "p95_ms": 132.482
+    },
+    "last_rss_kib": 108052,
+    "last_sample_latency": {
+      "n": 5,
+      "p50_ms": 14.511,
+      "p95_ms": 27.45
+    },
+    "latency": {
+      "n": 34,
+      "p50_ms": 16.54,
+      "p95_ms": 72.58
+    },
+    "observed_success_span_seconds": 5.011,
+    "peak_server_hwm_kib": 108052,
+    "requests": 34,
+    "successful_denials": 3,
+    "successful_samples": 6,
+    "unexpected_call_errors": 0
+  },
+  "technical_fast": true,
+  "token_rotations": 1,
+  "unexpected_exit": false,
+  "unexpected_restarts": 0,
+  "version": "1.0.0+git.73cf201762f6",
+  "wheel_sha256": "fa31ab5730b0edecae16a1c1e3b818652d426b10b1eee8c9b225b80f24ca3f15"
+}
