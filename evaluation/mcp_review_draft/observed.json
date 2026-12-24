@@ -1,0 +1,47 @@
+{
+  "approval_grants": 0,
+  "authority_note": "All candidate scopes are hypothetical; declared publisher/license metadata is not independently validated by the CLI. Real exact PDF identity and excerpt digest were independently verified outside this CLI. No L1 approval/grant.",
+  "checks": {
+    "L1_catalog_rejects_exact_draft_digest": true,
+    "L1_release_request_rejects_draft": true,
+    "all_outputs_no_excerpt_body_or_release_authority": true,
+    "artifact_update_rejected_until_new_pin_and_no_old_approval": true,
+    "changed_coordinate_source_version_scope_rebind": true,
+    "duplicate": true,
+    "extraneous-approval": true,
+    "mismatched_expected_excerpt_hash_hold": true,
+    "missing-field": true,
+    "no_overwrite_or_symlink": true,
+    "overlap": true,
+    "real_exact_licensed_candidate_pending_not_release": true,
+    "same_and_reordered_request_byte_identical": true,
+    "synthetic_text_and_pdf_metadata_only_pending": true,
+    "unauthorized-scope": true,
+    "unknown_license_metadata_version_hold": true
+  },
+  "cli_calls": 19,
+  "database_calls": 0,
+  "independent_replay_exact": true,
+  "licensed_case": {
+    "artifact_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+    "candidate_status": "pending",
+    "end": 434,
+    "excerpt_sha256": "e85abc9e07b09f7faa168f856f3cd9a4fa09a2c615d0cd33e74af8baece72259",
+    "normalized_page_sha256": "5dd60292d6cfb3583098392bced843983fe55533ed86fbc612c384e8689c4870",
+    "page_count": 15,
+    "physical_pdf_page": 2,
+    "queue_sha256": "86736b8c8256878f479b9aecdfe13b45b4044cf5367f2c3efcbc673ab7287c75",
+    "release_authority": false,
+    "start": 0
+  },
+  "network_calls": 0,
+  "original_queue_sha256": "d5f07ede2a806e8384f890e9cbaa7f6fe028ad3a322a674d9b0bd9d7f005bf0d",
+  "source_provenance": {
+    "backend/app/evidence/review_draft.py": "6290c026a894a18be22e7017194d9548707a1c8c03f31e781b707c6924cf5e8c",
+    "evaluation/mcp_review_draft/fixtures.py": "62470f81af918104525b2e239b5c458686f1722ea4696b9788aa51b4f2483183",
+    "evaluation/mcp_review_draft/run.py": "acb32a3a54e7156f1e86e9f63648925e9bea6fadcd82cd19bf262ef34326933a",
+    "evaluation/mcp_review_draft/test_review_draft.py": "8cd4267c614c705ea1d725a60e4a43cfb5003b11c5607136db5c7189565f9ba9"
+  },
+  "temporary_queue_artifacts_removed": true,
+  "unit_cases_passed": 13
+}

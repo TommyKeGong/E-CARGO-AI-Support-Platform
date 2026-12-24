@@ -1,5 +1,7 @@
 # Local candidate corpus operator (H1b)
 
+Before there is a release: use the [metadata-only pending review queue](mcp-review-draft.md) to prepare an exact source edition and locations for an operator. A complete draft, even for a CC BY paper, grants nobody access; the release procedure below is separate.
+
 This candidate-only workflow adds and removes approved evidence in an isolated
 PostgreSQL database. It is separate from the MCP server, does not add MCP tools,
 does not contact LLMs, and must **not** be used against the existing Research
