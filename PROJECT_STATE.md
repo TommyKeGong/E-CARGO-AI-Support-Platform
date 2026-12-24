@@ -1,6 +1,13 @@
 # Project State ΓÇö Update After Every Session
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
+
+## MCP: first locally verified implementation (December 24)
+
+- New: `backend/app/evidence/`, optional SDK pin `backend/requirements-mcp-local.txt`, isolated acceptance `backend/tests_mcp/`, [runbook](docs/mcp-local-preview.md). Website entry points, databases and model behavior are unchanged.
+- Actual Python 3.12, official MCP SDK 2.4.1: seven tests passed, including sixteen client tool calls over TCP Streamable HTTP, one opened citation, and an independent four-worker saturation/recovery check. All evidence was invented; the SDK sampling callback was never invoked. This is not sixteen benchmark questions.
+- Fourteen existing offline query-understanding tests passed; Ruff passed for new packages. No production QA, Inspector GUI, remote host, live corpus, database or model was tested.
+- Next: connect an explicitly scoped and versioned database/encoder adapter without an unscoped fallback; freeze an authorized small scholarly sample with source-attributed URLs; implement remote identity/rights and only then validate permitted host interoperability. Current local adapter is not a deployment approval.
 
 ## MCP Server direction - 2026-12-23
 

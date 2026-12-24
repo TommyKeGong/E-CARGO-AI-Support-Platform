@@ -1,0 +1,2 @@
+# Install in a dedicated Python 3.12 virtual environment; no web/ML dependencies.
+mcp==2.4.1

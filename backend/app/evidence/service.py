@@ -1,0 +1,190 @@
+"""Bounded, generation-free retrieval over a snapshot already scoped by caller and rights."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import re
+from collections import Counter
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, field
+from typing import Protocol
+from urllib.parse import urlsplit
+
+
+@dataclass(frozen=True)
+class Evidence:
+    source: str
+    edition: str
+    locator: str
+    title: str
+    text: str
+    url: str
+    page: int | None = None  # physical PDF page, not printed page
+    doi: str | None = None
+    isbn: str | None = None
+
+    def __post_init__(self) -> None:
+        if not all(
+            isinstance(v, str) and v.strip()
+            for v in (self.source, self.edition, self.locator, self.title, self.text)
+        ):
+            raise ValueError("Invalid evidence")
+        if len(self.text) > 3600 or len(self.title) > 240 or len(self.url) > 2048:
+            raise ValueError("Evidence exceeds export bounds")
+        addr = urlsplit(self.url)
+        if (
+            not addr.hostname
+            or addr.username is not None
+            or addr.password is not None
+            or addr.query
+            or any(c.isspace() for c in self.url)
+            or not (
+                addr.scheme == "https" or (addr.scheme == "http" and addr.hostname == "127.0.0.1")
+            )
+        ):
+            raise ValueError("Invalid canonical citation URL")
+        if self.page is not None and (type(self.page) is not int or self.page < 1):
+            raise ValueError("Invalid physical page")
+        for value in (self.edition, self.locator, self.source, self.doi, self.isbn):
+            if value is not None and len(value) > 256:
+                raise ValueError("Invalid provenance")
+
+    @property
+    def id(self) -> str:
+        # Include bibliographic metadata as well as passage material. Reuses across
+        # immutable snapshots are fine; reassignment to different material is not.
+        key = (
+            self.source,
+            self.edition,
+            self.locator,
+            self.title,
+            self.text,
+            self.page,
+            self.doi,
+            self.isbn,
+        )
+        encoded = json.dumps(key, separators=(",", ":"), ensure_ascii=False).encode()
+        return "ev1_" + hashlib.sha256(encoded).hexdigest()
+
+    def listing(self) -> dict:
+        return {"id": self.id, "title": self.title, "url": self.url}
+
+    def document(self) -> dict:
+        meta = {"edition": self.edition, "locator": self.locator}
+        for name, value in (("pdf_page", self.page), ("doi", self.doi), ("isbn", self.isbn)):
+            if value is not None:
+                meta[name] = value
+        return {**self.listing(), "text": self.text, "metadata": meta}
+
+
+class ScopedRepository(Protocol):
+    def visible(self, principal: str | None) -> tuple[Evidence, ...]:
+        """New authorized snapshot on EACH operation, including direct fetch."""
+
+
+@dataclass(frozen=True)
+class Release:
+    """Per specific evidence ID, not a blanket approval for an entire paper."""
+
+    evidence: Evidence
+    callers: frozenset[str] = field(default_factory=frozenset)
+    external_transfer: bool = False
+
+
+class MemoryRepository:
+    """Small in-memory reference store, not the production corpus/DB adapter."""
+
+    def __init__(self, releases: tuple[Release, ...] = ()):
+        self.replace(releases)
+
+    def replace(self, releases: tuple[Release, ...]) -> None:
+        if len({r.evidence.id for r in releases}) != len(releases):
+            raise ValueError("Duplicate evidence ID")
+        self._releases = tuple(releases)
+
+    def visible(self, principal: str | None) -> tuple[Evidence, ...]:
+        if not principal:
+            return ()
+        return tuple(
+            r.evidence
+            for r in self._releases
+            if r.external_transfer is True and principal in r.callers
+        )
+
+
+def _tokens(s: str) -> list[str]:
+    return re.findall(r"[^\W_]+", s.casefold())
+
+
+def lexical(query: str, rows: Sequence[Evidence]) -> list[str]:
+    """BM25 over authorized items only. No hidden rows in document frequencies."""
+    if not rows:
+        return []
+    terms = set(_tokens(query))
+    texts = [Counter(_tokens(f"{r.title} {r.text} {r.doi or ''} {r.isbn or ''}")) for r in rows]
+    lengths = [sum(c.values()) for c in texts]
+    avg = max(1.0, sum(lengths) / len(rows))
+    idfs = {
+        t: math.log1p((len(rows) - df + 0.5) / (df + 0.5))
+        for t in terms
+        if (df := sum(t in c for c in texts))
+    }
+    ranked = []
+    for row, freq, length in zip(rows, texts, lengths):
+        score = sum(
+            idf * 2.2 * freq[t] / (freq[t] + 1.2 * (0.25 + 0.75 * length / avg))
+            for t, idf in idfs.items()
+            if t in freq
+        )
+        if score:
+            ranked.append((-score, row.id))
+    return [i for _, i in sorted(ranked)]
+
+
+# A deployment can inject its existing LOCAL embedding ranker, but must not use
+# an all-corpus search here. The ranker gets only this call's authorized items.
+DenseRanker = Callable[[str, Sequence[Evidence]], Sequence[str]]
+
+
+class EvidenceService:
+    def __init__(self, repository: ScopedRepository, dense: DenseRanker | None = None):
+        self.repository = repository
+        self.dense = dense
+
+    def search(self, principal: str | None, query: str) -> dict:
+        if not isinstance(query, str) or not 1 <= len(query.strip()) <= 512 or len(query) > 512:
+            raise ValueError("Query must contain 1 to 512 characters")
+        rows = self.repository.visible(principal)
+        # Explicit DOI/ISBN recognizers run strictly inside the visible snapshot.
+        # Unknown identifiers yield zero, not a fallback to unrelated material.
+        doi = re.search(r"\b10\.\d{4,9}/[^\s]+", query, re.I)
+        isbn = re.search(r"\bISBN(?:-1[03])?[\s:]+([0-9X][0-9X -]{8,20}[0-9X])", query, re.I)
+        if doi:
+            wanted = doi.group().rstrip(".,;").casefold()
+            rows = tuple(r for r in rows if (r.doi or "").casefold() == wanted)
+        if isbn:
+            wanted = re.sub(r"[\s-]", "", isbn[1]).upper()
+            rows = tuple(r for r in rows if re.sub(r"[\s-]", "", r.isbn or "").upper() == wanted)
+        by_id = {r.id: r for r in rows}
+        if not rows:
+            return {"results": []}
+        rankings = [lexical(query, rows)]
+        if self.dense is not None:
+            rankings.append(list(self.dense(query, rows)))
+        totals: dict[str, float] = {}
+        for ranking in rankings:
+            for rank, key in enumerate(dict.fromkeys(k for k in ranking if k in by_id), 1):
+                totals[key] = totals.get(key, 0.0) + 1.0 / (60 + rank)
+        if (doi or isbn) and not totals:
+            totals = dict.fromkeys(by_id, 0.0)
+        winners = sorted(totals, key=lambda key: (-totals[key], key))[:5]
+        return {"results": [by_id[k].listing() for k in winners]}
+
+    def fetch(self, principal: str | None, item_id: str) -> dict:
+        if isinstance(item_id, str) and re.fullmatch(r"ev1_[0-9a-f]{64}", item_id):
+            for row in self.repository.visible(principal):
+                if row.id == item_id:
+                    return row.document()
+        raise LookupError("Evidence unavailable")

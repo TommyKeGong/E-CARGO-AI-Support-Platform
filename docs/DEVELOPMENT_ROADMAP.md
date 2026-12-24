@@ -8,7 +8,11 @@
 
 This roadmap records what exists, what was verified, and what remains planned. A source file or an earlier status report is not, by itself, proof that a feature works. Current-session checks and historical evidence are distinguished below.
 
-## Current development direction - 2026-12-23: E-CARGO MCP Server
+## Current implementation checkpoint - 2026-12-24
+
+A [synthetic-only local MCP prototype](mcp-local-preview.md) can search, fetch and open local citations with the official SDK. It is not connected to the actual academic index or released to external hosts. The following original direction is retained for context.
+
+## Development direction - 2026-12-23: E-CARGO MCP Server
 
 **PLANNED - ARCHITECTURE ONLY.** The next priority extends the Research Copilot knowledge base to compatible external AI clients through MCP. This is a retrieval-service interface, not a new generation engine. Retain the existing website and local-model option; defer Solution Advisor development.
 
