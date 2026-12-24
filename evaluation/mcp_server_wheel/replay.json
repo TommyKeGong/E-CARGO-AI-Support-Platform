@@ -1,0 +1,10 @@
+{
+  "legacy": true,
+  "recipient": true,
+  "native_pg": true,
+  "no_model_dependencies": true,
+  "no_source_path": true,
+  "cluster_stopped": true,
+  "external_hosts": 0,
+  "model_calls": 0
+}
