@@ -1,0 +1,67 @@
+{
+  "active_scope": "scopes.json",
+  "new_candidate_not_active": [
+    {
+      "title": "Improve GMRACCF Qualifications via Collaborative Filtering in Vehicle Sales Chain",
+      "authors": "Beiteng Yang; Haibin Zhu; Dongning Liu",
+      "doi": "10.26599/TST.2023.9010145",
+      "publisher": "https://www.sciopen.com/article/10.26599/TST.2023.9010145",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_evidence": "https://www.sciopen.com/article/10.26599/TST.2023.9010145",
+      "published_online": "2024-09-11",
+      "issue": "Tsinghua Science and Technology 30(1), Feb 2025, printed pp247–261",
+      "version": "exact publisher issue PDF linked in citation_pdf_url; PDF metadata 2024-09-03",
+      "pdf_origin": "https://www.sciopen.com/local/article_pdf/10.26599/TST.2023.9010145.pdf",
+      "pdf_path": "../p1-approved/gmraccf.pdf",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "pages": 15,
+      "status": "verified license/title/DOI/issue; hold outside active five-paper scope pending separate cohort approval"
+    },
+    {
+      "title": "E-CARGO-Based Team Multi-Role Assignment Problem with Role Dependency",
+      "authors": "Wenan Tan et al.; full byline unverified",
+      "doi": "10.36227/techrxiv.170779929.97122911/v1",
+      "publisher": "https://doi.org/10.36227/techrxiv.170779929.97122911/v1",
+      "date": "2024-02 reported by secondary bibliographic source",
+      "status": "hold; secondary CC BY4.0 label but official version page inaccessible; no PDF acquired, no hash"
+    },
+    {
+      "title": "A Utility Method for the Matching Optimization of Ride-Sharing Based on the E-CARGO Model in Internet of Vehicles",
+      "authors": "Xiaohui Li; Hongbin Dong; Shuang Han; Xiaowei Wang; Xiaodong Yu",
+      "doi": "10.1155/2021/2438972",
+      "publisher": "https://onlinelibrary.wiley.com/doi/10.1155/2021/2438972",
+      "date": "2021-11-12",
+      "status": "hold; official OA page but exact CC BY4.0 notice not found; no PDF acquired, no hash"
+    },
+    {
+      "title": "E-CARGO/RBC Research Guide: A Road Map for Researchers",
+      "authors": "Haibin Zhu; Dongning Liu; Hua Ma; Yin Sheng; Libo Zhang; Qian Jiang",
+      "doi": "10.1109/MSMC.2024.3377181",
+      "publisher": "https://doi.org/10.1109/MSMC.2024.3377181",
+      "date": "2024-07",
+      "author_official_bibliography": "https://www.nipissingu.ca/users/haibin-zhu",
+      "status": "hold; direct theoretical guide, no article-version CC BY4.0 evidence; no PDF acquired, no hash"
+    },
+    {
+      "title": "Role-Based Collaboration and E-CARGO: Revisiting the Developments of the Last Decade",
+      "authors": "Haibin Zhu",
+      "doi": "10.1109/MSMC.2015.2460612",
+      "publisher": "https://doi.org/10.1109/MSMC.2015.2460612",
+      "date": "2015",
+      "status": "hold; direct theoretical overview, no article-version CC BY4.0 evidence; no PDF acquired, no hash"
+    }
+  ],
+  "excluded_examples": [
+    {
+      "doi": "10.3390/s25061760",
+      "title": "A Task- and Role-Oriented Design Method for Multi-User Collaborative Interfaces",
+      "publisher": "https://www.mdpi.com/1424-8220/25/6/1760",
+      "reason": "reference to E-CARGO in related work, not a directly formalized E-CARGO/GRA/GMRA method in screened metadata"
+    },
+    {
+      "doi": "10.3389/fpsyg.2019.02309",
+      "publisher": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.02309/full",
+      "reason": "wrong DOI reproduced in a secondary hit; response bias psychology paper, not Avoiding Conflicts by Group Role Assignment (10.1109/TSMC.2015.2438690); never ingest"
+    }
+  ]
+}

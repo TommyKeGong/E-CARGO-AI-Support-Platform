@@ -1,0 +1,41 @@
+{
+  "purpose": "isolated local benchmark-to-self only; no actual host or production authorization",
+  "independent_review": "AI agent span review only, not human or expert review",
+  "scope": "p1-five-pinned",
+  "source_counts": {
+    "privacy": 48,
+    "maintenance": 64,
+    "training": 46,
+    "agra": 107,
+    "offload": 50
+  },
+  "final_spans": 315,
+  "new_held": 17,
+  "prior_pool_unchanged": true,
+  "source_pdf_sha256": {
+    "agra": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+    "training": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+    "privacy": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+    "maintenance": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+    "offload": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a"
+  },
+  "frozen_inputs": {
+    "scopes.json": "ee19dec9ea745bdd83749e74f24c3bd731766316ed8e6e02efa0545e1ee6de3c",
+    "candidate-metadata-v2.jsonl": "b3d823d2d518c40e27f091e095805eb215026f7070b003554c9bb6e4a8d4a348",
+    "offload-span-review.json": "fca95804580da250cbd9e23cce4157307b9de16dbea8a41d1fa0d3a52e1b5a22",
+    "questions.jsonl": "2c189d4338fc6650ec9ba8d57694abd062c08c8fb7ffaafdd7cf1e54ff8aa617"
+  },
+  "candidate_private_sha256": "2301aa5a04231ac99ce1c570f920b63a8d6cefb29c69b108a8c4922e87e058a0",
+  "historic_private_sha256": "f2d76d51c5d316a3963674c008bb12312d8d15f749f8c0c7c67c98ecbb5ad3c6",
+  "final_metadata_sha256": "e94bce4aecc00c309fec6e881fb58b1000c493d20d16c65ca530e4c4d9f63906",
+  "final_private_sha256": "8474dca6ca78cc51a0892e181dc3cb704edc1c74e1eaca113305d042c5cef956",
+  "review_verified": "matched all 67 id/page/start/end/sha256; exactly 50 accepted",
+  "fresh_pdf_slice_verification": "all 315 exact normalized offsets and SHA256; nonoverlap",
+  "reader_suggestion": "p1-local-benchmark-reader; grant only 315 approved IDs in disposable loopback fixtures, no cross-user/real-host privileges",
+  "external_transfer_authorization": false,
+  "production_permissions_changed": false,
+  "ranking_calls": 0,
+  "provider_calls": 0,
+  "qrels_access": false,
+  "prepare_sha256": "adac7bffd1c6f01ee7dde7b87d78c13a7564319537c5d3227e3e1562f58e0226"
+}

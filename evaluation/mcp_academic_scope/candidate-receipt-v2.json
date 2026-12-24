@@ -1,0 +1,34 @@
+{
+  "scope_sha256": "ee19dec9ea745bdd83749e74f24c3bd731766316ed8e6e02efa0545e1ee6de3c",
+  "old_corpus_sha256": "f2d76d51c5d316a3963674c008bb12312d8d15f749f8c0c7c67c98ecbb5ad3c6",
+  "candidate_metadata_sha256": "b3d823d2d518c40e27f091e095805eb215026f7070b003554c9bb6e4a8d4a348",
+  "private_candidates_sha256": "2301aa5a04231ac99ce1c570f920b63a8d6cefb29c69b108a8c4922e87e058a0",
+  "counts": {
+    "privacy": 48,
+    "maintenance": 64,
+    "training": 46,
+    "agra": 107,
+    "offload": 67
+  },
+  "old_risk_flags_not_excluded": {
+    "length": 25,
+    "not_sentence_start": 2,
+    "formula_or_code_symbol": 4,
+    "quoted_material_risk": 3,
+    "metadata_caption_or_contact_marker": 7
+  },
+  "new_held": {
+    "length": 209,
+    "metadata_caption_or_contact_marker": 8,
+    "ambiguous_embedded_peer_review_overlay_page": 8,
+    "low_prose_density": 4,
+    "formula_or_code_symbol": 23,
+    "not_sentence_end": 6,
+    "preferred_800char_cap": 1,
+    "administrative_bibliography_page": 3
+  },
+  "text_rights_and_semantic_review": "PENDING independent agent span check; no human review, no production grant, no ranking",
+  "new_algorithm": "sentence-boundary candidate enumeration using fixed structural limits and common prose risk screen; hold physical p7 and p22\u201328 entirely because of prior-layer/overlay ambiguity",
+  "limitations": "Question author wrote deterministic rules but no question or qrels inputs; prior E3 265 unchanged; prior curation differs, new per-page conservative filter may omit legitimate material. Candidate pool not automatically approved.",
+  "source_pdfs_in_repository": false
+}

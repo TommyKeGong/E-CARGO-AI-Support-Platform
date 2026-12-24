@@ -1,0 +1,617 @@
+{
+  "reviewer": "independent AI span reviewer, not expert or human review",
+  "candidate_manifest_sha256": "b3d823d2d518c40e27f091e095805eb215026f7070b003554c9bb6e4a8d4a348",
+  "private_candidate_sha256": "2301aa5a04231ac99ce1c570f920b63a8d6cefb29c69b108a8c4922e87e058a0",
+  "source_sha256": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+  "review_count": 67,
+  "accepted_count": 50,
+  "held_count": 17,
+  "scope": "local isolated benchmark only; prior independent E3 pool carried unchanged, not newly reviewed by this reviewer",
+  "rule": "checked exact source SHA, all physical page offsets and excerpt hashes, then read all 67 new candidates; retained self-contained author prose including author-written summaries of cited work, no quoted third-party content; rejected ambiguous and merged boundaries, table-dependent notation, pseudo-code, formulas; all overlay and admin pages excluded by upstream candidate builder",
+  "rights": "publisher CC BY 4.0 source notice observed; benchmark local operator-approved scope only, not blanket authorization for external host; preserve authors, title, DOI, source and license in retrieval",
+  "decisions": [
+    {
+      "id": "offload-p01-s01",
+      "page": 1,
+      "start_char": 1229,
+      "end_char": 1460,
+      "sha256": "c7d98b2a1e13ba2a2aa38b79133d41a3a56550ec33c15e78c3b892f164b1dc8e",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p01-s02",
+      "page": 1,
+      "start_char": 1461,
+      "end_char": 1692,
+      "sha256": "bd593dce1459a0bb9546aa759305ac7fd3e720a850a3f285f8ee970141ce2026",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p01-s03",
+      "page": 1,
+      "start_char": 2597,
+      "end_char": 2810,
+      "sha256": "16b16625d2001583abc291f3a4c86b70566e0f7bb3a2dc53673bbfd17d4ff945",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p02-s01",
+      "page": 2,
+      "start_char": 581,
+      "end_char": 787,
+      "sha256": "bb80382a5815118309842976a4755b8377c59a855823a5768693b2c9f6919500",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p02-s02",
+      "page": 2,
+      "start_char": 1295,
+      "end_char": 1518,
+      "sha256": "04b766260fb5f5926a52a82d6ac9090912c79aed8123f6ea013f5906295c00b3",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p02-s03",
+      "page": 2,
+      "start_char": 2589,
+      "end_char": 2851,
+      "sha256": "701cac2254699f9c18e04a94449ede71383e28cca9495662a56831b44d1d5b1c",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p02-s04",
+      "page": 2,
+      "start_char": 3674,
+      "end_char": 3874,
+      "sha256": "32f5c5ec2c7c9df824593e7570cb5b2a25ae4ce4d7a5a376d7278ce751bd1ffa",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p02-s05",
+      "page": 2,
+      "start_char": 3965,
+      "end_char": 4181,
+      "sha256": "140a108ead0836357b47b25ffa6930f8487c86d259a1ab5cd5591d32bbab4a51",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p02-s06",
+      "page": 2,
+      "start_char": 4182,
+      "end_char": 4400,
+      "sha256": "84fd0c4d939609dddd509982349384196351258dbee675bfcb2d9539248065c7",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p03-s01",
+      "page": 3,
+      "start_char": 361,
+      "end_char": 594,
+      "sha256": "edf6a70c7b294a5a64bb526526ea55010a495ec8fa7098877d14dc6e8cc43287",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p03-s02",
+      "page": 3,
+      "start_char": 709,
+      "end_char": 921,
+      "sha256": "c78ad1ecf41cc0da82cd8cc0a7fa7f45b792866f9e2cdb819fccf38ce9802bd3",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p03-s03",
+      "page": 3,
+      "start_char": 1468,
+      "end_char": 1678,
+      "sha256": "3ec9b042b1e4b58429c751e34737ce0c748ba458689bf698413788b16fc2d9ee",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p03-s04",
+      "page": 3,
+      "start_char": 2305,
+      "end_char": 2926,
+      "sha256": "27eac54eab8d1236b886be9a3b07feb4304d40aeab6c663a9dcc4434d1e61758",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p03-s05",
+      "page": 3,
+      "start_char": 3038,
+      "end_char": 3242,
+      "sha256": "6f0ddca1758fefe14644de4dc5ec8319d5d5bf0cb6f17b81676d951946cf8571",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p03-s06",
+      "page": 3,
+      "start_char": 3243,
+      "end_char": 3787,
+      "sha256": "e030b05ea9a740ba5cc62c5ec6f65b704b0c6ba618d4b167c8ccbbb3a2853dae",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p04-s01",
+      "page": 4,
+      "start_char": 476,
+      "end_char": 678,
+      "sha256": "b615fbe4753ff0a923a32a5d28436eeb5b0a51cc4209c6baf0e54f317726c09f",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p04-s02",
+      "page": 4,
+      "start_char": 679,
+      "end_char": 924,
+      "sha256": "c67b25ee642c3710bf5042c8d8d3104bf4b1b718ce96bca1957b96ffcdd26407",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p04-s03",
+      "page": 4,
+      "start_char": 925,
+      "end_char": 1138,
+      "sha256": "23be5760c8afb848383a4411000157fed1e5885b3188134418af08be35f12de1",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p04-s04",
+      "page": 4,
+      "start_char": 1139,
+      "end_char": 1376,
+      "sha256": "813f93c0d31d88eda722910b3b0a18313811116ba2f152e3709db74b8b1de273",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p04-s05",
+      "page": 4,
+      "start_char": 1377,
+      "end_char": 1688,
+      "sha256": "4ce51312ad065b843f5d9a1c15572adee16d0da7f151f2924168e37873bb1a2b",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p04-s06",
+      "page": 4,
+      "start_char": 2264,
+      "end_char": 2504,
+      "sha256": "2f1e5363731f2a515b1c321d56093d4671e2ad9bb22127db37de313e5d1d96f9",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p04-s07",
+      "page": 4,
+      "start_char": 3056,
+      "end_char": 3358,
+      "sha256": "cbfbf5b755943609081e085fddb3aa0524fec9399ce58bc05dbd9f1763d19061",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p04-s08",
+      "page": 4,
+      "start_char": 3443,
+      "end_char": 3707,
+      "sha256": "a7fc9ee8ed0ce1b50f523ca11e58da44144ebfbf21539ba485844e8223cec0f2",
+      "status": "hold",
+      "reason": "unbound antecedent to third-party work; standalone attribution incomplete"
+    },
+    {
+      "id": "offload-p04-s09",
+      "page": 4,
+      "start_char": 4082,
+      "end_char": 4371,
+      "sha256": "d56dfa1b7d3b17bafcf3629b0ed798e7230308a4dd84138c9a4839faae6300aa",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p05-s01",
+      "page": 5,
+      "start_char": 245,
+      "end_char": 606,
+      "sha256": "63d5323270fca3e498f4d985af6baccced5f706b4ddbfb764f79be1ff7c41247",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p05-s02",
+      "page": 5,
+      "start_char": 607,
+      "end_char": 810,
+      "sha256": "39b92aaf56550e970995c1a266509235d767ef39f75b7a5db6b1b1e338ac5bd7",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p05-s03",
+      "page": 5,
+      "start_char": 1082,
+      "end_char": 1356,
+      "sha256": "3fa661713f497d162eac9ab435d7fc7d71b377d5d52afaff769775f39a180652",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p05-s04",
+      "page": 5,
+      "start_char": 1541,
+      "end_char": 1801,
+      "sha256": "395e158eefe5e6597b379e3e50d3f0e3780c0b9b88bd0e426aefc30a50dddbe1",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p05-s05",
+      "page": 5,
+      "start_char": 1802,
+      "end_char": 2117,
+      "sha256": "469c169dddaafa94aef10e12a30741adfa10443ca57ad872f6f307b4aa46efc4",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p05-s06",
+      "page": 5,
+      "start_char": 2396,
+      "end_char": 2715,
+      "sha256": "c80ea843913844c5d9078cfd827a21f449951aa1de034066bfd5aca21a324df0",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p05-s07",
+      "page": 5,
+      "start_char": 2891,
+      "end_char": 3099,
+      "sha256": "1d40168aa59f39c2abba0e7e1e3e6d11da7f04afcd83df155cd343df9fcbac76",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p05-s08",
+      "page": 5,
+      "start_char": 3100,
+      "end_char": 3427,
+      "sha256": "94b64e2b8d9df9cc6f8cbc302b53322d7552ee0d627ce6384afbfa43fd4df0ae",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p05-s09",
+      "page": 5,
+      "start_char": 4251,
+      "end_char": 4579,
+      "sha256": "ca293391de52fa8c0384c795296b812e3327268563d773a6440efc1ae7043a5d",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p06-s01",
+      "page": 6,
+      "start_char": 96,
+      "end_char": 308,
+      "sha256": "4d9fee84ea0234ebddeb666c5909804dc81a79219f58d684965593b20f353fd1",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p06-s02",
+      "page": 6,
+      "start_char": 309,
+      "end_char": 651,
+      "sha256": "36548730c5eb4e141b6f0fa3c9aa6e99cec5edec2a04cf289bea60609c520939",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p06-s03",
+      "page": 6,
+      "start_char": 652,
+      "end_char": 880,
+      "sha256": "23c321b054f236fa1131d925faf7252b33105a93806c0d8452a3e9afd693de5a",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p06-s04",
+      "page": 6,
+      "start_char": 2026,
+      "end_char": 2325,
+      "sha256": "d21a4a1de7d16ac23c0d807694c80882681f323aa41ed396256b03b65d9c4fa1",
+      "status": "hold",
+      "reason": "section heading merged into sentence boundary"
+    },
+    {
+      "id": "offload-p06-s05",
+      "page": 6,
+      "start_char": 2326,
+      "end_char": 2642,
+      "sha256": "2c28de9143cfe32bcd23a4cd4c2dce0fdd451591d45d382ffb6662139a153140",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p08-s01",
+      "page": 8,
+      "start_char": 1766,
+      "end_char": 2009,
+      "sha256": "e397e10ac5f9ec0835dd182bf4e1a3854985910249e48da7fc6de267af3d15b0",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p08-s02",
+      "page": 8,
+      "start_char": 2010,
+      "end_char": 2284,
+      "sha256": "ab10bb8614b5b27745ac8de0f2a47c2f6fad78b0bb0e534bd9c1c3a4c1d7b44c",
+      "status": "hold",
+      "reason": "table pointer without standalone result"
+    },
+    {
+      "id": "offload-p08-s03",
+      "page": 8,
+      "start_char": 2885,
+      "end_char": 3137,
+      "sha256": "4e9cc748a5b944e8305faf16a10696ae651fe203b52f73b6d651494cfde2ef4a",
+      "status": "hold",
+      "reason": "table pointer without standalone result"
+    },
+    {
+      "id": "offload-p08-s04",
+      "page": 8,
+      "start_char": 3391,
+      "end_char": 3703,
+      "sha256": "bc0af3e5ce45d098f160380cd04e084271235906745f105bb8934e69dc419eb5",
+      "status": "hold",
+      "reason": "numeric example result depends on omitted table assignment and setup"
+    },
+    {
+      "id": "offload-p11-s01",
+      "page": 11,
+      "start_char": 388,
+      "end_char": 665,
+      "sha256": "d8a8f9b5ead07bf234e2ea3a0e35fcc87623af298ed635d4511bd9e2149ec02e",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p13-s01",
+      "page": 13,
+      "start_char": 870,
+      "end_char": 1145,
+      "sha256": "95b971fc95d026d2086a747127b18eee177886981219930bf815cddd730399e0",
+      "status": "hold",
+      "reason": "merged section heading and unresolved symbolic context"
+    },
+    {
+      "id": "offload-p13-s02",
+      "page": 13,
+      "start_char": 1146,
+      "end_char": 1397,
+      "sha256": "29198c27470eef6761ef09535460baab9242df8e155724a983c55e40cc8d8fde",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p13-s03",
+      "page": 13,
+      "start_char": 1771,
+      "end_char": 1973,
+      "sha256": "93df0c65a966949f81d56bac9d8474a2d8e8ed5c14eed0e19d009db10965d926",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p14-s01",
+      "page": 14,
+      "start_char": 40,
+      "end_char": 246,
+      "sha256": "70caf4b1c04c56a859d02bf1cb573dd8e552b76833c2eb4d34d6c2f3a2ed81fd",
+      "status": "hold",
+      "reason": "section heading merged into sentence boundary"
+    },
+    {
+      "id": "offload-p15-s01",
+      "page": 15,
+      "start_char": 350,
+      "end_char": 578,
+      "sha256": "7b0c515d60c4d425574c1690c4a5482cd845435465c3198b2441406d227c80c5",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p15-s02",
+      "page": 15,
+      "start_char": 579,
+      "end_char": 948,
+      "sha256": "e5f57bf9fb3fbd4a18f060c7429511d85678f76d0c8ac5b12f8ffa96e8b83d26",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p16-s01",
+      "page": 16,
+      "start_char": 133,
+      "end_char": 597,
+      "sha256": "b2384d49d7c5d9c02813529bcf12c956f04844e049512ccf8f99084237e043ec",
+      "status": "hold",
+      "reason": "pseudocode-level indexed variable operations"
+    },
+    {
+      "id": "offload-p16-s02",
+      "page": 16,
+      "start_char": 598,
+      "end_char": 955,
+      "sha256": "3d513dab1825da35e54282e8d81a8f5b8140f2d35e0c41b417469bc0c0984d18",
+      "status": "hold",
+      "reason": "pseudocode-level indexed variable operations"
+    },
+    {
+      "id": "offload-p16-s03",
+      "page": 16,
+      "start_char": 1932,
+      "end_char": 2191,
+      "sha256": "2a4b1e7df5ee81404e07041c3fade3e01e239e913b8d58ca9abaf251f8caf02f",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p16-s04",
+      "page": 16,
+      "start_char": 2375,
+      "end_char": 2686,
+      "sha256": "d9b806b83777b841f15c2c3dac31770737765fbbf414082139dfed2a9603c316",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p17-s01",
+      "page": 17,
+      "start_char": 452,
+      "end_char": 835,
+      "sha256": "aa80aa78df9d77acd287dbaf563d24297886ac1278fbfa190d1cfe981c2fa0b3",
+      "status": "hold",
+      "reason": "pseudocode-level indexed variable operations"
+    },
+    {
+      "id": "offload-p17-s02",
+      "page": 17,
+      "start_char": 836,
+      "end_char": 1210,
+      "sha256": "86115efa02ebd68d7910d5e163605950587c4ca7e86035dc75afeb0280ff60af",
+      "status": "hold",
+      "reason": "pseudocode-level indexed variable operations"
+    },
+    {
+      "id": "offload-p17-s03",
+      "page": 17,
+      "start_char": 1211,
+      "end_char": 1783,
+      "sha256": "24741a59ee7e22ce64d0c6a441cbb5055229f545f1863f34f8a37a2f8863039b",
+      "status": "hold",
+      "reason": "pseudocode-level indexed variable operations"
+    },
+    {
+      "id": "offload-p17-s04",
+      "page": 17,
+      "start_char": 2524,
+      "end_char": 2809,
+      "sha256": "eef8a0773713162dfdb811d56b9fdc4190434c7302421c3a6a659d25b188ae54",
+      "status": "hold",
+      "reason": "asymptotic formula listing"
+    },
+    {
+      "id": "offload-p18-s01",
+      "page": 18,
+      "start_char": 1774,
+      "end_char": 2039,
+      "sha256": "f8fc40f8b4c12a65562fe4996b4bf04c451d0201ed8c5ffd9e6d15330ce1e311",
+      "status": "hold",
+      "reason": "standalone algorithm-symbol/type list"
+    },
+    {
+      "id": "offload-p19-s01",
+      "page": 19,
+      "start_char": 1728,
+      "end_char": 1947,
+      "sha256": "69dc5f48136cab55a094716c7af536de951772ea2a182ba09260f9487eb8d073",
+      "status": "hold",
+      "reason": "section heading merged into sentence boundary"
+    },
+    {
+      "id": "offload-p20-s01",
+      "page": 20,
+      "start_char": 459,
+      "end_char": 730,
+      "sha256": "3702470617db13b4de623a93982697a7ea74fea6b6094565a972294fee998f19",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p20-s02",
+      "page": 20,
+      "start_char": 2049,
+      "end_char": 2347,
+      "sha256": "34a40a945652da015d17654c4ca7995ec7d0f1dab132ec1a9bfc6dd4ea064a80",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p21-s01",
+      "page": 21,
+      "start_char": 402,
+      "end_char": 727,
+      "sha256": "9a831504cf2835d624e703b6358f14885878291f231214b4218cc8499a2c3dd4",
+      "status": "hold",
+      "reason": "heading plus figure/caption-like panel listing"
+    },
+    {
+      "id": "offload-p21-s02",
+      "page": 21,
+      "start_char": 1526,
+      "end_char": 1787,
+      "sha256": "b772ca0f437dcdc1cdd5297147e4dda49d82475060e9fade4b9f45582f3fe911",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p21-s03",
+      "page": 21,
+      "start_char": 1927,
+      "end_char": 2180,
+      "sha256": "f0f4a30373035cf9380942508e808b461ed090ce4d47205d24e330f622740b60",
+      "status": "hold",
+      "reason": "two merged heading boundaries and detached conclusion"
+    },
+    {
+      "id": "offload-p21-s04",
+      "page": 21,
+      "start_char": 2181,
+      "end_char": 2393,
+      "sha256": "fe244f47cdeb5248d841929ecc186f2cf6a4bd2e912617199f50d474dc91711d",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p21-s05",
+      "page": 21,
+      "start_char": 2502,
+      "end_char": 2744,
+      "sha256": "d2fcdf9f03e4f5afc5f443aad3f1dded5aec59dcf83649b8eab27a7d4b8c32e7",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    },
+    {
+      "id": "offload-p21-s06",
+      "page": 21,
+      "start_char": 3293,
+      "end_char": 3502,
+      "sha256": "681b962215c6e1c89b1ff36ff885c6953c885a8eee097e823332f60af726f322",
+      "status": "approved-local-benchmark",
+      "reason": "author prose, readable and self-contained; no disallowed material observed"
+    }
+  ]
+}
