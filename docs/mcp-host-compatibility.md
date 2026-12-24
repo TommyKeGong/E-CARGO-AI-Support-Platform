@@ -52,9 +52,10 @@ recommends dual structured/text JSON results for compatibility. [OpenAI's
 search/fetch guidance](https://developers.openai.com/api/docs/mcp) requires these
 shapes for supported research and company-knowledge experiences. The test checks
 these data shapes; it does not establish eligibility or a functioning plugin
-inside ChatGPT. Server identity currently reports an empty software-version
-string; retaining an explicit deployment version is a future release-label
-improvement, not a protocol negotiation failure.
+inside ChatGPT. This historical F2 fixture reported an empty software-version
+string. The later [version-stamped 73cf201 wheels](../evaluation/mcp_version_stamp/README.md)
+report their verified installed distribution version; their separate acceptance
+tests do not retroactively change these earlier wire receipts.
 
 Full receipts: [legacy](../evaluation/mcp_host_compat/observed-legacy.json),
 [v1](../evaluation/mcp_host_compat/observed-v1.json),

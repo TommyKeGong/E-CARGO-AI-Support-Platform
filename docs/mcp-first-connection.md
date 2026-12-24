@@ -8,7 +8,15 @@ To design a future authorized evaluation, use the [three-arm no-material vs dire
 
 ## Test locally now
 
-**Shortest route for a desktop tool client:** use the [installable local Python wheel](mcp-local-wheel.md), the [source-only portable kit](mcp-local-kit.md), or launch the [local stdio server](mcp-local-stdio.md) with the invented pack. To try actual paper material without a database, [reconstruct the two permitted excerpts offline](../evaluation/mcp_local_paper_trial/README.md) from the exact source files. Start with the [short Windows guide](../evaluation/mcp_local_distribution/START-HERE.zh.md) for the current versioned test package. Its exact source and wheel snapshot passed [independent clean Windows and Linux trials](../evaluation/mcp_local_distribution/README.md), without any commercial host setup. After installing the wheel, you can [type your own search and inspect one exact excerpt](../evaluation/mcp_local_evidence_try/README.md) without using a commercial AI host. The next numbered steps below are for the *separate HTTP/SQL service*. No remote hostname or login is involved in the stdio test; launching a command does not connect a commercial AI host.
+**Shortest route:** follow the [three-step Windows trial](mcp-start-here.zh.md).
+Its [73cf201 wheel and config helper](../evaluation/mcp_local_client_config_v2/README.md)
+were exercised on native Windows and Linux. Search for the fictional `amber`
+sample, then fetch its exact passage; no real host, database, model key or
+Qwen is required. The separate [human-only scholarly trial](../evaluation/mcp_local_paper_manual/README.md)
+accepts two exact-version local PDFs after operator review; it never grants
+permission to send those excerpts to a third-party AI. The [older source kit](mcp-local-kit.md)
+and [historic wheel snapshots](mcp-local-wheel.md) remain reproducible.
+The numbered steps below concern the separate HTTP/SQL service.
 
 1. **For a protocol-only check:** run the [fictional-data preview](mcp-local-preview.md) or [three-client compatibility fixture](mcp-host-compatibility.md). Neither is the live scholarly index. For an existing local HTTP candidate, the [optional anonymous readiness check](../evaluation/mcp_local_readiness/README.md) verifies discovery and the expected 401 challenge without signing in.
 2. **For real passages:** use the [closed-loop candidate acceptance test](../evaluation/mcp_candidate_smoke/README.md) on the explicitly permitted fixed-edition papers. For a small machine use the opt-in BM25 profile; no Qwen, ONNX weights or tokenizer is needed in its serving worker. The tested CLI listens on this computer only.
@@ -19,7 +27,7 @@ For an offline check that the published scholarly evaluation numbers really reco
 
 ## Before inviting someone in ChatGPT or Claude
 
-The qualified launcher explicitly restricts its canonical resource to loopback in both the ordinary HTTP and the isolated HTTPS profiles. Its token verifier also assumes preconfigured signing keys, RFC 9068 style access-token claims and a currently active local issuance record. A new real provider or external canonical host is not enabled by changing DNS alone. The remote pilot needs a separate ingress and an actually compatible token lifecycle; an existing website login does not demonstrate either.
+The qualified launcher explicitly restricts its canonical resource to loopback in both the ordinary HTTP and the isolated HTTPS profiles. Its token verifier also assumes preconfigured signing keys, RFC 9068 style access-token claims and a currently active local issuance record. The [managed-issuer research factory](../evaluation/mcp_managed_issuer/RECIPIENT-JOIN.md) separately joined token introspection to per-recipient PostgreSQL grants using a local mock issuer; it does not enable a real tenant or a general-purpose public launcher. A new real provider or external canonical host is not enabled by changing DNS alone. The remote pilot needs a separate ingress and an actually compatible token lifecycle; an existing website login does not demonstrate either.
 
 There is **no public MCP URL to paste yet**. A remote AI host cannot connect to an operator's `127.0.0.1`. Do not expose the test issuer, copy a bearer token into a URL, publish a private PDF, or point a test command at the website's database.
 
