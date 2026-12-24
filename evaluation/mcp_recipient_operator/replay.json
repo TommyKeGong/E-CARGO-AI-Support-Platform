@@ -1,0 +1,24 @@
+{
+  "scope": "synthetic recipient operator; one host, two fake readers",
+  "checks": [
+    "initial_empty_both_readers",
+    "dry_run_read_only",
+    "wrong_plan_and_wrong_changed_authority_rejected",
+    "pinned_wrong_issuer_audience_client_config_and_unapproved_action_denied",
+    "plan_contains_no_token_or_excerpt_body",
+    "reader_audit_access_misconfiguration_rejected",
+    "second_invalid_transfer_rejected_without_mutation",
+    "changed_underlying_grant_state_rejected",
+    "expired_authority_rejected_even_when_pinned",
+    "real_second_insert_failure_atomic_rollback",
+    "actual_explicit_apply_and_old_plan_rejected",
+    "both_readers_only_independently_approved_excerpt",
+    "reader_cannot_write",
+    "withdrawal_next_real_search_fetch_receipt_directory",
+    "binding_withdrawal_next_real_search_fetch_receipt_directory",
+    "atomic_metadata_only_audit"
+  ],
+  "external_hosts": 0,
+  "model_calls": 0,
+  "cluster_stopped": true
+}
