@@ -1,0 +1,76 @@
+{
+  "scope": "owned synthetic U1 opt-in local protected SDK and native PostgreSQL",
+  "modes": [
+    {
+      "mode": "bm25",
+      "distinct_recipient_views": true,
+      "unbound_expired_disabled": true,
+      "wrong_issuer_audience_and_expired_token_401": true,
+      "same_doi_unavailable_not_refilled": true,
+      "withdrawal_channels": [
+        "broad_search",
+        "identifier_search",
+        "direct_fetch",
+        "receipt_html",
+        "optional_catalog",
+        "stale_dense_sql"
+      ],
+      "personal_read_grant_cascade_no_resurrection": true,
+      "recipient_binding_withdrawn": true,
+      "generic_operational_error_and_health503": true,
+      "registry_token_withdrawn": true,
+      "unknown_and_hidden_equal": true,
+      "vectors": "deterministic synthetic, actual native pgvector (no encoder model)"
+    },
+    {
+      "mode": "dense",
+      "distinct_recipient_views": true,
+      "unbound_expired_disabled": true,
+      "wrong_issuer_audience_and_expired_token_401": true,
+      "same_doi_unavailable_not_refilled": true,
+      "withdrawal_channels": [
+        "broad_search",
+        "identifier_search",
+        "direct_fetch",
+        "receipt_html",
+        "optional_catalog",
+        "stale_dense_sql"
+      ],
+      "personal_read_grant_cascade_no_resurrection": true,
+      "recipient_binding_withdrawn": true,
+      "generic_operational_error_and_health503": true,
+      "registry_token_withdrawn": true,
+      "unknown_and_hidden_equal": true,
+      "vectors": "deterministic synthetic, actual native pgvector (no encoder model)"
+    },
+    {
+      "mode": "hybrid",
+      "distinct_recipient_views": true,
+      "unbound_expired_disabled": true,
+      "wrong_issuer_audience_and_expired_token_401": true,
+      "same_doi_unavailable_not_refilled": true,
+      "withdrawal_channels": [
+        "broad_search",
+        "identifier_search",
+        "direct_fetch",
+        "receipt_html",
+        "optional_catalog",
+        "stale_dense_sql"
+      ],
+      "personal_read_grant_cascade_no_resurrection": true,
+      "recipient_binding_withdrawn": true,
+      "generic_operational_error_and_health503": true,
+      "registry_token_withdrawn": true,
+      "unknown_and_hidden_equal": true,
+      "vectors": "deterministic synthetic, actual native pgvector (no encoder model)"
+    }
+  ],
+  "external_hosts": 0,
+  "model_calls": 0,
+  "legacy_default_per_principal_unchanged": true,
+  "missing_recipient_table_profile_startup_unavailable": true,
+  "legacy_startup_without_recipient_tables": true,
+  "postgresql_version": "16.16",
+  "private_cluster_stopped": true,
+  "withdrawal_channel_checks": 18
+}

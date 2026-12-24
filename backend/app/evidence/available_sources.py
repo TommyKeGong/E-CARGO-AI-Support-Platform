@@ -22,6 +22,7 @@ URI = "ecargo://available-sources"
 MAX_ROWS = 64
 MAX_PER_CONTEXT = 16
 MAX_FILE = 65536
+_LEGACY_CONTEXT = object()
 
 
 class CatalogUnavailable(Exception):
@@ -162,9 +163,14 @@ class AvailableSources:
     def ready(self):
         self._snapshot()
 
-    def read(self, service, principal, client_id, resource):
+    def read(self, service, principal, client_id, resource, *, access_context=_LEGACY_CONTEXT):
         empty = {"sources": []}
-        if resource != self.resource or client_id not in self.clients or not _binding(principal):
+        if (
+            access_context is None
+            or resource != self.resource
+            or client_id not in self.clients
+            or not _binding(principal)
+        ):
             return empty
         try:
             rows = self._snapshot()
@@ -179,7 +185,10 @@ class AvailableSources:
                 ):
                     continue
                 try:
-                    doc = service.fetch(principal, row["anchor_id"])
+                    fetch_context = (
+                        principal if access_context is _LEGACY_CONTEXT else access_context
+                    )
+                    doc = service.fetch(fetch_context, row["anchor_id"])
                 except LookupError:
                     continue
                 # Fetch confirms current grant/external-transfer and immutable evidence

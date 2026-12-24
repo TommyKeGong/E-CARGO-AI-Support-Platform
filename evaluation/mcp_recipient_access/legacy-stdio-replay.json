@@ -1,0 +1,26 @@
+{
+  "synthetic": {
+    "tool_calls": 20,
+    "empty_default": true,
+    "only_search_fetch_args": true,
+    "same_session_revoke_and_reauthorize_new_id": true,
+    "old_id_mismatch_denied": true,
+    "invalid_missing_wrong_principal_empty": true,
+    "other_authorized_item_retained": true,
+    "normal_and_no_hit": true,
+    "modern_protocol": "2026-07-28",
+    "legacy_protocol": "2025-11-25",
+    "old_id": "ev1_9b3b63f8256b5bfc3961538d03fce69b6df73b1da25ed6795d37be7910c5011f",
+    "reapproved_id": "ev1_d20272adf88dc0babf3397ffc9be829ddeedfe6e12c89b84f6a60fda2717c79e"
+  },
+  "clean_empty_eof": true,
+  "known_database_env_refused_without_output": true,
+  "licensed": "not requested; synthetic only",
+  "mcp_sdk": "2.4.1",
+  "transport": "official spawned STDIO",
+  "network_listener": false,
+  "model_provider_calls": 0,
+  "database_config_used": false,
+  "temporary_packs_removed": true,
+  "platform": "linux"
+}

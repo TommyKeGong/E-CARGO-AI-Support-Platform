@@ -73,7 +73,7 @@ def render(doc: dict) -> str:
     )
 
 
-def add_receipts(app, service, resource: str):
+def add_receipts(app, service, resource: str, *, access_context=None):
     """Apply SDK authorization middleware to this route on its existing protected ASGI app."""
     endpoint = urlsplit(resource)
     expected_origin = f"{endpoint.scheme}://{endpoint.netloc}"
@@ -88,6 +88,8 @@ def add_receipts(app, service, resource: str):
             or READ_SCOPE not in token.scopes
             or not principal
         ):
+            out = PlainTextResponse("Evidence unavailable", status_code=404)
+        elif access_context is not None and (principal := access_context(token)) is None:
             out = PlainTextResponse("Evidence unavailable", status_code=404)
         elif not slots.acquire(blocking=False):
             out = PlainTextResponse("Service unavailable", status_code=503)

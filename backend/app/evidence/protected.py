@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
+from functools import partial
 from types import MappingProxyType
 from urllib.parse import urlsplit
 
@@ -129,7 +130,11 @@ class VerifiedAccessTokens:
 
 
 def protected_app(
-    service: EvidenceService, verifier: VerifiedAccessTokens, *, available_sources=None
+    service: EvidenceService,
+    verifier: VerifiedAccessTokens,
+    *,
+    available_sources=None,
+    access_context=None,
 ):
     policy = verifier.policy
 
@@ -137,13 +142,31 @@ def protected_app(
         token = get_access_token()
         if token is None or READ_SCOPE not in token.scopes or token.resource != policy.resource:
             return None
+        if access_context is not None:
+            return access_context(token)
         return (token.claims or {}).get("evidence_principal")
 
     async def read_catalog():
         token = get_access_token()
-        principal = request_principal()
-        if token is None or not principal:
+        context = request_principal()
+        if token is None or context is None:
             return {"sources": []}
+        principal = (token.claims or {}).get("evidence_principal")
+        if not principal:
+            return {"sources": []}
+        if access_context is not None:
+            # The opt-in catalog still checks its own principal/client permission;
+            # the exact evidence anchor must also pass the recipient-bound fetch.
+            return await anyio.to_thread.run_sync(
+                partial(
+                    available_sources.read,
+                    service,
+                    principal,
+                    token.client_id,
+                    token.resource,
+                    access_context=context,
+                )
+            )
         return await anyio.to_thread.run_sync(
             available_sources.read, service, principal, token.client_id, token.resource
         )
@@ -176,7 +199,7 @@ def protected_app(
         host=uri.hostname,
         transport_security=transport,
     )
-    if available_sources is not None:
+    if available_sources is not None or access_context is not None:
         # Legacy wire revisions do not carry cache hints. HTTP no-store is
         # defense-in-depth for opt-in responses, not a promise about host caches.
         class PrivateCatalogCacheControl:

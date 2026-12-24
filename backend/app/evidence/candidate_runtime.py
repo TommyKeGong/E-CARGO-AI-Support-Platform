@@ -9,6 +9,7 @@ import re
 import stat
 import time
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -108,6 +109,7 @@ class Settings:
     retrieval_mode: str
     max_visible: int = 500
     available_sources_manifest: Path | None = None
+    recipient_profile: str | None = None
 
 
 def _local_https_resource(value: str):
@@ -151,7 +153,10 @@ def read_settings(config_path: Path, *, transport_profile: str = "loopback") -> 
         not isinstance(sources_manifest, str) or not sources_manifest
     ):
         raise ValueError("Invalid available-sources manifest")
-    fields = set(doc) - {"max_visible", "available_sources_manifest"}
+    recipient_profile = doc.get("recipient_profile")
+    if "recipient_profile" in doc and recipient_profile != "recipient-bound-v1":
+        raise ValueError("Invalid explicit recipient profile")
+    fields = set(doc) - {"max_visible", "available_sources_manifest", "recipient_profile"}
     # A legacy BM25 config may have the complete recognized model fields. They
     # are never loaded in lexical mode. An incomplete or unknown profile is an error.
     has_profile = fields == common | model
@@ -216,6 +221,7 @@ def read_settings(config_path: Path, *, transport_profile: str = "loopback") -> 
         doc["retrieval_mode"],
         max_visible,
         root / sources_manifest if sources_manifest else None,
+        recipient_profile,
     )
 
 
@@ -306,7 +312,7 @@ def _database_url(expected_role: str):
     return url
 
 
-def _reader_preflight(engine, role: str):
+def _reader_preflight(engine, role: str, *, recipient_bound: bool = False):
     with engine.connect() as conn:
         who = (
             conn.execute(
@@ -367,7 +373,10 @@ def _reader_preflight(engine, role: str):
         """)
         ):
             raise ValueError("Unsafe database reader object privileges")
-        for relation in _REQUIRED_TABLES:
+        tables = _REQUIRED_TABLES
+        if recipient_bound:
+            tables += ("mcp_recipient_bindings", "mcp_recipient_transfers")
+        for relation in tables:
             # Relation names are fixed module constants; privilege strings are bound.
             name = f"public.{relation}"
             row = (
@@ -455,15 +464,32 @@ def build_candidate(config_path: str | Path, *, transport_profile: str = "loopba
                 ),
             },
         )
-        _reader_preflight(engine, settings.db_role)
+        recipient_bound = settings.recipient_profile == "recipient-bound-v1"
+        _reader_preflight(engine, settings.db_role, recipient_bound=recipient_bound)
+        resolver = None
+        if recipient_bound:
+            from .recipient_access import (
+                RecipientSQLRepository,
+                context_from_verified,
+                scoped_recipient_ranker,
+            )
+
+            repository = RecipientSQLRepository(engine, max_visible=settings.max_visible)
+            resolver = partial(context_from_verified, policy=verifier.policy)
+        else:
+            repository = SQLRepository(engine, max_visible=settings.max_visible)
         dense_ranker = None
         if settings.retrieval_mode != "bm25":
             if settings.model_dir is None:
                 raise ValueError("The requested ranking mode requires an encoder")
             encoder = LocalONNXEncoder(settings.model_dir)
-            dense_ranker = scoped_excerpt_ranker(engine, PROFILE, encoder.encode_query)
+            dense_ranker = (
+                scoped_recipient_ranker(engine, PROFILE, encoder.encode_query)
+                if recipient_bound
+                else scoped_excerpt_ranker(engine, PROFILE, encoder.encode_query)
+            )
         service = SafeEvidenceService(
-            SQLRepository(engine, max_visible=settings.max_visible),
+            repository,
             scoped_dense=dense_ranker,
             retrieval_mode=settings.retrieval_mode,
             receipt_resource=settings.resource,
@@ -479,13 +505,13 @@ def build_candidate(config_path: str | Path, *, transport_profile: str = "loopba
                 settings.clients,
             )
             catalog.ready()
-        app = protected_app(service, verifier, available_sources=catalog)
-        add_receipts(app, service, settings.resource)
+        app = protected_app(service, verifier, available_sources=catalog, access_context=resolver)
+        add_receipts(app, service, settings.resource, access_context=resolver)
 
         def health(request):
             try:
                 read_registry(settings)
-                _reader_preflight(engine, settings.db_role)
+                _reader_preflight(engine, settings.db_role, recipient_bound=recipient_bound)
                 if catalog is not None:
                     catalog.ready()
             except Exception:

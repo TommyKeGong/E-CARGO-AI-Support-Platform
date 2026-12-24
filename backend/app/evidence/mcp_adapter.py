@@ -35,7 +35,7 @@ class Document(Listing):
 
 def make_server(
     service: EvidenceService,
-    resolve_principal: Callable[[], str | None],
+    resolve_principal: Callable[[], object | None],
     *,
     auth=None,
     token_verifier=None,
