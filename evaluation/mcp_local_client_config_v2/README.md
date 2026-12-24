@@ -34,5 +34,18 @@ argv in an empty temporary working directory with actual SDK stdio pipes:
 initialize 2025-11-25 and discover 2026-07-28, fictional search/fetch,
 clean EOF exit0, verified both JSON forms and rejected arbitrary pack
 argument plus four malformed installation cases. No host configuration or
-network/model calls. See the `observed-*-linux-final.json` receipts. New CCD2
-has not run on Windows; Windows commands above are instructions, not evidence.
+network/model calls. See the `observed-*-linux-final.json` receipts.
+
+An independent operator then ran the current 73cf201 CCD2 packaged test
+on native Windows, separate from the legacy CCD1 check. The operator
+reported the sealed trial ZIP and all seven inner digests matched. In a
+dedicated Python 3.12 / official MCP 2.4.1 environment the actual generated
+argument vector launched the installed wheel; both the 2025-11-25 initialize
+and 2026-07-28 discover handshakes returned
+`1.0.0+git.73cf201762f6`, and each completed fictional search and fetch.
+The 13 wheel-member pins and distribution RECORD matched, both printed JSON
+forms agreed, four unsuitable installations and an arbitrary corpus path
+were rejected, and clean EOF returned 0. No real AI client settings were read
+and no network/model calls were made by the acceptance test. This paragraph
+summarizes the operator's own Windows output; the Linux JSON files remain
+Linux observations, not substituted Windows machine logs.

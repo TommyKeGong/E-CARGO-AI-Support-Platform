@@ -4,7 +4,7 @@
 
 ## 想先看效果：本机，不改线上
 
-1. 按 [Windows 快速说明](../evaluation/mcp_local_distribution/START-HERE.zh.md) 在独立 Python 3.12 环境安装已验证的版本。安装需要本机已有固定版本依赖，或经你同意从官方源下载。使用时不需要 Docker、数据库、Qwen、模型 Key 或互联网。
+1. 按 [当前版本的 Windows 三步说明](mcp-start-here.zh.md) 在独立 Python 3.12 环境安装已验证的版本。安装需要本机已有固定版本依赖，或经你同意从官方源下载。使用时不需要 Docker、数据库、Qwen、模型 Key 或互联网。
 2. 按 [人工试问步骤](../evaluation/mcp_local_evidence_try/README.md) 实际搜一个问题并选取一个结果。默认只含虚构材料，用于确认工具确实可用。对于真实论文，优先使用 [仅本机人工试用 J5a（Windows/Linux 真实通过）](../evaluation/mcp_local_paper_manual/README.md)：核验两篇指定版次的 PDF，先 dry-run 核对摘要，再明确确认只在本机阅读；可以直接问不含 DOI 的自然语言问题并查看证据。它不生成可外转包，也不授权外部 AI 取证。[J3 的两段开放论文包流程](../evaluation/mcp_local_paper_trial/README.md) 是另一个事务，只有操作者另行审查并批准对应外部接收方时才可使用。不要把未审批的书或整个资料库拷进去。
 3. 核对实际取回的**原文、论文、物理页码、摘录范围与版次**。找到论文不等于找到答案。同一页的几段资料可以有同一个链接。该本地试用不会自动连接任何商业 AI，也不测其回答质量。
 
