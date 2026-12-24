@@ -1,0 +1,67 @@
+{
+  "seed": "P1S-20261224-registered-v1",
+  "inputs": {
+    "corpus": "8474dca6ca78cc51a0892e181dc3cb704edc1c74e1eaca113305d042c5cef956",
+    "questions": "2c189d4338fc6650ec9ba8d57694abd062c08c8fb7ffaafdd7cf1e54ff8aa617",
+    "qrels": "cac0afe53d51fe2cc8a13ff8afcbedfb2d16c5594668e32d64001be9ab51ee6b",
+    "ranking": "9e7c380586c95a58d86240523fd2040cfe8bcb7b77c770970dd2a37f895446f2"
+  },
+  "public_protocol_sha256": "0d276cc8a1ca25210c5a0a366129942faa393478cd135b0c8da529e61b388ad1",
+  "case_counts": {
+    "P01": {
+      "retrieved_union": 8,
+      "matched_comparators": 2
+    },
+    "P02": {
+      "retrieved_union": 11,
+      "matched_comparators": 2
+    },
+    "P03": {
+      "retrieved_union": 10,
+      "matched_comparators": 2
+    },
+    "P04": {
+      "retrieved_union": 11,
+      "matched_comparators": 2
+    },
+    "P05": {
+      "retrieved_union": 9,
+      "matched_comparators": 2
+    },
+    "P06": {
+      "retrieved_union": 13,
+      "matched_comparators": 2
+    },
+    "P07": {
+      "retrieved_union": 10,
+      "matched_comparators": 2
+    },
+    "P08": {
+      "retrieved_union": 10,
+      "matched_comparators": 2
+    },
+    "P09": {
+      "retrieved_union": 11,
+      "matched_comparators": 2
+    },
+    "P10": {
+      "retrieved_union": 10,
+      "matched_comparators": 2
+    },
+    "P11": {
+      "retrieved_union": 0,
+      "matched_comparators": 0
+    },
+    "P12": {
+      "retrieved_union": 11,
+      "matched_comparators": 2
+    }
+  },
+  "total_retrieved_question_excerpt_pairs": 114,
+  "total_comparison_question_excerpt_pairs": 22,
+  "packet_sha256": {
+    "A": "8f4940f51a9881815802bb04050072a9b22426fb856b2a5946694d60d8a76b0f",
+    "B": "f5d2e7c34bd9f7afe049ee76757dc856bac03db77caf7f5496359bc986fcfee3"
+  },
+  "mask_map_sha256": "26d4f332628cd3f5926f68060835f5da0ca24baa6d8ee7a0ebc941556c366dfe"
+}
