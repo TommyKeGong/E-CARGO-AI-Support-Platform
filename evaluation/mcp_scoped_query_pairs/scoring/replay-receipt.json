@@ -1,0 +1,21 @@
+{
+  "initial_score_sha256": "b03f2acca691ecd319659ca747942b2e58c2b9e74308c5ead04af26e1ad154e7",
+  "adapter_sha256": "c74642b7141be43f927da8f8385bf35ee3652b420d398dfade28a24e1eb65169",
+  "qrels_sha256": "98663843a0e5c882b745cc20a482ccf59cbb2fa8d8117150befe2c97a7ba941e",
+  "first_wire_sha256": "cdf9a85a09e617b2546b9141f109d0d2295739126cbbfa0fcb2bdf0fb3f041a8",
+  "replay_wire_sha256": "cdf9a85a09e617b2546b9141f109d0d2295739126cbbfa0fcb2bdf0fb3f041a8",
+  "synthetic_controls_sha256": "2478b96c37a40faaaf5dca67b53beae1c696f5321080d54b09cdc2d135744e23",
+  "first_scored_sha256": "b172a29884663d74169d21f62b46fd9d12e7032ef41c3f520465c94eda61959f",
+  "replay_scored_sha256": "b172a29884663d74169d21f62b46fd9d12e7032ef41c3f520465c94eda61959f",
+  "wire_bytes_equal": true,
+  "score_bytes_equal": true,
+  "schema_only_adaptation": "60 real and 48 synthetic control rows scored separately by original control criteria; unchanged original scoring and qrels",
+  "combined_108_verification_wire_sha256": "33c6e4661af4baa09a44dd3ad2dca8e9d1c5568bde89e0d0f11406dee05636e8",
+  "combined_108_original_score_sha256": "e4b13a6cd85bf1dce5b15745a81cc101c6b3ce68157d608b0f4768928508bd7e",
+  "adapted_and_combined_method_results_equal": true,
+  "adapted_and_combined_control_pass_count_details_equal": true,
+  "family_summary_sha256": "0c30738de08e90711918db98f15288e32b6c970c7a92a86aa2e8da48e02c436e",
+  "synthetic_controls_rows": 48,
+  "real_controls_rows": 60,
+  "quality_rows": 192
+}

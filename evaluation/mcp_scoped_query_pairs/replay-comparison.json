@@ -1,0 +1,44 @@
+{
+  "purpose": "independent raw receipt reproducibility only, no labels or quality scores",
+  "first_sha256": "cdf9a85a09e617b2546b9141f109d0d2295739126cbbfa0fcb2bdf0fb3f041a8",
+  "replay_sha256": "cdf9a85a09e617b2546b9141f109d0d2295739126cbbfa0fcb2bdf0fb3f041a8",
+  "whole_receipt_byte_identical": true,
+  "query_rows": {
+    "count": 192,
+    "field_equal_rows": {
+      "search_results": 192,
+      "fetch_results": 192,
+      "packed_evidence_ids": 192,
+      "packed_excerpt_ids": 192,
+      "packed_unicode_chars": 192,
+      "scope_trace": 192,
+      "status": 192,
+      "error": 192,
+      "search_calls": 192,
+      "fetch_calls": 192,
+      "query_encoder_calls": 192
+    }
+  },
+  "functional_controls": {
+    "count": 60,
+    "field_equal_rows": {
+      "search_results": 60,
+      "fetch_results": 60,
+      "packed_evidence_ids": 60,
+      "packed_excerpt_ids": 60,
+      "packed_unicode_chars": 60,
+      "scope_trace": 60,
+      "status": 60,
+      "error": 60,
+      "search_calls": 60,
+      "fetch_calls": 60,
+      "query_encoder_calls": 60
+    }
+  },
+  "scope_pairs_equal": true,
+  "raw_search_calls_total": 504,
+  "raw_fetch_calls_total": 2280,
+  "both_clusters_stopped": true,
+  "generation_calls": 0,
+  "external_ai_hosts": 0
+}

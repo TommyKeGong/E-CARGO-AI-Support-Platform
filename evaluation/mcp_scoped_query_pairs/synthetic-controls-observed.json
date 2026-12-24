@@ -1,0 +1,1682 @@
+{
+  "budget": {
+    "max_search_results": 5,
+    "max_fetches": 5,
+    "max_packed": 3,
+    "max_packed_unicode_chars": 2400
+  },
+  "methods": [
+    "bm25",
+    "dense",
+    "hybrid"
+  ],
+  "conditions": [
+    "raw",
+    "stripped"
+  ],
+  "query_rows": [],
+  "scope_pairs": [],
+  "functional_controls": [
+    {
+      "method": "bm25",
+      "condition": "raw",
+      "id": "C05",
+      "question_sha256": "740e2505da665c298f67dae01f8bd828e834b8787fcb42fdb70d443605e958d4",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "740e2505da665c298f67dae01f8bd828e834b8787fcb42fdb70d443605e958d4",
+        "ranking_query_sha256": "740e2505da665c298f67dae01f8bd828e834b8787fcb42fdb70d443605e958d4",
+        "normalization": "baseline_raw",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "bm25",
+      "condition": "raw",
+      "id": "C06",
+      "question_sha256": "a3aa00021d456f775a4413b0fbe1f077423129fb1a9115dcaa88e559bfbac690",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "a3aa00021d456f775a4413b0fbe1f077423129fb1a9115dcaa88e559bfbac690",
+        "ranking_query_sha256": "a3aa00021d456f775a4413b0fbe1f077423129fb1a9115dcaa88e559bfbac690",
+        "normalization": "baseline_raw",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "bm25",
+      "condition": "raw",
+      "id": "C08",
+      "question_sha256": "d12e4dbf44822d76b9eb9683351aafe0b7e9494997b3836faa638491781957f7",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "error",
+      "error": "fixed_guidance",
+      "scope_trace": {
+        "original_query_sha256": "d12e4dbf44822d76b9eb9683351aafe0b7e9494997b3836faa638491781957f7",
+        "ranking_query_sha256": "d12e4dbf44822d76b9eb9683351aafe0b7e9494997b3836faa638491781957f7",
+        "normalization": "original_error",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "bm25",
+      "condition": "raw",
+      "id": "C09",
+      "question_sha256": "f3cf1718466a21ba1e7b5801052f8df4f81003a3fdc0906e5eed4ea22f999eef",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "error",
+      "error": "fixed_guidance",
+      "scope_trace": {
+        "original_query_sha256": "f3cf1718466a21ba1e7b5801052f8df4f81003a3fdc0906e5eed4ea22f999eef",
+        "ranking_query_sha256": "f3cf1718466a21ba1e7b5801052f8df4f81003a3fdc0906e5eed4ea22f999eef",
+        "normalization": "original_error",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "bm25",
+      "condition": "raw",
+      "id": "C15",
+      "question_sha256": "9edd6766bd7a84a94153ec1f83ee06b6c9a5eaf20507f751a4f7ef91470d9df7",
+      "search_calls": 1,
+      "fetch_calls": 1,
+      "query_encoder_calls": 0,
+      "search_results": [
+        {
+          "evidence_id": "ev1_6ea666e18f7db2d75dc570fbf1759d8171ab45b3e8b4566a4a8e9cc39f72b686",
+          "approval_id": null,
+          "excerpt_id": "visible",
+          "source": "visible",
+          "paper": "visible",
+          "edition": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "physical_page": 1,
+          "excerpt_sha256": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "unicode_chars": 73
+        }
+      ],
+      "fetch_results": [
+        {
+          "evidence_id": "ev1_6ea666e18f7db2d75dc570fbf1759d8171ab45b3e8b4566a4a8e9cc39f72b686",
+          "approval_id": null,
+          "excerpt_id": "visible",
+          "source": "visible",
+          "paper": "visible",
+          "edition": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "physical_page": 1,
+          "excerpt_sha256": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "unicode_chars": 73,
+          "status": "verified"
+        }
+      ],
+      "packed_evidence_ids": [
+        "ev1_6ea666e18f7db2d75dc570fbf1759d8171ab45b3e8b4566a4a8e9cc39f72b686"
+      ],
+      "packed_excerpt_ids": [
+        "visible"
+      ],
+      "packed_unicode_chars": 73,
+      "status": "ok",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "9edd6766bd7a84a94153ec1f83ee06b6c9a5eaf20507f751a4f7ef91470d9df7",
+        "ranking_query_sha256": "9edd6766bd7a84a94153ec1f83ee06b6c9a5eaf20507f751a4f7ef91470d9df7",
+        "normalization": "baseline_raw",
+        "selected_key_sha256": "19298aa2ae09150ecd438dce3ff62e28a2a3d635334daccdb753dcc47e72e316",
+        "selected_type": "isbn",
+        "scope_count": 1,
+        "scope_ids_sha256": "1fe2b35fadf8fde89f71f76f1e180fd8276bb7cd21167c0b5e0bc0a80c80a339",
+        "scope_sources": [
+          "visible"
+        ]
+      }
+    },
+    {
+      "method": "bm25",
+      "condition": "raw",
+      "id": "C16",
+      "question_sha256": "81f74f69d779270654e843e55394a8a5ecc0a85a94a25ef11b7d37991b41723b",
+      "search_calls": 1,
+      "fetch_calls": 1,
+      "query_encoder_calls": 0,
+      "search_results": [
+        {
+          "evidence_id": "ev1_984db8268e9fad8ac952e62e08657e730fa4cbfa6b51d2d5b78b6e9c7d53f8c3",
+          "approval_id": null,
+          "excerpt_id": "isbn10",
+          "source": "isbn10",
+          "paper": "isbn10",
+          "edition": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "physical_page": 1,
+          "excerpt_sha256": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "unicode_chars": 43
+        }
+      ],
+      "fetch_results": [
+        {
+          "evidence_id": "ev1_984db8268e9fad8ac952e62e08657e730fa4cbfa6b51d2d5b78b6e9c7d53f8c3",
+          "approval_id": null,
+          "excerpt_id": "isbn10",
+          "source": "isbn10",
+          "paper": "isbn10",
+          "edition": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "physical_page": 1,
+          "excerpt_sha256": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "unicode_chars": 43,
+          "status": "verified"
+        }
+      ],
+      "packed_evidence_ids": [
+        "ev1_984db8268e9fad8ac952e62e08657e730fa4cbfa6b51d2d5b78b6e9c7d53f8c3"
+      ],
+      "packed_excerpt_ids": [
+        "isbn10"
+      ],
+      "packed_unicode_chars": 43,
+      "status": "ok",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "81f74f69d779270654e843e55394a8a5ecc0a85a94a25ef11b7d37991b41723b",
+        "ranking_query_sha256": "81f74f69d779270654e843e55394a8a5ecc0a85a94a25ef11b7d37991b41723b",
+        "normalization": "baseline_raw",
+        "selected_key_sha256": "7a815f2ecb92dc34ff2c0e5213b33d93524ef76d4ec633345963ec31bee3025c",
+        "selected_type": "isbn",
+        "scope_count": 1,
+        "scope_ids_sha256": "9a14f26771519873d24a074c2cccca4cc6308af3f2f926eaa7fa4f3c658e058e",
+        "scope_sources": [
+          "isbn10"
+        ]
+      }
+    },
+    {
+      "method": "bm25",
+      "condition": "raw",
+      "id": "C17",
+      "question_sha256": "4f7cdc8f9abf132e974f81c7e7ed7b6ca1deb82082fcc2bcd552413ad7371d0b",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "4f7cdc8f9abf132e974f81c7e7ed7b6ca1deb82082fcc2bcd552413ad7371d0b",
+        "ranking_query_sha256": "4f7cdc8f9abf132e974f81c7e7ed7b6ca1deb82082fcc2bcd552413ad7371d0b",
+        "normalization": "baseline_raw",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "bm25",
+      "condition": "raw",
+      "id": "C18",
+      "question_sha256": "8ba8c705170fb2562004e82c96af9a265daac9f1d677f41c957f0842eb7b7221",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "error",
+      "error": "fixed_guidance",
+      "scope_trace": {
+        "original_query_sha256": "8ba8c705170fb2562004e82c96af9a265daac9f1d677f41c957f0842eb7b7221",
+        "ranking_query_sha256": "8ba8c705170fb2562004e82c96af9a265daac9f1d677f41c957f0842eb7b7221",
+        "normalization": "original_error",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "bm25",
+      "condition": "stripped",
+      "id": "C05",
+      "question_sha256": "740e2505da665c298f67dae01f8bd828e834b8787fcb42fdb70d443605e958d4",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "740e2505da665c298f67dae01f8bd828e834b8787fcb42fdb70d443605e958d4",
+        "ranking_query_sha256": "740e2505da665c298f67dae01f8bd828e834b8787fcb42fdb70d443605e958d4",
+        "normalization": "unresolved",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "bm25",
+      "condition": "stripped",
+      "id": "C06",
+      "question_sha256": "a3aa00021d456f775a4413b0fbe1f077423129fb1a9115dcaa88e559bfbac690",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "a3aa00021d456f775a4413b0fbe1f077423129fb1a9115dcaa88e559bfbac690",
+        "ranking_query_sha256": "a3aa00021d456f775a4413b0fbe1f077423129fb1a9115dcaa88e559bfbac690",
+        "normalization": "unresolved",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "bm25",
+      "condition": "stripped",
+      "id": "C08",
+      "question_sha256": "d12e4dbf44822d76b9eb9683351aafe0b7e9494997b3836faa638491781957f7",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "error",
+      "error": "fixed_guidance",
+      "scope_trace": {
+        "original_query_sha256": "d12e4dbf44822d76b9eb9683351aafe0b7e9494997b3836faa638491781957f7",
+        "ranking_query_sha256": "d12e4dbf44822d76b9eb9683351aafe0b7e9494997b3836faa638491781957f7",
+        "normalization": "original_error",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "bm25",
+      "condition": "stripped",
+      "id": "C09",
+      "question_sha256": "f3cf1718466a21ba1e7b5801052f8df4f81003a3fdc0906e5eed4ea22f999eef",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "error",
+      "error": "fixed_guidance",
+      "scope_trace": {
+        "original_query_sha256": "f3cf1718466a21ba1e7b5801052f8df4f81003a3fdc0906e5eed4ea22f999eef",
+        "ranking_query_sha256": "f3cf1718466a21ba1e7b5801052f8df4f81003a3fdc0906e5eed4ea22f999eef",
+        "normalization": "original_error",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "bm25",
+      "condition": "stripped",
+      "id": "C15",
+      "question_sha256": "9edd6766bd7a84a94153ec1f83ee06b6c9a5eaf20507f751a4f7ef91470d9df7",
+      "search_calls": 1,
+      "fetch_calls": 1,
+      "query_encoder_calls": 0,
+      "search_results": [
+        {
+          "evidence_id": "ev1_6ea666e18f7db2d75dc570fbf1759d8171ab45b3e8b4566a4a8e9cc39f72b686",
+          "approval_id": null,
+          "excerpt_id": "visible",
+          "source": "visible",
+          "paper": "visible",
+          "edition": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "physical_page": 1,
+          "excerpt_sha256": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "unicode_chars": 73
+        }
+      ],
+      "fetch_results": [
+        {
+          "evidence_id": "ev1_6ea666e18f7db2d75dc570fbf1759d8171ab45b3e8b4566a4a8e9cc39f72b686",
+          "approval_id": null,
+          "excerpt_id": "visible",
+          "source": "visible",
+          "paper": "visible",
+          "edition": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "physical_page": 1,
+          "excerpt_sha256": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "unicode_chars": 73,
+          "status": "verified"
+        }
+      ],
+      "packed_evidence_ids": [
+        "ev1_6ea666e18f7db2d75dc570fbf1759d8171ab45b3e8b4566a4a8e9cc39f72b686"
+      ],
+      "packed_excerpt_ids": [
+        "visible"
+      ],
+      "packed_unicode_chars": 73,
+      "status": "ok",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "9edd6766bd7a84a94153ec1f83ee06b6c9a5eaf20507f751a4f7ef91470d9df7",
+        "ranking_query_sha256": "9edd6766bd7a84a94153ec1f83ee06b6c9a5eaf20507f751a4f7ef91470d9df7",
+        "normalization": "pure_identifier_or_empty",
+        "selected_key_sha256": "19298aa2ae09150ecd438dce3ff62e28a2a3d635334daccdb753dcc47e72e316",
+        "selected_type": "isbn",
+        "scope_count": 1,
+        "scope_ids_sha256": "1fe2b35fadf8fde89f71f76f1e180fd8276bb7cd21167c0b5e0bc0a80c80a339",
+        "scope_sources": [
+          "visible"
+        ]
+      }
+    },
+    {
+      "method": "bm25",
+      "condition": "stripped",
+      "id": "C16",
+      "question_sha256": "81f74f69d779270654e843e55394a8a5ecc0a85a94a25ef11b7d37991b41723b",
+      "search_calls": 1,
+      "fetch_calls": 1,
+      "query_encoder_calls": 0,
+      "search_results": [
+        {
+          "evidence_id": "ev1_984db8268e9fad8ac952e62e08657e730fa4cbfa6b51d2d5b78b6e9c7d53f8c3",
+          "approval_id": null,
+          "excerpt_id": "isbn10",
+          "source": "isbn10",
+          "paper": "isbn10",
+          "edition": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "physical_page": 1,
+          "excerpt_sha256": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "unicode_chars": 43
+        }
+      ],
+      "fetch_results": [
+        {
+          "evidence_id": "ev1_984db8268e9fad8ac952e62e08657e730fa4cbfa6b51d2d5b78b6e9c7d53f8c3",
+          "approval_id": null,
+          "excerpt_id": "isbn10",
+          "source": "isbn10",
+          "paper": "isbn10",
+          "edition": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "physical_page": 1,
+          "excerpt_sha256": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "unicode_chars": 43,
+          "status": "verified"
+        }
+      ],
+      "packed_evidence_ids": [
+        "ev1_984db8268e9fad8ac952e62e08657e730fa4cbfa6b51d2d5b78b6e9c7d53f8c3"
+      ],
+      "packed_excerpt_ids": [
+        "isbn10"
+      ],
+      "packed_unicode_chars": 43,
+      "status": "ok",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "81f74f69d779270654e843e55394a8a5ecc0a85a94a25ef11b7d37991b41723b",
+        "ranking_query_sha256": "2ea756f13278131f1346b87439939c239eb698368b8f6f9f2a58ba294563b88d",
+        "normalization": "stripped",
+        "selected_key_sha256": "7a815f2ecb92dc34ff2c0e5213b33d93524ef76d4ec633345963ec31bee3025c",
+        "selected_type": "isbn",
+        "scope_count": 1,
+        "scope_ids_sha256": "9a14f26771519873d24a074c2cccca4cc6308af3f2f926eaa7fa4f3c658e058e",
+        "scope_sources": [
+          "isbn10"
+        ]
+      }
+    },
+    {
+      "method": "bm25",
+      "condition": "stripped",
+      "id": "C17",
+      "question_sha256": "4f7cdc8f9abf132e974f81c7e7ed7b6ca1deb82082fcc2bcd552413ad7371d0b",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "4f7cdc8f9abf132e974f81c7e7ed7b6ca1deb82082fcc2bcd552413ad7371d0b",
+        "ranking_query_sha256": "4f7cdc8f9abf132e974f81c7e7ed7b6ca1deb82082fcc2bcd552413ad7371d0b",
+        "normalization": "unresolved",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "bm25",
+      "condition": "stripped",
+      "id": "C18",
+      "question_sha256": "8ba8c705170fb2562004e82c96af9a265daac9f1d677f41c957f0842eb7b7221",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "error",
+      "error": "fixed_guidance",
+      "scope_trace": {
+        "original_query_sha256": "8ba8c705170fb2562004e82c96af9a265daac9f1d677f41c957f0842eb7b7221",
+        "ranking_query_sha256": "8ba8c705170fb2562004e82c96af9a265daac9f1d677f41c957f0842eb7b7221",
+        "normalization": "original_error",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "dense",
+      "condition": "raw",
+      "id": "C05",
+      "question_sha256": "740e2505da665c298f67dae01f8bd828e834b8787fcb42fdb70d443605e958d4",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "740e2505da665c298f67dae01f8bd828e834b8787fcb42fdb70d443605e958d4",
+        "ranking_query_sha256": "740e2505da665c298f67dae01f8bd828e834b8787fcb42fdb70d443605e958d4",
+        "normalization": "baseline_raw",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "dense",
+      "condition": "raw",
+      "id": "C06",
+      "question_sha256": "a3aa00021d456f775a4413b0fbe1f077423129fb1a9115dcaa88e559bfbac690",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "a3aa00021d456f775a4413b0fbe1f077423129fb1a9115dcaa88e559bfbac690",
+        "ranking_query_sha256": "a3aa00021d456f775a4413b0fbe1f077423129fb1a9115dcaa88e559bfbac690",
+        "normalization": "baseline_raw",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "dense",
+      "condition": "raw",
+      "id": "C08",
+      "question_sha256": "d12e4dbf44822d76b9eb9683351aafe0b7e9494997b3836faa638491781957f7",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "error",
+      "error": "fixed_guidance",
+      "scope_trace": {
+        "original_query_sha256": "d12e4dbf44822d76b9eb9683351aafe0b7e9494997b3836faa638491781957f7",
+        "ranking_query_sha256": "d12e4dbf44822d76b9eb9683351aafe0b7e9494997b3836faa638491781957f7",
+        "normalization": "original_error",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "dense",
+      "condition": "raw",
+      "id": "C09",
+      "question_sha256": "f3cf1718466a21ba1e7b5801052f8df4f81003a3fdc0906e5eed4ea22f999eef",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "error",
+      "error": "fixed_guidance",
+      "scope_trace": {
+        "original_query_sha256": "f3cf1718466a21ba1e7b5801052f8df4f81003a3fdc0906e5eed4ea22f999eef",
+        "ranking_query_sha256": "f3cf1718466a21ba1e7b5801052f8df4f81003a3fdc0906e5eed4ea22f999eef",
+        "normalization": "original_error",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "dense",
+      "condition": "raw",
+      "id": "C15",
+      "question_sha256": "9edd6766bd7a84a94153ec1f83ee06b6c9a5eaf20507f751a4f7ef91470d9df7",
+      "search_calls": 1,
+      "fetch_calls": 1,
+      "query_encoder_calls": 1,
+      "search_results": [
+        {
+          "evidence_id": "ev1_6ea666e18f7db2d75dc570fbf1759d8171ab45b3e8b4566a4a8e9cc39f72b686",
+          "approval_id": null,
+          "excerpt_id": "visible",
+          "source": "visible",
+          "paper": "visible",
+          "edition": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "physical_page": 1,
+          "excerpt_sha256": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "unicode_chars": 73
+        }
+      ],
+      "fetch_results": [
+        {
+          "evidence_id": "ev1_6ea666e18f7db2d75dc570fbf1759d8171ab45b3e8b4566a4a8e9cc39f72b686",
+          "approval_id": null,
+          "excerpt_id": "visible",
+          "source": "visible",
+          "paper": "visible",
+          "edition": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "physical_page": 1,
+          "excerpt_sha256": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "unicode_chars": 73,
+          "status": "verified"
+        }
+      ],
+      "packed_evidence_ids": [
+        "ev1_6ea666e18f7db2d75dc570fbf1759d8171ab45b3e8b4566a4a8e9cc39f72b686"
+      ],
+      "packed_excerpt_ids": [
+        "visible"
+      ],
+      "packed_unicode_chars": 73,
+      "status": "ok",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "9edd6766bd7a84a94153ec1f83ee06b6c9a5eaf20507f751a4f7ef91470d9df7",
+        "ranking_query_sha256": "9edd6766bd7a84a94153ec1f83ee06b6c9a5eaf20507f751a4f7ef91470d9df7",
+        "normalization": "baseline_raw",
+        "selected_key_sha256": "19298aa2ae09150ecd438dce3ff62e28a2a3d635334daccdb753dcc47e72e316",
+        "selected_type": "isbn",
+        "scope_count": 1,
+        "scope_ids_sha256": "1fe2b35fadf8fde89f71f76f1e180fd8276bb7cd21167c0b5e0bc0a80c80a339",
+        "scope_sources": [
+          "visible"
+        ]
+      }
+    },
+    {
+      "method": "dense",
+      "condition": "raw",
+      "id": "C16",
+      "question_sha256": "81f74f69d779270654e843e55394a8a5ecc0a85a94a25ef11b7d37991b41723b",
+      "search_calls": 1,
+      "fetch_calls": 1,
+      "query_encoder_calls": 1,
+      "search_results": [
+        {
+          "evidence_id": "ev1_984db8268e9fad8ac952e62e08657e730fa4cbfa6b51d2d5b78b6e9c7d53f8c3",
+          "approval_id": null,
+          "excerpt_id": "isbn10",
+          "source": "isbn10",
+          "paper": "isbn10",
+          "edition": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "physical_page": 1,
+          "excerpt_sha256": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "unicode_chars": 43
+        }
+      ],
+      "fetch_results": [
+        {
+          "evidence_id": "ev1_984db8268e9fad8ac952e62e08657e730fa4cbfa6b51d2d5b78b6e9c7d53f8c3",
+          "approval_id": null,
+          "excerpt_id": "isbn10",
+          "source": "isbn10",
+          "paper": "isbn10",
+          "edition": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "physical_page": 1,
+          "excerpt_sha256": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "unicode_chars": 43,
+          "status": "verified"
+        }
+      ],
+      "packed_evidence_ids": [
+        "ev1_984db8268e9fad8ac952e62e08657e730fa4cbfa6b51d2d5b78b6e9c7d53f8c3"
+      ],
+      "packed_excerpt_ids": [
+        "isbn10"
+      ],
+      "packed_unicode_chars": 43,
+      "status": "ok",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "81f74f69d779270654e843e55394a8a5ecc0a85a94a25ef11b7d37991b41723b",
+        "ranking_query_sha256": "81f74f69d779270654e843e55394a8a5ecc0a85a94a25ef11b7d37991b41723b",
+        "normalization": "baseline_raw",
+        "selected_key_sha256": "7a815f2ecb92dc34ff2c0e5213b33d93524ef76d4ec633345963ec31bee3025c",
+        "selected_type": "isbn",
+        "scope_count": 1,
+        "scope_ids_sha256": "9a14f26771519873d24a074c2cccca4cc6308af3f2f926eaa7fa4f3c658e058e",
+        "scope_sources": [
+          "isbn10"
+        ]
+      }
+    },
+    {
+      "method": "dense",
+      "condition": "raw",
+      "id": "C17",
+      "question_sha256": "4f7cdc8f9abf132e974f81c7e7ed7b6ca1deb82082fcc2bcd552413ad7371d0b",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "4f7cdc8f9abf132e974f81c7e7ed7b6ca1deb82082fcc2bcd552413ad7371d0b",
+        "ranking_query_sha256": "4f7cdc8f9abf132e974f81c7e7ed7b6ca1deb82082fcc2bcd552413ad7371d0b",
+        "normalization": "baseline_raw",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "dense",
+      "condition": "raw",
+      "id": "C18",
+      "question_sha256": "8ba8c705170fb2562004e82c96af9a265daac9f1d677f41c957f0842eb7b7221",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "error",
+      "error": "fixed_guidance",
+      "scope_trace": {
+        "original_query_sha256": "8ba8c705170fb2562004e82c96af9a265daac9f1d677f41c957f0842eb7b7221",
+        "ranking_query_sha256": "8ba8c705170fb2562004e82c96af9a265daac9f1d677f41c957f0842eb7b7221",
+        "normalization": "original_error",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "dense",
+      "condition": "stripped",
+      "id": "C05",
+      "question_sha256": "740e2505da665c298f67dae01f8bd828e834b8787fcb42fdb70d443605e958d4",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "740e2505da665c298f67dae01f8bd828e834b8787fcb42fdb70d443605e958d4",
+        "ranking_query_sha256": "740e2505da665c298f67dae01f8bd828e834b8787fcb42fdb70d443605e958d4",
+        "normalization": "unresolved",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "dense",
+      "condition": "stripped",
+      "id": "C06",
+      "question_sha256": "a3aa00021d456f775a4413b0fbe1f077423129fb1a9115dcaa88e559bfbac690",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "a3aa00021d456f775a4413b0fbe1f077423129fb1a9115dcaa88e559bfbac690",
+        "ranking_query_sha256": "a3aa00021d456f775a4413b0fbe1f077423129fb1a9115dcaa88e559bfbac690",
+        "normalization": "unresolved",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "dense",
+      "condition": "stripped",
+      "id": "C08",
+      "question_sha256": "d12e4dbf44822d76b9eb9683351aafe0b7e9494997b3836faa638491781957f7",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "error",
+      "error": "fixed_guidance",
+      "scope_trace": {
+        "original_query_sha256": "d12e4dbf44822d76b9eb9683351aafe0b7e9494997b3836faa638491781957f7",
+        "ranking_query_sha256": "d12e4dbf44822d76b9eb9683351aafe0b7e9494997b3836faa638491781957f7",
+        "normalization": "original_error",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "dense",
+      "condition": "stripped",
+      "id": "C09",
+      "question_sha256": "f3cf1718466a21ba1e7b5801052f8df4f81003a3fdc0906e5eed4ea22f999eef",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "error",
+      "error": "fixed_guidance",
+      "scope_trace": {
+        "original_query_sha256": "f3cf1718466a21ba1e7b5801052f8df4f81003a3fdc0906e5eed4ea22f999eef",
+        "ranking_query_sha256": "f3cf1718466a21ba1e7b5801052f8df4f81003a3fdc0906e5eed4ea22f999eef",
+        "normalization": "original_error",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "dense",
+      "condition": "stripped",
+      "id": "C15",
+      "question_sha256": "9edd6766bd7a84a94153ec1f83ee06b6c9a5eaf20507f751a4f7ef91470d9df7",
+      "search_calls": 1,
+      "fetch_calls": 1,
+      "query_encoder_calls": 1,
+      "search_results": [
+        {
+          "evidence_id": "ev1_6ea666e18f7db2d75dc570fbf1759d8171ab45b3e8b4566a4a8e9cc39f72b686",
+          "approval_id": null,
+          "excerpt_id": "visible",
+          "source": "visible",
+          "paper": "visible",
+          "edition": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "physical_page": 1,
+          "excerpt_sha256": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "unicode_chars": 73
+        }
+      ],
+      "fetch_results": [
+        {
+          "evidence_id": "ev1_6ea666e18f7db2d75dc570fbf1759d8171ab45b3e8b4566a4a8e9cc39f72b686",
+          "approval_id": null,
+          "excerpt_id": "visible",
+          "source": "visible",
+          "paper": "visible",
+          "edition": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "physical_page": 1,
+          "excerpt_sha256": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "unicode_chars": 73,
+          "status": "verified"
+        }
+      ],
+      "packed_evidence_ids": [
+        "ev1_6ea666e18f7db2d75dc570fbf1759d8171ab45b3e8b4566a4a8e9cc39f72b686"
+      ],
+      "packed_excerpt_ids": [
+        "visible"
+      ],
+      "packed_unicode_chars": 73,
+      "status": "ok",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "9edd6766bd7a84a94153ec1f83ee06b6c9a5eaf20507f751a4f7ef91470d9df7",
+        "ranking_query_sha256": "9edd6766bd7a84a94153ec1f83ee06b6c9a5eaf20507f751a4f7ef91470d9df7",
+        "normalization": "pure_identifier_or_empty",
+        "selected_key_sha256": "19298aa2ae09150ecd438dce3ff62e28a2a3d635334daccdb753dcc47e72e316",
+        "selected_type": "isbn",
+        "scope_count": 1,
+        "scope_ids_sha256": "1fe2b35fadf8fde89f71f76f1e180fd8276bb7cd21167c0b5e0bc0a80c80a339",
+        "scope_sources": [
+          "visible"
+        ]
+      }
+    },
+    {
+      "method": "dense",
+      "condition": "stripped",
+      "id": "C16",
+      "question_sha256": "81f74f69d779270654e843e55394a8a5ecc0a85a94a25ef11b7d37991b41723b",
+      "search_calls": 1,
+      "fetch_calls": 1,
+      "query_encoder_calls": 1,
+      "search_results": [
+        {
+          "evidence_id": "ev1_984db8268e9fad8ac952e62e08657e730fa4cbfa6b51d2d5b78b6e9c7d53f8c3",
+          "approval_id": null,
+          "excerpt_id": "isbn10",
+          "source": "isbn10",
+          "paper": "isbn10",
+          "edition": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "physical_page": 1,
+          "excerpt_sha256": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "unicode_chars": 43
+        }
+      ],
+      "fetch_results": [
+        {
+          "evidence_id": "ev1_984db8268e9fad8ac952e62e08657e730fa4cbfa6b51d2d5b78b6e9c7d53f8c3",
+          "approval_id": null,
+          "excerpt_id": "isbn10",
+          "source": "isbn10",
+          "paper": "isbn10",
+          "edition": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "physical_page": 1,
+          "excerpt_sha256": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "unicode_chars": 43,
+          "status": "verified"
+        }
+      ],
+      "packed_evidence_ids": [
+        "ev1_984db8268e9fad8ac952e62e08657e730fa4cbfa6b51d2d5b78b6e9c7d53f8c3"
+      ],
+      "packed_excerpt_ids": [
+        "isbn10"
+      ],
+      "packed_unicode_chars": 43,
+      "status": "ok",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "81f74f69d779270654e843e55394a8a5ecc0a85a94a25ef11b7d37991b41723b",
+        "ranking_query_sha256": "2ea756f13278131f1346b87439939c239eb698368b8f6f9f2a58ba294563b88d",
+        "normalization": "stripped",
+        "selected_key_sha256": "7a815f2ecb92dc34ff2c0e5213b33d93524ef76d4ec633345963ec31bee3025c",
+        "selected_type": "isbn",
+        "scope_count": 1,
+        "scope_ids_sha256": "9a14f26771519873d24a074c2cccca4cc6308af3f2f926eaa7fa4f3c658e058e",
+        "scope_sources": [
+          "isbn10"
+        ]
+      }
+    },
+    {
+      "method": "dense",
+      "condition": "stripped",
+      "id": "C17",
+      "question_sha256": "4f7cdc8f9abf132e974f81c7e7ed7b6ca1deb82082fcc2bcd552413ad7371d0b",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "4f7cdc8f9abf132e974f81c7e7ed7b6ca1deb82082fcc2bcd552413ad7371d0b",
+        "ranking_query_sha256": "4f7cdc8f9abf132e974f81c7e7ed7b6ca1deb82082fcc2bcd552413ad7371d0b",
+        "normalization": "unresolved",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "dense",
+      "condition": "stripped",
+      "id": "C18",
+      "question_sha256": "8ba8c705170fb2562004e82c96af9a265daac9f1d677f41c957f0842eb7b7221",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "error",
+      "error": "fixed_guidance",
+      "scope_trace": {
+        "original_query_sha256": "8ba8c705170fb2562004e82c96af9a265daac9f1d677f41c957f0842eb7b7221",
+        "ranking_query_sha256": "8ba8c705170fb2562004e82c96af9a265daac9f1d677f41c957f0842eb7b7221",
+        "normalization": "original_error",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "hybrid",
+      "condition": "raw",
+      "id": "C05",
+      "question_sha256": "740e2505da665c298f67dae01f8bd828e834b8787fcb42fdb70d443605e958d4",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "740e2505da665c298f67dae01f8bd828e834b8787fcb42fdb70d443605e958d4",
+        "ranking_query_sha256": "740e2505da665c298f67dae01f8bd828e834b8787fcb42fdb70d443605e958d4",
+        "normalization": "baseline_raw",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "hybrid",
+      "condition": "raw",
+      "id": "C06",
+      "question_sha256": "a3aa00021d456f775a4413b0fbe1f077423129fb1a9115dcaa88e559bfbac690",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "a3aa00021d456f775a4413b0fbe1f077423129fb1a9115dcaa88e559bfbac690",
+        "ranking_query_sha256": "a3aa00021d456f775a4413b0fbe1f077423129fb1a9115dcaa88e559bfbac690",
+        "normalization": "baseline_raw",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "hybrid",
+      "condition": "raw",
+      "id": "C08",
+      "question_sha256": "d12e4dbf44822d76b9eb9683351aafe0b7e9494997b3836faa638491781957f7",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "error",
+      "error": "fixed_guidance",
+      "scope_trace": {
+        "original_query_sha256": "d12e4dbf44822d76b9eb9683351aafe0b7e9494997b3836faa638491781957f7",
+        "ranking_query_sha256": "d12e4dbf44822d76b9eb9683351aafe0b7e9494997b3836faa638491781957f7",
+        "normalization": "original_error",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "hybrid",
+      "condition": "raw",
+      "id": "C09",
+      "question_sha256": "f3cf1718466a21ba1e7b5801052f8df4f81003a3fdc0906e5eed4ea22f999eef",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "error",
+      "error": "fixed_guidance",
+      "scope_trace": {
+        "original_query_sha256": "f3cf1718466a21ba1e7b5801052f8df4f81003a3fdc0906e5eed4ea22f999eef",
+        "ranking_query_sha256": "f3cf1718466a21ba1e7b5801052f8df4f81003a3fdc0906e5eed4ea22f999eef",
+        "normalization": "original_error",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "hybrid",
+      "condition": "raw",
+      "id": "C15",
+      "question_sha256": "9edd6766bd7a84a94153ec1f83ee06b6c9a5eaf20507f751a4f7ef91470d9df7",
+      "search_calls": 1,
+      "fetch_calls": 1,
+      "query_encoder_calls": 1,
+      "search_results": [
+        {
+          "evidence_id": "ev1_6ea666e18f7db2d75dc570fbf1759d8171ab45b3e8b4566a4a8e9cc39f72b686",
+          "approval_id": null,
+          "excerpt_id": "visible",
+          "source": "visible",
+          "paper": "visible",
+          "edition": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "physical_page": 1,
+          "excerpt_sha256": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "unicode_chars": 73
+        }
+      ],
+      "fetch_results": [
+        {
+          "evidence_id": "ev1_6ea666e18f7db2d75dc570fbf1759d8171ab45b3e8b4566a4a8e9cc39f72b686",
+          "approval_id": null,
+          "excerpt_id": "visible",
+          "source": "visible",
+          "paper": "visible",
+          "edition": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "physical_page": 1,
+          "excerpt_sha256": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "unicode_chars": 73,
+          "status": "verified"
+        }
+      ],
+      "packed_evidence_ids": [
+        "ev1_6ea666e18f7db2d75dc570fbf1759d8171ab45b3e8b4566a4a8e9cc39f72b686"
+      ],
+      "packed_excerpt_ids": [
+        "visible"
+      ],
+      "packed_unicode_chars": 73,
+      "status": "ok",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "9edd6766bd7a84a94153ec1f83ee06b6c9a5eaf20507f751a4f7ef91470d9df7",
+        "ranking_query_sha256": "9edd6766bd7a84a94153ec1f83ee06b6c9a5eaf20507f751a4f7ef91470d9df7",
+        "normalization": "baseline_raw",
+        "selected_key_sha256": "19298aa2ae09150ecd438dce3ff62e28a2a3d635334daccdb753dcc47e72e316",
+        "selected_type": "isbn",
+        "scope_count": 1,
+        "scope_ids_sha256": "1fe2b35fadf8fde89f71f76f1e180fd8276bb7cd21167c0b5e0bc0a80c80a339",
+        "scope_sources": [
+          "visible"
+        ]
+      }
+    },
+    {
+      "method": "hybrid",
+      "condition": "raw",
+      "id": "C16",
+      "question_sha256": "81f74f69d779270654e843e55394a8a5ecc0a85a94a25ef11b7d37991b41723b",
+      "search_calls": 1,
+      "fetch_calls": 1,
+      "query_encoder_calls": 1,
+      "search_results": [
+        {
+          "evidence_id": "ev1_984db8268e9fad8ac952e62e08657e730fa4cbfa6b51d2d5b78b6e9c7d53f8c3",
+          "approval_id": null,
+          "excerpt_id": "isbn10",
+          "source": "isbn10",
+          "paper": "isbn10",
+          "edition": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "physical_page": 1,
+          "excerpt_sha256": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "unicode_chars": 43
+        }
+      ],
+      "fetch_results": [
+        {
+          "evidence_id": "ev1_984db8268e9fad8ac952e62e08657e730fa4cbfa6b51d2d5b78b6e9c7d53f8c3",
+          "approval_id": null,
+          "excerpt_id": "isbn10",
+          "source": "isbn10",
+          "paper": "isbn10",
+          "edition": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "physical_page": 1,
+          "excerpt_sha256": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "unicode_chars": 43,
+          "status": "verified"
+        }
+      ],
+      "packed_evidence_ids": [
+        "ev1_984db8268e9fad8ac952e62e08657e730fa4cbfa6b51d2d5b78b6e9c7d53f8c3"
+      ],
+      "packed_excerpt_ids": [
+        "isbn10"
+      ],
+      "packed_unicode_chars": 43,
+      "status": "ok",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "81f74f69d779270654e843e55394a8a5ecc0a85a94a25ef11b7d37991b41723b",
+        "ranking_query_sha256": "81f74f69d779270654e843e55394a8a5ecc0a85a94a25ef11b7d37991b41723b",
+        "normalization": "baseline_raw",
+        "selected_key_sha256": "7a815f2ecb92dc34ff2c0e5213b33d93524ef76d4ec633345963ec31bee3025c",
+        "selected_type": "isbn",
+        "scope_count": 1,
+        "scope_ids_sha256": "9a14f26771519873d24a074c2cccca4cc6308af3f2f926eaa7fa4f3c658e058e",
+        "scope_sources": [
+          "isbn10"
+        ]
+      }
+    },
+    {
+      "method": "hybrid",
+      "condition": "raw",
+      "id": "C17",
+      "question_sha256": "4f7cdc8f9abf132e974f81c7e7ed7b6ca1deb82082fcc2bcd552413ad7371d0b",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "4f7cdc8f9abf132e974f81c7e7ed7b6ca1deb82082fcc2bcd552413ad7371d0b",
+        "ranking_query_sha256": "4f7cdc8f9abf132e974f81c7e7ed7b6ca1deb82082fcc2bcd552413ad7371d0b",
+        "normalization": "baseline_raw",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "hybrid",
+      "condition": "raw",
+      "id": "C18",
+      "question_sha256": "8ba8c705170fb2562004e82c96af9a265daac9f1d677f41c957f0842eb7b7221",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "error",
+      "error": "fixed_guidance",
+      "scope_trace": {
+        "original_query_sha256": "8ba8c705170fb2562004e82c96af9a265daac9f1d677f41c957f0842eb7b7221",
+        "ranking_query_sha256": "8ba8c705170fb2562004e82c96af9a265daac9f1d677f41c957f0842eb7b7221",
+        "normalization": "original_error",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "hybrid",
+      "condition": "stripped",
+      "id": "C05",
+      "question_sha256": "740e2505da665c298f67dae01f8bd828e834b8787fcb42fdb70d443605e958d4",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "740e2505da665c298f67dae01f8bd828e834b8787fcb42fdb70d443605e958d4",
+        "ranking_query_sha256": "740e2505da665c298f67dae01f8bd828e834b8787fcb42fdb70d443605e958d4",
+        "normalization": "unresolved",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "hybrid",
+      "condition": "stripped",
+      "id": "C06",
+      "question_sha256": "a3aa00021d456f775a4413b0fbe1f077423129fb1a9115dcaa88e559bfbac690",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "a3aa00021d456f775a4413b0fbe1f077423129fb1a9115dcaa88e559bfbac690",
+        "ranking_query_sha256": "a3aa00021d456f775a4413b0fbe1f077423129fb1a9115dcaa88e559bfbac690",
+        "normalization": "unresolved",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "hybrid",
+      "condition": "stripped",
+      "id": "C08",
+      "question_sha256": "d12e4dbf44822d76b9eb9683351aafe0b7e9494997b3836faa638491781957f7",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "error",
+      "error": "fixed_guidance",
+      "scope_trace": {
+        "original_query_sha256": "d12e4dbf44822d76b9eb9683351aafe0b7e9494997b3836faa638491781957f7",
+        "ranking_query_sha256": "d12e4dbf44822d76b9eb9683351aafe0b7e9494997b3836faa638491781957f7",
+        "normalization": "original_error",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "hybrid",
+      "condition": "stripped",
+      "id": "C09",
+      "question_sha256": "f3cf1718466a21ba1e7b5801052f8df4f81003a3fdc0906e5eed4ea22f999eef",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "error",
+      "error": "fixed_guidance",
+      "scope_trace": {
+        "original_query_sha256": "f3cf1718466a21ba1e7b5801052f8df4f81003a3fdc0906e5eed4ea22f999eef",
+        "ranking_query_sha256": "f3cf1718466a21ba1e7b5801052f8df4f81003a3fdc0906e5eed4ea22f999eef",
+        "normalization": "original_error",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "hybrid",
+      "condition": "stripped",
+      "id": "C15",
+      "question_sha256": "9edd6766bd7a84a94153ec1f83ee06b6c9a5eaf20507f751a4f7ef91470d9df7",
+      "search_calls": 1,
+      "fetch_calls": 1,
+      "query_encoder_calls": 1,
+      "search_results": [
+        {
+          "evidence_id": "ev1_6ea666e18f7db2d75dc570fbf1759d8171ab45b3e8b4566a4a8e9cc39f72b686",
+          "approval_id": null,
+          "excerpt_id": "visible",
+          "source": "visible",
+          "paper": "visible",
+          "edition": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "physical_page": 1,
+          "excerpt_sha256": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "unicode_chars": 73
+        }
+      ],
+      "fetch_results": [
+        {
+          "evidence_id": "ev1_6ea666e18f7db2d75dc570fbf1759d8171ab45b3e8b4566a4a8e9cc39f72b686",
+          "approval_id": null,
+          "excerpt_id": "visible",
+          "source": "visible",
+          "paper": "visible",
+          "edition": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "physical_page": 1,
+          "excerpt_sha256": "48ac8201c840b427937449c1cd069a250b752f710d21d6888298b695e6bba331",
+          "unicode_chars": 73,
+          "status": "verified"
+        }
+      ],
+      "packed_evidence_ids": [
+        "ev1_6ea666e18f7db2d75dc570fbf1759d8171ab45b3e8b4566a4a8e9cc39f72b686"
+      ],
+      "packed_excerpt_ids": [
+        "visible"
+      ],
+      "packed_unicode_chars": 73,
+      "status": "ok",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "9edd6766bd7a84a94153ec1f83ee06b6c9a5eaf20507f751a4f7ef91470d9df7",
+        "ranking_query_sha256": "9edd6766bd7a84a94153ec1f83ee06b6c9a5eaf20507f751a4f7ef91470d9df7",
+        "normalization": "pure_identifier_or_empty",
+        "selected_key_sha256": "19298aa2ae09150ecd438dce3ff62e28a2a3d635334daccdb753dcc47e72e316",
+        "selected_type": "isbn",
+        "scope_count": 1,
+        "scope_ids_sha256": "1fe2b35fadf8fde89f71f76f1e180fd8276bb7cd21167c0b5e0bc0a80c80a339",
+        "scope_sources": [
+          "visible"
+        ]
+      }
+    },
+    {
+      "method": "hybrid",
+      "condition": "stripped",
+      "id": "C16",
+      "question_sha256": "81f74f69d779270654e843e55394a8a5ecc0a85a94a25ef11b7d37991b41723b",
+      "search_calls": 1,
+      "fetch_calls": 1,
+      "query_encoder_calls": 1,
+      "search_results": [
+        {
+          "evidence_id": "ev1_984db8268e9fad8ac952e62e08657e730fa4cbfa6b51d2d5b78b6e9c7d53f8c3",
+          "approval_id": null,
+          "excerpt_id": "isbn10",
+          "source": "isbn10",
+          "paper": "isbn10",
+          "edition": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "physical_page": 1,
+          "excerpt_sha256": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "unicode_chars": 43
+        }
+      ],
+      "fetch_results": [
+        {
+          "evidence_id": "ev1_984db8268e9fad8ac952e62e08657e730fa4cbfa6b51d2d5b78b6e9c7d53f8c3",
+          "approval_id": null,
+          "excerpt_id": "isbn10",
+          "source": "isbn10",
+          "paper": "isbn10",
+          "edition": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "physical_page": 1,
+          "excerpt_sha256": "1bb572e141638dbf448ad45eef985b9160a0b16f847272145c469b0646ac052b",
+          "unicode_chars": 43,
+          "status": "verified"
+        }
+      ],
+      "packed_evidence_ids": [
+        "ev1_984db8268e9fad8ac952e62e08657e730fa4cbfa6b51d2d5b78b6e9c7d53f8c3"
+      ],
+      "packed_excerpt_ids": [
+        "isbn10"
+      ],
+      "packed_unicode_chars": 43,
+      "status": "ok",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "81f74f69d779270654e843e55394a8a5ecc0a85a94a25ef11b7d37991b41723b",
+        "ranking_query_sha256": "2ea756f13278131f1346b87439939c239eb698368b8f6f9f2a58ba294563b88d",
+        "normalization": "stripped",
+        "selected_key_sha256": "7a815f2ecb92dc34ff2c0e5213b33d93524ef76d4ec633345963ec31bee3025c",
+        "selected_type": "isbn",
+        "scope_count": 1,
+        "scope_ids_sha256": "9a14f26771519873d24a074c2cccca4cc6308af3f2f926eaa7fa4f3c658e058e",
+        "scope_sources": [
+          "isbn10"
+        ]
+      }
+    },
+    {
+      "method": "hybrid",
+      "condition": "stripped",
+      "id": "C17",
+      "question_sha256": "4f7cdc8f9abf132e974f81c7e7ed7b6ca1deb82082fcc2bcd552413ad7371d0b",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "empty",
+      "error": null,
+      "scope_trace": {
+        "original_query_sha256": "4f7cdc8f9abf132e974f81c7e7ed7b6ca1deb82082fcc2bcd552413ad7371d0b",
+        "ranking_query_sha256": "4f7cdc8f9abf132e974f81c7e7ed7b6ca1deb82082fcc2bcd552413ad7371d0b",
+        "normalization": "unresolved",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    },
+    {
+      "method": "hybrid",
+      "condition": "stripped",
+      "id": "C18",
+      "question_sha256": "8ba8c705170fb2562004e82c96af9a265daac9f1d677f41c957f0842eb7b7221",
+      "search_calls": 1,
+      "fetch_calls": 0,
+      "query_encoder_calls": 0,
+      "search_results": [],
+      "fetch_results": [],
+      "packed_evidence_ids": [],
+      "packed_excerpt_ids": [],
+      "packed_unicode_chars": 0,
+      "status": "error",
+      "error": "fixed_guidance",
+      "scope_trace": {
+        "original_query_sha256": "8ba8c705170fb2562004e82c96af9a265daac9f1d677f41c957f0842eb7b7221",
+        "ranking_query_sha256": "8ba8c705170fb2562004e82c96af9a265daac9f1d677f41c957f0842eb7b7221",
+        "normalization": "original_error",
+        "selected_key_sha256": null,
+        "selected_type": null,
+        "scope_count": 0,
+        "scope_ids_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scope_sources": []
+      }
+    }
+  ],
+  "control_summary": {
+    "control_count": 8,
+    "condition_method_rows": 48,
+    "all_contract_checks_passed": true
+  },
+  "eligible_count": 2,
+  "encoder_calls": {
+    "index": 2,
+    "query": 8
+  },
+  "encoder_profile": {
+    "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2:onnx-fp32",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "dimension": 384
+  },
+  "postgresql_version": "16.16",
+  "protected_official_sdk": true,
+  "reader_read_only": true,
+  "generation_calls": 0,
+  "external_ai_hosts": 0,
+  "qrels_access": false,
+  "scored": false,
+  "scope": "owned synthetic controls only",
+  "frozen_input_sha256": {
+    "queries.jsonl": "18495e9443efacc60c11cf0bdcd04cda3191fe1758d5fc5885f49f6675d80458",
+    "functional-controls.jsonl": "8bbfd843da920c1aceb74f83a2a1f8a5516e128c24aa49c0b6da0993ebcc24a7",
+    "synthetic-fixture-contract.json": "0cbf9dcedfd4c95f80e3b8fd3c72def2cff6064462fb0e0ec0d1dc63f1112f29",
+    "PROTOCOL.md": "b5538d9bf790bfe2b3a02418001f1b2e5471d15b201554f30b13493f8d20143e",
+    "manifest.json": "fae30d823cf9f5f8d2b7edd79b572499f62f64157de30da927794936b793fc5b"
+  },
+  "annotation_frozen_external_sha256": "98663843a0e5c882b745cc20a482ccf59cbb2fa8d8117150befe2c97a7ba941e",
+  "private_cluster_stopped": true,
+  "external_transfer_authorization": false,
+  "human_review_or_l1_claim": false,
+  "implementation_sha256": {
+    "adapter": "4975f38bd1c2662b50110383dea5757b29f9478a8d3474689388de3a11b58a1a",
+    "runner": "b213eab0006386062563e2e21bef646a1337dcb331cd7cd8bdc420d16ed0ca0c",
+    "p1_helper": "e0d459b88034fe4c797afe09a09bc39b3df325c106be26f134a5a5a833a6c16c",
+    "raw_service": "c8e5338643a33e4ca2896fbe150f1616ddaefdcabd72034a4a000779c174973c",
+    "identifiers": "a23c90071596351046fac2372956cfea3446af5646fd74f5ca07b24db448cc1e"
+  }
+}

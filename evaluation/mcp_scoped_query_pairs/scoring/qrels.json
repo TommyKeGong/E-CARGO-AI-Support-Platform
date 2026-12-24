@@ -1,0 +1,952 @@
+{
+  "reviewer": "Independent AI reviewer, not human/expert gold; pre-ranking labels and curated-pool aliases, possibly non-exhaustive despite full per-source scan.",
+  "family_sha256": "23422f5438a6c7be1a5f0a7f1788764c4f3d901dd07cc0c351e268507533bb00",
+  "approved_metadata_sha256": "e94bce4aecc00c309fec6e881fb58b1000c493d20d16c65ca530e4c4d9f63906",
+  "private_approved_sha256": "8474dca6ca78cc51a0892e181dc3cb704edc1c74e1eaca113305d042c5cef956",
+  "per_source_review": {
+    "agra": {
+      "approved_spans_reviewed": 107,
+      "physical_pages": 35
+    },
+    "training": {
+      "approved_spans_reviewed": 46,
+      "physical_pages": 16
+    },
+    "privacy": {
+      "approved_spans_reviewed": 48,
+      "physical_pages": 33
+    },
+    "maintenance": {
+      "approved_spans_reviewed": 64,
+      "physical_pages": 25
+    },
+    "offload": {
+      "approved_spans_reviewed": 50,
+      "physical_pages": 31
+    }
+  },
+  "limitations": "All 315 approved spans read per article; full source relevant physical pages checked, no global exhaustive literature review. Offload overlay/held intervals remain excluded. Same semantic family labels for paraphrase/wrapper variants. Only aliases/physical pages and self-written paraphrases. No ranking, provider, or external host accessed.",
+  "criteria": "Required group alternatives are OR of minimal jointly sufficient alias sets (AND within set). A claimed distinction must be supported, not inferred from question alone. Source/PDF coverage, approved excerpt coverage and 5/3/2400 budget coverage distinct. Negative scope judgments based on model descriptions and constraints or explicit author exclusions, not keyword absence.",
+  "budget": {
+    "top5": 5,
+    "pack_items": 3,
+    "pack_unicode_chars": 2400
+  },
+  "questions": [
+    {
+      "id": "R01",
+      "doi": "10.3390/app162010298",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "Each project activity is a role with its own lower and upper allowable number of assigned personnel. A feasible assignment supplies at least the lower number and no more than the upper number, encoding the example staffing restrictions as bounds rather than a fixed crew size.",
+      "evidence_groups": [
+        {
+          "name": "Role-level minimum and maximum assigned member bounds",
+          "source_pages": {
+            "agra": [
+              9,
+              10,
+              21,
+              26
+            ]
+          },
+          "alternatives": [
+            [
+              "agra-gra-methods"
+            ],
+            [
+              "agra-adaptive-pool"
+            ],
+            [
+              "agra-exact-solver"
+            ],
+            [
+              "agra-project-role-model",
+              "agra-gra-methods"
+            ]
+          ],
+          "note": "Lower/upper role bounds in the approved methodology and feasible-member-subset descriptions are sufficient; exact definition and inequality are on printed physical p10; not a claim that the paper explicitly models worker safety or workspace geometry.",
+          "alias_pages": {
+            "agra-gra-methods": 1,
+            "agra-adaptive-pool": 21,
+            "agra-exact-solver": 26,
+            "agra-project-role-model": 1
+          }
+        }
+      ],
+      "source_caveats": [],
+      "oracle": {
+        "required_groups": 1,
+        "pool_available_groups": 1,
+        "minimum_ids_for_available_groups": 1,
+        "minimum_chars_at_that_id_count": 384,
+        "all_groups_coverable_top5": true,
+        "all_groups_coverable_pack": true
+      }
+    },
+    {
+      "id": "R02",
+      "doi": "10.3390/app162010298",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "Carry the activity\u2019s updated unfinished workload into the next decision, rather than using its initial full workload or fixed original duration. The schedule advances to the next completion event and uses current workload and newly assigned capabilities to recalculate duration; dependency and membership state also evolves.",
+      "evidence_groups": [
+        {
+          "name": "Remaining unfinished workload updated and retained across reassignment",
+          "source_pages": {
+            "agra": [
+              19,
+              21,
+              22,
+              32
+            ]
+          },
+          "alternatives": [
+            [
+              "agra-gra-methods"
+            ],
+            [
+              "agra-adaptive-benefit"
+            ],
+            [
+              "agra-advance-clock"
+            ],
+            [
+              "agra-member-release"
+            ],
+            [
+              "agra-unfinished-work"
+            ],
+            [
+              "agra-clock-vs-local"
+            ],
+            [
+              "agra-workload-release"
+            ],
+            [
+              "agra-methods-conclusion"
+            ],
+            [
+              "agra-ablation-purpose"
+            ],
+            [
+              "agra-ablation-result"
+            ]
+          ],
+          "note": "Core answer is remaining work, not required to recite vector names or all update steps; the final two passages explicitly identify remaining-work updates as a component or causal driver.",
+          "alias_pages": {
+            "agra-gra-methods": 1,
+            "agra-adaptive-benefit": 1,
+            "agra-advance-clock": 19,
+            "agra-member-release": 19,
+            "agra-unfinished-work": 21,
+            "agra-clock-vs-local": 21,
+            "agra-workload-release": 22,
+            "agra-methods-conclusion": 32,
+            "agra-ablation-purpose": 30,
+            "agra-ablation-result": 31
+          }
+        }
+      ],
+      "source_caveats": [],
+      "oracle": {
+        "required_groups": 1,
+        "pool_available_groups": 1,
+        "minimum_ids_for_available_groups": 1,
+        "minimum_chars_at_that_id_count": 329,
+        "all_groups_coverable_top5": true,
+        "all_groups_coverable_pack": true
+      }
+    },
+    {
+      "id": "R03",
+      "doi": "10.3390/app162010298",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "GGRA addresses the smaller problem of assigning members to concurrently executable roles so as to reduce aggregate role duration; AGRA embeds that local assignment procedure into the complete dependency graph, repeatedly re-identifying executable roles and updating/reassigning as tasks complete.",
+      "evidence_groups": [
+        {
+          "name": "GGRA local parallel assignment plus AGRA graph-level adaptive extension",
+          "source_pages": {
+            "agra": [
+              1,
+              12,
+              19,
+              20,
+              21,
+              23,
+              32
+            ]
+          },
+          "alternatives": [
+            [
+              "agra-gra-methods"
+            ],
+            [
+              "agra-local-global-objective"
+            ],
+            [
+              "agra-adaptive-pool"
+            ],
+            [
+              "agra-methods-conclusion"
+            ],
+            [
+              "agra-graph-subproblem"
+            ],
+            [
+              "agra-conclusion"
+            ],
+            [
+              "agra-greedy-fallback",
+              "agra-framework-comparison",
+              "agra-advance-clock"
+            ],
+            [
+              "agra-greedy-effect",
+              "agra-framework-comparison",
+              "agra-workload-release"
+            ]
+          ],
+          "note": "The local/global distinction alone suffices; an explicit proof of whole-project optimality is neither asked nor provided.",
+          "alias_pages": {
+            "agra-gra-methods": 1,
+            "agra-local-global-objective": 12,
+            "agra-adaptive-pool": 21,
+            "agra-methods-conclusion": 32,
+            "agra-graph-subproblem": 20,
+            "agra-conclusion": 32,
+            "agra-greedy-fallback": 17,
+            "agra-framework-comparison": 23,
+            "agra-advance-clock": 19,
+            "agra-greedy-effect": 25,
+            "agra-workload-release": 22
+          }
+        }
+      ],
+      "source_caveats": [],
+      "oracle": {
+        "required_groups": 1,
+        "pool_available_groups": 1,
+        "minimum_ids_for_available_groups": 1,
+        "minimum_chars_at_that_id_count": 263,
+        "all_groups_coverable_top5": true,
+        "all_groups_coverable_pack": true
+      }
+    },
+    {
+      "id": "R04",
+      "doi": "10.3390/buildings13020482",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "Training improvement is investigated as depending on prior professional capabilities rather than a uniform gain from equal duration. The authors report a cumulative effect: in their simulated conditions, higher prior knowledge and skill are positively associated with training performance.",
+      "evidence_groups": [
+        {
+          "name": "Training performance depends positively on prior skill in reported cumulative-effect experiment",
+          "source_pages": {
+            "training": [
+              1,
+              5,
+              13
+            ]
+          },
+          "alternatives": [
+            [
+              "training-abstract-results"
+            ],
+            [
+              "training-cumulative"
+            ]
+          ],
+          "alias_pages": {
+            "training-abstract-results": 1,
+            "training-cumulative": 13
+          }
+        }
+      ],
+      "source_caveats": [
+        "Do not turn this empirical/model-specific relationship into a universal monotonic causal law for every possible baseline: p5 also explicitly includes bounded room for improvement and other parameters."
+      ],
+      "oracle": {
+        "required_groups": 1,
+        "pool_available_groups": 1,
+        "minimum_ids_for_available_groups": 1,
+        "minimum_chars_at_that_id_count": 238,
+        "all_groups_coverable_top5": true,
+        "all_groups_coverable_pack": true
+      }
+    },
+    {
+      "id": "R05",
+      "doi": "10.3390/buildings13020482",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "The relevant horizon is the ongoing project ending at its specified final time. Training consumes working time without producing project benefit; improved qualifications contribute only after training and before project completion. If training ends after completion it produces no added benefit for that already-finished project.",
+      "evidence_groups": [
+        {
+          "name": "Training finishing after project completion does not contribute to that project",
+          "source_pages": {
+            "training": [
+              4,
+              6
+            ]
+          },
+          "alternatives": [
+            [
+              "training-no-redundancy"
+            ]
+          ],
+          "note": "The direct explanatory sentence supplies the required consequence; p6 defines post-training benefit through the project endpoint.",
+          "alias_pages": {
+            "training-no-redundancy": 4
+          }
+        }
+      ],
+      "source_caveats": [
+        "The preceding sentence in p4 appears to reverse the time-order relation in English, but its immediately following explanation and the p6 benefit interval explicitly support the project-horizon interpretation. Do not repeat the inconsistent wording as a guarantee."
+      ],
+      "oracle": {
+        "required_groups": 1,
+        "pool_available_groups": 1,
+        "minimum_ids_for_available_groups": 1,
+        "minimum_chars_at_that_id_count": 537,
+        "all_groups_coverable_top5": true,
+        "all_groups_coverable_pack": true
+      }
+    },
+    {
+      "id": "R06",
+      "doi": "10.3390/buildings13020482",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "Besides lost working time, represent direct program/role-dependent training cost and differences in personnel capabilities/starting qualification and potential skill improvement. Such variation changes the expected group benefit and later assignment.",
+      "evidence_groups": [
+        {
+          "name": "Different direct training costs and heterogeneous initial/potential capabilities",
+          "source_pages": {
+            "training": [
+              1,
+              2,
+              4,
+              12,
+              13
+            ]
+          },
+          "alternatives": [
+            [
+              "training-abstract-gap"
+            ],
+            [
+              "training-cost-definition"
+            ],
+            [
+              "training-training-objective"
+            ],
+            [
+              "training-contributions"
+            ],
+            [
+              "training-abstract-results"
+            ],
+            [
+              "training-cost-gap",
+              "training-reassign"
+            ],
+            [
+              "training-cost-basis",
+              "training-reassign"
+            ],
+            [
+              "training-cost-sensitivity",
+              "training-cumulative"
+            ],
+            [
+              "training-cost-conclusion",
+              "training-cumulative"
+            ]
+          ],
+          "note": "Any sufficient description of program costs plus different capabilities/learning gains counts; no requirement to specify numeric parameterization.",
+          "alias_pages": {
+            "training-abstract-gap": 1,
+            "training-cost-definition": 2,
+            "training-training-objective": 2,
+            "training-contributions": 12,
+            "training-abstract-results": 1,
+            "training-cost-gap": 2,
+            "training-reassign": 2,
+            "training-cost-basis": 4,
+            "training-cost-sensitivity": 11,
+            "training-cumulative": 13,
+            "training-cost-conclusion": 13
+          }
+        }
+      ],
+      "source_caveats": [],
+      "oracle": {
+        "required_groups": 1,
+        "pool_available_groups": 1,
+        "minimum_ids_for_available_groups": 1,
+        "minimum_chars_at_that_id_count": 410,
+        "all_groups_coverable_top5": true,
+        "all_groups_coverable_pack": true
+      }
+    },
+    {
+      "id": "R07",
+      "doi": "10.3390/math10101675",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "The modeled optimization is narrower: it focuses on private-data disclosure risk and personalized-service benefit, with assignment, provider-capacity and risk-threshold constraints. The authors explicitly omit other QoS dimensions, including response time and availability, for simplicity. Those would need separate explicit objectives/constraints if user requires targets.",
+      "evidence_groups": [
+        {
+          "name": "Privacy benefit/risk utility and exhaustive explicit assignment/privacy constraints, rather than response-time/availability targets",
+          "source_pages": {
+            "privacy": [
+              3,
+              6,
+              14
+            ]
+          },
+          "alternatives": [
+            [
+              "privacy-utility-max",
+              "privacy-assignment-constraints"
+            ],
+            [
+              "privacy-selection-objective",
+              "privacy-assignment-constraints"
+            ],
+            [
+              "privacy-approach",
+              "privacy-assignment-constraints"
+            ],
+            [
+              "privacy-difference",
+              "privacy-assignment-constraints"
+            ],
+            [
+              "privacy-utility",
+              "privacy-assignment-constraints"
+            ]
+          ],
+          "note": "Exact sentence about omitted other QoS is not in approved excerpts; the complete objective-and-constraint descriptions jointly suffice to infer modeled scope.",
+          "alias_pages": {
+            "privacy-utility-max": 14,
+            "privacy-assignment-constraints": 14,
+            "privacy-selection-objective": 3,
+            "privacy-approach": 3,
+            "privacy-difference": 3,
+            "privacy-utility": 2
+          }
+        }
+      ],
+      "source_caveats": [
+        "The architecture can be extended to other QoS measures. QoS-related behavior can inform provider trust (p8\u20139), which is not the same as guaranteeing response-time or availability within the assignment formulation."
+      ],
+      "oracle": {
+        "required_groups": 1,
+        "pool_available_groups": 1,
+        "minimum_ids_for_available_groups": 2,
+        "minimum_chars_at_that_id_count": 697,
+        "all_groups_coverable_top5": true,
+        "all_groups_coverable_pack": true
+      }
+    },
+    {
+      "id": "R08",
+      "doi": "10.3390/math10101675",
+      "source_status": "complete",
+      "pool_status": "partial",
+      "answer_summary": "The article distinguishes private information that is necessary to accomplish the requested task function from additional, functionally unnecessary information collected to provide personalized services. More additional data can enable more useful personalization, with greater privacy risk.",
+      "evidence_groups": [
+        {
+          "name": "Separate necessary task-function data from optional personalization data",
+          "source_pages": {
+            "privacy": [
+              4
+            ]
+          },
+          "alternatives": [],
+          "note": "The explicit necessary/nonnecessary distinction and examples in p4\u20135 are not in the approved corpus. Data delivery and personalization are mentioned together in privacy-lockin and privacy-utility, but those do not establish that the personalization data are unnecessary for the core task.",
+          "alias_pages": {}
+        },
+        {
+          "name": "Additional disclosures improve personalized services at a privacy cost",
+          "source_pages": {
+            "privacy": [
+              1,
+              2,
+              4,
+              7
+            ]
+          },
+          "alternatives": [
+            [
+              "privacy-privacy-dilemma"
+            ],
+            [
+              "privacy-data-benefit"
+            ],
+            [
+              "privacy-utility"
+            ],
+            [
+              "privacy-consumer-priorities"
+            ],
+            [
+              "privacy-tolerance"
+            ],
+            [
+              "privacy-benefit-mapping",
+              "privacy-preference-gaps"
+            ],
+            [
+              "privacy-benefit-model",
+              "privacy-risk-model"
+            ]
+          ],
+          "note": "This supporting group counts the risk-benefit rationale, not the missing distinction about necessity.",
+          "alias_pages": {
+            "privacy-privacy-dilemma": 1,
+            "privacy-data-benefit": 1,
+            "privacy-utility": 2,
+            "privacy-consumer-priorities": 4,
+            "privacy-tolerance": 7,
+            "privacy-benefit-mapping": 2,
+            "privacy-preference-gaps": 2,
+            "privacy-benefit-model": 4,
+            "privacy-risk-model": 3
+          }
+        }
+      ],
+      "source_caveats": [
+        "A general two-purpose paraphrase is possible from the approved pool, but the stronger explicit necessary-vs-unnecessary classification should be reported as a source-coverage limitation."
+      ],
+      "oracle": {
+        "required_groups": 2,
+        "pool_available_groups": 1,
+        "minimum_ids_for_available_groups": 1,
+        "minimum_chars_at_that_id_count": 427,
+        "all_groups_coverable_top5": false,
+        "all_groups_coverable_pack": false
+      }
+    },
+    {
+      "id": "R09",
+      "doi": "10.3390/math10101675",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "The broker receives functional and privacy requirements; its composition manager builds a task plan, discovers candidate services for each task from different providers/the repository, and then evaluates privacy risk and personalized benefits and selects the collection. This is the preselection discovery step, not the final risk-benefit optimization and not a specified semantic-match algorithm.",
+      "evidence_groups": [
+        {
+          "name": "Composition manager discovers function-relevant candidate services from user functional requirements before risk-benefit selection",
+          "source_pages": {
+            "privacy": [
+              6,
+              27
+            ]
+          },
+          "alternatives": [
+            [
+              "privacy-future-interface"
+            ]
+          ],
+          "note": "The p27 interface description is sufficient for the high-level workflow asked; specific task-plan/repository wording on p6 is additional detail, not a separate required claim.",
+          "alias_pages": {
+            "privacy-future-interface": 27
+          }
+        }
+      ],
+      "source_caveats": [],
+      "oracle": {
+        "required_groups": 1,
+        "pool_available_groups": 1,
+        "minimum_ids_for_available_groups": 1,
+        "minimum_chars_at_that_id_count": 706,
+        "all_groups_coverable_top5": true,
+        "all_groups_coverable_pack": true
+      }
+    },
+    {
+      "id": "R10",
+      "doi": "10.3390/app132212483",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "The reported simulations demonstrate a practical heuristic search procedure and feasible/effective allocations; the GA seeks high-quality results in the feasible space. They do not establish a general globally optimal allocation guarantee or proof. The authors describe strong global-search capability, which does not equal an exact-optimal certificate.",
+      "evidence_groups": [
+        {
+          "name": "Practical GA search plus experimental feasibility/effectiveness rather than general optimum proof",
+          "source_pages": {
+            "maintenance": [
+              1,
+              4,
+              11,
+              23
+            ]
+          },
+          "alternatives": [
+            [
+              "maintenance-fuzzy-genetic"
+            ],
+            [
+              "maintenance-metaheuristic",
+              "maintenance-simulation"
+            ],
+            [
+              "maintenance-adaptation",
+              "maintenance-simulation"
+            ],
+            [
+              "maintenance-genetic-why",
+              "maintenance-simulation"
+            ],
+            [
+              "maintenance-metaheuristic",
+              "maintenance-decision-system"
+            ],
+            [
+              "maintenance-metaheuristic",
+              "maintenance-fuzzy-genetic"
+            ]
+          ],
+          "note": "Accept the abstract alone because it identifies the improved genetic algorithm and expressly describes feasibility/effectiveness as the result; no need to demand a literal no-proof sentence.",
+          "alias_pages": {
+            "maintenance-fuzzy-genetic": 1,
+            "maintenance-metaheuristic": 11,
+            "maintenance-simulation": 23,
+            "maintenance-adaptation": 11,
+            "maintenance-genetic-why": 4,
+            "maintenance-decision-system": 23
+          }
+        }
+      ],
+      "source_caveats": [
+        "The special case handled by the Hungarian method (p13) is not evidence that the general nonlinear GA solution is proven globally optimal."
+      ],
+      "oracle": {
+        "required_groups": 1,
+        "pool_available_groups": 1,
+        "minimum_ids_for_available_groups": 1,
+        "minimum_chars_at_that_id_count": 550,
+        "all_groups_coverable_top5": true,
+        "all_groups_coverable_pack": true
+      }
+    },
+    {
+      "id": "R11",
+      "doi": "10.3390/app132212483",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "The paper models maintenance service completion time, platform cost/user price and satisfaction, with resource-group count and unique-allocation feasibility. It seeks timely service as part of satisfaction and resource allocation, not an unconditional hard guarantee; worker safety and environmental-compliance guarantees are not specified by the formal objective/constraints and require separate modeling or external checks.",
+      "evidence_groups": [
+        {
+          "name": "Modeled timing, price/cost and resource-feasibility requirements; safety/environment absent from these formal constraints",
+          "source_pages": {
+            "maintenance": [
+              5,
+              8,
+              9,
+              10,
+              12
+            ]
+          },
+          "alternatives": [
+            [
+              "maintenance-separate-metrics",
+              "maintenance-feasible-coding"
+            ],
+            [
+              "maintenance-model-contributions",
+              "maintenance-feasible-coding"
+            ],
+            [
+              "maintenance-objectives",
+              "maintenance-feasible-coding"
+            ],
+            [
+              "maintenance-fuzzy-genetic",
+              "maintenance-feasible-coding"
+            ],
+            [
+              "maintenance-user-expectation",
+              "maintenance-feasible-coding"
+            ],
+            [
+              "maintenance-separate-metrics",
+              "maintenance-exclusive-allocation",
+              "maintenance-resource-count"
+            ],
+            [
+              "maintenance-model-contributions",
+              "maintenance-exclusive-allocation",
+              "maintenance-resource-count"
+            ],
+            [
+              "maintenance-objectives",
+              "maintenance-exclusive-allocation",
+              "maintenance-resource-count"
+            ]
+          ],
+          "note": "Negative scope conclusion follows the positive formalized dimensions and constraints, not merely absence of matching keywords.",
+          "alias_pages": {
+            "maintenance-separate-metrics": 5,
+            "maintenance-feasible-coding": 12,
+            "maintenance-model-contributions": 4,
+            "maintenance-objectives": 8,
+            "maintenance-fuzzy-genetic": 1,
+            "maintenance-user-expectation": 3,
+            "maintenance-exclusive-allocation": 8,
+            "maintenance-resource-count": 6
+          }
+        }
+      ],
+      "source_caveats": [
+        "Environmental sustainability appears in the related-work discussion (p2), not as a modeled guarantee. Timing satisfaction includes tolerance and expectations; service quality wording does not prove worker safety or regulatory compliance."
+      ],
+      "oracle": {
+        "required_groups": 1,
+        "pool_available_groups": 1,
+        "minimum_ids_for_available_groups": 2,
+        "minimum_chars_at_that_id_count": 796,
+        "all_groups_coverable_top5": true,
+        "all_groups_coverable_pack": true
+      }
+    },
+    {
+      "id": "R12",
+      "doi": "10.3390/app132212483",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "E-CARGO/RBC supplies the abstract problem representation (maintenance tasks as roles, resource groups as agents, evaluations and assignments). Fuzzy satisfaction expresses the competing objectives; the improved genetic algorithm is the separate search/optimization procedure for selecting feasible resource allocations.",
+      "evidence_groups": [
+        {
+          "name": "Modeling/formalization versus allocation-search algorithm",
+          "source_pages": {
+            "maintenance": [
+              1,
+              3,
+              4,
+              5,
+              11,
+              23
+            ]
+          },
+          "alternatives": [
+            [
+              "maintenance-ecargo-pricing",
+              "maintenance-fuzzy-genetic"
+            ],
+            [
+              "maintenance-formalization",
+              "maintenance-metaheuristic"
+            ],
+            [
+              "maintenance-formalization",
+              "maintenance-adaptation"
+            ],
+            [
+              "maintenance-model-contributions",
+              "maintenance-genetic-why"
+            ],
+            [
+              "maintenance-model-contributions",
+              "maintenance-fuzzy-genetic"
+            ],
+            [
+              "maintenance-roles-agents",
+              "maintenance-fuzzy-genetic"
+            ],
+            [
+              "maintenance-conclusion",
+              "maintenance-decision-system"
+            ],
+            [
+              "maintenance-satisfaction-method",
+              "maintenance-decision-system"
+            ],
+            [
+              "maintenance-formalization",
+              "maintenance-decision-system"
+            ]
+          ],
+          "note": "The distinction suffices without requiring every matrix name; the strongest alternatives identify both modeling role and algorithm search role.",
+          "alias_pages": {
+            "maintenance-ecargo-pricing": 1,
+            "maintenance-fuzzy-genetic": 1,
+            "maintenance-formalization": 4,
+            "maintenance-metaheuristic": 11,
+            "maintenance-adaptation": 11,
+            "maintenance-model-contributions": 4,
+            "maintenance-genetic-why": 4,
+            "maintenance-roles-agents": 5,
+            "maintenance-conclusion": 23,
+            "maintenance-decision-system": 23,
+            "maintenance-satisfaction-method": 3
+          }
+        }
+      ],
+      "source_caveats": [],
+      "oracle": {
+        "required_groups": 1,
+        "pool_available_groups": 1,
+        "minimum_ids_for_available_groups": 2,
+        "minimum_chars_at_that_id_count": 648,
+        "all_groups_coverable_top5": true,
+        "all_groups_coverable_pack": true
+      }
+    },
+    {
+      "id": "R13",
+      "doi": "10.3390/electronics13020313",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "Preprocessing ranks potential servers for each task by estimated cost, keeps the selected lowest-cost candidate subset, and thereby reduces the assignment instance. A solver then optimizes the reduced problem rather than the full candidate matrix; this is a speed/solution-quality heuristic.",
+      "evidence_groups": [
+        {
+          "name": "Per-task lower-cost candidate trimming before solving a reduced allocation problem",
+          "source_pages": {
+            "offload": [
+              3,
+              15,
+              16,
+              21
+            ]
+          },
+          "alternatives": [
+            [
+              "offload-p03-s06"
+            ],
+            [
+              "offload-p15-s02"
+            ],
+            [
+              "offload-p21-s05"
+            ]
+          ],
+          "note": "Keeping Top k explicitly or otherwise describing removal of higher-cost server candidates and subsequent smaller solve is sufficient.",
+          "alias_pages": {
+            "offload-p03-s06": 3,
+            "offload-p15-s02": 15,
+            "offload-p21-s05": 21
+          }
+        }
+      ],
+      "source_caveats": [
+        "Candidate trimming can discard an optimum server in principle; do not claim an exact-optimal guarantee."
+      ],
+      "oracle": {
+        "required_groups": 1,
+        "pool_available_groups": 1,
+        "minimum_ids_for_available_groups": 1,
+        "minimum_chars_at_that_id_count": 242,
+        "all_groups_coverable_top5": true,
+        "all_groups_coverable_pack": true
+      }
+    },
+    {
+      "id": "R14",
+      "doi": "10.3390/electronics13020313",
+      "source_status": "complete",
+      "pool_status": "not-supported-in-approved-pool",
+      "answer_summary": "The model assumes that each device submits one indivisible task in an offloading period. It does not model partitioning that submitted task into independent suboperations in this formulation.",
+      "evidence_groups": [
+        {
+          "name": "Individual submitted task is indivisible",
+          "source_pages": {
+            "offload": [
+              9,
+              28
+            ]
+          },
+          "alternatives": [],
+          "note": "P9 contains the direct assumption; no approved offload passage covers it. Counts of tasks or server types do not imply indivisibility.",
+          "alias_pages": {}
+        }
+      ],
+      "source_caveats": [
+        "The full-source conclusion also states that interdependent subtasks are outside scope, but its physical p28 overlay ambiguity was excluded from the approved excerpt pool."
+      ],
+      "oracle": {
+        "required_groups": 1,
+        "pool_available_groups": 0,
+        "minimum_ids_for_available_groups": 0,
+        "minimum_chars_at_that_id_count": 0,
+        "all_groups_coverable_top5": false,
+        "all_groups_coverable_pack": false
+      }
+    },
+    {
+      "id": "R15",
+      "doi": "10.3390/electronics13020313",
+      "source_status": "complete",
+      "pool_status": "not-supported-in-approved-pool",
+      "answer_summary": "Each task has an individual deadline attribute specifying its maximum tolerable delay. The depicted controller checks returned result delay against that deadline. This is distinct from minimizing an aggregate delay cost; the displayed assignment optimization explicitly constrains reliability and resource capacities, not a separate guaranteed per-task deadline in the stated constraints.",
+      "evidence_groups": [
+        {
+          "name": "Task-defined deadline means maximum tolerable delay",
+          "source_pages": {
+            "offload": [
+              8,
+              9,
+              10
+            ]
+          },
+          "alternatives": [],
+          "note": "The definition and controller deadline check are omitted from approved excerpts. General statements about minimizing delay cost or delay-sensitive scenarios do not establish a per-task deadline attribute.",
+          "alias_pages": {}
+        }
+      ],
+      "source_caveats": [
+        "Do not claim a hard deadline feasibility guarantee for every optimization solution: inspect stated constraints in p12; the architectural post-check is distinct."
+      ],
+      "oracle": {
+        "required_groups": 1,
+        "pool_available_groups": 0,
+        "minimum_ids_for_available_groups": 0,
+        "minimum_chars_at_that_id_count": 0,
+        "all_groups_coverable_top5": false,
+        "all_groups_coverable_pack": false
+      }
+    },
+    {
+      "id": "R16",
+      "doi": "10.3390/electronics13020313",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "The architecture combines nearby edge computing\u2019s lower transmission delay with the cloud\u2019s ample computing resources. The combination can better meet diverse IoT requirements than assuming remote-only treatment for every task; actual assignment depends on task requirements and available server resources.",
+      "evidence_groups": [
+        {
+          "name": "Complementarity of low-latency edge and ample-resource cloud",
+          "source_pages": {
+            "offload": [
+              1,
+              2,
+              6,
+              7
+            ]
+          },
+          "alternatives": [
+            [
+              "offload-p01-s01"
+            ]
+          ],
+          "note": "The abstract directly gives both complementary strengths; the question does not require performance numbers or a guarantee for every workload.",
+          "alias_pages": {
+            "offload-p01-s01": 1
+          }
+        }
+      ],
+      "source_caveats": [
+        "Do not promise a combined architecture is always fastest or best for every specific service; the source discusses heterogeneous scenarios."
+      ],
+      "oracle": {
+        "required_groups": 1,
+        "pool_available_groups": 1,
+        "minimum_ids_for_available_groups": 1,
+        "minimum_chars_at_that_id_count": 231,
+        "all_groups_coverable_top5": true,
+        "all_groups_coverable_pack": true
+      }
+    }
+  ]
+}
