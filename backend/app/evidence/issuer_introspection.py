@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import ssl
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -87,6 +88,7 @@ class IntrospectionVerifier:
         *,
         enabled: bool = False,
         transport: httpx2.AsyncBaseTransport | None = None,
+        ssl_context: ssl.SSLContext | None = None,
         now: Callable[[], float] = time.time,
     ):
         if (
@@ -97,7 +99,16 @@ class IntrospectionVerifier:
             raise ValueError("Explicit resource credentials required")
         if type(enabled) is not bool:
             raise ValueError("Explicit enable flag required")
+        if ssl_context is not None and (
+            not isinstance(ssl_context, ssl.SSLContext)
+            or not ssl_context.check_hostname
+            or ssl_context.verify_mode != ssl.CERT_REQUIRED
+            or ssl_context.minimum_version < ssl.TLSVersion.TLSv1_2
+            or transport is not None
+        ):
+            raise ValueError("Explicit verified TLS trust context required")
         self.policy = policy
+        self._ssl_context = ssl_context
         # RFC 6749 section 2.3.1 requires form encoding for Basic client credentials.
         self._auth = httpx2.BasicAuth(
             quote_plus(introspection_client_id), quote_plus(introspection_client_secret)
@@ -114,6 +125,7 @@ class IntrospectionVerifier:
             async with httpx2.AsyncClient(
                 auth=self._auth,
                 transport=self._transport,
+                verify=self._ssl_context if self._ssl_context is not None else True,
                 timeout=3,
                 trust_env=False,
                 follow_redirects=False,

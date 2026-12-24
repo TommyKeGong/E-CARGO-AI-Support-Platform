@@ -44,4 +44,6 @@ python -I -B scripts/audit_mcp_remote_pilot.py --public-projection evaluation/mc
 | D | 以真实宿主和实际批准的读者完成 search/fetch，核对原文的出版源、版次和范围。撤销授权后同一会话和新会话均无法再次获取。不影响另一个独立允许的测试读者。 | 保留实际错误和回滚，不能以 UI 能打开、HTTP 200 或 SDK 结构正确宣布已发布。 |
 | E | 若 A–D 真实通过，再用[三条件对照记录器](../evaluation/mcp_host_pilot_recorder/README.md)按同模型、同资料、同问题、独立会话比较不提供资料、直接提供和调用 MCP。 | 证据不足、工具没被调用或无法观察均单独记录，不把缺失数据当成 0 正确或假通过。 |
 
+新增[本机 managed issuer + recipient HTTPS 启动入口](mcp-managed-local-runtime.md)已在独立真实 Linux/PG/TLS 合成授权方的实际调用中通过。它只允许明确 opt-in 的 127.0.0.1，本机启动结合和撤权已测，不代表真实身份服务、商业宿主或远程可达。
+
 已验证的 `candidate_runtime` 仍是回环临时签发者；[外部 canonical/私有入口](../evaluation/mcp_ingress_contract/README.md)与[内省 + 接收方 SQL](../evaluation/mcp_managed_issuer/RECIPIENT-JOIN.md)是分别验证的未整合生产候选。需要你醒后选定真实提供商和宿主才能按其能力实现及实际测试。合成测试中的 401、撤权和权利审查代码不会自动增加任何真实用户许可。

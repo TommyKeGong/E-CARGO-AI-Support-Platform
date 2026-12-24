@@ -40,6 +40,8 @@ provider-specific validation. No automatic configuration or registration
 is provided. Any missed capability or authoritative metadata remains a refusal,
 not a reason to fall back to ordinary principal-only access.
 
+Historical boundary: the later [local managed runtime CLI](../mcp_managed_runtime/README.md) used the same recipient profile with an actual HTTPS fixture authority and native PG, but no real IdP or public network. The original MRJoin1 below remains the separately scoped MockTransport test.
+
 ## Actual isolated run
 
 One authorized single run on PostgreSQL 16.16 returned exit 0 and stopped the

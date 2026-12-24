@@ -4,6 +4,8 @@ Status: executable loopback deployment candidate. This does **not** publish a ne
 
 **Installation paths:** an operator can run this from a reviewed source checkout as below, or install the [pinned standalone reader wheel](../packaging/mcp_server/README.md) from a separately reviewed wheelhouse and use `ecargo-evidence-server --config /private/candidate.json` from an empty working directory. The [later optional location-metadata snapshot](../packaging/mcp_server/M1.md) keeps the standard search/fetch result unchanged. These wheels were tested as native Linux loopback PostgreSQL deployments; the separately Windows-tested wheel is the local stdio reader, not this HTTP service. A reader wheel supplies neither approved documents nor an identity provider or public URL.
 
+A separate [managed-introspection HTTPS loopback source entrypoint](mcp-managed-local-runtime.md) now combines the actual previously distinct recipient-bound SQL and verified local authority contracts. It has independent opt-in configuration and is not this JWT-registry launcher or the earlier installed wheel. The current release remains unqualified for real remote identities.
+
 ## Required environment
 
 Choose a ranking profile. **BM25 only:** install `backend/requirements-mcp-lexical.txt`, set `retrieval_mode` to `"bm25"`, and omit `model_dir`, `model_id` and `model_revision`. No encoder weights, ONNX Runtime, tokenizer, vector creation or query embedding is used. A previously valid complete BM25 model profile is accepted for compatibility but not loaded. Database and source-permission preflights are unchanged. This is an operator choice, not a universal retrieval quality recommendation.
