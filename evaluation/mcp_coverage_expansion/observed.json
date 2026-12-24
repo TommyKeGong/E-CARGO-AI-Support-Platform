@@ -1,0 +1,4740 @@
+{
+  "AB_wire_sha256": "b30d76ca44bde0d8f4ae80821c9164bbf1e09841da3e3ccb925bba187dc00f9d",
+  "BA_wire_sha256": "3d7f620265f69162bb598d267926a7b3cdc1b7920d9d3a29dedcc3a0ee41fcf1",
+  "actual_fetch_calls": 240,
+  "actual_search_calls": 48,
+  "author_sha256": "7e7849aa1ecac17e038a172a14745114acb405a79d29817ac4bf80df4ebb21ba",
+  "bank_sha256": "1467da3065ce76854cc5e5b526a3db7d67d21633a1013dd25f32cd3e0075009f",
+  "controls": 2,
+  "independent_families": 12,
+  "positive_families": 10,
+  "rank_rows_exactly_equal": true,
+  "results": {
+    "semantic_both": {
+      "controls": [
+        {
+          "arm": "A",
+          "direct_support": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "id": "CX11",
+          "packed": 3,
+          "results": 5,
+          "scope_support": {
+            "pack": true,
+            "pool": true,
+            "top5": true
+          }
+        },
+        {
+          "arm": "A",
+          "direct_support": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "id": "CX12",
+          "packed": 3,
+          "results": 5,
+          "scope_support": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          }
+        },
+        {
+          "arm": "B",
+          "direct_support": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "id": "CX11",
+          "packed": 3,
+          "results": 5,
+          "scope_support": {
+            "pack": true,
+            "pool": true,
+            "top5": true
+          }
+        },
+        {
+          "arm": "B",
+          "direct_support": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "id": "CX12",
+          "packed": 3,
+          "results": 5,
+          "scope_support": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          }
+        }
+      ],
+      "detail": [
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX01",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": true
+          },
+          "group_waterfall": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 2,
+            "top5": 2
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_7b15d2bc0f0841f10ddcff7d0e608917c7bf235c44754bfe44de1a6c3738085b"
+            ],
+            "witness_chars": 226
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_7b15d2bc0f0841f10ddcff7d0e608917c7bf235c44754bfe44de1a6c3738085b"
+            ],
+            "witness_chars": 226
+          },
+          "id": "CX02",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX03",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX04",
+          "required_groups": 3,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX05",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX06",
+          "required_groups": 3,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          },
+          "group_waterfall": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 2,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_044fbb9c3dc4be54bd292533a5153242db34fd9b6bf477682d512b539e19d7d1",
+              "ev1_cff2cdd23449d301f9152db20ba75ad83737960ebfb095e201d4ee210c94f8d5"
+            ],
+            "witness_chars": 650
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_044fbb9c3dc4be54bd292533a5153242db34fd9b6bf477682d512b539e19d7d1",
+              "ev1_cff2cdd23449d301f9152db20ba75ad83737960ebfb095e201d4ee210c94f8d5"
+            ],
+            "witness_chars": 650
+          },
+          "id": "CX07",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          },
+          "group_waterfall": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 1,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_8d15fbaae86720820e664aa3dab5e87585bd7729cd804024b3dea9a6fb7b3dcf"
+            ],
+            "witness_chars": 652
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_8d15fbaae86720820e664aa3dab5e87585bd7729cd804024b3dea9a6fb7b3dcf"
+            ],
+            "witness_chars": 652
+          },
+          "id": "CX08",
+          "required_groups": 1,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": true,
+            "pool": true,
+            "top5": true
+          },
+          "group_waterfall": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "groups": {
+            "pack": 2,
+            "pool": 2,
+            "top5": 2
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_f3af9b3cb3f85a9796b4c098c61a6159bc93b89a6249bc841ec5b306dd5dc8fe"
+            ],
+            "witness_chars": 394
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_f3af9b3cb3f85a9796b4c098c61a6159bc93b89a6249bc841ec5b306dd5dc8fe"
+            ],
+            "witness_chars": 394
+          },
+          "id": "CX09",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX10",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX01",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": true
+          },
+          "group_waterfall": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 2,
+            "top5": 2
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_7b15d2bc0f0841f10ddcff7d0e608917c7bf235c44754bfe44de1a6c3738085b"
+            ],
+            "witness_chars": 226
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_7b15d2bc0f0841f10ddcff7d0e608917c7bf235c44754bfe44de1a6c3738085b"
+            ],
+            "witness_chars": 226
+          },
+          "id": "CX02",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX03",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            1,
+            2,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 2,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_93a789ca20296e3ae73b5db3dcf734d972651bddfa0a38b62bd927d917057e30"
+            ],
+            "witness_chars": 122
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 4,
+            "witness": [
+              "ev1_0603d25317f9bfd29607deb2aeb0a2b86182b172fc01766682e91332a8fc07a0",
+              "ev1_1e34b2f8ffbbe70b833290c54c6817165efc8e1d8dfa7d605c9433cb71b30e6e",
+              "ev1_7f99f652e2a825b306515cb306f4530e6ad3c647eaa59c533769f92142434ea6",
+              "ev1_93a789ca20296e3ae73b5db3dcf734d972651bddfa0a38b62bd927d917057e30"
+            ],
+            "witness_chars": 747
+          },
+          "id": "CX04",
+          "required_groups": 3,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX05",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            1
+          ],
+          "groups": {
+            "pack": 1,
+            "pool": 1,
+            "top5": 1
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_946f54808412ee275c1f87de17c08b5ac53953f4b6dc505a4153fc6f3fd090b5",
+              "ev1_db35c07394b7485c3e4e52c3cf9128bfa58cd31f86e91b59286de0a02073f74f"
+            ],
+            "witness_chars": 374
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_946f54808412ee275c1f87de17c08b5ac53953f4b6dc505a4153fc6f3fd090b5",
+              "ev1_db35c07394b7485c3e4e52c3cf9128bfa58cd31f86e91b59286de0a02073f74f"
+            ],
+            "witness_chars": 374
+          },
+          "id": "CX06",
+          "required_groups": 3,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          },
+          "group_waterfall": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 2,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_044fbb9c3dc4be54bd292533a5153242db34fd9b6bf477682d512b539e19d7d1",
+              "ev1_cff2cdd23449d301f9152db20ba75ad83737960ebfb095e201d4ee210c94f8d5"
+            ],
+            "witness_chars": 650
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_044fbb9c3dc4be54bd292533a5153242db34fd9b6bf477682d512b539e19d7d1",
+              "ev1_cff2cdd23449d301f9152db20ba75ad83737960ebfb095e201d4ee210c94f8d5"
+            ],
+            "witness_chars": 650
+          },
+          "id": "CX07",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          },
+          "group_waterfall": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 1,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_8d15fbaae86720820e664aa3dab5e87585bd7729cd804024b3dea9a6fb7b3dcf"
+            ],
+            "witness_chars": 652
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_8d15fbaae86720820e664aa3dab5e87585bd7729cd804024b3dea9a6fb7b3dcf"
+            ],
+            "witness_chars": 652
+          },
+          "id": "CX08",
+          "required_groups": 1,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": true,
+            "pool": true,
+            "top5": true
+          },
+          "group_waterfall": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "groups": {
+            "pack": 2,
+            "pool": 2,
+            "top5": 2
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_f3af9b3cb3f85a9796b4c098c61a6159bc93b89a6249bc841ec5b306dd5dc8fe"
+            ],
+            "witness_chars": 394
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_f3af9b3cb3f85a9796b4c098c61a6159bc93b89a6249bc841ec5b306dd5dc8fe"
+            ],
+            "witness_chars": 394
+          },
+          "id": "CX09",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX10",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        }
+      ],
+      "paired_complete": {
+        "pack": {
+          "counts": {
+            "tie": 10
+          },
+          "pairs": [
+            {
+              "A": false,
+              "B": false,
+              "id": "CX01",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX02",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX03",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX04",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX05",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX06",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX07",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX08",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX09",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX10",
+              "result": "tie"
+            }
+          ]
+        },
+        "pool": {
+          "counts": {
+            "tie": 10
+          },
+          "pairs": [
+            {
+              "A": false,
+              "B": false,
+              "id": "CX01",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX02",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX03",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX04",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX05",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX06",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX07",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX08",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX09",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX10",
+              "result": "tie"
+            }
+          ]
+        },
+        "top5": {
+          "counts": {
+            "tie": 10
+          },
+          "pairs": [
+            {
+              "A": false,
+              "B": false,
+              "id": "CX01",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX02",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX03",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX04",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX05",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX06",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX07",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX08",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX09",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX10",
+              "result": "tie"
+            }
+          ]
+        }
+      },
+      "summary": {
+        "A": {
+          "all": {
+            "complete_questions": {
+              "pack": 1,
+              "pool": 4,
+              "top5": 2
+            },
+            "group_support": {
+              "pack": 2,
+              "pool": 7,
+              "top5": 4
+            },
+            "group_waterfall": [
+              14,
+              3,
+              2,
+              2
+            ],
+            "hindsight_complete_pack": 4,
+            "hindsight_complete_top5": 4,
+            "questions": 10,
+            "required_groups": 21
+          },
+          "other_papers": {
+            "complete_questions": {
+              "pack": 1,
+              "pool": 3,
+              "top5": 1
+            },
+            "group_support": {
+              "pack": 2,
+              "pool": 5,
+              "top5": 2
+            },
+            "group_waterfall": [
+              2,
+              3,
+              0,
+              2
+            ],
+            "hindsight_complete_pack": 3,
+            "hindsight_complete_top5": 3,
+            "questions": 4,
+            "required_groups": 7
+          },
+          "target_papers": {
+            "complete_questions": {
+              "pack": 0,
+              "pool": 1,
+              "top5": 1
+            },
+            "group_support": {
+              "pack": 0,
+              "pool": 2,
+              "top5": 2
+            },
+            "group_waterfall": [
+              12,
+              0,
+              2,
+              0
+            ],
+            "hindsight_complete_pack": 1,
+            "hindsight_complete_top5": 1,
+            "questions": 6,
+            "required_groups": 14
+          }
+        },
+        "B": {
+          "all": {
+            "complete_questions": {
+              "pack": 1,
+              "pool": 4,
+              "top5": 2
+            },
+            "group_support": {
+              "pack": 3,
+              "pool": 10,
+              "top5": 5
+            },
+            "group_waterfall": [
+              11,
+              5,
+              2,
+              3
+            ],
+            "hindsight_complete_pack": 4,
+            "hindsight_complete_top5": 4,
+            "questions": 10,
+            "required_groups": 21
+          },
+          "other_papers": {
+            "complete_questions": {
+              "pack": 1,
+              "pool": 3,
+              "top5": 1
+            },
+            "group_support": {
+              "pack": 2,
+              "pool": 5,
+              "top5": 2
+            },
+            "group_waterfall": [
+              2,
+              3,
+              0,
+              2
+            ],
+            "hindsight_complete_pack": 3,
+            "hindsight_complete_top5": 3,
+            "questions": 4,
+            "required_groups": 7
+          },
+          "target_papers": {
+            "complete_questions": {
+              "pack": 0,
+              "pool": 1,
+              "top5": 1
+            },
+            "group_support": {
+              "pack": 1,
+              "pool": 5,
+              "top5": 3
+            },
+            "group_waterfall": [
+              9,
+              2,
+              2,
+              1
+            ],
+            "hindsight_complete_pack": 1,
+            "hindsight_complete_top5": 1,
+            "questions": 6,
+            "required_groups": 14
+          }
+        }
+      }
+    },
+    "semantic_reader_A": {
+      "controls": [
+        {
+          "arm": "A",
+          "direct_support": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "id": "CX11",
+          "packed": 3,
+          "results": 5,
+          "scope_support": {
+            "pack": true,
+            "pool": true,
+            "top5": true
+          }
+        },
+        {
+          "arm": "A",
+          "direct_support": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "id": "CX12",
+          "packed": 3,
+          "results": 5,
+          "scope_support": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          }
+        },
+        {
+          "arm": "B",
+          "direct_support": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "id": "CX11",
+          "packed": 3,
+          "results": 5,
+          "scope_support": {
+            "pack": true,
+            "pool": true,
+            "top5": true
+          }
+        },
+        {
+          "arm": "B",
+          "direct_support": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "id": "CX12",
+          "packed": 3,
+          "results": 5,
+          "scope_support": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          }
+        }
+      ],
+      "detail": [
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX01",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": true
+          },
+          "group_waterfall": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 2,
+            "top5": 2
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_7b15d2bc0f0841f10ddcff7d0e608917c7bf235c44754bfe44de1a6c3738085b"
+            ],
+            "witness_chars": 226
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_7b15d2bc0f0841f10ddcff7d0e608917c7bf235c44754bfe44de1a6c3738085b"
+            ],
+            "witness_chars": 226
+          },
+          "id": "CX02",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX03",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX04",
+          "required_groups": 3,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX05",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX06",
+          "required_groups": 3,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          },
+          "group_waterfall": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 2,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_044fbb9c3dc4be54bd292533a5153242db34fd9b6bf477682d512b539e19d7d1",
+              "ev1_cff2cdd23449d301f9152db20ba75ad83737960ebfb095e201d4ee210c94f8d5"
+            ],
+            "witness_chars": 650
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_044fbb9c3dc4be54bd292533a5153242db34fd9b6bf477682d512b539e19d7d1",
+              "ev1_cff2cdd23449d301f9152db20ba75ad83737960ebfb095e201d4ee210c94f8d5"
+            ],
+            "witness_chars": 650
+          },
+          "id": "CX07",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          },
+          "group_waterfall": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 1,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_8d15fbaae86720820e664aa3dab5e87585bd7729cd804024b3dea9a6fb7b3dcf"
+            ],
+            "witness_chars": 652
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_8d15fbaae86720820e664aa3dab5e87585bd7729cd804024b3dea9a6fb7b3dcf"
+            ],
+            "witness_chars": 652
+          },
+          "id": "CX08",
+          "required_groups": 1,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": true,
+            "pool": true,
+            "top5": true
+          },
+          "group_waterfall": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "groups": {
+            "pack": 2,
+            "pool": 2,
+            "top5": 2
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_f3af9b3cb3f85a9796b4c098c61a6159bc93b89a6249bc841ec5b306dd5dc8fe"
+            ],
+            "witness_chars": 394
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_f3af9b3cb3f85a9796b4c098c61a6159bc93b89a6249bc841ec5b306dd5dc8fe"
+            ],
+            "witness_chars": 394
+          },
+          "id": "CX09",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX10",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX01",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": true
+          },
+          "group_waterfall": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 2,
+            "top5": 2
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_7b15d2bc0f0841f10ddcff7d0e608917c7bf235c44754bfe44de1a6c3738085b"
+            ],
+            "witness_chars": 226
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_7b15d2bc0f0841f10ddcff7d0e608917c7bf235c44754bfe44de1a6c3738085b"
+            ],
+            "witness_chars": 226
+          },
+          "id": "CX02",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX03",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            1,
+            2,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 2,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_93a789ca20296e3ae73b5db3dcf734d972651bddfa0a38b62bd927d917057e30"
+            ],
+            "witness_chars": 122
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 4,
+            "witness": [
+              "ev1_0603d25317f9bfd29607deb2aeb0a2b86182b172fc01766682e91332a8fc07a0",
+              "ev1_1e34b2f8ffbbe70b833290c54c6817165efc8e1d8dfa7d605c9433cb71b30e6e",
+              "ev1_7f99f652e2a825b306515cb306f4530e6ad3c647eaa59c533769f92142434ea6",
+              "ev1_93a789ca20296e3ae73b5db3dcf734d972651bddfa0a38b62bd927d917057e30"
+            ],
+            "witness_chars": 747
+          },
+          "id": "CX04",
+          "required_groups": 3,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX05",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            1
+          ],
+          "groups": {
+            "pack": 1,
+            "pool": 1,
+            "top5": 1
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_946f54808412ee275c1f87de17c08b5ac53953f4b6dc505a4153fc6f3fd090b5",
+              "ev1_db35c07394b7485c3e4e52c3cf9128bfa58cd31f86e91b59286de0a02073f74f"
+            ],
+            "witness_chars": 374
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_946f54808412ee275c1f87de17c08b5ac53953f4b6dc505a4153fc6f3fd090b5",
+              "ev1_db35c07394b7485c3e4e52c3cf9128bfa58cd31f86e91b59286de0a02073f74f"
+            ],
+            "witness_chars": 374
+          },
+          "id": "CX06",
+          "required_groups": 3,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          },
+          "group_waterfall": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 2,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_044fbb9c3dc4be54bd292533a5153242db34fd9b6bf477682d512b539e19d7d1",
+              "ev1_cff2cdd23449d301f9152db20ba75ad83737960ebfb095e201d4ee210c94f8d5"
+            ],
+            "witness_chars": 650
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_044fbb9c3dc4be54bd292533a5153242db34fd9b6bf477682d512b539e19d7d1",
+              "ev1_cff2cdd23449d301f9152db20ba75ad83737960ebfb095e201d4ee210c94f8d5"
+            ],
+            "witness_chars": 650
+          },
+          "id": "CX07",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          },
+          "group_waterfall": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 1,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_8d15fbaae86720820e664aa3dab5e87585bd7729cd804024b3dea9a6fb7b3dcf"
+            ],
+            "witness_chars": 652
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_8d15fbaae86720820e664aa3dab5e87585bd7729cd804024b3dea9a6fb7b3dcf"
+            ],
+            "witness_chars": 652
+          },
+          "id": "CX08",
+          "required_groups": 1,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": true,
+            "pool": true,
+            "top5": true
+          },
+          "group_waterfall": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "groups": {
+            "pack": 2,
+            "pool": 2,
+            "top5": 2
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_f3af9b3cb3f85a9796b4c098c61a6159bc93b89a6249bc841ec5b306dd5dc8fe"
+            ],
+            "witness_chars": 394
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_f3af9b3cb3f85a9796b4c098c61a6159bc93b89a6249bc841ec5b306dd5dc8fe"
+            ],
+            "witness_chars": 394
+          },
+          "id": "CX09",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX10",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        }
+      ],
+      "paired_complete": {
+        "pack": {
+          "counts": {
+            "tie": 10
+          },
+          "pairs": [
+            {
+              "A": false,
+              "B": false,
+              "id": "CX01",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX02",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX03",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX04",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX05",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX06",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX07",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX08",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX09",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX10",
+              "result": "tie"
+            }
+          ]
+        },
+        "pool": {
+          "counts": {
+            "tie": 10
+          },
+          "pairs": [
+            {
+              "A": false,
+              "B": false,
+              "id": "CX01",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX02",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX03",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX04",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX05",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX06",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX07",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX08",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX09",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX10",
+              "result": "tie"
+            }
+          ]
+        },
+        "top5": {
+          "counts": {
+            "tie": 10
+          },
+          "pairs": [
+            {
+              "A": false,
+              "B": false,
+              "id": "CX01",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX02",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX03",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX04",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX05",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX06",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX07",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX08",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX09",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX10",
+              "result": "tie"
+            }
+          ]
+        }
+      },
+      "summary": {
+        "A": {
+          "all": {
+            "complete_questions": {
+              "pack": 1,
+              "pool": 4,
+              "top5": 2
+            },
+            "group_support": {
+              "pack": 2,
+              "pool": 7,
+              "top5": 4
+            },
+            "group_waterfall": [
+              14,
+              3,
+              2,
+              2
+            ],
+            "hindsight_complete_pack": 4,
+            "hindsight_complete_top5": 4,
+            "questions": 10,
+            "required_groups": 21
+          },
+          "other_papers": {
+            "complete_questions": {
+              "pack": 1,
+              "pool": 3,
+              "top5": 1
+            },
+            "group_support": {
+              "pack": 2,
+              "pool": 5,
+              "top5": 2
+            },
+            "group_waterfall": [
+              2,
+              3,
+              0,
+              2
+            ],
+            "hindsight_complete_pack": 3,
+            "hindsight_complete_top5": 3,
+            "questions": 4,
+            "required_groups": 7
+          },
+          "target_papers": {
+            "complete_questions": {
+              "pack": 0,
+              "pool": 1,
+              "top5": 1
+            },
+            "group_support": {
+              "pack": 0,
+              "pool": 2,
+              "top5": 2
+            },
+            "group_waterfall": [
+              12,
+              0,
+              2,
+              0
+            ],
+            "hindsight_complete_pack": 1,
+            "hindsight_complete_top5": 1,
+            "questions": 6,
+            "required_groups": 14
+          }
+        },
+        "B": {
+          "all": {
+            "complete_questions": {
+              "pack": 1,
+              "pool": 4,
+              "top5": 2
+            },
+            "group_support": {
+              "pack": 3,
+              "pool": 10,
+              "top5": 5
+            },
+            "group_waterfall": [
+              11,
+              5,
+              2,
+              3
+            ],
+            "hindsight_complete_pack": 4,
+            "hindsight_complete_top5": 4,
+            "questions": 10,
+            "required_groups": 21
+          },
+          "other_papers": {
+            "complete_questions": {
+              "pack": 1,
+              "pool": 3,
+              "top5": 1
+            },
+            "group_support": {
+              "pack": 2,
+              "pool": 5,
+              "top5": 2
+            },
+            "group_waterfall": [
+              2,
+              3,
+              0,
+              2
+            ],
+            "hindsight_complete_pack": 3,
+            "hindsight_complete_top5": 3,
+            "questions": 4,
+            "required_groups": 7
+          },
+          "target_papers": {
+            "complete_questions": {
+              "pack": 0,
+              "pool": 1,
+              "top5": 1
+            },
+            "group_support": {
+              "pack": 1,
+              "pool": 5,
+              "top5": 3
+            },
+            "group_waterfall": [
+              9,
+              2,
+              2,
+              1
+            ],
+            "hindsight_complete_pack": 1,
+            "hindsight_complete_top5": 1,
+            "questions": 6,
+            "required_groups": 14
+          }
+        }
+      }
+    },
+    "semantic_reader_B": {
+      "controls": [
+        {
+          "arm": "A",
+          "direct_support": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "id": "CX11",
+          "packed": 3,
+          "results": 5,
+          "scope_support": {
+            "pack": true,
+            "pool": true,
+            "top5": true
+          }
+        },
+        {
+          "arm": "A",
+          "direct_support": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "id": "CX12",
+          "packed": 3,
+          "results": 5,
+          "scope_support": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          }
+        },
+        {
+          "arm": "B",
+          "direct_support": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "id": "CX11",
+          "packed": 3,
+          "results": 5,
+          "scope_support": {
+            "pack": true,
+            "pool": true,
+            "top5": true
+          }
+        },
+        {
+          "arm": "B",
+          "direct_support": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "id": "CX12",
+          "packed": 3,
+          "results": 5,
+          "scope_support": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          }
+        }
+      ],
+      "detail": [
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX01",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": true
+          },
+          "group_waterfall": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 2,
+            "top5": 2
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_7b15d2bc0f0841f10ddcff7d0e608917c7bf235c44754bfe44de1a6c3738085b"
+            ],
+            "witness_chars": 226
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_7b15d2bc0f0841f10ddcff7d0e608917c7bf235c44754bfe44de1a6c3738085b"
+            ],
+            "witness_chars": 226
+          },
+          "id": "CX02",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 1,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_202d03a793f6a0be6c9bd8058b79bd131845a3f6af79103bc5baa0d171927852",
+              "ev1_c55b8b7b99b5c979a14437a990fe2db9e0fdd753098e0838790ba0adef5958a5"
+            ],
+            "witness_chars": 969
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_202d03a793f6a0be6c9bd8058b79bd131845a3f6af79103bc5baa0d171927852",
+              "ev1_c55b8b7b99b5c979a14437a990fe2db9e0fdd753098e0838790ba0adef5958a5"
+            ],
+            "witness_chars": 969
+          },
+          "id": "CX03",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX04",
+          "required_groups": 3,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX05",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX06",
+          "required_groups": 3,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          },
+          "group_waterfall": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 2,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_3b9ceac8f01b84a3bd8db9ca20d9e7624af974c134bf8efb969193dacbfc572c",
+              "ev1_51726e7d33bd6cd653e905de8ea61bf331dbaae857e6e9e8ea8488110d8d7491"
+            ],
+            "witness_chars": 607
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_3b9ceac8f01b84a3bd8db9ca20d9e7624af974c134bf8efb969193dacbfc572c",
+              "ev1_51726e7d33bd6cd653e905de8ea61bf331dbaae857e6e9e8ea8488110d8d7491"
+            ],
+            "witness_chars": 607
+          },
+          "id": "CX07",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          },
+          "group_waterfall": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 1,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_8d15fbaae86720820e664aa3dab5e87585bd7729cd804024b3dea9a6fb7b3dcf"
+            ],
+            "witness_chars": 652
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_8d15fbaae86720820e664aa3dab5e87585bd7729cd804024b3dea9a6fb7b3dcf"
+            ],
+            "witness_chars": 652
+          },
+          "id": "CX08",
+          "required_groups": 1,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": true,
+            "pool": true,
+            "top5": true
+          },
+          "group_waterfall": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "groups": {
+            "pack": 2,
+            "pool": 2,
+            "top5": 2
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_f3af9b3cb3f85a9796b4c098c61a6159bc93b89a6249bc841ec5b306dd5dc8fe"
+            ],
+            "witness_chars": 394
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_f3af9b3cb3f85a9796b4c098c61a6159bc93b89a6249bc841ec5b306dd5dc8fe"
+            ],
+            "witness_chars": 394
+          },
+          "id": "CX09",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX10",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX01",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": true
+          },
+          "group_waterfall": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 2,
+            "top5": 2
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_7b15d2bc0f0841f10ddcff7d0e608917c7bf235c44754bfe44de1a6c3738085b"
+            ],
+            "witness_chars": 226
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_7b15d2bc0f0841f10ddcff7d0e608917c7bf235c44754bfe44de1a6c3738085b"
+            ],
+            "witness_chars": 226
+          },
+          "id": "CX02",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 1,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_202d03a793f6a0be6c9bd8058b79bd131845a3f6af79103bc5baa0d171927852",
+              "ev1_c55b8b7b99b5c979a14437a990fe2db9e0fdd753098e0838790ba0adef5958a5"
+            ],
+            "witness_chars": 969
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_202d03a793f6a0be6c9bd8058b79bd131845a3f6af79103bc5baa0d171927852",
+              "ev1_c55b8b7b99b5c979a14437a990fe2db9e0fdd753098e0838790ba0adef5958a5"
+            ],
+            "witness_chars": 969
+          },
+          "id": "CX03",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            1,
+            2,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 2,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_93a789ca20296e3ae73b5db3dcf734d972651bddfa0a38b62bd927d917057e30"
+            ],
+            "witness_chars": 122
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 4,
+            "witness": [
+              "ev1_0603d25317f9bfd29607deb2aeb0a2b86182b172fc01766682e91332a8fc07a0",
+              "ev1_1e34b2f8ffbbe70b833290c54c6817165efc8e1d8dfa7d605c9433cb71b30e6e",
+              "ev1_7f99f652e2a825b306515cb306f4530e6ad3c647eaa59c533769f92142434ea6",
+              "ev1_93a789ca20296e3ae73b5db3dcf734d972651bddfa0a38b62bd927d917057e30"
+            ],
+            "witness_chars": 747
+          },
+          "id": "CX04",
+          "required_groups": 3,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX05",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            1
+          ],
+          "groups": {
+            "pack": 1,
+            "pool": 1,
+            "top5": 1
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_946f54808412ee275c1f87de17c08b5ac53953f4b6dc505a4153fc6f3fd090b5",
+              "ev1_db35c07394b7485c3e4e52c3cf9128bfa58cd31f86e91b59286de0a02073f74f"
+            ],
+            "witness_chars": 374
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_946f54808412ee275c1f87de17c08b5ac53953f4b6dc505a4153fc6f3fd090b5",
+              "ev1_db35c07394b7485c3e4e52c3cf9128bfa58cd31f86e91b59286de0a02073f74f"
+            ],
+            "witness_chars": 374
+          },
+          "id": "CX06",
+          "required_groups": 3,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          },
+          "group_waterfall": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 2,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_3b9ceac8f01b84a3bd8db9ca20d9e7624af974c134bf8efb969193dacbfc572c",
+              "ev1_51726e7d33bd6cd653e905de8ea61bf331dbaae857e6e9e8ea8488110d8d7491"
+            ],
+            "witness_chars": 607
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_3b9ceac8f01b84a3bd8db9ca20d9e7624af974c134bf8efb969193dacbfc572c",
+              "ev1_51726e7d33bd6cd653e905de8ea61bf331dbaae857e6e9e8ea8488110d8d7491"
+            ],
+            "witness_chars": 607
+          },
+          "id": "CX07",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          },
+          "group_waterfall": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 1,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_8d15fbaae86720820e664aa3dab5e87585bd7729cd804024b3dea9a6fb7b3dcf"
+            ],
+            "witness_chars": 652
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_8d15fbaae86720820e664aa3dab5e87585bd7729cd804024b3dea9a6fb7b3dcf"
+            ],
+            "witness_chars": 652
+          },
+          "id": "CX08",
+          "required_groups": 1,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": true,
+            "pool": true,
+            "top5": true
+          },
+          "group_waterfall": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "groups": {
+            "pack": 2,
+            "pool": 2,
+            "top5": 2
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_f3af9b3cb3f85a9796b4c098c61a6159bc93b89a6249bc841ec5b306dd5dc8fe"
+            ],
+            "witness_chars": 394
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_f3af9b3cb3f85a9796b4c098c61a6159bc93b89a6249bc841ec5b306dd5dc8fe"
+            ],
+            "witness_chars": 394
+          },
+          "id": "CX09",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX10",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        }
+      ],
+      "paired_complete": {
+        "pack": {
+          "counts": {
+            "tie": 10
+          },
+          "pairs": [
+            {
+              "A": false,
+              "B": false,
+              "id": "CX01",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX02",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX03",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX04",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX05",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX06",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX07",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX08",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX09",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX10",
+              "result": "tie"
+            }
+          ]
+        },
+        "pool": {
+          "counts": {
+            "tie": 10
+          },
+          "pairs": [
+            {
+              "A": false,
+              "B": false,
+              "id": "CX01",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX02",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX03",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX04",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX05",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX06",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX07",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX08",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX09",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX10",
+              "result": "tie"
+            }
+          ]
+        },
+        "top5": {
+          "counts": {
+            "tie": 10
+          },
+          "pairs": [
+            {
+              "A": false,
+              "B": false,
+              "id": "CX01",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX02",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX03",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX04",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX05",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX06",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX07",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX08",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX09",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX10",
+              "result": "tie"
+            }
+          ]
+        }
+      },
+      "summary": {
+        "A": {
+          "all": {
+            "complete_questions": {
+              "pack": 1,
+              "pool": 4,
+              "top5": 2
+            },
+            "group_support": {
+              "pack": 2,
+              "pool": 8,
+              "top5": 4
+            },
+            "group_waterfall": [
+              13,
+              4,
+              2,
+              2
+            ],
+            "hindsight_complete_pack": 4,
+            "hindsight_complete_top5": 4,
+            "questions": 10,
+            "required_groups": 21
+          },
+          "other_papers": {
+            "complete_questions": {
+              "pack": 1,
+              "pool": 3,
+              "top5": 1
+            },
+            "group_support": {
+              "pack": 2,
+              "pool": 5,
+              "top5": 2
+            },
+            "group_waterfall": [
+              2,
+              3,
+              0,
+              2
+            ],
+            "hindsight_complete_pack": 3,
+            "hindsight_complete_top5": 3,
+            "questions": 4,
+            "required_groups": 7
+          },
+          "target_papers": {
+            "complete_questions": {
+              "pack": 0,
+              "pool": 1,
+              "top5": 1
+            },
+            "group_support": {
+              "pack": 0,
+              "pool": 3,
+              "top5": 2
+            },
+            "group_waterfall": [
+              11,
+              1,
+              2,
+              0
+            ],
+            "hindsight_complete_pack": 1,
+            "hindsight_complete_top5": 1,
+            "questions": 6,
+            "required_groups": 14
+          }
+        },
+        "B": {
+          "all": {
+            "complete_questions": {
+              "pack": 1,
+              "pool": 4,
+              "top5": 2
+            },
+            "group_support": {
+              "pack": 3,
+              "pool": 11,
+              "top5": 5
+            },
+            "group_waterfall": [
+              10,
+              6,
+              2,
+              3
+            ],
+            "hindsight_complete_pack": 4,
+            "hindsight_complete_top5": 4,
+            "questions": 10,
+            "required_groups": 21
+          },
+          "other_papers": {
+            "complete_questions": {
+              "pack": 1,
+              "pool": 3,
+              "top5": 1
+            },
+            "group_support": {
+              "pack": 2,
+              "pool": 5,
+              "top5": 2
+            },
+            "group_waterfall": [
+              2,
+              3,
+              0,
+              2
+            ],
+            "hindsight_complete_pack": 3,
+            "hindsight_complete_top5": 3,
+            "questions": 4,
+            "required_groups": 7
+          },
+          "target_papers": {
+            "complete_questions": {
+              "pack": 0,
+              "pool": 1,
+              "top5": 1
+            },
+            "group_support": {
+              "pack": 1,
+              "pool": 6,
+              "top5": 3
+            },
+            "group_waterfall": [
+              8,
+              3,
+              2,
+              1
+            ],
+            "hindsight_complete_pack": 1,
+            "hindsight_complete_top5": 1,
+            "questions": 6,
+            "required_groups": 14
+          }
+        }
+      }
+    },
+    "strict_geometry": {
+      "controls": [
+        {
+          "arm": "A",
+          "direct_support": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "id": "CX11",
+          "packed": 3,
+          "results": 5,
+          "scope_support": {
+            "pack": true,
+            "pool": true,
+            "top5": true
+          }
+        },
+        {
+          "arm": "A",
+          "direct_support": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "id": "CX12",
+          "packed": 3,
+          "results": 5,
+          "scope_support": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          }
+        },
+        {
+          "arm": "B",
+          "direct_support": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "id": "CX11",
+          "packed": 3,
+          "results": 5,
+          "scope_support": {
+            "pack": true,
+            "pool": true,
+            "top5": true
+          }
+        },
+        {
+          "arm": "B",
+          "direct_support": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "id": "CX12",
+          "packed": 3,
+          "results": 5,
+          "scope_support": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          }
+        }
+      ],
+      "detail": [
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX01",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 1,
+            "top5": 1
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_7b15d2bc0f0841f10ddcff7d0e608917c7bf235c44754bfe44de1a6c3738085b"
+            ],
+            "witness_chars": 226
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_7b15d2bc0f0841f10ddcff7d0e608917c7bf235c44754bfe44de1a6c3738085b"
+            ],
+            "witness_chars": 226
+          },
+          "id": "CX02",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX03",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX04",
+          "required_groups": 3,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX05",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX06",
+          "required_groups": 3,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          },
+          "group_waterfall": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 2,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_51726e7d33bd6cd653e905de8ea61bf331dbaae857e6e9e8ea8488110d8d7491",
+              "ev1_9a527813e12bcc80e41080f7ecba9d1f557d1bcd1971870961d4471219afe663"
+            ],
+            "witness_chars": 666
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_51726e7d33bd6cd653e905de8ea61bf331dbaae857e6e9e8ea8488110d8d7491",
+              "ev1_9a527813e12bcc80e41080f7ecba9d1f557d1bcd1971870961d4471219afe663"
+            ],
+            "witness_chars": 666
+          },
+          "id": "CX07",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX08",
+          "required_groups": 1,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": true,
+            "pool": true,
+            "top5": true
+          },
+          "group_waterfall": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "groups": {
+            "pack": 2,
+            "pool": 2,
+            "top5": 2
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_f3af9b3cb3f85a9796b4c098c61a6159bc93b89a6249bc841ec5b306dd5dc8fe"
+            ],
+            "witness_chars": 394
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_f3af9b3cb3f85a9796b4c098c61a6159bc93b89a6249bc841ec5b306dd5dc8fe"
+            ],
+            "witness_chars": 394
+          },
+          "id": "CX09",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "A",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX10",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX01",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 1,
+            "top5": 1
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_7b15d2bc0f0841f10ddcff7d0e608917c7bf235c44754bfe44de1a6c3738085b"
+            ],
+            "witness_chars": 226
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 1,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_7b15d2bc0f0841f10ddcff7d0e608917c7bf235c44754bfe44de1a6c3738085b"
+            ],
+            "witness_chars": 226
+          },
+          "id": "CX02",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX03",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX04",
+          "required_groups": 3,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX05",
+          "required_groups": 2,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX06",
+          "required_groups": 3,
+          "stratum": "target_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": true,
+            "top5": false
+          },
+          "group_waterfall": [
+            0,
+            2,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 2,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_51726e7d33bd6cd653e905de8ea61bf331dbaae857e6e9e8ea8488110d8d7491",
+              "ev1_9a527813e12bcc80e41080f7ecba9d1f557d1bcd1971870961d4471219afe663"
+            ],
+            "witness_chars": 666
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 2,
+            "witness": [
+              "ev1_51726e7d33bd6cd653e905de8ea61bf331dbaae857e6e9e8ea8488110d8d7491",
+              "ev1_9a527813e12bcc80e41080f7ecba9d1f557d1bcd1971870961d4471219afe663"
+            ],
+            "witness_chars": 666
+          },
+          "id": "CX07",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX08",
+          "required_groups": 1,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": true,
+            "pool": true,
+            "top5": true
+          },
+          "group_waterfall": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "groups": {
+            "pack": 2,
+            "pool": 2,
+            "top5": 2
+          },
+          "hindsight_pack": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_f3af9b3cb3f85a9796b4c098c61a6159bc93b89a6249bc841ec5b306dd5dc8fe"
+            ],
+            "witness_chars": 394
+          },
+          "hindsight_top5": {
+            "complete": true,
+            "groups": 2,
+            "minimum_witness_items_for_max_groups": 1,
+            "witness": [
+              "ev1_f3af9b3cb3f85a9796b4c098c61a6159bc93b89a6249bc841ec5b306dd5dc8fe"
+            ],
+            "witness_chars": 394
+          },
+          "id": "CX09",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        },
+        {
+          "arm": "B",
+          "complete": {
+            "pack": false,
+            "pool": false,
+            "top5": false
+          },
+          "group_waterfall": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "groups": {
+            "pack": 0,
+            "pool": 0,
+            "top5": 0
+          },
+          "hindsight_pack": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "hindsight_top5": {
+            "complete": false,
+            "groups": 0,
+            "minimum_witness_items_for_max_groups": 0,
+            "witness": [],
+            "witness_chars": 0
+          },
+          "id": "CX10",
+          "required_groups": 2,
+          "stratum": "other_papers"
+        }
+      ],
+      "paired_complete": {
+        "pack": {
+          "counts": {
+            "tie": 10
+          },
+          "pairs": [
+            {
+              "A": false,
+              "B": false,
+              "id": "CX01",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX02",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX03",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX04",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX05",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX06",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX07",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX08",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX09",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX10",
+              "result": "tie"
+            }
+          ]
+        },
+        "pool": {
+          "counts": {
+            "tie": 10
+          },
+          "pairs": [
+            {
+              "A": false,
+              "B": false,
+              "id": "CX01",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX02",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX03",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX04",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX05",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX06",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX07",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX08",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX09",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX10",
+              "result": "tie"
+            }
+          ]
+        },
+        "top5": {
+          "counts": {
+            "tie": 10
+          },
+          "pairs": [
+            {
+              "A": false,
+              "B": false,
+              "id": "CX01",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX02",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX03",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX04",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX05",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX06",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX07",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX08",
+              "result": "tie"
+            },
+            {
+              "A": true,
+              "B": true,
+              "id": "CX09",
+              "result": "tie"
+            },
+            {
+              "A": false,
+              "B": false,
+              "id": "CX10",
+              "result": "tie"
+            }
+          ]
+        }
+      },
+      "summary": {
+        "A": {
+          "all": {
+            "complete_questions": {
+              "pack": 1,
+              "pool": 2,
+              "top5": 1
+            },
+            "group_support": {
+              "pack": 2,
+              "pool": 5,
+              "top5": 3
+            },
+            "group_waterfall": [
+              16,
+              2,
+              1,
+              2
+            ],
+            "hindsight_complete_pack": 2,
+            "hindsight_complete_top5": 2,
+            "questions": 10,
+            "required_groups": 21
+          },
+          "other_papers": {
+            "complete_questions": {
+              "pack": 1,
+              "pool": 2,
+              "top5": 1
+            },
+            "group_support": {
+              "pack": 2,
+              "pool": 4,
+              "top5": 2
+            },
+            "group_waterfall": [
+              3,
+              2,
+              0,
+              2
+            ],
+            "hindsight_complete_pack": 2,
+            "hindsight_complete_top5": 2,
+            "questions": 4,
+            "required_groups": 7
+          },
+          "target_papers": {
+            "complete_questions": {
+              "pack": 0,
+              "pool": 0,
+              "top5": 0
+            },
+            "group_support": {
+              "pack": 0,
+              "pool": 1,
+              "top5": 1
+            },
+            "group_waterfall": [
+              13,
+              0,
+              1,
+              0
+            ],
+            "hindsight_complete_pack": 0,
+            "hindsight_complete_top5": 0,
+            "questions": 6,
+            "required_groups": 14
+          }
+        },
+        "B": {
+          "all": {
+            "complete_questions": {
+              "pack": 1,
+              "pool": 2,
+              "top5": 1
+            },
+            "group_support": {
+              "pack": 2,
+              "pool": 5,
+              "top5": 3
+            },
+            "group_waterfall": [
+              16,
+              2,
+              1,
+              2
+            ],
+            "hindsight_complete_pack": 2,
+            "hindsight_complete_top5": 2,
+            "questions": 10,
+            "required_groups": 21
+          },
+          "other_papers": {
+            "complete_questions": {
+              "pack": 1,
+              "pool": 2,
+              "top5": 1
+            },
+            "group_support": {
+              "pack": 2,
+              "pool": 4,
+              "top5": 2
+            },
+            "group_waterfall": [
+              3,
+              2,
+              0,
+              2
+            ],
+            "hindsight_complete_pack": 2,
+            "hindsight_complete_top5": 2,
+            "questions": 4,
+            "required_groups": 7
+          },
+          "target_papers": {
+            "complete_questions": {
+              "pack": 0,
+              "pool": 0,
+              "top5": 0
+            },
+            "group_support": {
+              "pack": 0,
+              "pool": 1,
+              "top5": 1
+            },
+            "group_waterfall": [
+              13,
+              0,
+              1,
+              0
+            ],
+            "hindsight_complete_pack": 0,
+            "hindsight_complete_top5": 0,
+            "questions": 6,
+            "required_groups": 14
+          }
+        }
+      }
+    }
+  },
+  "review_a_sha256": "23e28029aaf707ae344e7538e3322879b83e09ab5e8ca16ca48bd0f966170f58",
+  "review_b_sha256": "c9fdb2e32227bae7007480c2db4c1291c768f5f37dd8566dbb23783964131dd6",
+  "review_coverage": {
+    "A": {
+      "all_sources_reviewed": true,
+      "coverage_note": "All 442 mixed passage aliases from the six titles were semantically reviewed in title/page batches. Limited to supplied excerpts, not full papers. Strict support for explicit quantitative and mathematical qualifiers is required; missing excerpts do not establish absent source claims. AI reviewer, not expert gold.",
+      "reviewed_passage_count": 442
+    },
+    "B": {
+      "all_sources_reviewed": true,
+      "coverage_note": "All 442 rows were read in six title/page-sorted batches. Evidence decisions limited to supplied excerpts; absent equations or source-article prose cannot be assumed. Independent AI review, not expert/gold/exhaustive judgment of complete papers.",
+      "reviewed_passage_count": 442
+    }
+  },
+  "scope": "fixed evidence coverage, no generated answers or human gold"
+}

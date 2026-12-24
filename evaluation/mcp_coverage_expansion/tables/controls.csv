@@ -1,0 +1,17 @@
+scheme,id,arm,retrieved,packed,pool_direct,top5_direct,pack_direct,pool_scope,top5_scope,pack_scope
+strict_geometry,CX11,A,5,3,0,0,0,1,1,1
+strict_geometry,CX12,A,5,3,0,0,0,0,0,0
+strict_geometry,CX11,B,5,3,0,0,0,1,1,1
+strict_geometry,CX12,B,5,3,0,0,0,0,0,0
+semantic_reader_A,CX11,A,5,3,0,0,0,1,1,1
+semantic_reader_A,CX12,A,5,3,0,0,0,1,0,0
+semantic_reader_A,CX11,B,5,3,0,0,0,1,1,1
+semantic_reader_A,CX12,B,5,3,0,0,0,1,0,0
+semantic_reader_B,CX11,A,5,3,0,0,0,1,1,1
+semantic_reader_B,CX12,A,5,3,0,0,0,1,0,0
+semantic_reader_B,CX11,B,5,3,0,0,0,1,1,1
+semantic_reader_B,CX12,B,5,3,0,0,0,1,0,0
+semantic_both,CX11,A,5,3,0,0,0,1,1,1
+semantic_both,CX12,A,5,3,0,0,0,1,0,0
+semantic_both,CX11,B,5,3,0,0,0,1,1,1
+semantic_both,CX12,B,5,3,0,0,0,1,0,0
