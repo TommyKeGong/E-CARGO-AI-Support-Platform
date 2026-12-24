@@ -1,0 +1,44 @@
+{
+  "platform": "Linux",
+  "wheel": "1.0.0+git.d2b119bb1884",
+  "official_mcp_sdk": "2.4.1",
+  "pypdf": "6.21.4",
+  "cli_cases_passed": 9,
+  "cli_cases_failed": 0,
+  "cases": [
+    "metadata-only dry run",
+    "missing confirmation refused",
+    "wrong confirmation refused",
+    "AGRA natural-language DOI exact passage hash verified",
+    "training natural-language DOI exact passage hash verified",
+    "unknown DOI empty",
+    "wrong source edition refused",
+    "AGRA natural-language without DOI exact passage hash verified",
+    "training natural-language without DOI exact passage hash verified",
+    "same-session temporary source replacement and removal: fetch refused; search empty; ordinary external visibility still zero"
+  ],
+  "ordinary_external_repository_visible_count": 0,
+  "network_listener": false,
+  "external_transfer_approved": false,
+  "pack_created": false,
+  "model_calls": 0,
+  "commercial_host_calls": 0,
+  "native_windows_trial": false,
+  "same_session_test_passed": 1,
+  "natural_no_doi_selected": [
+    {
+      "source": "agra",
+      "evidence_id": "ev1_c4c94c847dcee50e9af085ded02d00dcd06d2b090712a86dcfa9ca53e6ca926f",
+      "pdf_page": 1,
+      "locator": "p1:889-1273",
+      "sha256": "9f26eacd274217868f5d1260487a9b3719f3d668d66196f59fca6d670e008c98"
+    },
+    {
+      "source": "training",
+      "evidence_id": "ev1_4e2f9b17c1f2dba32b3332edbfd996ed1f3cb0df0e9bf43c6f666134cae64f6d",
+      "pdf_page": 1,
+      "locator": "p1:1178-1638",
+      "sha256": "8b042ce513a92b8f8077f2bfeafa52611145d48b55eb7ed8cdc9628077f670a9"
+    }
+  ]
+}
