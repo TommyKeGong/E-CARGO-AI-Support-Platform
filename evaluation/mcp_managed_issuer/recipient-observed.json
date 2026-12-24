@@ -1,0 +1,25 @@
+{
+  "three_channel_cases": [
+    "reader-a/client-a alpha",
+    "same reader/client-b alpha denied",
+    "reader-a/client-b beta",
+    "reader-b/client-a bob",
+    "reader-b/client-a alpha denied",
+    "authority inactive",
+    "operator reader mapping removed",
+    "SQL reader grant removed",
+    "other still allowed",
+    "receiving client-a revoked",
+    "client-b unaffected"
+  ],
+  "authenticated_http_requests": 33,
+  "authority_post_requests": 33,
+  "anonymous_401": true,
+  "metadata_verified": true,
+  "actual_sdk": "2.4.1 ASGI",
+  "authority": "MockTransport synthetic",
+  "external_host_calls": 0,
+  "generation_calls": 0,
+  "postgresql_version": "16.16",
+  "private_cluster_stopped": true
+}
