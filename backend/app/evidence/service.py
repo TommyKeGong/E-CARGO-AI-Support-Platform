@@ -12,6 +12,15 @@ from dataclasses import dataclass, field
 from typing import Protocol
 from urllib.parse import urlsplit
 
+from .identifiers import (
+    Key,
+    candidates,
+    evidence_keys,
+    occurrences,
+    validate_candidates,
+    winner,
+)
+
 
 @dataclass(frozen=True)
 class Evidence:
@@ -115,6 +124,7 @@ class ScopedRepository(Protocol):
         doi: str | None = None,
         isbn: str | None = None,
         item_id: str | None = None,
+        identifiers: tuple[Key, ...] | None = None,
     ) -> tuple[Evidence, ...]:
         """New authorized snapshot on EACH operation, including direct fetch."""
 
@@ -146,9 +156,14 @@ class MemoryRepository:
         doi: str | None = None,
         isbn: str | None = None,
         item_id: str | None = None,
+        identifiers: tuple[Key, ...] | None = None,
     ) -> tuple[Evidence, ...]:
+        validate_candidates(identifiers)
+        if identifiers is not None and any(v is not None for v in (doi, isbn, item_id)):
+            raise ValueError("Mixed source selectors")
         if not principal:
             return ()
+        keys = set(identifiers or ())
         return tuple(
             r.evidence
             for r in self._releases
@@ -157,6 +172,7 @@ class MemoryRepository:
             and (item_id is None or item_id == r.evidence.id)
             and (doi is None or doi == (r.evidence.doi or "").casefold())
             and (isbn is None or isbn == re.sub(r"[\s-]", "", r.evidence.isbn or "").upper())
+            and (identifiers is None or bool(keys & evidence_keys(r.evidence.doi, r.evidence.isbn)))
         )
 
 
@@ -218,15 +234,23 @@ class EvidenceService:
     def search(self, principal: str | None, query: str) -> dict:
         if not isinstance(query, str) or not 1 <= len(query.strip()) <= 512 or len(query) > 512:
             raise ValueError("Query must contain 1 to 512 characters")
-        # Explicit DOI/ISBN recognizers run strictly inside the visible snapshot.
-        # Unknown identifiers yield zero, not a fallback to unrelated material.
-        doi = re.search(r"\b10\.\d{4,9}/[^\s]+", query, re.I)
-        isbn = re.search(r"\bISBN(?:-1[03])?[\s:]+([0-9X][0-9X -]{8,20}[0-9X])", query, re.I)
-        rows = self.repository.visible(
-            principal,
-            doi=doi.group().rstrip(".,;").casefold() if doi else None,
-            isbn=re.sub(r"[\s-]", "", isbn[1]).upper() if isbn else None,
-        )
+        explicit = occurrences(query)
+        if explicit:
+            choices = candidates(explicit)
+            if not choices:
+                return {"results": []}
+            # One candidate-scoped authorized read; no global existence oracle and
+            # no per-punctuation SQL round trips. Decode/verify before choosing a literal.
+            authorized = self.repository.visible(principal, identifiers=choices)
+            available = set().union(*(evidence_keys(r.doi, r.isbn) for r in authorized))
+            selected = winner(explicit, available)
+            rows = (
+                tuple(r for r in authorized if selected in evidence_keys(r.doi, r.isbn))
+                if selected
+                else ()
+            )
+        else:
+            rows = self.repository.visible(principal)
         by_id = {r.id: r for r in rows}
         if not rows:
             return {"results": []}
@@ -239,7 +263,7 @@ class EvidenceService:
         for ranking in rankings:
             for rank, key in enumerate(dict.fromkeys(k for k in ranking if k in by_id), 1):
                 totals[key] = totals.get(key, 0.0) + 1.0 / (60 + rank)
-        if (doi or isbn) and not totals:
+        if explicit and not totals:
             totals = dict.fromkeys(by_id, 0.0)
         winners = sorted(totals, key=lambda key: (-totals[key], key))[:5]
         return {"results": [by_id[k].listing() for k in winners]}

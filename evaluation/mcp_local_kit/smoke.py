@@ -169,6 +169,22 @@ async def official_probe(root, sample, pack):
             or any(i not in permitted for i in ids)
         ):
             raise ValueError("Scoped search mismatch")
+        trailing = await c.call_tool("search", {"query": f"What about {query}?"})
+        calls += 1
+        if (
+            trailing.is_error
+            or [row["id"] for row in trailing.structured_content["results"]] != ids
+        ):
+            raise ValueError("Terminal punctuation changed a synthetic DOI result")
+        two = await c.call_tool(
+            "search", {"query": f"Compare {query} and 10.99999/portable-absent-probe"}
+        )
+        calls += 1
+        if not two.is_error or not any(
+            "Use separate search and fetch calls" in getattr(block, "text", "")
+            for block in two.content
+        ):
+            raise ValueError("Multi-source guidance was not returned")
         for key in ids:
             f = await c.call_tool("fetch", {"id": key})
             calls += 1
@@ -250,6 +266,8 @@ async def official_probe(root, sample, pack):
         "denied_ids_checked": len(withheld) + 1,
         "empty_startup": True,
         "unknown_doi_empty": True,
+        "literal_first_punctuation": True,
+        "multiple_sources_actionable": True,
         "overlong_rejected": True,
         "revocation_rechecked": True,
         "incorrect_principal_empty": True,

@@ -12,6 +12,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import BaseModel, ConfigDict, Field
 
+from .identifiers import GUIDANCE, IdentifierGuidance
 from .service import EvidenceService
 
 
@@ -58,6 +59,8 @@ def make_server(
         try:
             try:
                 return await anyio.to_thread.run_sync(fn, resolve_principal(), value)
+            except IdentifierGuidance:
+                raise ToolError(GUIDANCE) from None
             except LookupError:
                 raise ToolError("Evidence unavailable") from None
             except ValueError:

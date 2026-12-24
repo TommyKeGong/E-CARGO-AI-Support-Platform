@@ -1,0 +1,1079 @@
+{
+  "version": "K1-design-frozen-before-implementation",
+  "scope": "all identifiers and text are synthetic fixture values; no external resolution or DB execution",
+  "fixed_guidance": "Use separate search and fetch calls for each explicit source identifier.",
+  "rows": {
+    "F": {
+      "doi": "10.5555/ficta",
+      "isbn": null,
+      "scope": "visible",
+      "text": "Synthetic amber fixture."
+    },
+    "FQ": {
+      "doi": "10.5555/ficta?",
+      "isbn": null,
+      "scope": "variant",
+      "text": "Synthetic question-mark edition."
+    },
+    "FD": {
+      "doi": "10.5555/ficta.",
+      "isbn": null,
+      "scope": "variant",
+      "text": "Synthetic full-stop edition."
+    },
+    "B": {
+      "doi": "10.5555/beta",
+      "isbn": null,
+      "scope": "visible",
+      "text": "Synthetic beta fixture."
+    },
+    "P": {
+      "doi": "10.5555/paired(a)",
+      "isbn": null,
+      "scope": "visible",
+      "text": "Synthetic internally paired suffix."
+    },
+    "PB": {
+      "doi": "10.5555/paired",
+      "isbn": null,
+      "scope": "visible",
+      "text": "Synthetic shorter unrelated identifier."
+    },
+    "PX": {
+      "doi": "10.5555/paired(a))",
+      "isbn": null,
+      "scope": "variant",
+      "text": "Synthetic extra closing parenthesis edition."
+    },
+    "L": {
+      "doi": "10.5555/part/section.7",
+      "isbn": null,
+      "scope": "visible",
+      "text": "Synthetic granular DOI path."
+    },
+    "LS": {
+      "doi": "10.5555/part/section.7/",
+      "isbn": null,
+      "scope": "variant",
+      "text": "Synthetic trailing slash edition."
+    },
+    "PCT": {
+      "doi": "10.5555/lit%2f",
+      "isbn": null,
+      "scope": "visible",
+      "text": "Synthetic literal percent sequence."
+    },
+    "HASH": {
+      "doi": "10.5555/mark#1",
+      "isbn": null,
+      "scope": "visible",
+      "text": "Synthetic encoded hash DOI."
+    },
+    "I13": {
+      "doi": null,
+      "isbn": "9780000000002",
+      "scope": "visible",
+      "text": "Synthetic thirteen-digit ISBN."
+    },
+    "I10": {
+      "doi": null,
+      "isbn": "000000006X",
+      "scope": "visible",
+      "text": "Synthetic ten-digit ISBN."
+    },
+    "M": {
+      "doi": "10.5555/mixed",
+      "isbn": "9780000000019",
+      "scope": "visible",
+      "text": "Synthetic record with distinct identifier types, equivalence not verified."
+    },
+    "H": {
+      "doi": "10.5555/hide",
+      "isbn": "9780000000026",
+      "scope": "hidden",
+      "text": "Synthetic amber hidden-only evidence."
+    },
+    "W": {
+      "doi": "10.5555/withheld",
+      "isbn": "9780000000033",
+      "scope": "withheld",
+      "text": "Synthetic amber withheld evidence."
+    }
+  },
+  "snapshots": {
+    "base": {
+      "visible": [
+        "F",
+        "B",
+        "P",
+        "PB",
+        "L",
+        "PCT",
+        "HASH",
+        "I13",
+        "I10",
+        "M"
+      ],
+      "hidden": [
+        "H"
+      ],
+      "withheld": [
+        "W"
+      ],
+      "absent": [
+        "FQ",
+        "FD",
+        "PX",
+        "LS"
+      ]
+    },
+    "both": {
+      "visible": [
+        "F",
+        "FQ",
+        "FD",
+        "B",
+        "P",
+        "PB",
+        "PX",
+        "L",
+        "LS",
+        "PCT",
+        "HASH",
+        "I13",
+        "I10",
+        "M"
+      ],
+      "hidden": [
+        "H"
+      ],
+      "withheld": [
+        "W"
+      ],
+      "absent": []
+    },
+    "hidden-variant": {
+      "visible": [
+        "F",
+        "B",
+        "P",
+        "PB",
+        "L",
+        "PCT",
+        "HASH",
+        "I13",
+        "I10",
+        "M"
+      ],
+      "hidden": [
+        "H",
+        "FQ",
+        "FD",
+        "PX",
+        "LS"
+      ],
+      "withheld": [
+        "W"
+      ],
+      "absent": []
+    }
+  },
+  "cases": [
+    {
+      "id": "K001",
+      "family": "single formatting",
+      "snapshot": "base",
+      "query": "10.5555/ficta",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K002",
+      "family": "single formatting",
+      "snapshot": "base",
+      "query": "DOI: 10.5555/ficta",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K003",
+      "family": "single formatting",
+      "snapshot": "base",
+      "query": "doi:10.5555/FICTA",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K004",
+      "family": "single formatting",
+      "snapshot": "base",
+      "query": "What about 10.5555/ficta?",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K005",
+      "family": "single formatting",
+      "snapshot": "base",
+      "query": "What about 10.5555/ficta!",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K006",
+      "family": "single formatting",
+      "snapshot": "base",
+      "query": "What about 10.5555/ficta.",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K007",
+      "family": "single formatting",
+      "snapshot": "base",
+      "query": "What about 10.5555/ficta,",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K008",
+      "family": "single formatting",
+      "snapshot": "base",
+      "query": "What about 10.5555/ficta;",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K009",
+      "family": "single formatting",
+      "snapshot": "base",
+      "query": "What about 10.5555/ficta:",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K010",
+      "family": "single formatting",
+      "snapshot": "base",
+      "query": "(10.5555/ficta)",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K011",
+      "family": "single formatting",
+      "snapshot": "base",
+      "query": "[10.5555/ficta]",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K012",
+      "family": "single formatting",
+      "snapshot": "base",
+      "query": "\"10.5555/ficta\"",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K013",
+      "family": "single formatting",
+      "snapshot": "base",
+      "query": "(10.5555/ficta?).",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K014",
+      "family": "literal priority question mark",
+      "snapshot": "base",
+      "query": "What about 10.5555/ficta?",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K015",
+      "family": "literal priority question mark",
+      "snapshot": "both",
+      "query": "What about 10.5555/ficta?",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "FQ"
+        ]
+      }
+    },
+    {
+      "id": "K016",
+      "family": "literal priority question mark",
+      "snapshot": "hidden-variant",
+      "query": "What about 10.5555/ficta?",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K017",
+      "family": "literal priority period",
+      "snapshot": "base",
+      "query": "What about 10.5555/ficta.",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K018",
+      "family": "literal priority period",
+      "snapshot": "both",
+      "query": "What about 10.5555/ficta.",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "FD"
+        ]
+      }
+    },
+    {
+      "id": "K019",
+      "family": "literal priority period",
+      "snapshot": "hidden-variant",
+      "query": "What about 10.5555/ficta.",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K020",
+      "family": "layered extra closure",
+      "snapshot": "base",
+      "query": "(10.5555/paired(a)).",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "P"
+        ]
+      }
+    },
+    {
+      "id": "K021",
+      "family": "layered extra closure",
+      "snapshot": "both",
+      "query": "(10.5555/paired(a)).",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "PX"
+        ]
+      }
+    },
+    {
+      "id": "K022",
+      "family": "layered extra closure",
+      "snapshot": "hidden-variant",
+      "query": "(10.5555/paired(a)).",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "P"
+        ]
+      }
+    },
+    {
+      "id": "K023",
+      "family": "paired inner retained",
+      "snapshot": "base",
+      "query": "10.5555/paired(a)",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "P"
+        ]
+      }
+    },
+    {
+      "id": "K024",
+      "family": "paired inner retained",
+      "snapshot": "base",
+      "query": "What about 10.5555/paired(a)?",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "P"
+        ]
+      }
+    },
+    {
+      "id": "K025",
+      "family": "paired inner retained",
+      "snapshot": "base",
+      "query": "[10.5555/paired(a)]",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "P"
+        ]
+      }
+    },
+    {
+      "id": "K026",
+      "family": "no suffix guessing",
+      "snapshot": "base",
+      "query": "10.5555/paired(nope)",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K027",
+      "family": "no suffix guessing",
+      "snapshot": "base",
+      "query": "10.5555/paired(",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K028",
+      "family": "no suffix guessing",
+      "snapshot": "base",
+      "query": "10.5555/part/section",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K029",
+      "family": "no suffix guessing",
+      "snapshot": "base",
+      "query": "10.5555/part/section.7/",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K030",
+      "family": "literal trailing slash",
+      "snapshot": "both",
+      "query": "10.5555/part/section.7/",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "LS"
+        ]
+      }
+    },
+    {
+      "id": "K031",
+      "family": "granular DOI",
+      "snapshot": "base",
+      "query": "10.5555/part/section.7",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "L"
+        ]
+      }
+    },
+    {
+      "id": "K032",
+      "family": "resolver URL",
+      "snapshot": "base",
+      "query": "https://doi.org/10.5555/ficta",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K033",
+      "family": "resolver URL",
+      "snapshot": "base",
+      "query": "https://DX.DOI.ORG/10.5555/FICTA",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K034",
+      "family": "resolver URL",
+      "snapshot": "base",
+      "query": "https://doi.org/10.5555/ficta?ref=fixture",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K035",
+      "family": "resolver URL",
+      "snapshot": "base",
+      "query": "https://doi.org/10.5555/ficta#page=1",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K036",
+      "family": "resolver URL",
+      "snapshot": "base",
+      "query": "(https://doi.org/10.5555/ficta)",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K037",
+      "family": "resolver URL",
+      "snapshot": "base",
+      "query": "https://doi.org/10.5555%2Fficta",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K038",
+      "family": "encoded exact punctuation",
+      "snapshot": "both",
+      "query": "https://doi.org/10.5555/ficta%3F",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "FQ"
+        ]
+      }
+    },
+    {
+      "id": "K039",
+      "family": "encoded absent punctuation",
+      "snapshot": "base",
+      "query": "https://doi.org/10.5555/ficta%3F",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K040",
+      "family": "encoded hidden punctuation",
+      "snapshot": "hidden-variant",
+      "query": "https://doi.org/10.5555/ficta%3F",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K041",
+      "family": "encoded hash",
+      "snapshot": "base",
+      "query": "https://doi.org/10.5555/mark%231",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "HASH"
+        ]
+      }
+    },
+    {
+      "id": "K042",
+      "family": "once decoded percent",
+      "snapshot": "base",
+      "query": "https://doi.org/10.5555/lit%252F",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "PCT"
+        ]
+      }
+    },
+    {
+      "id": "K043",
+      "family": "literal bare percent",
+      "snapshot": "base",
+      "query": "10.5555/lit%2F",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "PCT"
+        ]
+      }
+    },
+    {
+      "id": "K044",
+      "family": "malformed resolver encoding",
+      "snapshot": "base",
+      "query": "https://doi.org/10.5555/ficta%ZZ",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K045",
+      "family": "ISBN literal and grouping",
+      "snapshot": "base",
+      "query": "ISBN 9780000000002",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "I13"
+        ]
+      }
+    },
+    {
+      "id": "K046",
+      "family": "ISBN literal and grouping",
+      "snapshot": "base",
+      "query": "ISBN-13: 978-0-000-00000-2",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "I13"
+        ]
+      }
+    },
+    {
+      "id": "K047",
+      "family": "ISBN literal and grouping",
+      "snapshot": "base",
+      "query": "isbn: 978 0 000 00000 2",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "I13"
+        ]
+      }
+    },
+    {
+      "id": "K048",
+      "family": "ISBN literal and grouping",
+      "snapshot": "base",
+      "query": "9780000000002",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "I13"
+        ]
+      }
+    },
+    {
+      "id": "K049",
+      "family": "ISBN literal and grouping",
+      "snapshot": "base",
+      "query": "ISBN-10: 0-00000006-x",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "I10"
+        ]
+      }
+    },
+    {
+      "id": "K050",
+      "family": "ISBN literal and grouping",
+      "snapshot": "base",
+      "query": "ISBN 000000006X",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "I10"
+        ]
+      }
+    },
+    {
+      "id": "K051",
+      "family": "invalid ISBN no fallback",
+      "snapshot": "base",
+      "query": "ISBN-10: 9780000000002",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K052",
+      "family": "invalid ISBN no fallback",
+      "snapshot": "base",
+      "query": "ISBN-13: 000000006X",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K053",
+      "family": "invalid ISBN no fallback",
+      "snapshot": "base",
+      "query": "ISBN 9780000000003",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K054",
+      "family": "invalid ISBN no fallback",
+      "snapshot": "base",
+      "query": "ISBN 97800000000020",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K055",
+      "family": "invalid ISBN no fallback",
+      "snapshot": "base",
+      "query": "ISBN 9780000000002X",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K056",
+      "family": "invalid ISBN no fallback",
+      "snapshot": "base",
+      "query": "ISBN 123",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K057",
+      "family": "empty explicit source",
+      "snapshot": "base",
+      "query": "10.5555/hide amber",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K058",
+      "family": "empty explicit source",
+      "snapshot": "base",
+      "query": "10.5555/unknown amber",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K059",
+      "family": "empty explicit source",
+      "snapshot": "base",
+      "query": "10.5555/withheld amber",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K060",
+      "family": "empty explicit source",
+      "snapshot": "base",
+      "query": "ISBN 9780000000026 amber",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K061",
+      "family": "empty explicit source",
+      "snapshot": "base",
+      "query": "ISBN 9780000000033 amber",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K062",
+      "family": "empty explicit source",
+      "snapshot": "base",
+      "query": "ISBN 9780000000040 amber",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K063",
+      "family": "same-type repeat",
+      "snapshot": "base",
+      "query": "10.5555/FICTA and 10.5555/ficta",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K064",
+      "family": "same-type repeat",
+      "snapshot": "base",
+      "query": "DOI 10.5555/ficta and https://doi.org/10.5555/FICTA",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K065",
+      "family": "same-type repeat",
+      "snapshot": "base",
+      "query": "10.5555/ficta and 10.5555/ficta?",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K066",
+      "family": "same-type repeat",
+      "snapshot": "base",
+      "query": "ISBN 9780000000002 and ISBN-13: 978-0-000-00000-2",
+      "expected": {
+        "kind": "exact",
+        "source_labels": [
+          "I13"
+        ]
+      }
+    },
+    {
+      "id": "K067",
+      "family": "same literal missing repeat",
+      "snapshot": "base",
+      "query": "10.5555/unknown and 10.5555/UNKNOWN",
+      "expected": {
+        "kind": "empty",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K068",
+      "family": "different actual punctuation variant",
+      "snapshot": "both",
+      "query": "10.5555/ficta and 10.5555/ficta?",
+      "expected": {
+        "kind": "guidance",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K069",
+      "family": "uniform distinct-source guidance",
+      "snapshot": "base",
+      "query": "Compare DOI 10.5555/ficta and DOI 10.5555/beta.",
+      "expected": {
+        "kind": "guidance",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K070",
+      "family": "uniform distinct-source guidance",
+      "snapshot": "base",
+      "query": "Compare DOI 10.5555/ficta, DOI 10.5555/hide.",
+      "expected": {
+        "kind": "guidance",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K071",
+      "family": "uniform distinct-source guidance",
+      "snapshot": "base",
+      "query": "Compare DOI 10.5555/hide and DOI 10.5555/unknown.",
+      "expected": {
+        "kind": "guidance",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K072",
+      "family": "uniform distinct-source guidance",
+      "snapshot": "base",
+      "query": "Compare DOI 10.5555/absent and DOI 10.5555/unknown.",
+      "expected": {
+        "kind": "guidance",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K073",
+      "family": "uniform distinct-source guidance",
+      "snapshot": "base",
+      "query": "Compare DOI 10.5555/withheld and DOI 10.5555/ficta.",
+      "expected": {
+        "kind": "guidance",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K074",
+      "family": "uniform distinct-source guidance",
+      "snapshot": "base",
+      "query": "Compare ISBN 9780000000002 and ISBN 000000006X.",
+      "expected": {
+        "kind": "guidance",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K075",
+      "family": "uniform distinct-source guidance",
+      "snapshot": "base",
+      "query": "Compare ISBN 9780000000002 and ISBN 9780000000040.",
+      "expected": {
+        "kind": "guidance",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K076",
+      "family": "uniform distinct-source guidance",
+      "snapshot": "base",
+      "query": "Compare DOI 10.5555/mixed and ISBN 9780000000019.",
+      "expected": {
+        "kind": "guidance",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K077",
+      "family": "uniform distinct-source guidance",
+      "snapshot": "base",
+      "query": "Compare DOI 10.5555/ficta and ISBN 9780000000026.",
+      "expected": {
+        "kind": "guidance",
+        "source_labels": []
+      }
+    },
+    {
+      "id": "K078",
+      "family": "ordinary nonidentifier",
+      "snapshot": "base",
+      "query": "amber",
+      "expected": {
+        "kind": "ordinary",
+        "source_labels": [
+          "F"
+        ]
+      }
+    },
+    {
+      "id": "K079",
+      "family": "embedded unlabeled number not identifier",
+      "snapshot": "base",
+      "query": "amber report 1234567890",
+      "expected": {
+        "kind": "ordinary",
+        "source_labels": [
+          "F"
+        ]
+      }
+    }
+  ],
+  "additional_integration_assertions": [
+    "all exact selected source fetches validate pinned evidence id and metadata",
+    "grant revoked immediately denies old fetch and next search",
+    "hidden/unknown/withheld result and fixed guidance identical at wire level",
+    "ranker never receives hidden or non-source rows for explicit identifier",
+    "unchanged max 5, tool schemas, no external lookups",
+    "approved public-paper DOI query punctuation and multi-query guidance only after parent implementation approval"
+  ]
+}

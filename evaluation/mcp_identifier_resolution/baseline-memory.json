@@ -1,0 +1,338 @@
+{
+  "base_commit": "2a643d90a21445b0e581ef269de04569a0b0cd66",
+  "baseline_service_blob_sha256": "4caed7dd5d95072fda4b76e17936c7c9c2cb56689c4008388916d6b6742ac76c",
+  "frozen_input_sha256": "9388b6acaf87cc93115f58caf7be3cebf84924bfe10131d63a121ae4722d8776",
+  "cases": 79,
+  "expected_by_kind": {
+    "exact": 47,
+    "empty": 20,
+    "guidance": 10,
+    "ordinary": 2
+  },
+  "old_pass_by_kind": {
+    "exact": 26,
+    "empty": 17,
+    "guidance": 0,
+    "ordinary": 2
+  },
+  "old_pass": 45,
+  "per_case": {
+    "K001": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K002": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K003": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K004": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K005": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K006": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K007": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K008": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K009": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K010": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K011": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K012": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K013": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K014": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K015": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K016": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K017": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K018": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K019": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K020": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K021": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K022": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K023": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K024": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K025": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K026": {
+      "expected": "empty",
+      "old_match": true
+    },
+    "K027": {
+      "expected": "empty",
+      "old_match": true
+    },
+    "K028": {
+      "expected": "empty",
+      "old_match": true
+    },
+    "K029": {
+      "expected": "empty",
+      "old_match": true
+    },
+    "K030": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K031": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K032": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K033": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K034": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K035": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K036": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K037": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K038": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K039": {
+      "expected": "empty",
+      "old_match": true
+    },
+    "K040": {
+      "expected": "empty",
+      "old_match": true
+    },
+    "K041": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K042": {
+      "expected": "exact",
+      "old_match": false
+    },
+    "K043": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K044": {
+      "expected": "empty",
+      "old_match": true
+    },
+    "K045": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K046": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K047": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K048": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K049": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K050": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K051": {
+      "expected": "empty",
+      "old_match": false
+    },
+    "K052": {
+      "expected": "empty",
+      "old_match": false
+    },
+    "K053": {
+      "expected": "empty",
+      "old_match": true
+    },
+    "K054": {
+      "expected": "empty",
+      "old_match": true
+    },
+    "K055": {
+      "expected": "empty",
+      "old_match": true
+    },
+    "K056": {
+      "expected": "empty",
+      "old_match": false
+    },
+    "K057": {
+      "expected": "empty",
+      "old_match": true
+    },
+    "K058": {
+      "expected": "empty",
+      "old_match": true
+    },
+    "K059": {
+      "expected": "empty",
+      "old_match": true
+    },
+    "K060": {
+      "expected": "empty",
+      "old_match": true
+    },
+    "K061": {
+      "expected": "empty",
+      "old_match": true
+    },
+    "K062": {
+      "expected": "empty",
+      "old_match": true
+    },
+    "K063": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K064": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K065": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K066": {
+      "expected": "exact",
+      "old_match": true
+    },
+    "K067": {
+      "expected": "empty",
+      "old_match": true
+    },
+    "K068": {
+      "expected": "guidance",
+      "old_match": false
+    },
+    "K069": {
+      "expected": "guidance",
+      "old_match": false
+    },
+    "K070": {
+      "expected": "guidance",
+      "old_match": false
+    },
+    "K071": {
+      "expected": "guidance",
+      "old_match": false
+    },
+    "K072": {
+      "expected": "guidance",
+      "old_match": false
+    },
+    "K073": {
+      "expected": "guidance",
+      "old_match": false
+    },
+    "K074": {
+      "expected": "guidance",
+      "old_match": false
+    },
+    "K075": {
+      "expected": "guidance",
+      "old_match": false
+    },
+    "K076": {
+      "expected": "guidance",
+      "old_match": false
+    },
+    "K077": {
+      "expected": "guidance",
+      "old_match": false
+    },
+    "K078": {
+      "expected": "ordinary",
+      "old_match": true
+    },
+    "K079": {
+      "expected": "ordinary",
+      "old_match": true
+    }
+  },
+  "scope": "Same synthetic source grants and questions. Original direct service output labels only; no database, new model, external host, answer or semantic accuracy measurement."
+}

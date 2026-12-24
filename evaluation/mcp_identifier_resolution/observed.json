@@ -1,0 +1,508 @@
+{
+  "sdk_cases": [
+    {
+      "id": "K001",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K002",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K003",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K004",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K005",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K006",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K007",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K008",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K009",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K010",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K011",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K012",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K013",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K014",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K015",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K016",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K017",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K018",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K019",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K020",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K021",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K022",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K023",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K024",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K025",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K026",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "empty"
+    },
+    {
+      "id": "K027",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "empty"
+    },
+    {
+      "id": "K028",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "empty"
+    },
+    {
+      "id": "K029",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "empty"
+    },
+    {
+      "id": "K030",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K031",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K032",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K033",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K034",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K035",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K036",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K037",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K038",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K039",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "empty"
+    },
+    {
+      "id": "K040",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "empty"
+    },
+    {
+      "id": "K041",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K042",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K043",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K044",
+      "passed": true,
+      "search_sql": 0,
+      "kind": "empty"
+    },
+    {
+      "id": "K045",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K046",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K047",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K048",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K049",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K050",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K051",
+      "passed": true,
+      "search_sql": 0,
+      "kind": "empty"
+    },
+    {
+      "id": "K052",
+      "passed": true,
+      "search_sql": 0,
+      "kind": "empty"
+    },
+    {
+      "id": "K053",
+      "passed": true,
+      "search_sql": 0,
+      "kind": "empty"
+    },
+    {
+      "id": "K054",
+      "passed": true,
+      "search_sql": 0,
+      "kind": "empty"
+    },
+    {
+      "id": "K055",
+      "passed": true,
+      "search_sql": 0,
+      "kind": "empty"
+    },
+    {
+      "id": "K056",
+      "passed": true,
+      "search_sql": 0,
+      "kind": "empty"
+    },
+    {
+      "id": "K057",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "empty"
+    },
+    {
+      "id": "K058",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "empty"
+    },
+    {
+      "id": "K059",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "empty"
+    },
+    {
+      "id": "K060",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "empty"
+    },
+    {
+      "id": "K061",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "empty"
+    },
+    {
+      "id": "K062",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "empty"
+    },
+    {
+      "id": "K063",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K064",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K065",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K066",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "exact"
+    },
+    {
+      "id": "K067",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "empty"
+    },
+    {
+      "id": "K068",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "guidance"
+    },
+    {
+      "id": "K069",
+      "passed": true,
+      "search_sql": 0,
+      "kind": "guidance"
+    },
+    {
+      "id": "K070",
+      "passed": true,
+      "search_sql": 0,
+      "kind": "guidance"
+    },
+    {
+      "id": "K071",
+      "passed": true,
+      "search_sql": 0,
+      "kind": "guidance"
+    },
+    {
+      "id": "K072",
+      "passed": true,
+      "search_sql": 0,
+      "kind": "guidance"
+    },
+    {
+      "id": "K073",
+      "passed": true,
+      "search_sql": 0,
+      "kind": "guidance"
+    },
+    {
+      "id": "K074",
+      "passed": true,
+      "search_sql": 0,
+      "kind": "guidance"
+    },
+    {
+      "id": "K075",
+      "passed": true,
+      "search_sql": 0,
+      "kind": "guidance"
+    },
+    {
+      "id": "K076",
+      "passed": true,
+      "search_sql": 0,
+      "kind": "guidance"
+    },
+    {
+      "id": "K077",
+      "passed": true,
+      "search_sql": 0,
+      "kind": "guidance"
+    },
+    {
+      "id": "K078",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "ordinary"
+    },
+    {
+      "id": "K079",
+      "passed": true,
+      "search_sql": 1,
+      "kind": "ordinary"
+    }
+  ],
+  "guidance_same": true,
+  "public": {
+    "agra": {
+      "single_source_search_fetch": 2
+    },
+    "training": {
+      "single_source_search_fetch": 2
+    },
+    "distinct_source_fixed_guidance": true
+  },
+  "selector_bound_32_pass_33_refused": true,
+  "union_capacity_fail_closed_not_wrong_literal": true,
+  "fetch_acl_revocation_and_next_search": true,
+  "sdk_case_count": 79,
+  "max_search_sql_statements_frozen": 1,
+  "max_selector_count_frozen": 4,
+  "max_candidate_rows_frozen": 10,
+  "tool_signatures_unchanged": true,
+  "postgresql_version": "16.16",
+  "scope": "protected actual SDK TCP plus disposable PostgreSQL; owned synthetic fixtures and two pinned licensed excerpts",
+  "direct_counts": {
+    "exact": 47,
+    "empty": 20,
+    "guidance": 10,
+    "ordinary": 2
+  },
+  "frozen_sha256": "9388b6acaf87cc93115f58caf7be3cebf84924bfe10131d63a121ae4722d8776",
+  "private_cluster_stopped": true,
+  "external_hosts": 0,
+  "model_calls": 0
+}

@@ -11,6 +11,7 @@ from pathlib import Path
 EXPECTED = {
     "backend/app/__init__.py",
     "backend/app/evidence/__init__.py",
+    "backend/app/evidence/identifiers.py",
     "backend/app/evidence/service.py",
     "backend/app/evidence/mcp_adapter.py",
     "backend/app/evidence/stdio_pack.py",
@@ -37,7 +38,7 @@ def verify(root: Path):
     if (
         set(manifest) != {"schema", "kit_version", "source_commit", "files"}
         or manifest["schema"] != "ecargo-mcp-local-kit-manifest-v1"
-        or manifest["kit_version"] != "1"
+        or manifest["kit_version"] != "2"
         or not re.fullmatch("[0-9a-f]{40}", manifest["source_commit"])
         or set(manifest["files"]) != EXPECTED
     ):

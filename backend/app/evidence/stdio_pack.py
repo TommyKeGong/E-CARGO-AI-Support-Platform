@@ -265,13 +265,13 @@ class PackRepository:
             raise ValueError("Absolute operator path required")
         self.path, self.principal = path, principal
 
-    def visible(self, principal, *, doi=None, isbn=None, item_id=None):
+    def visible(self, principal, *, doi=None, isbn=None, item_id=None, identifiers=None):
         if self.path is None or not principal or principal != self.principal:
             return ()
         try:
             releases = parse_pack(_read_file(self.path), principal)
             return MemoryRepository(releases).visible(
-                principal, doi=doi, isbn=isbn, item_id=item_id
+                principal, doi=doi, isbn=isbn, item_id=item_id, identifiers=identifiers
             )
         except (OSError, ValueError, TypeError, RecursionError, UnicodeError):
             return ()

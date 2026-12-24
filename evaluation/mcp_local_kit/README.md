@@ -1,4 +1,4 @@
-# E-CARGO Evidence local MCP kit v1
+# E-CARGO Evidence local MCP kit v2
 
 Source-only, local **stdio** MCP server for a rights-reviewed exact excerpt pack.
 It provides read-only `search` and `fetch`; no AI generation, remote listener,
@@ -14,7 +14,7 @@ before extraction, then extract into a new folder.
 
 **Windows PowerShell** (example from extracted kit root):
 ```powershell
-Get-FileHash -Algorithm SHA256 C:\path\ecargo-mcp-local-kit-v1-<commit>.zip
+Get-FileHash -Algorithm SHA256 C:\path\ecargo-mcp-local-kit-v2-<commit>.zip
 py -3.12 -B verify.py
 py -3.12 -m venv ..\local-mcp-venv
 ..\local-mcp-venv\Scripts\python.exe -m pip --isolated install --index-url https://pypi.org/simple --only-binary=:all: -r requirements.txt -c constraints-py312.txt
@@ -24,7 +24,7 @@ py -3.12 -m venv ..\local-mcp-venv
 
 **macOS / Linux** (example from extracted kit root):
 ```sh
-shasum -a 256 /path/ecargo-mcp-local-kit-v1-<commit>.zip
+shasum -a 256 /path/ecargo-mcp-local-kit-v2-<commit>.zip
 python3.12 -B verify.py
 python3.12 -m venv ../local-mcp-venv
 ../local-mcp-venv/bin/python -m pip --isolated install --index-url https://pypi.org/simple --only-binary=:all: -r requirements.txt -c constraints-py312.txt
@@ -102,3 +102,5 @@ excerpt pack only. Once a host legitimately receives a passage, it may retain it
 revocation prevents subsequent reads but cannot retract already returned text.
 
 See LICENSING.md. No release, publishing or network service is configured.
+
+Version 2 also verifies literal-first DOI selection with sentence punctuation and explicit multi-source guidance. Version 1 remains reproducible using its own original source snapshot.

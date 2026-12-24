@@ -11,12 +11,13 @@ import subprocess
 import zipfile
 from pathlib import Path
 
-VERSION = "1"
+VERSION = "2"
 # Deliberately enumerate the exact reviewed source blobs. Never walk the repo, use
 # git archive of a directory, consult untracked files, or include dependency binaries.
 ALLOWLIST = {
     "backend/app/__init__.py": "backend/app/__init__.py",
     "backend/app/evidence/__init__.py": "backend/app/evidence/__init__.py",
+    "backend/app/evidence/identifiers.py": "backend/app/evidence/identifiers.py",
     "backend/app/evidence/service.py": "backend/app/evidence/service.py",
     "backend/app/evidence/mcp_adapter.py": "backend/app/evidence/mcp_adapter.py",
     "backend/app/evidence/stdio_pack.py": "backend/app/evidence/stdio_pack.py",

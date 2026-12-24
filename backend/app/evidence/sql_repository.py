@@ -20,12 +20,14 @@ from sqlalchemy import (
     and_,
     false,
     func,
+    or_,
     select,
 )
 from sqlalchemy.engine import Engine
 
 from app.models import AcademicDocument, ChunkEmbedding, DocumentChunk
 
+from .identifiers import validate_candidates
 from .service import Evidence
 
 manifest_metadata = MetaData()
@@ -61,7 +63,10 @@ chunks = DocumentChunk.__table__
 embeddings = ChunkEmbedding.__table__
 
 
-def permitted_select(principal: str | None, *, doi=None, isbn=None, item_id=None):
+def permitted_select(principal: str | None, *, doi=None, isbn=None, item_id=None, identifiers=None):
+    validate_candidates(identifiers)
+    if identifiers is not None and any(v is not None for v in (doi, isbn, item_id)):
+        raise ValueError("Mixed source selectors")
     r, g, p, c = exports.c, grants.c, papers.c, chunks.c
     joined = (
         exports.join(grants, g.item_id == r.item_id)
@@ -102,6 +107,13 @@ def permitted_select(principal: str | None, *, doi=None, isbn=None, item_id=None
         stmt = stmt.where(r.doi == doi)
     if isbn is not None:
         stmt = stmt.where(r.isbn == isbn)
+    if identifiers is not None:
+        predicates = []
+        for kind, column in (("doi", r.doi), ("isbn", r.isbn)):
+            values = [value for k, value in identifiers if k == kind]
+            if values:
+                predicates.append(column.in_(values))
+        stmt = stmt.where(or_(*predicates))
     return stmt
 
 
@@ -134,10 +146,12 @@ class SQLRepository:
         self.engine = engine
         self.max_visible = max_visible
 
-    def visible(self, principal, *, doi=None, isbn=None, item_id=None):
+    def visible(self, principal, *, doi=None, isbn=None, item_id=None, identifiers=None):
         if not principal:
             return ()
-        stmt = permitted_select(principal, doi=doi, isbn=isbn, item_id=item_id)
+        stmt = permitted_select(
+            principal, doi=doi, isbn=isbn, item_id=item_id, identifiers=identifiers
+        )
         with self.engine.connect() as conn:
             records = conn.execute(stmt.limit(self.max_visible + 1)).mappings().all()
         if len(records) > self.max_visible:

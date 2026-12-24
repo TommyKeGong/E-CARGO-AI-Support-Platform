@@ -21,6 +21,7 @@ from sqlalchemy.exc import ArgumentError
 from starlette.responses import JSONResponse
 
 from .excerpt_embeddings import _check_lifecycle, scoped_excerpt_ranker
+from .identifiers import IdentifierGuidance
 from .onnx_encoder import PROFILE, LocalONNXEncoder
 from .protected import ResourcePolicy, VerifiedAccessTokens, protected_app
 from .receipts import add_receipts
@@ -382,6 +383,9 @@ class SafeEvidenceService(EvidenceService):
     def search(self, principal, query):
         try:
             return super().search(principal, query)
+        except IdentifierGuidance:
+            # Adapter emits the fixed, visibility-independent operational message.
+            raise
         except ValueError:
             raise ToolError("Invalid input or unavailable") from None
         except Exception:
