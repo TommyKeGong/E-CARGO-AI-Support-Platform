@@ -1,0 +1,736 @@
+{
+  "A": {
+    "P01": {
+      "ids": {
+        "X01": "maintenance-ecargo-pricing",
+        "X02": "maintenance-rbc",
+        "X03": "training-reassign",
+        "X04": "agra-company-x",
+        "X05": "maintenance-formalization",
+        "X06": "training-rbc-tasks",
+        "X07": "maintenance-ecargo-framework",
+        "X08": "agra-rbc-framework",
+        "X09": "maintenance-model-contributions",
+        "X10": "agra-project-role-model"
+      },
+      "comparators": [
+        "maintenance-rbc",
+        "training-reassign"
+      ],
+      "retrieved": [
+        "agra-company-x",
+        "agra-project-role-model",
+        "agra-rbc-framework",
+        "maintenance-ecargo-framework",
+        "maintenance-ecargo-pricing",
+        "maintenance-formalization",
+        "maintenance-model-contributions",
+        "training-rbc-tasks"
+      ]
+    },
+    "P02": {
+      "ids": {
+        "X01": "agra-gra-methods",
+        "X02": "agra-complexity-extension",
+        "X03": "agra-density-trend",
+        "X04": "offload-p03-s01",
+        "X05": "agra-gap-why",
+        "X06": "agra-zero-predecessors",
+        "X07": "agra-future-relations",
+        "X08": "offload-p16-s03",
+        "X09": "agra-project-role-model",
+        "X10": "agra-project-management",
+        "X11": "agra-makespan-definition",
+        "X12": "agra-msrcpsp-difference",
+        "X13": "agra-parallel-makespan"
+      },
+      "comparators": [
+        "agra-density-trend",
+        "offload-p16-s03"
+      ],
+      "retrieved": [
+        "agra-complexity-extension",
+        "agra-future-relations",
+        "agra-gap-why",
+        "agra-gra-methods",
+        "agra-makespan-definition",
+        "agra-msrcpsp-difference",
+        "agra-parallel-makespan",
+        "agra-project-management",
+        "agra-project-role-model",
+        "agra-zero-predecessors",
+        "offload-p03-s01"
+      ]
+    },
+    "P03": {
+      "ids": {
+        "X01": "offload-p03-s03",
+        "X02": "offload-p21-s02",
+        "X03": "offload-p01-s02",
+        "X04": "offload-p05-s01",
+        "X05": "offload-p21-s05",
+        "X06": "offload-p03-s05",
+        "X07": "offload-p03-s04",
+        "X08": "offload-p02-s03",
+        "X09": "offload-p01-s01",
+        "X10": "offload-p05-s08",
+        "X11": "offload-p05-s07",
+        "X12": "offload-p04-s01"
+      },
+      "comparators": [
+        "offload-p05-s07",
+        "offload-p02-s03"
+      ],
+      "retrieved": [
+        "offload-p01-s01",
+        "offload-p01-s02",
+        "offload-p03-s03",
+        "offload-p03-s04",
+        "offload-p03-s05",
+        "offload-p04-s01",
+        "offload-p05-s01",
+        "offload-p05-s08",
+        "offload-p21-s02",
+        "offload-p21-s05"
+      ]
+    },
+    "P04": {
+      "ids": {
+        "X01": "offload-p05-s08",
+        "X02": "offload-p03-s04",
+        "X03": "offload-p03-s06",
+        "X04": "offload-p02-s01",
+        "X05": "offload-p01-s02",
+        "X06": "offload-p04-s06",
+        "X07": "offload-p08-s01",
+        "X08": "offload-p03-s01",
+        "X09": "offload-p16-s04",
+        "X10": "offload-p04-s01",
+        "X11": "offload-p02-s03",
+        "X12": "offload-p05-s02",
+        "X13": "offload-p21-s05"
+      },
+      "comparators": [
+        "offload-p21-s05",
+        "offload-p05-s02"
+      ],
+      "retrieved": [
+        "offload-p01-s02",
+        "offload-p02-s01",
+        "offload-p02-s03",
+        "offload-p03-s01",
+        "offload-p03-s04",
+        "offload-p03-s06",
+        "offload-p04-s01",
+        "offload-p04-s06",
+        "offload-p05-s08",
+        "offload-p08-s01",
+        "offload-p16-s04"
+      ]
+    },
+    "P05": {
+      "ids": {
+        "X01": "offload-p04-s07",
+        "X02": "offload-p03-s02",
+        "X03": "agra-msrcpsp-difference",
+        "X04": "offload-p16-s03",
+        "X05": "agra-time-difference",
+        "X06": "offload-p06-s03",
+        "X07": "offload-p01-s02",
+        "X08": "agra-future-relations",
+        "X09": "agra-project-role-model",
+        "X10": "offload-p05-s08",
+        "X11": "agra-project-management"
+      },
+      "comparators": [
+        "offload-p06-s03",
+        "agra-project-management"
+      ],
+      "retrieved": [
+        "agra-future-relations",
+        "agra-msrcpsp-difference",
+        "agra-project-role-model",
+        "agra-time-difference",
+        "offload-p01-s02",
+        "offload-p03-s02",
+        "offload-p04-s07",
+        "offload-p05-s08",
+        "offload-p16-s03"
+      ]
+    },
+    "P06": {
+      "ids": {
+        "X01": "agra-unfeasible-reference",
+        "X02": "maintenance-future-differences",
+        "X03": "agra-task-complexity",
+        "X04": "maintenance-model-simplification",
+        "X05": "agra-skill-scheduling",
+        "X06": "maintenance-physical-virtual",
+        "X07": "maintenance-resources-complexity",
+        "X08": "maintenance-resource-types",
+        "X09": "agra-msrcpsp-difference",
+        "X10": "agra-parallel-tradeoff",
+        "X11": "agra-forecasting",
+        "X12": "maintenance-market-constraints",
+        "X13": "agra-project-role-model",
+        "X14": "training-abstract-gap",
+        "X15": "training-qualification"
+      },
+      "comparators": [
+        "agra-unfeasible-reference",
+        "training-qualification"
+      ],
+      "retrieved": [
+        "agra-forecasting",
+        "agra-msrcpsp-difference",
+        "agra-parallel-tradeoff",
+        "agra-project-role-model",
+        "agra-skill-scheduling",
+        "agra-task-complexity",
+        "maintenance-future-differences",
+        "maintenance-market-constraints",
+        "maintenance-model-simplification",
+        "maintenance-physical-virtual",
+        "maintenance-resource-types",
+        "maintenance-resources-complexity",
+        "training-abstract-gap"
+      ]
+    },
+    "P07": {
+      "ids": {
+        "X01": "privacy-assignment-constraints",
+        "X02": "privacy-future-other-apps",
+        "X03": "privacy-capacity-privacy",
+        "X04": "privacy-future-interface",
+        "X05": "privacy-difference",
+        "X06": "privacy-multiprovision",
+        "X07": "privacy-conclusion-method",
+        "X08": "privacy-storage-gap",
+        "X09": "privacy-benefit-gap",
+        "X10": "privacy-utility",
+        "X11": "privacy-assignment-type",
+        "X12": "privacy-qualitative-gap"
+      },
+      "comparators": [
+        "privacy-conclusion-method",
+        "privacy-storage-gap"
+      ],
+      "retrieved": [
+        "privacy-assignment-constraints",
+        "privacy-assignment-type",
+        "privacy-benefit-gap",
+        "privacy-capacity-privacy",
+        "privacy-difference",
+        "privacy-future-interface",
+        "privacy-future-other-apps",
+        "privacy-multiprovision",
+        "privacy-qualitative-gap",
+        "privacy-utility"
+      ]
+    },
+    "P08": {
+      "ids": {
+        "X01": "offload-p01-s02",
+        "X02": "offload-p04-s05",
+        "X03": "offload-p02-s03",
+        "X04": "offload-p06-s03",
+        "X05": "offload-p05-s04",
+        "X06": "offload-p06-s02",
+        "X07": "offload-p04-s07",
+        "X08": "offload-p03-s01",
+        "X09": "offload-p02-s01",
+        "X10": "offload-p05-s02",
+        "X11": "offload-p01-s03",
+        "X12": "offload-p04-s04"
+      },
+      "comparators": [
+        "offload-p04-s04",
+        "offload-p02-s01"
+      ],
+      "retrieved": [
+        "offload-p01-s02",
+        "offload-p01-s03",
+        "offload-p02-s03",
+        "offload-p03-s01",
+        "offload-p04-s05",
+        "offload-p04-s07",
+        "offload-p05-s02",
+        "offload-p05-s04",
+        "offload-p06-s02",
+        "offload-p06-s03"
+      ]
+    },
+    "P09": {
+      "ids": {
+        "X01": "agra-project-role-model",
+        "X02": "agra-critical-path-flexibility",
+        "X03": "agra-resource-layer",
+        "X04": "offload-p03-s02",
+        "X05": "training-no-redundancy",
+        "X06": "agra-rbc-process",
+        "X07": "agra-time-difference",
+        "X08": "agra-roles",
+        "X09": "training-reassign",
+        "X10": "training-role-variation",
+        "X11": "offload-p01-s03",
+        "X12": "training-redundant-agent",
+        "X13": "agra-future-relations"
+      },
+      "comparators": [
+        "training-role-variation",
+        "offload-p01-s03"
+      ],
+      "retrieved": [
+        "agra-critical-path-flexibility",
+        "agra-future-relations",
+        "agra-project-role-model",
+        "agra-rbc-process",
+        "agra-resource-layer",
+        "agra-roles",
+        "agra-time-difference",
+        "offload-p03-s02",
+        "training-no-redundancy",
+        "training-reassign",
+        "training-redundant-agent"
+      ]
+    },
+    "P10": {
+      "ids": {
+        "X01": "offload-p15-s01",
+        "X02": "offload-p01-s02",
+        "X03": "offload-p16-s03",
+        "X04": "offload-p05-s08",
+        "X05": "offload-p04-s07",
+        "X06": "offload-p05-s07",
+        "X07": "offload-p20-s02",
+        "X08": "offload-p04-s06",
+        "X09": "offload-p16-s04",
+        "X10": "offload-p04-s01",
+        "X11": "offload-p11-s01",
+        "X12": "offload-p06-s02"
+      },
+      "comparators": [
+        "offload-p05-s07",
+        "offload-p11-s01"
+      ],
+      "retrieved": [
+        "offload-p01-s02",
+        "offload-p04-s01",
+        "offload-p04-s06",
+        "offload-p04-s07",
+        "offload-p05-s08",
+        "offload-p06-s02",
+        "offload-p15-s01",
+        "offload-p16-s03",
+        "offload-p16-s04",
+        "offload-p20-s02"
+      ]
+    },
+    "P11": {
+      "ids": {},
+      "comparators": [],
+      "retrieved": []
+    },
+    "P12": {
+      "ids": {
+        "X01": "maintenance-conclusion",
+        "X02": "maintenance-model-contributions",
+        "X03": "training-contributions",
+        "X04": "maintenance-balance",
+        "X05": "training-rbc-tasks",
+        "X06": "maintenance-formalization",
+        "X07": "agra-cpm-complement",
+        "X08": "agra-adaptive-collaboration",
+        "X09": "agra-conclusion",
+        "X10": "agra-parallel-makespan",
+        "X11": "agra-msrcpsp-difference",
+        "X12": "training-abstract-results",
+        "X13": "maintenance-model-simplification"
+      },
+      "comparators": [
+        "maintenance-balance",
+        "training-abstract-results"
+      ],
+      "retrieved": [
+        "agra-adaptive-collaboration",
+        "agra-conclusion",
+        "agra-cpm-complement",
+        "agra-msrcpsp-difference",
+        "agra-parallel-makespan",
+        "maintenance-conclusion",
+        "maintenance-formalization",
+        "maintenance-model-contributions",
+        "maintenance-model-simplification",
+        "training-contributions",
+        "training-rbc-tasks"
+      ]
+    }
+  },
+  "B": {
+    "P01": {
+      "ids": {
+        "X01": "maintenance-ecargo-pricing",
+        "X02": "agra-company-x",
+        "X03": "agra-rbc-framework",
+        "X04": "training-rbc-tasks",
+        "X05": "maintenance-ecargo-framework",
+        "X06": "maintenance-model-contributions",
+        "X07": "training-reassign",
+        "X08": "maintenance-formalization",
+        "X09": "agra-project-role-model",
+        "X10": "maintenance-rbc"
+      },
+      "comparators": [
+        "maintenance-rbc",
+        "training-reassign"
+      ],
+      "retrieved": [
+        "agra-company-x",
+        "agra-project-role-model",
+        "agra-rbc-framework",
+        "maintenance-ecargo-framework",
+        "maintenance-ecargo-pricing",
+        "maintenance-formalization",
+        "maintenance-model-contributions",
+        "training-rbc-tasks"
+      ]
+    },
+    "P02": {
+      "ids": {
+        "X01": "offload-p16-s03",
+        "X02": "agra-parallel-makespan",
+        "X03": "agra-project-role-model",
+        "X04": "offload-p03-s01",
+        "X05": "agra-gap-why",
+        "X06": "agra-msrcpsp-difference",
+        "X07": "agra-zero-predecessors",
+        "X08": "agra-makespan-definition",
+        "X09": "agra-future-relations",
+        "X10": "agra-complexity-extension",
+        "X11": "agra-gra-methods",
+        "X12": "agra-density-trend",
+        "X13": "agra-project-management"
+      },
+      "comparators": [
+        "agra-density-trend",
+        "offload-p16-s03"
+      ],
+      "retrieved": [
+        "agra-complexity-extension",
+        "agra-future-relations",
+        "agra-gap-why",
+        "agra-gra-methods",
+        "agra-makespan-definition",
+        "agra-msrcpsp-difference",
+        "agra-parallel-makespan",
+        "agra-project-management",
+        "agra-project-role-model",
+        "agra-zero-predecessors",
+        "offload-p03-s01"
+      ]
+    },
+    "P03": {
+      "ids": {
+        "X01": "offload-p02-s03",
+        "X02": "offload-p01-s01",
+        "X03": "offload-p05-s01",
+        "X04": "offload-p05-s08",
+        "X05": "offload-p03-s05",
+        "X06": "offload-p01-s02",
+        "X07": "offload-p21-s05",
+        "X08": "offload-p03-s04",
+        "X09": "offload-p04-s01",
+        "X10": "offload-p21-s02",
+        "X11": "offload-p03-s03",
+        "X12": "offload-p05-s07"
+      },
+      "comparators": [
+        "offload-p05-s07",
+        "offload-p02-s03"
+      ],
+      "retrieved": [
+        "offload-p01-s01",
+        "offload-p01-s02",
+        "offload-p03-s03",
+        "offload-p03-s04",
+        "offload-p03-s05",
+        "offload-p04-s01",
+        "offload-p05-s01",
+        "offload-p05-s08",
+        "offload-p21-s02",
+        "offload-p21-s05"
+      ]
+    },
+    "P04": {
+      "ids": {
+        "X01": "offload-p05-s08",
+        "X02": "offload-p05-s02",
+        "X03": "offload-p08-s01",
+        "X04": "offload-p02-s03",
+        "X05": "offload-p21-s05",
+        "X06": "offload-p04-s01",
+        "X07": "offload-p04-s06",
+        "X08": "offload-p03-s06",
+        "X09": "offload-p02-s01",
+        "X10": "offload-p03-s04",
+        "X11": "offload-p16-s04",
+        "X12": "offload-p03-s01",
+        "X13": "offload-p01-s02"
+      },
+      "comparators": [
+        "offload-p21-s05",
+        "offload-p05-s02"
+      ],
+      "retrieved": [
+        "offload-p01-s02",
+        "offload-p02-s01",
+        "offload-p02-s03",
+        "offload-p03-s01",
+        "offload-p03-s04",
+        "offload-p03-s06",
+        "offload-p04-s01",
+        "offload-p04-s06",
+        "offload-p05-s08",
+        "offload-p08-s01",
+        "offload-p16-s04"
+      ]
+    },
+    "P05": {
+      "ids": {
+        "X01": "offload-p01-s02",
+        "X02": "offload-p04-s07",
+        "X03": "agra-future-relations",
+        "X04": "offload-p05-s08",
+        "X05": "offload-p16-s03",
+        "X06": "offload-p06-s03",
+        "X07": "agra-time-difference",
+        "X08": "agra-msrcpsp-difference",
+        "X09": "agra-project-role-model",
+        "X10": "offload-p03-s02",
+        "X11": "agra-project-management"
+      },
+      "comparators": [
+        "offload-p06-s03",
+        "agra-project-management"
+      ],
+      "retrieved": [
+        "agra-future-relations",
+        "agra-msrcpsp-difference",
+        "agra-project-role-model",
+        "agra-time-difference",
+        "offload-p01-s02",
+        "offload-p03-s02",
+        "offload-p04-s07",
+        "offload-p05-s08",
+        "offload-p16-s03"
+      ]
+    },
+    "P06": {
+      "ids": {
+        "X01": "agra-forecasting",
+        "X02": "maintenance-future-differences",
+        "X03": "maintenance-market-constraints",
+        "X04": "maintenance-resources-complexity",
+        "X05": "agra-project-role-model",
+        "X06": "maintenance-model-simplification",
+        "X07": "maintenance-resource-types",
+        "X08": "agra-parallel-tradeoff",
+        "X09": "training-qualification",
+        "X10": "training-abstract-gap",
+        "X11": "agra-unfeasible-reference",
+        "X12": "agra-task-complexity",
+        "X13": "agra-skill-scheduling",
+        "X14": "agra-msrcpsp-difference",
+        "X15": "maintenance-physical-virtual"
+      },
+      "comparators": [
+        "agra-unfeasible-reference",
+        "training-qualification"
+      ],
+      "retrieved": [
+        "agra-forecasting",
+        "agra-msrcpsp-difference",
+        "agra-parallel-tradeoff",
+        "agra-project-role-model",
+        "agra-skill-scheduling",
+        "agra-task-complexity",
+        "maintenance-future-differences",
+        "maintenance-market-constraints",
+        "maintenance-model-simplification",
+        "maintenance-physical-virtual",
+        "maintenance-resource-types",
+        "maintenance-resources-complexity",
+        "training-abstract-gap"
+      ]
+    },
+    "P07": {
+      "ids": {
+        "X01": "privacy-qualitative-gap",
+        "X02": "privacy-storage-gap",
+        "X03": "privacy-assignment-constraints",
+        "X04": "privacy-future-interface",
+        "X05": "privacy-conclusion-method",
+        "X06": "privacy-multiprovision",
+        "X07": "privacy-benefit-gap",
+        "X08": "privacy-capacity-privacy",
+        "X09": "privacy-future-other-apps",
+        "X10": "privacy-utility",
+        "X11": "privacy-difference",
+        "X12": "privacy-assignment-type"
+      },
+      "comparators": [
+        "privacy-conclusion-method",
+        "privacy-storage-gap"
+      ],
+      "retrieved": [
+        "privacy-assignment-constraints",
+        "privacy-assignment-type",
+        "privacy-benefit-gap",
+        "privacy-capacity-privacy",
+        "privacy-difference",
+        "privacy-future-interface",
+        "privacy-future-other-apps",
+        "privacy-multiprovision",
+        "privacy-qualitative-gap",
+        "privacy-utility"
+      ]
+    },
+    "P08": {
+      "ids": {
+        "X01": "offload-p06-s03",
+        "X02": "offload-p03-s01",
+        "X03": "offload-p02-s01",
+        "X04": "offload-p05-s04",
+        "X05": "offload-p04-s04",
+        "X06": "offload-p04-s07",
+        "X07": "offload-p02-s03",
+        "X08": "offload-p04-s05",
+        "X09": "offload-p01-s02",
+        "X10": "offload-p05-s02",
+        "X11": "offload-p06-s02",
+        "X12": "offload-p01-s03"
+      },
+      "comparators": [
+        "offload-p04-s04",
+        "offload-p02-s01"
+      ],
+      "retrieved": [
+        "offload-p01-s02",
+        "offload-p01-s03",
+        "offload-p02-s03",
+        "offload-p03-s01",
+        "offload-p04-s05",
+        "offload-p04-s07",
+        "offload-p05-s02",
+        "offload-p05-s04",
+        "offload-p06-s02",
+        "offload-p06-s03"
+      ]
+    },
+    "P09": {
+      "ids": {
+        "X01": "training-reassign",
+        "X02": "agra-time-difference",
+        "X03": "offload-p01-s03",
+        "X04": "agra-roles",
+        "X05": "agra-future-relations",
+        "X06": "training-role-variation",
+        "X07": "agra-rbc-process",
+        "X08": "agra-project-role-model",
+        "X09": "agra-critical-path-flexibility",
+        "X10": "agra-resource-layer",
+        "X11": "training-no-redundancy",
+        "X12": "offload-p03-s02",
+        "X13": "training-redundant-agent"
+      },
+      "comparators": [
+        "training-role-variation",
+        "offload-p01-s03"
+      ],
+      "retrieved": [
+        "agra-critical-path-flexibility",
+        "agra-future-relations",
+        "agra-project-role-model",
+        "agra-rbc-process",
+        "agra-resource-layer",
+        "agra-roles",
+        "agra-time-difference",
+        "offload-p03-s02",
+        "training-no-redundancy",
+        "training-reassign",
+        "training-redundant-agent"
+      ]
+    },
+    "P10": {
+      "ids": {
+        "X01": "offload-p20-s02",
+        "X02": "offload-p04-s07",
+        "X03": "offload-p11-s01",
+        "X04": "offload-p04-s06",
+        "X05": "offload-p04-s01",
+        "X06": "offload-p01-s02",
+        "X07": "offload-p16-s04",
+        "X08": "offload-p05-s08",
+        "X09": "offload-p05-s07",
+        "X10": "offload-p06-s02",
+        "X11": "offload-p15-s01",
+        "X12": "offload-p16-s03"
+      },
+      "comparators": [
+        "offload-p05-s07",
+        "offload-p11-s01"
+      ],
+      "retrieved": [
+        "offload-p01-s02",
+        "offload-p04-s01",
+        "offload-p04-s06",
+        "offload-p04-s07",
+        "offload-p05-s08",
+        "offload-p06-s02",
+        "offload-p15-s01",
+        "offload-p16-s03",
+        "offload-p16-s04",
+        "offload-p20-s02"
+      ]
+    },
+    "P11": {
+      "ids": {},
+      "comparators": [],
+      "retrieved": []
+    },
+    "P12": {
+      "ids": {
+        "X01": "agra-parallel-makespan",
+        "X02": "training-rbc-tasks",
+        "X03": "maintenance-model-contributions",
+        "X04": "maintenance-conclusion",
+        "X05": "training-contributions",
+        "X06": "maintenance-formalization",
+        "X07": "agra-adaptive-collaboration",
+        "X08": "maintenance-model-simplification",
+        "X09": "agra-msrcpsp-difference",
+        "X10": "agra-cpm-complement",
+        "X11": "agra-conclusion",
+        "X12": "training-abstract-results",
+        "X13": "maintenance-balance"
+      },
+      "comparators": [
+        "maintenance-balance",
+        "training-abstract-results"
+      ],
+      "retrieved": [
+        "agra-adaptive-collaboration",
+        "agra-conclusion",
+        "agra-cpm-complement",
+        "agra-msrcpsp-difference",
+        "agra-parallel-makespan",
+        "maintenance-conclusion",
+        "maintenance-formalization",
+        "maintenance-model-contributions",
+        "maintenance-model-simplification",
+        "training-contributions",
+        "training-rbc-tasks"
+      ]
+    }
+  }
+}

@@ -1,0 +1,437 @@
+{
+  "grader": "B",
+  "packet_sha256": "f5d2e7c34bd9f7afe049ee76757dc856bac03db77caf7f5496359bc986fcfee3",
+  "prior_exposure": "I previously reviewed the four overlapping source papers for E3, but did not see P1 rankings, original P1 evidence labels or other reviewers' judgments.",
+  "questions": [
+    {
+      "id": "P01",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [
+            [
+              "X05"
+            ],
+            [
+              "X09"
+            ]
+          ],
+          "partial": [
+            "X01",
+            "X02",
+            "X04",
+            "X06",
+            "X08"
+          ],
+          "reason": "X05 supplies the abstract role-collaboration framework and component names; X09 independently identifies the components in the project model. The other E-CARGO mentions lack the full component inventory."
+        },
+        {
+          "id": "G2",
+          "alternatives": [
+            [
+              "X02"
+            ],
+            [
+              "X05"
+            ],
+            [
+              "X09"
+            ],
+            [
+              "X03",
+              "X04"
+            ],
+            [
+              "X03",
+              "X07"
+            ],
+            [
+              "X10",
+              "X04"
+            ],
+            [
+              "X10",
+              "X07"
+            ],
+            [
+              "X08",
+              "X04"
+            ],
+            [
+              "X08",
+              "X07"
+            ]
+          ],
+          "partial": [
+            "X01",
+            "X06"
+          ],
+          "reason": "X02 and X09 explicitly show how role representation makes assignment, capability or constraints modelable, while X05 identifies the collaborative framework and group allocation function. The paired cards combine a role-centered organization/modeling explanation with assignment as a process or assignment by capability."
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial": [
+            "X05",
+            "X03",
+            "X10"
+          ],
+          "reason": "Static GRA fixing membership counts and scope of executable roles is not evidence that each agent may hold only one role. No card states that restriction."
+        },
+        {
+          "id": "G2",
+          "alternatives": [],
+          "partial": [
+            "X01",
+            "X02",
+            "X04",
+            "X10",
+            "X12"
+          ],
+          "reason": "Parallel work, changing server capacity and generic assignment models do not establish GMRA's agent-to-role cardinality or simultaneous-role limit."
+        },
+        {
+          "id": "G3",
+          "alternatives": [],
+          "partial": [
+            "X04",
+            "X05",
+            "X06",
+            "X08",
+            "X10",
+            "X11",
+            "X12"
+          ],
+          "reason": "The project paper explains a qualification-based comparator and application-specific duration optimization, but there is no corresponding statement distinguishing the general GRA/GMRA optimization objectives from those application variants."
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial": [
+            "X05",
+            "X08",
+            "X11"
+          ],
+          "reason": "X11 identifies the need to constrain each type of server resource and the others identify an extension; none states the ordinary GMRA role-count bound needed to establish the contrast."
+        },
+        {
+          "id": "G2",
+          "alternatives": [
+            [
+              "X05",
+              "X11"
+            ],
+            [
+              "X08",
+              "X11"
+            ]
+          ],
+          "partial": [
+            "X06"
+          ],
+          "reason": "X11 identifies resource-type-specific limits across tasks assigned to a server; X05 or X08 identifies the proposed GMRA extension. X08 also explicitly ties the extension to server capacity."
+        },
+        {
+          "id": "G3",
+          "alternatives": [
+            [
+              "X08"
+            ]
+          ],
+          "partial": [
+            "X01",
+            "X04",
+            "X05",
+            "X06",
+            "X07",
+            "X10"
+          ],
+          "reason": "X08 gives both minimization criteria and reliability and capacity requirements for the actual extended model. Other cards discuss selected cost metrics, previous work, or the extension without all of those conditions."
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial": [
+            "X01",
+            "X04",
+            "X09",
+            "X10",
+            "X13"
+          ],
+          "reason": "X09 states the failure mechanism and its consequences. X10 links the method to reliability constraints but does not establish a distinct reliability requirement for each task."
+        },
+        {
+          "id": "G2",
+          "alternatives": [],
+          "partial": [
+            "X01",
+            "X04",
+            "X09",
+            "X10"
+          ],
+          "reason": "The panel motivates reliable offloading and mentions reliability requirements, but does not specify primary/backup replication or placement on different servers."
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [
+            [
+              "X07"
+            ],
+            [
+              "X08"
+            ]
+          ],
+          "partial": [
+            "X03",
+            "X09"
+          ],
+          "reason": "X07 and X08 connect assignment of qualified project members to workload-dependent role durations; X07 also explicitly includes the number of assigned members. X03 and X09 convey allocation but not the role-specific contribution mechanism as clearly."
+        },
+        {
+          "id": "G2",
+          "alternatives": [
+            [
+              "X08"
+            ],
+            [
+              "X09"
+            ]
+          ],
+          "partial": [
+            "X03",
+            "X07",
+            "X11"
+          ],
+          "reason": "The project study title establishes the makespan objective; X08 and X09 identify project activities or tasks as roles and connect them to workload, bounds and duration or precedence."
+        },
+        {
+          "id": "G3",
+          "alternatives": [],
+          "partial": [
+            "X01",
+            "X05",
+            "X10"
+          ],
+          "reason": "The offloading cards describe task requirements and server resources, and the generic GMRA card describes multiple roles and agents, but they do not explicitly map tasks and servers to roles and agents or establish the relevant capacity distinction."
+        },
+        {
+          "id": "G4",
+          "alternatives": [],
+          "partial": [
+            "X01",
+            "X04",
+            "X06"
+          ],
+          "reason": "X04 reports a literature gap involving multiple objective dimensions and X06 reports algorithm performance; neither states the proposed optimization objective and all conditions together."
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial": [
+            "X09",
+            "X10"
+          ],
+          "reason": "Construction staffing by qualification and downtime from training appear, but the study's staffing sufficiency or lack of substitutes causing work interruption is not established."
+        },
+        {
+          "id": "G2",
+          "alternatives": [],
+          "partial": [
+            "X09",
+            "X10"
+          ],
+          "reason": "X10 explains the study's inclusion of training expense and different capabilities, and X09 explains qualification-based assignment; neither establishes capability gain after training and subsequent reassignment."
+        },
+        {
+          "id": "G3",
+          "alternatives": [],
+          "partial": [
+            "X02",
+            "X04",
+            "X06",
+            "X07",
+            "X15"
+          ],
+          "reason": "The maintenance cards identify kinds of resources, the E-CARGO adaptation and scheduling context, but not the exact task-to-resource-group assignment or exclusivity condition."
+        },
+        {
+          "id": "G4",
+          "alternatives": [],
+          "partial": [
+            "X03",
+            "X04",
+            "X07",
+            "X15"
+          ],
+          "reason": "The maintenance model's pricing assumptions and balancing platform and user interests are related, but the mechanism making price dynamic and linking it with maintenance trade-offs is not described."
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [
+            [
+              "X06"
+            ],
+            [
+              "X12"
+            ]
+          ],
+          "partial": [
+            "X03",
+            "X05",
+            "X08",
+            "X11"
+          ],
+          "reason": "X06 explicitly allows one provider to serve several tasks at once; X12 independently states the multiple-task service relationship and its assignment implication."
+        },
+        {
+          "id": "G2",
+          "alternatives": [],
+          "partial": [
+            "X03",
+            "X05",
+            "X07",
+            "X08",
+            "X10",
+            "X11"
+          ],
+          "reason": "X08 connects multiservice provision to increased privacy risk; X03 identifies a per-provider service upper bound and a service-risk threshold. The actual data aggregation or inference mechanism is not explained."
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [
+            [
+              "X01",
+              "X12"
+            ]
+          ],
+          "partial": [
+            "X09",
+            "X11"
+          ],
+          "reason": "The same supplied edition links near-optimal solution quality and low computation time in X01, while X12 identifies cost as the quality measure relative to the optimal method and differentiates the heuristics on execution time. Together they support the qualitative cost-versus-time comparison, not an exact PBTO/OPT speed difference."
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [
+            [
+              "X01"
+            ],
+            [
+              "X07"
+            ],
+            [
+              "X10"
+            ],
+            [
+              "X12"
+            ]
+          ],
+          "partial": [
+            "X02",
+            "X04",
+            "X08"
+          ],
+          "reason": "X01 and X07 describe individual suitability or capability for particular roles, X10 relates role-specific qualification to achieved duration, and X12 explicitly distinguishes an agent's qualifications across roles. These explain why workers are not treated as interchangeable."
+        },
+        {
+          "id": "G2",
+          "alternatives": [],
+          "partial": [
+            "X02",
+            "X05",
+            "X08",
+            "X09",
+            "X10"
+          ],
+          "reason": "X02 and X10 link workload, assigned members and role-specific qualification to duration, but do not explicitly identify qualification as a work-rate quantity. The available duration evidence does not establish that interpretation completely."
+        },
+        {
+          "id": "G3",
+          "alternatives": [],
+          "partial": [
+            "X01",
+            "X06",
+            "X11"
+          ],
+          "reason": "X01 establishes differential training gains and reassignment for team benefit, while X11 establishes work interruption from training. The cards do not establish the full training-cost versus capability-gain tradeoff."
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial": [
+            "X01",
+            "X11"
+          ],
+          "reason": "X01 and X11 concern the experimental setup and an observed property in the one supplied edition. There is no matched second-edition result or documented difference for the two requested dates."
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial": [],
+          "reason": "This panel contains no passage from the designated Research Guide. Its exact sequence cannot be established from this panel; that is not proof that the guide lacks such a sequence."
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial": [],
+          "reason": "The available cards concern project scheduling, construction training and maintenance allocation, not Canadian permanent residency processing. Project durations and unrelated benefit findings cannot substantiate an immigration-processing effect."
+        }
+      ]
+    }
+  ]
+}

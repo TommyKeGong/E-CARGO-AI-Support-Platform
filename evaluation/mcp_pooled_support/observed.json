@@ -1,0 +1,2446 @@
+{
+  "case_groups": {
+    "bm25/packed": [
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          }
+        },
+        "question": "P01",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P02",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G3": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          }
+        },
+        "question": "P03",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P04",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G4": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P05",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G4": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P06",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P07",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P08",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P09",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P10",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P11",
+        "selected_count": 0
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P12",
+        "selected_count": 3
+      }
+    ],
+    "bm25/top5": [
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          }
+        },
+        "question": "P01",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P02",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G3": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          }
+        },
+        "question": "P03",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P04",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G4": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P05",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G4": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P06",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P07",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P08",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P09",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P10",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P11",
+        "selected_count": 0
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P12",
+        "selected_count": 5
+      }
+    ],
+    "dense/packed": [
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": false,
+            "B": true,
+            "both": false,
+            "either": true
+          }
+        },
+        "question": "P01",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P02",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          }
+        },
+        "question": "P03",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P04",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G4": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P05",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G4": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P06",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P07",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P08",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P09",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P10",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P11",
+        "selected_count": 0
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P12",
+        "selected_count": 3
+      }
+    ],
+    "dense/top5": [
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          }
+        },
+        "question": "P01",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P02",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          }
+        },
+        "question": "P03",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P04",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G4": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P05",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G4": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P06",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P07",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P08",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P09",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P10",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P11",
+        "selected_count": 0
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P12",
+        "selected_count": 5
+      }
+    ],
+    "hybrid/packed": [
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          }
+        },
+        "question": "P01",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P02",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          }
+        },
+        "question": "P03",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P04",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G4": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P05",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G4": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P06",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P07",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P08",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": true,
+            "B": false,
+            "both": false,
+            "either": true
+          }
+        },
+        "question": "P09",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P10",
+        "selected_count": 3
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P11",
+        "selected_count": 0
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P12",
+        "selected_count": 3
+      }
+    ],
+    "hybrid/top5": [
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          }
+        },
+        "question": "P01",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P02",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          }
+        },
+        "question": "P03",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P04",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G4": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P05",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G4": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P06",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P07",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P08",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": true,
+            "B": false,
+            "both": false,
+            "either": true
+          }
+        },
+        "question": "P09",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P10",
+        "selected_count": 5
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P11",
+        "selected_count": 0
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P12",
+        "selected_count": 5
+      }
+    ],
+    "panel/comparators_only": [
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          }
+        },
+        "question": "P01",
+        "selected_count": 2
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P02",
+        "selected_count": 2
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P03",
+        "selected_count": 2
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P04",
+        "selected_count": 2
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G4": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P05",
+        "selected_count": 2
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G4": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P06",
+        "selected_count": 2
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P07",
+        "selected_count": 2
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P08",
+        "selected_count": 2
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P09",
+        "selected_count": 2
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P10",
+        "selected_count": 2
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P11",
+        "selected_count": 0
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P12",
+        "selected_count": 2
+      }
+    ],
+    "panel/entire_panel": [
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          }
+        },
+        "question": "P01",
+        "selected_count": 10
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": true,
+            "B": false,
+            "both": false,
+            "either": true
+          }
+        },
+        "question": "P02",
+        "selected_count": 13
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G3": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          }
+        },
+        "question": "P03",
+        "selected_count": 12
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P04",
+        "selected_count": 13
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G4": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P05",
+        "selected_count": 11
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G4": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P06",
+        "selected_count": 15
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P07",
+        "selected_count": 12
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          }
+        },
+        "question": "P08",
+        "selected_count": 12
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": true,
+            "B": false,
+            "both": false,
+            "either": true
+          }
+        },
+        "question": "P09",
+        "selected_count": 13
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P10",
+        "selected_count": 12
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P11",
+        "selected_count": 0
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P12",
+        "selected_count": 13
+      }
+    ],
+    "panel/retrieved_union": [
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          }
+        },
+        "question": "P01",
+        "selected_count": 8
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": true,
+            "B": false,
+            "both": false,
+            "either": true
+          }
+        },
+        "question": "P02",
+        "selected_count": 11
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G3": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          }
+        },
+        "question": "P03",
+        "selected_count": 10
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P04",
+        "selected_count": 11
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G4": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P05",
+        "selected_count": 9
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G4": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P06",
+        "selected_count": 13
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P07",
+        "selected_count": 10
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          }
+        },
+        "question": "P08",
+        "selected_count": 10
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": true,
+            "B": true,
+            "both": true,
+            "either": true
+          },
+          "G2": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          },
+          "G3": {
+            "A": true,
+            "B": false,
+            "both": false,
+            "either": true
+          }
+        },
+        "question": "P09",
+        "selected_count": 11
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P10",
+        "selected_count": 10
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P11",
+        "selected_count": 0
+      },
+      {
+        "groups": {
+          "G1": {
+            "A": false,
+            "B": false,
+            "both": false,
+            "either": false
+          }
+        },
+        "question": "P12",
+        "selected_count": 11
+      }
+    ]
+  },
+  "evaluation": "P1S post-hoc independently masked local AI support review, not human answer gold",
+  "input_sha256": {
+    "A": "a2f317db05ee280f20eb503ee5b78da6c0b6f41f145c337e45819793d25e40e2",
+    "B": "caa8c23e426c239bd20823d31ece56aef923f70fec169716d1fe7adc42d6f333",
+    "mapping": "26d4f332628cd3f5926f68060835f5da0ca24baa6d8ee7a0ebc941556c366dfe",
+    "qrels": "cac0afe53d51fe2cc8a13ff8afcbedfb2d16c5594668e32d64001be9ab51ee6b",
+    "ranking": "9e7c380586c95a58d86240523fd2040cfe8bcb7b77c770970dd2a37f895446f2",
+    "receipt": "7cbdb68986505302d56d07ef12eaa35578edf697e7e8823c3c002ad6a792a9eb"
+  },
+  "rater_counts": {
+    "A": {
+      "nonempty_alternative_sets": 29,
+      "rejected_ambiguous_panels": 0
+    },
+    "B": {
+      "nonempty_alternative_sets": 25,
+      "rejected_ambiguous_panels": 0
+    }
+  },
+  "summaries": {
+    "bm25/packed": {
+      "A_B_group_contingency": {
+        "A_only": 0,
+        "B_only": 0,
+        "both_no": 18,
+        "both_yes": 6
+      },
+      "answerable_questions": 9,
+      "controls": 3,
+      "metrics": {
+        "A": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 6,
+          "exact_control_claim_supported": 0
+        },
+        "B": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 6,
+          "exact_control_claim_supported": 0
+        },
+        "both": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 6,
+          "exact_control_claim_supported": 0
+        },
+        "either": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 6,
+          "exact_control_claim_supported": 0
+        }
+      },
+      "required_groups": 24
+    },
+    "bm25/top5": {
+      "A_B_group_contingency": {
+        "A_only": 0,
+        "B_only": 0,
+        "both_no": 16,
+        "both_yes": 8
+      },
+      "answerable_questions": 9,
+      "controls": 3,
+      "metrics": {
+        "A": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 8,
+          "exact_control_claim_supported": 0
+        },
+        "B": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 8,
+          "exact_control_claim_supported": 0
+        },
+        "both": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 8,
+          "exact_control_claim_supported": 0
+        },
+        "either": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 8,
+          "exact_control_claim_supported": 0
+        }
+      },
+      "required_groups": 24
+    },
+    "dense/packed": {
+      "A_B_group_contingency": {
+        "A_only": 0,
+        "B_only": 1,
+        "both_no": 17,
+        "both_yes": 6
+      },
+      "answerable_questions": 9,
+      "controls": 3,
+      "metrics": {
+        "A": {
+          "complete_answerable_questions": 0,
+          "complete_required_groups": 6,
+          "exact_control_claim_supported": 0
+        },
+        "B": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 7,
+          "exact_control_claim_supported": 0
+        },
+        "both": {
+          "complete_answerable_questions": 0,
+          "complete_required_groups": 6,
+          "exact_control_claim_supported": 0
+        },
+        "either": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 7,
+          "exact_control_claim_supported": 0
+        }
+      },
+      "required_groups": 24
+    },
+    "dense/top5": {
+      "A_B_group_contingency": {
+        "A_only": 0,
+        "B_only": 0,
+        "both_no": 17,
+        "both_yes": 7
+      },
+      "answerable_questions": 9,
+      "controls": 3,
+      "metrics": {
+        "A": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 7,
+          "exact_control_claim_supported": 0
+        },
+        "B": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 7,
+          "exact_control_claim_supported": 0
+        },
+        "both": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 7,
+          "exact_control_claim_supported": 0
+        },
+        "either": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 7,
+          "exact_control_claim_supported": 0
+        }
+      },
+      "required_groups": 24
+    },
+    "hybrid/packed": {
+      "A_B_group_contingency": {
+        "A_only": 1,
+        "B_only": 0,
+        "both_no": 17,
+        "both_yes": 6
+      },
+      "answerable_questions": 9,
+      "controls": 3,
+      "metrics": {
+        "A": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 7,
+          "exact_control_claim_supported": 0
+        },
+        "B": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 6,
+          "exact_control_claim_supported": 0
+        },
+        "both": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 6,
+          "exact_control_claim_supported": 0
+        },
+        "either": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 7,
+          "exact_control_claim_supported": 0
+        }
+      },
+      "required_groups": 24
+    },
+    "hybrid/top5": {
+      "A_B_group_contingency": {
+        "A_only": 1,
+        "B_only": 0,
+        "both_no": 16,
+        "both_yes": 7
+      },
+      "answerable_questions": 9,
+      "controls": 3,
+      "metrics": {
+        "A": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 8,
+          "exact_control_claim_supported": 0
+        },
+        "B": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 7,
+          "exact_control_claim_supported": 0
+        },
+        "both": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 7,
+          "exact_control_claim_supported": 0
+        },
+        "either": {
+          "complete_answerable_questions": 1,
+          "complete_required_groups": 8,
+          "exact_control_claim_supported": 0
+        }
+      },
+      "required_groups": 24
+    },
+    "panel/comparators_only": {
+      "A_B_group_contingency": {
+        "A_only": 0,
+        "B_only": 0,
+        "both_no": 23,
+        "both_yes": 1
+      },
+      "answerable_questions": 9,
+      "controls": 3,
+      "metrics": {
+        "A": {
+          "complete_answerable_questions": 0,
+          "complete_required_groups": 1,
+          "exact_control_claim_supported": 0
+        },
+        "B": {
+          "complete_answerable_questions": 0,
+          "complete_required_groups": 1,
+          "exact_control_claim_supported": 0
+        },
+        "both": {
+          "complete_answerable_questions": 0,
+          "complete_required_groups": 1,
+          "exact_control_claim_supported": 0
+        },
+        "either": {
+          "complete_answerable_questions": 0,
+          "complete_required_groups": 1,
+          "exact_control_claim_supported": 0
+        }
+      },
+      "required_groups": 24
+    },
+    "panel/entire_panel": {
+      "A_B_group_contingency": {
+        "A_only": 2,
+        "B_only": 0,
+        "both_no": 13,
+        "both_yes": 9
+      },
+      "answerable_questions": 9,
+      "controls": 3,
+      "metrics": {
+        "A": {
+          "complete_answerable_questions": 2,
+          "complete_required_groups": 11,
+          "exact_control_claim_supported": 0
+        },
+        "B": {
+          "complete_answerable_questions": 2,
+          "complete_required_groups": 9,
+          "exact_control_claim_supported": 0
+        },
+        "both": {
+          "complete_answerable_questions": 2,
+          "complete_required_groups": 9,
+          "exact_control_claim_supported": 0
+        },
+        "either": {
+          "complete_answerable_questions": 2,
+          "complete_required_groups": 11,
+          "exact_control_claim_supported": 0
+        }
+      },
+      "required_groups": 24
+    },
+    "panel/retrieved_union": {
+      "A_B_group_contingency": {
+        "A_only": 2,
+        "B_only": 0,
+        "both_no": 13,
+        "both_yes": 9
+      },
+      "answerable_questions": 9,
+      "controls": 3,
+      "metrics": {
+        "A": {
+          "complete_answerable_questions": 2,
+          "complete_required_groups": 11,
+          "exact_control_claim_supported": 0
+        },
+        "B": {
+          "complete_answerable_questions": 2,
+          "complete_required_groups": 9,
+          "exact_control_claim_supported": 0
+        },
+        "both": {
+          "complete_answerable_questions": 2,
+          "complete_required_groups": 9,
+          "exact_control_claim_supported": 0
+        },
+        "either": {
+          "complete_answerable_questions": 2,
+          "complete_required_groups": 11,
+          "exact_control_claim_supported": 0
+        }
+      },
+      "required_groups": 24
+    }
+  }
+}

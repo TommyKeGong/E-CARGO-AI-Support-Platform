@@ -16,6 +16,21 @@ This is a source-resolution contract result, not 100% research-question accuracy
 [Operator catalog review and rotation](../evaluation/mcp_catalog_rotation/README.md)
 keeps corpus changes separate from ordinary read-only clients.
 
+A [five-paper evidence evaluation](../evaluation/mcp_academic_scope/scoring/README.md) and
+[method-masked secondary support review](../evaluation/mcp_pooled_support/README.md)
+show the current limitation: on nine new answerable research questions, the
+three methods each fully supported zero under the fixed evidence alternatives
+and one under both reviewers' Top5 semantic judgments. No generated answers were
+evaluated. A working transport is not a substitute for academic evidence quality.
+
+[Reviewed local export](../evaluation/mcp_pack_export/README.md) creates an
+explicit single-recipient snapshot; later remote revocation cannot claw back a
+copy. [Same-edition catalog continuation](../evaluation/mcp_catalog_continuation/README.md)
+supports explicitly approved disjoint material without silently regranting old
+excerpts. The [canonical HTTPS integration](../evaluation/mcp_canonical_https/README.md)
+uses loopback, temporary trust roots and a private mutually authenticated
+upstream, not a real public identity provider or a hosted AI connection.
+
 **Development branch:** `feature/mcp-server`. Retain the existing website and benchmark history; defer Solution Advisor development.
 
 ## 1. Product objective

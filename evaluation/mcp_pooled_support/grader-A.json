@@ -1,0 +1,465 @@
+{
+  "grader": "A",
+  "packet_sha256": "8f4940f51a9881815802bb04050072a9b22426fb856b2a5946694d60d8a76b0f",
+  "questions": [
+    {
+      "id": "P01",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [
+            [
+              "X07"
+            ],
+            [
+              "X10"
+            ]
+          ],
+          "partial": [
+            "X01",
+            "X04",
+            "X05",
+            "X06",
+            "X09"
+          ],
+          "reason": "Both the equipment paper p3 and project paper p1 name the six structural concepts and present E-CARGO as a modeling framework. Other cards describe uses, not the complete conceptual list."
+        },
+        {
+          "id": "G2",
+          "alternatives": [
+            [
+              "X04"
+            ],
+            [
+              "X10"
+            ],
+            [
+              "X02",
+              "X03"
+            ],
+            [
+              "X02",
+              "X06"
+            ],
+            [
+              "X02",
+              "X07"
+            ],
+            [
+              "X05",
+              "X03"
+            ],
+            [
+              "X05",
+              "X06"
+            ],
+            [
+              "X05",
+              "X07"
+            ],
+            [
+              "X08",
+              "X03"
+            ],
+            [
+              "X08",
+              "X06"
+            ],
+            [
+              "X08",
+              "X07"
+            ]
+          ],
+          "partial": [
+            "X01",
+            "X02",
+            "X03",
+            "X05",
+            "X06",
+            "X07",
+            "X08",
+            "X09"
+          ],
+          "reason": "Project examples explicitly connect roles as modeled work units with assignment decisions. Alternatively, a card explaining the organizing or coordinating function of roles combines with one describing role assignment, reassignment or group allocation. General optimization descriptions alone do not establish that mechanism."
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial": [
+            "X01",
+            "X05",
+            "X09",
+            "X12"
+          ],
+          "reason": "The project fragments describe assignments, executable parallel roles and staffing bounds, but none states that an ordinary GRA agent is restricted to one role."
+        },
+        {
+          "id": "G2",
+          "alternatives": [],
+          "partial": [
+            "X01",
+            "X03",
+            "X05",
+            "X09"
+          ],
+          "reason": "Several roles can be executable concurrently in the project graph; this does not establish that an agent may hold multiple roles simultaneously or define a per-agent multi-role capacity."
+        },
+        {
+          "id": "G3",
+          "alternatives": [
+            [
+              "X04",
+              "X05"
+            ]
+          ],
+          "partial": [
+            "X01",
+            "X02",
+            "X04",
+            "X05",
+            "X09",
+            "X12"
+          ],
+          "reason": "The edge-cloud paper p3 describes general assignment/combinatorial models; the project paper p29 contrasts a qualification-maximizing assignment variant with duration-based improvement for project makespan. Together they support differing mathematical/application objectives, without implying every GMRA application uses the same objective."
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial": [
+            "X01",
+            "X06",
+            "X07"
+          ],
+          "reason": "The identified article states that resource-specific capacity must be respected and that GMRA is extended, but no card explicitly states the original model's per-agent role-count restriction."
+        },
+        {
+          "id": "G2",
+          "alternatives": [
+            [
+              "X01",
+              "X06"
+            ],
+            [
+              "X01",
+              "X07"
+            ]
+          ],
+          "partial": [
+            "X01",
+            "X06",
+            "X07"
+          ],
+          "reason": "The p3 resource-demand statement requires the summed demand for each resource type to fit the server. Pairing it with either explicit statement of GMRA extension establishes that this is the added constraint, not a general server capacity remark."
+        },
+        {
+          "id": "G3",
+          "alternatives": [
+            [
+              "X07"
+            ]
+          ],
+          "partial": [
+            "X02",
+            "X03",
+            "X05",
+            "X08",
+            "X10"
+          ],
+          "reason": "The p3 contribution statement identifies the proposed model's delay and resource-cost objective alongside reliability and server capacity constraints. Other cards discuss individual objectives, performance comparisons, or earlier work."
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial": [
+            "X01",
+            "X02",
+            "X04",
+            "X05",
+            "X11"
+          ],
+          "reason": "The p2 failure statement explains interruption and possible loss; the p3 contribution names reliability constraints. Neither establishes a separate task-specific requirement or how criticality changes it."
+        },
+        {
+          "id": "G2",
+          "alternatives": [],
+          "partial": [
+            "X02",
+            "X04",
+            "X07"
+          ],
+          "reason": "The panel contains server failures, generic reliability requirements and an example of tasks and servers, but no primary/backup copy mechanism or rule requiring different servers."
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [
+            [
+              "X03"
+            ],
+            [
+              "X05"
+            ]
+          ],
+          "partial": [
+            "X08",
+            "X09"
+          ],
+          "reason": "Both project p4 fragments explicitly make role duration depend on assigned people's qualifications, alongside workload or staffing count. Other project cards refer to allocations but do not specify the capability-dependent contribution."
+        },
+        {
+          "id": "G2",
+          "alternatives": [
+            [
+              "X09"
+            ]
+          ],
+          "partial": [
+            "X03",
+            "X05",
+            "X08",
+            "X11"
+          ],
+          "reason": "The opening of the project makespan paper defines work as roles with workloads, bounds and precedence, and relates its makespan metric to member assignments. The title identifies the intended reduction; subsequent fragments chiefly explain role-duration mechanics."
+        },
+        {
+          "id": "G3",
+          "alternatives": [],
+          "partial": [
+            "X02",
+            "X04",
+            "X07"
+          ],
+          "reason": "The offloading cards distinguish task resource demands and server resources and discuss general GMRA agents and roles, but do not explicitly identify servers as the agents and tasks as roles in this application."
+        },
+        {
+          "id": "G4",
+          "alternatives": [],
+          "partial": [
+            "X04",
+            "X06",
+            "X07",
+            "X10"
+          ],
+          "reason": "The offloading fragments provide resource considerations, low-overhead algorithm performance, and the literature gap regarding three objectives. They do not directly specify the proposed model's complete objective and reliability/capacity constraints."
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial": [
+            "X14",
+            "X15"
+          ],
+          "reason": "The construction paper discusses training downtime and assigning personnel based on qualifications, but the panel does not describe its staffing/no-redundancy limitation or explicitly connect that constraint to interrupted work."
+        },
+        {
+          "id": "G2",
+          "alternatives": [],
+          "partial": [
+            "X14",
+            "X15"
+          ],
+          "reason": "The construction introduction identifies comprehensive costs and different capabilities, and explains qualification-based assignment. It does not establish capability gains after training and subsequent reassignment."
+        },
+        {
+          "id": "G3",
+          "alternatives": [],
+          "partial": [
+            "X02",
+            "X04",
+            "X06",
+            "X07",
+            "X08"
+          ],
+          "reason": "The equipment paper describes resource types and allocation needs; none of these fragments defines the particular task-to-resource-group assignment rule together with exclusivity."
+        },
+        {
+          "id": "G4",
+          "alternatives": [],
+          "partial": [
+            "X06",
+            "X07",
+            "X08",
+            "X12"
+          ],
+          "reason": "The maintenance fragments establish stakeholder interests, service satisfaction, and market-based price parameters. They do not explain the model's dynamic time/cost/price relationship, so the dynamic pricing and stakeholder target is incomplete."
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [
+            [
+              "X06"
+            ],
+            [
+              "X11"
+            ]
+          ],
+          "partial": [
+            "X01",
+            "X03",
+            "X05",
+            "X07",
+            "X10"
+          ],
+          "reason": "Both privacy paper p1 and p2 state directly that a provider can supply services for multiple user tasks. The other cards mention provider multiplicity, capacity or general service selection without explicitly establishing this assignment relation."
+        },
+        {
+          "id": "G2",
+          "alternatives": [],
+          "partial": [
+            "X01",
+            "X03",
+            "X05",
+            "X07",
+            "X10",
+            "X11"
+          ],
+          "reason": "One card establishes a provider's offering upper bound and another says multiple services aggravate disclosure risks; the collection of user data is also mentioned. None describes aggregation across data disclosures or the inference mechanism connecting that aggregation to privacy risk."
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [
+            [
+              "X04",
+              "X11"
+            ]
+          ],
+          "partial": [
+            "X04",
+            "X11"
+          ],
+          "reason": "Both are from the same designated edition. The proposed method's low algorithm overhead with near-optimal solution is stated on p6; p1 identifies solution quality with total cost relative to the optimum and contrasts this with execution time for other methods. Taken together they establish quality/cost versus computing-time comparison, not an exact runtime of the optimizer."
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [
+            [
+              "X03"
+            ],
+            [
+              "X04"
+            ],
+            [
+              "X06"
+            ],
+            [
+              "X07"
+            ],
+            [
+              "X09"
+            ]
+          ],
+          "partial": [
+            "X01",
+            "X02",
+            "X08",
+            "X10"
+          ],
+          "reason": "These cards explicitly connect qualifications or role-specific ability to suitability, duration or assigning workers, rather than treating every agent identically. Roles or changing durations without a capability measure are only contextual."
+        },
+        {
+          "id": "G2",
+          "alternatives": [],
+          "partial": [
+            "X01",
+            "X02",
+            "X03",
+            "X07",
+            "X13"
+          ],
+          "reason": "Project p4 and p6 link qualification, workload, staffing and effective duration. The panel does not explicitly define qualification as a work rate or its time-unit interpretation, so the stronger target is unverified."
+        },
+        {
+          "id": "G3",
+          "alternatives": [
+            [
+              "X05",
+              "X09"
+            ]
+          ],
+          "partial": [
+            "X05",
+            "X09",
+            "X10",
+            "X12"
+          ],
+          "reason": "The construction p2 fragment establishes unequal capability improvement and post-training reassignment to maximize team benefits; p4 explains the opportunity cost in interrupted working time and the need for gains to contribute before completion. This supports the operational cost-benefit tradeoff, not a numerical fee model."
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial": [
+            "X01",
+            "X07"
+          ],
+          "reason": "All cards carry one version hash. The p15 observation and p20 experimental-setting discussion concern that single article; neither compares corresponding experimental findings in the two specified PDF editions."
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial": [],
+          "reason": "No cards are supplied for the specified guide. An exact research-step sequence cannot be verified from this panel; this does not establish that the guide lacks one."
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial": [],
+          "reason": "The cards address maintenance, construction training and project duration, not Canadian permanent residency processing. A time measure or optimization result in those different domains cannot verify the requested immigration outcome."
+        }
+      ]
+    }
+  ]
+}
