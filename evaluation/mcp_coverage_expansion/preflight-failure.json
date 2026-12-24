@@ -1,0 +1,15 @@
+{
+  "attempt": "AB_initial_transport_setup",
+  "status": "aborted_before_sdk_handshake_or_any_tool_call",
+  "failure_class": "ImportError",
+  "failure": "Ambient SOCKS proxy selected by default SDK URL client HTTP factory; optional socksio not installed.",
+  "actual_search_calls": 0,
+  "actual_fetch_calls": 0,
+  "actual_query_rows": 0,
+  "no_score_or_rank_observed": true,
+  "original_runner_sha256": "265160f21d62998b6a531122d553947b4c529dd2d3848ca08765946bd28976e8",
+  "corrected_runner_sha256": "c87ef1a800dfab5bbee28fadb9494c2cacc8fc28d96448c88df3d5fe924b6b20",
+  "correction": "Use official SDK streamable_http_client with an explicit httpx2 AsyncClient trust_env=False, no redirects, and strictly validated 127.0.0.1 fixture resource; do not install proxy dependencies, remove system proxy settings, or make any external connection. Both arms use same new loopback transport. No method, source, question, label, search/pack budget or scoring change.",
+  "cleanup_observed": "Fresh fixture context managers closed; independently created scratch directory and attempt output directory both empty after process exited nonzero.",
+  "production_affected": false
+}

@@ -13,8 +13,10 @@ import tempfile
 from importlib.metadata import version
 from pathlib import Path
 
+import httpx2
 from app.evidence.sql_repository import SQLRepository
 from mcp import Client
+from mcp.client.streamable_http import streamable_http_client
 from sqlalchemy import create_engine, text
 
 from bank_extension import ROOT, HERE, build_banks, bytes_pin, ids_sha, metadata_rows, require, sha
@@ -102,8 +104,17 @@ async def search_and_fetch(client, origin, item_rows, query):
 
 
 async def wire(mod, origin, tokens, rows, queries):
-    async with Client(origin + "/mcp", auth=mod.LocalBearer(origin, tokens["one"]),
-                      read_timeout_seconds=35) as client:
+    # Real official SDK over a private IPv4 loopback transport. Explicitly
+    # decline ambient external proxy configuration for this local-only
+    # fixture; never expose the bearer to a proxy or change system settings.
+    require(re.fullmatch(r"http://127\.0\.0\.1:\d+", origin) is not None,
+            "Not the private fixture origin")
+    async with (
+        httpx2.AsyncClient(auth=mod.LocalBearer(origin, tokens["one"]),
+                           trust_env=False, follow_redirects=False, timeout=35) as http,
+        Client(streamable_http_client(origin + "/mcp", http_client=http),
+               read_timeout_seconds=35) as client,
+    ):
         tools = await client.list_tools()
         require({t.name: set(t.input_schema["properties"]) for t in tools.tools}
                 == {"search": {"query"}, "fetch": {"id"}}, "Wrong tools")
@@ -112,8 +123,12 @@ async def wire(mod, origin, tokens, rows, queries):
             results.append(await search_and_fetch(client, origin, rows, q))
         proto = client.protocol_version
     # Independent second fixture reader with no grants; not part of Q counts.
-    async with Client(origin + "/mcp", auth=mod.LocalBearer(origin, tokens["two"]),
-                      read_timeout_seconds=35) as other:
+    async with (
+        httpx2.AsyncClient(auth=mod.LocalBearer(origin, tokens["two"]),
+                           trust_env=False, follow_redirects=False, timeout=35) as http,
+        Client(streamable_http_client(origin + "/mcp", http_client=http),
+               read_timeout_seconds=35) as other,
+    ):
         result = await other.call_tool("search", {"query": queries[0]["question"]})
         require(not result.is_error and not result.structured_content["results"],
                 "Second reader saw evidence")
