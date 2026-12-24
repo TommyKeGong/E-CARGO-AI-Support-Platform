@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-24
 
+## MCP: isolated SQL bridge checkpoint (December 24)
+
+- Adds `app/evidence/sql_repository.py` and the optional `backend/requirements-mcp-sql.txt`. Finite-passage export manifests are scoped in SQL by verified reader grant, article version, source/chunk identity and transfer approval before text leaves the database. No service, migration, publication or real corpus changes.
+- **Thirteen tests passed** (previous seven plus six isolated SQL/SDK checks). SQLite and the official MCP client exchanged five tool calls over real loopback HTTP. Positive fetch returned only a fixed interval and attribution; two readers stayed isolated; changed content, URL, version or grant invalidated the previous ID. Full-chunk-only pgvector ranking SQL compiled with the existing ORM/model profile. No PostgreSQL execution, embedding model or external AI-host test occurred.
+- Next: evaluate a small properly attributed paper set with a source-specific holdout and independent assessment of citations. Assess a disposable PostgreSQL sandbox separately; do not weaken live corpus rights or deploy the synthetic fixture mount.
+
 ## MCP: first locally verified implementation (December 24)
 
 - New: `backend/app/evidence/`, optional SDK pin `backend/requirements-mcp-local.txt`, isolated acceptance `backend/tests_mcp/`, [runbook](docs/mcp-local-preview.md). Website entry points, databases and model behavior are unchanged.

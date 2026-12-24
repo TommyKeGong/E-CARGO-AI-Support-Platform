@@ -25,6 +25,9 @@ is intentionally **not** a connector for a remote ChatGPT or Claude host.
 Run the automated acceptance (from `backend/`, server need not already be running):
 
 ```sh
+python -m unittest discover -s tests_mcp -p test_wire.py -v
+# The full suite includes the optional SQL bridge (no running DB required):
+python -m pip install -r requirements-mcp-sql.txt
 python -m unittest discover -s tests_mcp -v
 ```
 
@@ -51,12 +54,34 @@ or excerpts. A fresh ephemeral port is allocated and closed within the test.
   and Origin. Three invented passages are bundled; one is intentionally withheld. Its
   single fixture reader is **not authentication for remote deployment**.
 
+## Optional SQL bridge
+
+The separate `app/evidence/sql_repository.py` adapter reuses the existing exported schema
+names for papers, chunks and model-versioned embeddings. Two **new** owner-reviewed manifest
+tables (`mcp_evidence_releases` and `mcp_evidence_grants`) are needed. No migration or live
+schema change is performed. SQL joins filter by caller, explicit external-transfer approval,
+document hash, chunk membership and fixed character range **before** returning any text.
+A fresh fetch projects only the approved characters, checks bibliographic metadata and
+rechecks the evidence identity. Both positive attribution and a license URL are mandatory.
+Reviewers establish rights; software cannot infer a source's license.
+
+Bounded preview BM25 uses scores calculated only over scoped reviewed passages, not the whole
+knowledge base. The optional PostgreSQL cosine-ranking query intersects those IDs with model
+ID, revision, dimension and a fully released chunk. A vector made from a wider, partially
+restricted chunk is not used. SQLite was actually tested, including two reader identities,
+scope removal/content changes and a real MCP HTTP call sequence; pgvector SQL was **compiled
+only**. No configured production database, model service or encoder was accessed.
+
+`ECARGO_MCP_SQL_TRACE` optionally writes the five-call SQL + network receipt to disk.
+This initial SQL adapter rejects scopes exceeding its candidate bound rather than silently
+sampling a biased subset. A scalable scope-partitioned ranker is future work.
+
 ## What remains
 
 The website and v15 deployment stay unchanged. The remote source checkpoint did not include
 all v15 hybrid retrieval paths. The runtime's missing-evidence helper can call a generator,
 and its generic dense fallback has no caller filter. This preview intentionally imports neither.
-SQL/pgvector selection in the actual v15 stack, licensed-corpus integration, retrieval-quality
+End-to-end PostgreSQL/pgvector selection in the running v15 stack, licensed-corpus integration, retrieval-quality
 evaluation, remote identity and source rights enforcement, real AI-host compatibility and public
 deployment are **not** demonstrated by these fixture tests. Do not mount this preview on a
 public service. See [the roadmap](mcp-roadmap.md) before integration.

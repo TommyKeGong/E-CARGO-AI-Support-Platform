@@ -1,0 +1,5 @@
+# Optional scoped SQL prototype; additional to requirements-mcp-local.txt.
+-r requirements-mcp-local.txt
+SQLAlchemy==2.1.10
+pgvector==0.5.1
+# Install the repository's psycopg driver only for separately authorized PostgreSQL tests.

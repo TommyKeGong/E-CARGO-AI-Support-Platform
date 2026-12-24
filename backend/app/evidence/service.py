@@ -25,6 +25,9 @@ class Evidence:
     doi: str | None = None
     isbn: str | None = None
 
+    attribution: str | None = None
+    license_url: str | None = None
+
     def __post_init__(self) -> None:
         if not all(
             isinstance(v, str) and v.strip()
@@ -45,6 +48,23 @@ class Evidence:
             )
         ):
             raise ValueError("Invalid canonical citation URL")
+        if (self.attribution is None) != (self.license_url is None):
+            raise ValueError("Attribution and license URL must be provided together")
+        if self.attribution is not None and (
+            not self.attribution.strip() or len(self.attribution) > 512
+        ):
+            raise ValueError("Invalid attribution")
+        if self.license_url is not None:
+            license_addr = urlsplit(self.license_url)
+            if (
+                license_addr.scheme != "https"
+                or not license_addr.hostname
+                or license_addr.username is not None
+                or license_addr.password is not None
+                or license_addr.query
+                or len(self.license_url) > 256
+            ):
+                raise ValueError("Invalid license URL")
         if self.page is not None and (type(self.page) is not int or self.page < 1):
             raise ValueError("Invalid physical page")
         for value in (self.edition, self.locator, self.source, self.doi, self.isbn):
@@ -65,6 +85,8 @@ class Evidence:
             self.doi,
             self.isbn,
         )
+        if self.attribution is not None:
+            key += (self.attribution, self.license_url, self.url)
         encoded = json.dumps(key, separators=(",", ":"), ensure_ascii=False).encode()
         return "ev1_" + hashlib.sha256(encoded).hexdigest()
 
@@ -73,14 +95,27 @@ class Evidence:
 
     def document(self) -> dict:
         meta = {"edition": self.edition, "locator": self.locator}
-        for name, value in (("pdf_page", self.page), ("doi", self.doi), ("isbn", self.isbn)):
+        for name, value in (
+            ("pdf_page", self.page),
+            ("doi", self.doi),
+            ("isbn", self.isbn),
+            ("attribution", self.attribution),
+            ("license_url", self.license_url),
+        ):
             if value is not None:
                 meta[name] = value
         return {**self.listing(), "text": self.text, "metadata": meta}
 
 
 class ScopedRepository(Protocol):
-    def visible(self, principal: str | None) -> tuple[Evidence, ...]:
+    def visible(
+        self,
+        principal: str | None,
+        *,
+        doi: str | None = None,
+        isbn: str | None = None,
+        item_id: str | None = None,
+    ) -> tuple[Evidence, ...]:
         """New authorized snapshot on EACH operation, including direct fetch."""
 
 
@@ -104,13 +139,24 @@ class MemoryRepository:
             raise ValueError("Duplicate evidence ID")
         self._releases = tuple(releases)
 
-    def visible(self, principal: str | None) -> tuple[Evidence, ...]:
+    def visible(
+        self,
+        principal: str | None,
+        *,
+        doi: str | None = None,
+        isbn: str | None = None,
+        item_id: str | None = None,
+    ) -> tuple[Evidence, ...]:
         if not principal:
             return ()
         return tuple(
             r.evidence
             for r in self._releases
-            if r.external_transfer is True and principal in r.callers
+            if r.external_transfer is True
+            and principal in r.callers
+            and (item_id is None or item_id == r.evidence.id)
+            and (doi is None or doi == (r.evidence.doi or "").casefold())
+            and (isbn is None or isbn == re.sub(r"[\s-]", "", r.evidence.isbn or "").upper())
         )
 
 
@@ -149,30 +195,39 @@ DenseRanker = Callable[[str, Sequence[Evidence]], Sequence[str]]
 
 
 class EvidenceService:
-    def __init__(self, repository: ScopedRepository, dense: DenseRanker | None = None):
+    def __init__(
+        self,
+        repository: ScopedRepository,
+        dense: DenseRanker | None = None,
+        *,
+        scoped_dense: Callable[[str | None, str, Sequence[Evidence]], Sequence[str]] | None = None,
+    ):
+        if dense is not None and scoped_dense is not None:
+            raise ValueError("Supply only one dense ranker")
+        self.scoped_dense = scoped_dense
         self.repository = repository
         self.dense = dense
 
     def search(self, principal: str | None, query: str) -> dict:
         if not isinstance(query, str) or not 1 <= len(query.strip()) <= 512 or len(query) > 512:
             raise ValueError("Query must contain 1 to 512 characters")
-        rows = self.repository.visible(principal)
         # Explicit DOI/ISBN recognizers run strictly inside the visible snapshot.
         # Unknown identifiers yield zero, not a fallback to unrelated material.
         doi = re.search(r"\b10\.\d{4,9}/[^\s]+", query, re.I)
         isbn = re.search(r"\bISBN(?:-1[03])?[\s:]+([0-9X][0-9X -]{8,20}[0-9X])", query, re.I)
-        if doi:
-            wanted = doi.group().rstrip(".,;").casefold()
-            rows = tuple(r for r in rows if (r.doi or "").casefold() == wanted)
-        if isbn:
-            wanted = re.sub(r"[\s-]", "", isbn[1]).upper()
-            rows = tuple(r for r in rows if re.sub(r"[\s-]", "", r.isbn or "").upper() == wanted)
+        rows = self.repository.visible(
+            principal,
+            doi=doi.group().rstrip(".,;").casefold() if doi else None,
+            isbn=re.sub(r"[\s-]", "", isbn[1]).upper() if isbn else None,
+        )
         by_id = {r.id: r for r in rows}
         if not rows:
             return {"results": []}
         rankings = [lexical(query, rows)]
         if self.dense is not None:
             rankings.append(list(self.dense(query, rows)))
+        if self.scoped_dense is not None:
+            rankings.append(list(self.scoped_dense(principal, query, rows)))
         totals: dict[str, float] = {}
         for ranking in rankings:
             for rank, key in enumerate(dict.fromkeys(k for k in ranking if k in by_id), 1):
@@ -184,7 +239,7 @@ class EvidenceService:
 
     def fetch(self, principal: str | None, item_id: str) -> dict:
         if isinstance(item_id, str) and re.fullmatch(r"ev1_[0-9a-f]{64}", item_id):
-            for row in self.repository.visible(principal):
+            for row in self.repository.visible(principal, item_id=item_id):
                 if row.id == item_id:
                     return row.document()
         raise LookupError("Evidence unavailable")
