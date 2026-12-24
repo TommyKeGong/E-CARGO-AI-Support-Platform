@@ -208,3 +208,42 @@ def test_lexical_only_requires_no_model_files_but_dense_requires_a_complete_prof
         path.write_text(json.dumps({**lean, **changes}))
         with pytest.raises(ValueError):
             runtime.read_settings(path)
+
+
+def test_bm25_operator_capacity_is_bounded_and_opt_in(candidate):
+    path, config, _, _ = candidate
+    bm25 = {
+        key: value
+        for key, value in config.items()
+        if key not in {"model_dir", "model_id", "model_revision"}
+    }
+    bm25["retrieval_mode"] = "bm25"
+    for profile in (bm25, {**config, "retrieval_mode": "bm25"}):
+        path.write_text(json.dumps(profile), encoding="utf-8")
+        assert runtime.read_settings(path).max_visible == 500
+        for n in (1, 500, 1687, 2000):
+            path.write_text(json.dumps({**profile, "max_visible": n}), encoding="utf-8")
+            settings = runtime.read_settings(path)
+            assert settings.max_visible == n and settings.model_dir is None
+        for bad in (True, False, 0, -1, 2001, "1687", 1687.0, None, [], {}):
+            path.write_text(json.dumps({**profile, "max_visible": bad}), encoding="utf-8")
+            with pytest.raises(ValueError):
+                runtime.read_settings(path)
+
+
+def test_nonlexical_capacity_is_unchanged_and_unknown_fields_rejected(candidate):
+    path, config, _, _ = candidate
+    for mode in ("hybrid", "dense"):
+        profile = {**config, "retrieval_mode": mode}
+        path.write_text(json.dumps(profile), encoding="utf-8")
+        assert runtime.read_settings(path).max_visible == 500
+        for n in (500, 1687, 2000):
+            path.write_text(json.dumps({**profile, "max_visible": n}), encoding="utf-8")
+            with pytest.raises(ValueError):
+                runtime.read_settings(path)
+    path.write_text(
+        json.dumps({**config, "retrieval_mode": "bm25", "max_visible": 2000, "allow_all": True}),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError):
+        runtime.read_settings(path)

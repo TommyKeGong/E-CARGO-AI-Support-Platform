@@ -1,0 +1,180 @@
+{
+  "python_mcp": "2.4.1",
+  "postgres": "16.16",
+  "pgvector": "0.8.7",
+  "retrieval_mode": "bm25",
+  "fixture_total_rows": 2002,
+  "no_model_assets_configured": true,
+  "synthetic_only": true,
+  "actual_subprocess_cli": true,
+  "external_model_calls": 0,
+  "node_or_host_account_used": false,
+  "production_changed": false,
+  "private_cluster_and_cli_processes_stopped": true,
+  "profiles": [
+    {
+      "configured_cap": 500,
+      "by_principal_grant_count": {
+        "500": {
+          "unscoped": "success",
+          "top5_same_lexical": true,
+          "n_results": 5,
+          "latency_ms": 142.27,
+          "exact_doi": true,
+          "exact_fetch": true,
+          "ungranted_hidden": true
+        },
+        "1687": {
+          "unscoped": "generic unavailability",
+          "latency_ms": 21.91,
+          "exact_doi": true,
+          "exact_fetch": true,
+          "ungranted_hidden": true
+        },
+        "2000": {
+          "unscoped": "generic unavailability",
+          "latency_ms": 18.74,
+          "exact_doi": true,
+          "exact_fetch": true,
+          "ungranted_hidden": true
+        },
+        "2001": {
+          "unscoped": "generic unavailability",
+          "latency_ms": 16.37,
+          "exact_doi": true,
+          "exact_fetch": true,
+          "ungranted_hidden": true
+        },
+        "other": {
+          "allowed_results": 1,
+          "scoped": true
+        },
+        "empty": {
+          "allowed_results": 0,
+          "scoped": true
+        }
+      },
+      "authenticated_tool_calls": 28,
+      "anonymous_tools_http": 401,
+      "concurrency": null,
+      "live_revocation": null,
+      "operator_key_present": false
+    },
+    {
+      "configured_cap": 1687,
+      "by_principal_grant_count": {
+        "500": {
+          "unscoped": "success",
+          "top5_same_lexical": true,
+          "n_results": 5,
+          "latency_ms": 43.31,
+          "exact_doi": true,
+          "exact_fetch": true,
+          "ungranted_hidden": true
+        },
+        "1687": {
+          "unscoped": "success",
+          "top5_same_lexical": true,
+          "n_results": 5,
+          "latency_ms": 102.77,
+          "exact_doi": true,
+          "exact_fetch": true,
+          "ungranted_hidden": true
+        },
+        "2000": {
+          "unscoped": "generic unavailability",
+          "latency_ms": 24.43,
+          "exact_doi": true,
+          "exact_fetch": true,
+          "ungranted_hidden": true
+        },
+        "2001": {
+          "unscoped": "generic unavailability",
+          "latency_ms": 41.05,
+          "exact_doi": true,
+          "exact_fetch": true,
+          "ungranted_hidden": true
+        },
+        "other": {
+          "allowed_results": 1,
+          "scoped": true
+        },
+        "empty": {
+          "allowed_results": 0,
+          "scoped": true
+        }
+      },
+      "authenticated_tool_calls": 28,
+      "anonymous_tools_http": 401,
+      "concurrency": null,
+      "live_revocation": null,
+      "operator_key_present": true
+    },
+    {
+      "configured_cap": 2000,
+      "by_principal_grant_count": {
+        "500": {
+          "unscoped": "success",
+          "top5_same_lexical": true,
+          "n_results": 5,
+          "latency_ms": 62.83,
+          "exact_doi": true,
+          "exact_fetch": true,
+          "ungranted_hidden": true
+        },
+        "1687": {
+          "unscoped": "success",
+          "top5_same_lexical": true,
+          "n_results": 5,
+          "latency_ms": 112.33,
+          "exact_doi": true,
+          "exact_fetch": true,
+          "ungranted_hidden": true
+        },
+        "2000": {
+          "unscoped": "success",
+          "top5_same_lexical": true,
+          "n_results": 5,
+          "latency_ms": 118.04,
+          "exact_doi": true,
+          "exact_fetch": true,
+          "ungranted_hidden": true
+        },
+        "2001": {
+          "unscoped": "generic unavailability",
+          "latency_ms": 36.15,
+          "exact_doi": true,
+          "exact_fetch": true,
+          "ungranted_hidden": true
+        },
+        "other": {
+          "allowed_results": 1,
+          "scoped": true
+        },
+        "empty": {
+          "allowed_results": 0,
+          "scoped": true
+        }
+      },
+      "authenticated_tool_calls": 39,
+      "anonymous_tools_http": 401,
+      "concurrency": {
+        "concurrently_scheduled_calls": 4,
+        "success": 4,
+        "same_lexical": true
+      },
+      "live_revocation": {
+        "same_active_sessions": true,
+        "search_excludes_revoked": true,
+        "doi_empty_after_revoke": true,
+        "fetch_unknown_equal": true,
+        "receipt_before": 200,
+        "receipt_after": 404,
+        "receipt_unknown_equal": true,
+        "other_principal_fetch_and_receipt_retained": true,
+        "receipt_http_checks": 4
+      },
+      "operator_key_present": true
+    }
+  ]
+}

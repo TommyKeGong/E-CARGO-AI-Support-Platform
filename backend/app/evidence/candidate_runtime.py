@@ -105,6 +105,7 @@ class Settings:
     model_dir: Path | None
     db_role: str
     retrieval_mode: str
+    max_visible: int = 500
 
 
 def read_settings(config_path: Path) -> Settings:
@@ -119,10 +120,21 @@ def read_settings(config_path: Path) -> Settings:
         "retrieval_mode",
     }
     model = {"model_dir", "model_id", "model_revision"}
+    # Only the operator can opt lexical mode into a larger bounded snapshot.
+    # Dense/hybrid remain on the existing 500-row policy; a supplied key in
+    # those modes is rejected even when its value is 500.
+    max_visible = doc.get("max_visible", 500)
+    if "max_visible" in doc and (
+        doc.get("retrieval_mode") != "bm25"
+        or type(max_visible) is not int
+        or not 1 <= max_visible <= 2000
+    ):
+        raise ValueError("Invalid lexical snapshot capacity")
+    fields = set(doc) - {"max_visible"}
     # A legacy BM25 config may have the complete recognized model fields. They
     # are never loaded in lexical mode. An incomplete or unknown profile is an error.
-    has_profile = set(doc) == common | model
-    if not has_profile and not (set(doc) == common and doc.get("retrieval_mode") == "bm25"):
+    has_profile = fields == common | model
+    if not has_profile and not (fields == common and doc.get("retrieval_mode") == "bm25"):
         raise ValueError("Missing or unexpected candidate settings")
     if has_profile and (
         doc["model_id"] != PROFILE.model_id
@@ -174,6 +186,7 @@ def read_settings(config_path: Path) -> Settings:
         root / doc["model_dir"] if has_profile and doc["retrieval_mode"] != "bm25" else None,
         doc["db_role"],
         doc["retrieval_mode"],
+        max_visible,
     )
 
 
@@ -418,7 +431,7 @@ def build_candidate(config_path: str | Path):
             encoder = LocalONNXEncoder(settings.model_dir)
             dense_ranker = scoped_excerpt_ranker(engine, PROFILE, encoder.encode_query)
         service = SafeEvidenceService(
-            SQLRepository(engine),
+            SQLRepository(engine, max_visible=settings.max_visible),
             scoped_dense=dense_ranker,
             retrieval_mode=settings.retrieval_mode,
             receipt_resource=settings.resource,
