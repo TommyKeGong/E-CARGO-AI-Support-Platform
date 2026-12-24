@@ -1,0 +1,37 @@
+{
+  "sdk_version": "2.4.1",
+  "synthetic_only": true,
+  "private_loopback": true,
+  "model_calls": 0,
+  "external_hosts": 0,
+  "before_source_sha256": "6fd9a207f483e1793c003ae793aaffed96090969503946273612a0f2acc25fef",
+  "after_source_sha256": "41067dfd3be092b470b196f47e40b342dd1e76b0c4445cf4baa881c0c5aeaeb1",
+  "appended_instructions": "For a follow-up within the same chat, the host should combine the current question with the previously fetched topic into a standalone search query, rather than merely adding a DOI. Do not inherit context for a new chat or explicit topic change; clarify ambiguous follow-ups and do not treat a DOI as an edition identifier.",
+  "parity_except_appended_instructions": true,
+  "connections": [
+    {
+      "mode": "legacy",
+      "handshake": "initialize",
+      "protocol_version": "2025-11-25",
+      "calls_before": 11,
+      "calls_after": 11,
+      "identical_non_instruction_sha256": "68b7ea6bb7cf975268b7cbff1c553e4c325433d6112890a42748d7c0fcdc056c",
+      "identical_tool_schemas_sha256": "a07bc4f352fbdce3dcf97257381415054352ddff2d31bb476b3129ea55e6de56",
+      "identical_ordered_tool_trace_sha256": "0baa6374c030e5ed81a71a6bd504f019a4e0d2c4a4bef9e068e0fd367ebb337c",
+      "before_instructions_sha256": "32c06d80ce29ee1922fc7c9a96553053d225cba7780aa1b7df3381a08f3d07a8",
+      "after_instructions_sha256": "18f0fdf6aad569dee355749d364286bf4466d8f0ac99d0bce4b7bd7c88602618"
+    },
+    {
+      "mode": "auto",
+      "handshake": "discover",
+      "protocol_version": "2026-07-28",
+      "calls_before": 11,
+      "calls_after": 11,
+      "identical_non_instruction_sha256": "801fc20917d545ffd98f0f30b7294b3e6572f7aad3cd93869cbbb11f8dcc7977",
+      "identical_tool_schemas_sha256": "a07bc4f352fbdce3dcf97257381415054352ddff2d31bb476b3129ea55e6de56",
+      "identical_ordered_tool_trace_sha256": "0baa6374c030e5ed81a71a6bd504f019a4e0d2c4a4bef9e068e0fd367ebb337c",
+      "before_instructions_sha256": "32c06d80ce29ee1922fc7c9a96553053d225cba7780aa1b7df3381a08f3d07a8",
+      "after_instructions_sha256": "18f0fdf6aad569dee355749d364286bf4466d8f0ac99d0bce4b7bd7c88602618"
+    }
+  ]
+}

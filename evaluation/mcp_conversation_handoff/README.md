@@ -88,3 +88,30 @@ The above is a fixed operator/host script and workflow example, not an
 LLM-generated transformation, true commercial host session, or checked
 answer. The reported 70 searches and 204 fetches are the combined totals
 over two complete independent repetitions, not the per-conversation count.
+
+## CT1-guidance follow-up
+
+The adapter now appends two initialize/discover instruction sentences to N1:
+the host should construct a standalone search from current question and
+previously fetched topic in the same chat, rather than add only a DOI; new
+chats and explicit topic changes do not inherit prior context, ambiguous
+follow-ups require clarification and a DOI does not identify an edition.
+The actual official SDK loopback comparison used only invented evidence;
+44 identical before/after search/fetch calls across legacy initialize and
+auto discover. Complete tool schemas, descriptions, metadata, capabilities and
+ordered response objects matched before hashing. No provider calls or hosted
+model tests. This is guidance visibility, not proof that a commercial host
+follows instructions or that retrieval/answer quality improves.
+
+Exact source SHA before
+6fd9a207f483e1793c003ae793aaffed96090969503946273612a0f2acc25fef;
+after 41067dfd3be092b470b196f47e40b342dd1e76b0c4445cf4baa881c0c5aeaeb1.
+Redacted evidence-free receipt guidance-receipt.json SHA
+c312b8267a5ea6d705e81b2ca4926174535d3709d076b98449761e1622a9dbf2.
+Reproduce on the exact candidate (new output path required):
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=backend PYTHONHASHSEED=0 \
+  ../.venv/bin/python evaluation/mcp_conversation_handoff/guidance_compare.py \
+  --out /private/new-ct1-guidance.json
+```

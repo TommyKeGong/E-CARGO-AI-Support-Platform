@@ -41,3 +41,9 @@ K1/J4 artifacts remain unchanged. N1 belongs to the next snapshot. Actual SDK
 visibility is established; a commercial host may ignore metadata, render it
 differently, or fail to follow it. This is not proof of retrieval or model answer
 quality, actual host adherence, or an improvement to E-CARGO theory.
+
+CT1 later adds only two initialize/discover sentences to this N1 guidance,
+for standalone contextualized follow-up queries and avoiding inheritance
+on new chats or explicit topic changes. The distinct actual SDK comparison
+is in [CT1-guidance](../mcp_conversation_handoff/README.md#ct1-guidance-follow-up).
+The historical N1 before/after receipts and version are unchanged.
