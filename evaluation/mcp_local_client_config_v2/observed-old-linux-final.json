@@ -1,0 +1,33 @@
+{
+  "installed_version": "1.0.0+git.d2b119bb1884",
+  "wheel_sha256": "f2565fad05b74f86754dea55845992d6f56f3f11d7c3b4ceb00dce46600b6a36",
+  "helper_sha256": "ae1c7f9ae9bd479c4e943625edadb94a4c8aceccc4645bd4e8943ddc55371531",
+  "legacy_helper_sha256": "e978f5de86860b4fdc695897e94bf0aa2ad48c729bdae180866f16708794ba17",
+  "fixture_sha256": "e0ab9a5cb3d80620b3097e929574a3a9b3f7d7215d57d24ae0aa9d5293b08973",
+  "exact_13_members_record_verified": true,
+  "formats_equal": true,
+  "generated_argv_exact": true,
+  "direct_eof_exit": 0,
+  "unknown_corpus_option_rejected": true,
+  "negative_installations": 4,
+  "unknown_version_rejected": true,
+  "sdk_version": "2.4.1",
+  "stdio_handshakes": [
+    {
+      "handshake": "initialize",
+      "protocol": "2025-11-25",
+      "server_version": "0.1.0",
+      "search_fetch": true
+    },
+    {
+      "handshake": "discover",
+      "protocol": "2026-07-28",
+      "server_version": "0.1.0",
+      "search_fetch": true
+    }
+  ],
+  "synthetic_only": true,
+  "host_config_access": false,
+  "network_requests": 0,
+  "model_calls": 0
+}
