@@ -5,7 +5,7 @@ PostgreSQL database. It is separate from the MCP server, does not add MCP tools,
 does not contact LLMs, and must **not** be used against the existing Research
 Copilot, Personal RAG or a production database. It is not a general PDF corpus
 ingestion service. The only remote-client features remain read-only search and
-fetch.
+fetch. For an independently reviewed additional paper without modifying the Python loader, see the [deployment-pinned data-only external approval catalog](../evaluation/mcp_approval_catalog/README.md). It does not permit automatic rights inference or unreviewed catalog swaps.
 
 ## Try the disposable smoke
 

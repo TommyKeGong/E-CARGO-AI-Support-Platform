@@ -9,7 +9,14 @@ import sys
 from pathlib import Path
 
 from .operator_input import canonical, parse_request, read_object
-from .operator_runtime import apply, create_plan, engine_for, plan_digest, target_from_file
+from .operator_runtime import (
+    apply,
+    assert_target,
+    create_plan,
+    engine_for,
+    plan_digest,
+    target_from_file,
+)
 
 
 def main():
@@ -21,6 +28,8 @@ def main():
     parser.add_argument("--plan-sha")
     parser.add_argument("--license-metadata", type=Path)
     parser.add_argument("--pdf-dir", type=Path)
+    parser.add_argument("--review-catalog", type=Path)
+    parser.add_argument("--review-catalog-sha")
     args = parser.parse_args()
     eng = None
     # Dependency font/parse warnings can contain arbitrary source fragments.
@@ -28,15 +37,46 @@ def main():
     try:
         target = target_from_file(args.target)
         manifest, digest = read_object(args.manifest)
-        if bool(args.license_metadata) != bool(args.pdf_dir):
-            raise ValueError("Both explicit metadata and PDF directory required")
-        loader = None
-        if args.license_metadata:
-            from .operator_licensed import LicensedLoader
-
-            loader = LicensedLoader(args.license_metadata, args.pdf_dir)
-        request = parse_request(manifest, target.allowed, loader)
         eng = engine_for(target)
+        if target.review_catalog_sha is not None:
+            if (
+                args.license_metadata
+                or not args.review_catalog
+                or not args.pdf_dir
+                or args.review_catalog_sha != target.review_catalog_sha
+            ):
+                raise ValueError("Exact active reviewed catalog required")
+            # Verify the preprovisioned marker BEFORE reading any catalog/PDF bytes.
+            # Final dry-run/apply rechecks target after parsing / under transaction.
+            with eng.begin() as conn:
+                conn.exec_driver_sql("SET TRANSACTION READ ONLY")
+                assert_target(conn, target)
+            from .approval_catalog import ApprovalCatalog
+            from .approval_input import ReviewedLoader
+
+            catalog = ApprovalCatalog(
+                args.review_catalog,
+                args.pdf_dir,
+                target.review_catalog_sha,
+                target.deployment,
+                target.allowed,
+            )
+            request = parse_request(
+                manifest, target.allowed, reviewed_loader=ReviewedLoader(catalog)
+            )
+        else:
+            if (
+                args.review_catalog
+                or args.review_catalog_sha
+                or bool(args.license_metadata) != bool(args.pdf_dir)
+            ):
+                raise ValueError("Incompatible operator profile")
+            loader = None
+            if args.license_metadata:
+                from .operator_licensed import LicensedLoader
+
+                loader = LicensedLoader(args.license_metadata, args.pdf_dir)
+            request = parse_request(manifest, target.allowed, loader)
         if args.mode == "dry-run":
             with eng.begin() as conn:
                 conn.exec_driver_sql("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")

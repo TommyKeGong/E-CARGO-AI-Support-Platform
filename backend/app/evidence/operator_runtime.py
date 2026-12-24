@@ -82,17 +82,23 @@ class Target:
     allowed: frozenset[str]
     policy_sha: str
     fingerprint: str
+    review_catalog_sha: str | None = None
 
 
 def target_from_file(path: Path):
     raw, digest = read_object(path)
-    exact_dict(raw, "format deployment host port database operator reader allowed_principals")
+    fields = "format deployment host port database operator reader allowed_principals"
+    profile = raw.get("format") if isinstance(raw, dict) else None
+    if profile == 2:
+        fields += " review_catalog_sha"
+    exact_dict(raw, fields)
+    review = hexhash(raw["review_catalog_sha"]) if profile == 2 else None
     deployment = uid(raw["deployment"])
     role_pattern = r"mcp_(?:op|read)_[a-f0-9]{12}"
     user = token(raw["operator"], role_pattern)
     reader = token(raw["reader"], role_pattern)
     if (
-        raw["format"] != 1
+        raw["format"] not in (1, 2)
         or type(raw["format"]) is not int
         or raw["host"] != "127.0.0.1"
         or type(raw["port"]) is not int
@@ -117,8 +123,15 @@ def target_from_file(path: Path):
         user,
         reader,
         frozenset(allowed),
-        sha(canonical(["operator-policy-v1", sorted(allowed)])),
+        sha(
+            canonical(
+                ["operator-policy-v1", sorted(allowed)]
+                if review is None
+                else ["operator-policy-v2", sorted(allowed), review]
+            )
+        ),
         digest,
+        review,
     )
 
 

@@ -108,6 +108,7 @@ class Excerpt:
     page_count: int
     callers: tuple[str, ...]
     kind: str
+    approval: dict | None = None
 
     @property
     def document_id(self):
@@ -120,7 +121,7 @@ class Excerpt:
         )
 
     def fingerprint(self):
-        return {
+        result = {
             "item_id": self.evidence.id,
             "source": self.evidence.source,
             "edition": self.evidence.edition,
@@ -130,6 +131,9 @@ class Excerpt:
             "callers": list(self.callers),
             "kind": self.kind,
         }
+        if self.approval is not None:
+            result["approval"] = self.approval
+        return result
 
 
 @dataclass(frozen=True)
@@ -174,7 +178,7 @@ def synthetic(row, allowed):
     return Excerpt(item, digest, 1, principals(row["principals"], allowed), "synthetic")
 
 
-def parse_request(raw, allowed, licensed_loader=None):
+def parse_request(raw, allowed, licensed_loader=None, *, reviewed_loader=None):
     exact_dict(raw, "format operation expected_generation policy_sha add revoke retire replace")
     if (
         raw["format"] != 1
@@ -192,7 +196,9 @@ def parse_request(raw, allowed, licensed_loader=None):
     for row in raw["add"]:
         if not isinstance(row, dict):
             raise ValueError("Invalid addition")
-        if row.get("kind") == "synthetic":
+        if reviewed_loader is not None:
+            edits.append(reviewed_loader(row, allowed))
+        elif row.get("kind") == "synthetic":
             edits.append(synthetic(row, allowed))
         elif row.get("kind") == "licensed" and licensed_loader is not None:
             edits.append(licensed_loader(row, allowed))
