@@ -16,6 +16,7 @@ from pathlib import Path
 COMMIT = "07a4d71bce096bdbacd92e439f0ae219bb5ee0aa"
 M1_COMMIT = "9bf5f803c9b5c86e9c5014e9ac72f06369f23e4e"
 VSTAMP1_COMMIT = "73cf201762f61ac0df4193b637dc128cb47ecd4e"
+MR_RUNTIME1_COMMIT = "e407699ef3db483ab311fa16e3da1ebb7819562d"
 PACKAGE = "ecargo_evidence_server"
 FILES = {
     **{
@@ -51,15 +52,21 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def build(repo, out, python, *, m1=False, vstamp1=False):
-    if m1 and vstamp1:
+def build(repo, out, python, *, m1=False, vstamp1=False, mr_runtime1=False):
+    if sum((m1, vstamp1, mr_runtime1)) > 1:
         raise ValueError("Select exactly one snapshot profile")
-    commit = VSTAMP1_COMMIT if vstamp1 else M1_COMMIT if m1 else COMMIT
-    if vstamp1 and out.exists() and any(out.iterdir()):
-        raise ValueError("VSTAMP1 requires an empty output directory")
+    commit = (
+        MR_RUNTIME1_COMMIT if mr_runtime1 else VSTAMP1_COMMIT if vstamp1
+        else M1_COMMIT if m1 else COMMIT
+    )
+    if (vstamp1 or mr_runtime1) and out.exists() and any(out.iterdir()):
+        raise ValueError("Versioned profile requires an empty output directory")
     files = dict(FILES)
-    if m1 or vstamp1:
+    if m1 or vstamp1 or mr_runtime1:
         files["backend/app/evidence/listing_locations.py"] = "listing_locations.py"
+    if mr_runtime1:
+        files["backend/app/evidence/issuer_introspection.py"] = "issuer_introspection.py"
+        files["backend/app/evidence/managed_runtime.py"] = "managed_runtime.py"
 
     def git(*args):
         return subprocess.check_output(
@@ -86,7 +93,9 @@ def build(repo, out, python, *, m1=False, vstamp1=False):
         pkg = root / PACKAGE
         pkg.mkdir()
         entries = {}
-        template = Path(__file__).with_name("pyproject.toml").read_bytes()
+        template = Path(__file__).with_name(
+            "pyproject-managed-local.toml" if mr_runtime1 else "pyproject.toml"
+        ).read_bytes()
         (root / "pyproject.toml").write_bytes(template)
         for source, dest in files.items():
             fields = git("ls-tree", commit, "--", source).strip().split()
@@ -144,9 +153,13 @@ def build(repo, out, python, *, m1=False, vstamp1=False):
             assert info["Name"] == "ecargo-evidence-server"
             assert info["Provides-Extra"] == "dense"
             assert z.read(dist + "/top_level.txt").decode().strip() == PACKAGE
-            assert z.read(dist + "/entry_points.txt").decode().strip() == (
-                "[console_scripts]\necargo-evidence-server = ecargo_evidence_server.candidate_runtime:main"
+            expected_entrypoints = (
+                "[console_scripts]\n"
+                + ("ecargo-evidence-managed-local = ecargo_evidence_server.managed_runtime:main\n"
+                   if mr_runtime1 else "")
+                + "ecargo-evidence-server = ecargo_evidence_server.candidate_runtime:main"
             )
+            assert z.read(dist + "/entry_points.txt").decode().strip() == expected_entrypoints
             assert (
                 BytesParser().parsebytes(z.read(dist + "/WHEEL"))["Root-Is-Purelib"]
                 == "true"
@@ -179,6 +192,7 @@ if __name__ == "__main__":
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--m1", action="store_true")
     mode.add_argument("--vstamp1", action="store_true")
+    mode.add_argument("--mr-runtime1", action="store_true")
     a = p.parse_args()
     build(
         a.repo.resolve(),
@@ -186,4 +200,5 @@ if __name__ == "__main__":
         a.build_python.absolute(),
         m1=a.m1,
         vstamp1=a.vstamp1,
+        mr_runtime1=a.mr_runtime1,
     )

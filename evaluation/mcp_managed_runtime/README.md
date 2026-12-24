@@ -89,3 +89,7 @@ The runner does not accept a preexisting DSN, key, corpus, or live endpoint.
 The new capability does not establish a valid real provider profile. Do not
 substitute a public host, actual tenant credentials, original data directory,
 or commercial MCP connector.
+
+## Independent installed-entrypoint verification
+
+The new [e407699 operator wheel](../../packaging/mcp_server/MRRuntime1.md) was independently installed in a clean pinned Linux venv and exercised through the new actual console (not a source package import) from an empty cwd. All 17 named controls and actual TLS/PG/SDK counts matched, with exact installed version/source manifest. Logs and [wheel-observed.json](wheel-observed.json) are separate from the original source CLI receipt. The launcher/cwd and expected software version hooks in the test runner are solely for selecting the independently installed console during that probe; the actual managed runtime is not changed. This is a distinct short entrypoint qualification, not a SOAK3 or real host.

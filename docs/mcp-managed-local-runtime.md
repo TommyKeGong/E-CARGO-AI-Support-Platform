@@ -13,6 +13,8 @@ See [actual integration and negative checks](../evaluation/mcp_managed_runtime/R
 and [remote pilot requirements](mcp-remote-pilot-audit.zh.md) for the separate
 real-host deployment gate.
 
+The additional [e407699 managed operator wheel and console entrypoint](../packaging/mcp_server/MRRuntime1.md) are now independently installed/tested on Linux from an empty cwd. Use that separate wheel's POSIX operator instructions when working without a source checkout; the old cross-platform beginner trial still has its separate supported scope.
+
 ## A deliberately narrow opt-in contract
 
 - Default disabled. The CLI needs both an explicit

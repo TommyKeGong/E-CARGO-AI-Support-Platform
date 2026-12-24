@@ -53,6 +53,7 @@ PG_SHA = "c53216f24f53bcf11139b0e44b45516c04aed0ddf140628f8b2e951ab58c6589"
 VECTOR_SHA = "3602d2d638cd805296b9765dc74cb5273889ac105cec4d4bae07f3d855b67db7"
 HDR = {"Accept": "application/json, text/event-stream", "Content-Type": "application/json"}
 BODY = {"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}
+EXPECTED_SOFTWARE_VERSION = "0.1.0"
 
 
 def exact_binaries(pg_bin):
@@ -200,6 +201,10 @@ def isolated_env(dsn, secret):
     }
 
 
+def launch_cwd(config_path):
+    return config_path.parent
+
+
 def command(config_path):
     return [sys.executable, "-B", "-m", "app.evidence.managed_runtime",
             "--enable-managed-local", "--config", str(config_path)]
@@ -208,7 +213,7 @@ def command(config_path):
 @contextmanager
 def candidate_server(config_path, env, resource, trust):
     p = subprocess.Popen(
-        command(config_path), cwd=config_path.parent, env=env,
+        command(config_path), cwd=launch_cwd(config_path), env=env,
         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
     origin = resource.removesuffix("/mcp")
@@ -279,6 +284,7 @@ class Exercise:
             mode="auto", cache=None, read_timeout_seconds=12
         ) as client:
             assert client.protocol_version == "2026-07-28"
+            assert client.server_info.version == EXPECTED_SOFTWARE_VERSION
             names = (await client.list_tools()).tools
             assert {t.name for t in names} == {"search", "fetch"}
             for t in names:
@@ -315,6 +321,7 @@ class Exercise:
             streamable_http_client(self.resource, http_client=http),
             mode="auto", read_timeout_seconds=12, cache=None,
         ) as client:
+            assert client.server_info.version == EXPECTED_SOFTWARE_VERSION
             await self.check(client, http, "alpha", True)
             self.checks.append("allowed_managed_principal_exact")
             with self.owner.begin() as conn:
@@ -383,7 +390,7 @@ def run(pg_bin, scratch):
                     env = isolated_env(dsn, secret)
                     with owner_db.begin() as conn:
                         conn.exec_driver_sql("GRANT UPDATE ON papers TO " + ROLE)
-                    rejected = subprocess.run(command(config_path), env=env, cwd=root,
+                    rejected = subprocess.run(command(config_path), env=env, cwd=launch_cwd(config_path),
                                               stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                               text=True, timeout=15)
                     assert rejected.returncode == 1 and "Managed MCP candidate unavailable" in rejected.stderr

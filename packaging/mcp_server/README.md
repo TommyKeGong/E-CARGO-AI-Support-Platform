@@ -56,6 +56,8 @@ in this reader-wheel. No host registration or OAuth consent can be inferred
 from a successful local fixture. Terminate the process normally on stop.
 Withdrawal prevents future requests, not recovery of delivered content.
 
+The [MRRuntime1 independent managed-local profile](MRRuntime1.md) adds a separate explicit managed HTTPS console command and frozen source snapshot. The original W1/M1/VSTAMP historical builds and CLI remain distinct.
+
 ## Qualification
 
 See `evaluation/mcp_server_wheel`. Two pinned build artifacts were identical

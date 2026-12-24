@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecargo-evidence-server"
+dynamic = ["version"]
+description = "Operator-only protected MCP and explicit managed-issuer HTTPS loopback candidate"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+ "mcp==2.4.1", "anyio==4.16.0", "pydantic==2.14.4", "SQLAlchemy==2.1.10",
+ "pgvector==0.5.1", "psycopg[binary]==3.3.2", "PyJWT==2.15.1",
+ "cryptography==51.0.1", "uvicorn==0.58.0", "starlette==1.11.2", "httpx2==2.18.2",
+]
+
+[project.optional-dependencies]
+dense = ["onnxruntime==1.24.2", "tokenizers==0.22.2", "numpy==2.2.6"]
+
+[project.scripts]
+ecargo-evidence-server = "ecargo_evidence_server.candidate_runtime:main"
+ecargo-evidence-managed-local = "ecargo_evidence_server.managed_runtime:main"
+
+[tool.setuptools]
+packages = ["ecargo_evidence_server"]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {attr = "ecargo_evidence_server._version.__version__"}
+
+[tool.setuptools.package-data]
+ecargo_evidence_server = ["SOURCE_MANIFEST.json"]
