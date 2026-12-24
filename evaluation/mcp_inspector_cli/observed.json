@@ -1,0 +1,86 @@
+{
+  "official_inspector_version": "2.20.0",
+  "transport": "stdio",
+  "calls": [
+    {
+      "method": "tools/list",
+      "tool": null,
+      "era": "legacy",
+      "returncode": 0,
+      "is_error": false
+    },
+    {
+      "method": "tools/call",
+      "tool": "search",
+      "era": "legacy",
+      "returncode": 0,
+      "is_error": false
+    },
+    {
+      "method": "tools/call",
+      "tool": "fetch",
+      "era": "legacy",
+      "returncode": 0,
+      "is_error": false
+    },
+    {
+      "method": "tools/call",
+      "tool": "search",
+      "era": "legacy",
+      "returncode": 0,
+      "is_error": false
+    },
+    {
+      "method": "tools/call",
+      "tool": "search",
+      "era": "legacy",
+      "returncode": 0,
+      "is_error": false
+    },
+    {
+      "method": "tools/call",
+      "tool": "fetch",
+      "era": "legacy",
+      "returncode": 5,
+      "is_error": true
+    },
+    {
+      "method": "tools/call",
+      "tool": "fetch",
+      "era": "legacy",
+      "returncode": 0,
+      "is_error": false
+    },
+    {
+      "method": "tools/list",
+      "tool": null,
+      "era": "modern",
+      "returncode": 0,
+      "is_error": false
+    },
+    {
+      "method": "tools/call",
+      "tool": "search",
+      "era": "modern",
+      "returncode": 0,
+      "is_error": false
+    },
+    {
+      "method": "tools/call",
+      "tool": "fetch",
+      "era": "modern",
+      "returncode": 0,
+      "is_error": false
+    }
+  ],
+  "separate_process_per_call": true,
+  "negotiated_numeric_protocol_version": "not exposed by these CLI method outputs",
+  "revocation_between_invocations": true,
+  "structured_and_text": true,
+  "fixture": "fictional-only",
+  "model_provider_calls": 0,
+  "commercial_host_used": false,
+  "gui_launched": false,
+  "network_listener_requested": false,
+  "platform": "linux"
+}

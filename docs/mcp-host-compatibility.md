@@ -60,14 +60,23 @@ Full receipts: [legacy](../evaluation/mcp_host_compat/observed-legacy.json),
 [v1](../evaluation/mcp_host_compat/observed-v1.json),
 [v2](../evaluation/mcp_host_compat/observed-v2.json). See [reproduction](../evaluation/mcp_host_compat/README.md).
 
+## Separate official native Inspector acceptance
+
+The [actual MCP Inspector CLI 2.20.0](../evaluation/mcp_inspector_cli/README.md)
+also exercised local stdio on a fictional pack in its legacy and modern modes.
+Ten process invocations verified tool discovery, exact search/fetch, no hit and
+withdrawal, including a deliberate tool error on a withdrawn ID. These CLI results
+did not expose a numeric negotiated revision. No GUI, public listener, production
+IdP, hosted AI or generated answer was involved.
+
 ## Host configuration possibilities (official documentation, not tested)
 
 | Host/surface | Documented transport options | Authentication / access consequence | E-CARGO status |
 |---|---|---|---|
 | ChatGPT web / research / company knowledge | Remote SSE/streaming HTTP or Secure MCP Tunnel for supported private tests. No direct reading of local CLI config. | Custom plugin setup depends on permissions and account/workspace. OAuth may use registered credentials, CIMD or DCR when supported. Mixed auth allows unauthenticated tool discovery, but our current resource requires auth for all tool RPCs. | Data shape passed; actual ChatGPT login, feature eligibility, tool discovery behavior, host invocation and final citations untested. |
-| Codex CLI / IDE / ChatGPT desktop MCP setup | Local stdio and Streamable HTTP; supported configurations use an URL or a local launch command. | OAuth or an authorized bearer credential; configured scopes and permissions determine access. Local process may reach localhost; environment/network matters. | No actual Codex integration performed. The current candidate offers HTTP, not stdio. |
+| Codex CLI / IDE / ChatGPT desktop MCP setup | Local stdio and Streamable HTTP; supported configurations use an URL or a local launch command. | OAuth or an authorized bearer credential; configured scopes and permissions determine access. Local process may reach localhost; environment/network matters. | No actual Codex integration performed. Separate HTTP and single-principal local stdio candidates exist; neither was registered in a real Codex host. |
 | Claude custom remote connector (including desktop using a web connector) | Remote MCP over standard HTTPS/443; Anthropic cloud connects, not the user's localhost. A private-network route may need the documented organization tunnel. | Per-user OAuth; registration choices include CIMD, DCR, or registered client. Fixed shared credentials do not give per-user isolation. | No actual Claude connector installed or tested. A loopback address alone cannot support this flow. |
-| Claude Code and VS Code Copilot | Local stdio or supported network HTTP endpoints; these are separate from web-hosted connectors. | Client-specific OAuth / explicit credentials, local host networking and workplace policy. | No actual Claude Code / Copilot login. Current HTTP candidate is a test target, not a distributed stdio package. |
+| Claude Code and VS Code Copilot | Local stdio or supported network HTTP endpoints; these are separate from web-hosted connectors. | Client-specific OAuth / explicit credentials, local host networking and workplace policy. | No actual Claude Code / Copilot login. Separate native stdio and HTTP paths passed independent SDK tests, not this commercial application. |
 | Custom application using official SDK | A client-owned local or remote Streamable HTTP transport. | The host owns its login, credentials and any model API expense. | Three independent Node SDKs passed the synthetic transport test. Actual own-model generation has not been tested. |
 
 Official source links for the matrix:
