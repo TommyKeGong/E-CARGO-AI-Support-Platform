@@ -15,6 +15,8 @@ real-host deployment gate.
 
 The additional [e407699 managed operator wheel and console entrypoint](../packaging/mcp_server/MRRuntime1.md) are now independently installed/tested on Linux from an empty cwd. Use that separate wheel's POSIX operator instructions when working without a source checkout; the old cross-platform beginner trial still has its separate supported scope.
 
+The later [managed-only bounded admission source candidate](../evaluation/mcp_managed_admission/README.md) limits concurrently held local requests before token introspection, with 503/Retry-After on temporary saturation. The actual fixed-delay 12/16-request synthetic comparison bounded authority peaks to eight; eventual outcomes matched after explicit serial retries. This is not a production latency/load claim, and the earlier e407699 installed operator wheel is unchanged.
+
 ## A deliberately narrow opt-in contract
 
 - Default disabled. The CLI needs both an explicit

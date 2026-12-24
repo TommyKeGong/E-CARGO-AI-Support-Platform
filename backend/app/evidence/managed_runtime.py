@@ -16,6 +16,7 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from functools import partial
 from pathlib import Path
+from threading import BoundedSemaphore
 from urllib.parse import urlsplit
 
 from sqlalchemy import create_engine
@@ -36,6 +37,7 @@ SECRET_ENV = "ECARGO_MCP_MANAGED_INTROSPECTION_SECRET"
 MAX_READERS = 512
 MAX_CLIENTS = 16
 MAX_VISIBLE = 500
+MAX_MANAGED_IN_FLIGHT = 8
 _FIELDS = frozenset({
     "profile", "recipient_profile", "retrieval_mode", "resource", "issuer",
     "introspection_endpoint", "introspection_client_id", "clients",
@@ -300,6 +302,48 @@ def _reader_engine(settings):
     )
 
 
+class ManagedRequestAdmission:
+    """Bound slow managed-authority work before SDK token authentication.
+
+    This opt-in local transport is stateless JSON HTTP. Saturated requests
+    receive a temporary 503 rather than a fake invalid-credential challenge.
+    No authentication decision or content is cached, and no requester
+    identity is derived from a header by this admission guard.
+    """
+
+    def __init__(self, app):
+        self.app = app
+        self._slots = BoundedSemaphore(MAX_MANAGED_IN_FLIGHT)
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        path = scope.get("path", "")
+        authorization_present = any(
+            name.lower() == b"authorization" for name, _ in scope.get("headers", ())
+        )
+        # Also gate Authorization-bearing health/metadata/other paths, since
+        # the outer authentication middleware may otherwise introspect there.
+        if not (path == "/mcp" or path.startswith("/mcp/") or authorization_present):
+            await self.app(scope, receive, send)
+            return
+        if not self._slots.acquire(blocking=False):
+            await JSONResponse(
+                {"status": "temporarily_unavailable"},
+                status_code=503,
+                headers={
+                    "Retry-After": "1", "Cache-Control": "no-store, private",
+                    "Vary": "Authorization",
+                },
+            )(scope, receive, send)
+            return
+        try:
+            await self.app(scope, receive, send)
+        finally:
+            self._slots.release()
+
+
 @dataclass(frozen=True)
 class Prepared:
     app: object
@@ -332,6 +376,9 @@ def build_managed_candidate(config_path, *, enabled=False):
         )
         app = protected_app(service, verifier, access_context=resolver)
         add_receipts(app, service, settings.resource, access_context=resolver)
+        # Outermost local managed admission occurs before bearer verification;
+        # other protected and stdio launch paths are deliberately unchanged.
+        app.add_middleware(ManagedRequestAdmission)
 
         def health(_request):
             # No tokenless introspection call. Read-side health is not a
