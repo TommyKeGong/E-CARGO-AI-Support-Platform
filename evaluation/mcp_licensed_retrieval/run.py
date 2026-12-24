@@ -188,10 +188,11 @@ def index(engine, corpus, encoded):
                 },
             )
             conn.execute(insert(grants), {"principal": READER, "item_id": item.id})
-    for item_id in stored:
-        assert index_approved_excerpt(
-            engine, READER, item_id, PROFILE, encoded.__getitem__
-        )
+    if encoded is not None:  # The optional lexical-only smoke stores no vectors.
+        for item_id in stored:
+            assert index_approved_excerpt(
+                engine, READER, item_id, PROFILE, encoded.__getitem__
+            )
     return stored
 
 

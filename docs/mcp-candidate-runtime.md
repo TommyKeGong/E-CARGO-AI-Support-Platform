@@ -4,7 +4,9 @@ Status: executable loopback deployment candidate. This does **not** publish a ne
 
 ## Required environment
 
-Use a dedicated Python 3.12 environment with the project's pinned MCP SQL dependencies, psycopg 3, and the verified local CPU profile:
+Choose a ranking profile. **BM25 only:** install `backend/requirements-mcp-lexical.txt`, set `retrieval_mode` to `"bm25"`, and omit `model_dir`, `model_id` and `model_revision`. No encoder weights, ONNX Runtime, tokenizer, vector creation or query embedding is used. A previously valid complete BM25 model profile is accepted for compatibility but not loaded. Database and source-permission preflights are unchanged. This is an operator choice, not a universal retrieval quality recommendation.
+
+**Dense or hybrid:** install `backend/requirements-mcp-candidate.txt`. Use a dedicated Python 3.12 environment with the project's pinned MCP SQL dependencies, psycopg 3, and the verified local CPU profile:
 
 ```text
 onnxruntime==1.24.2
@@ -12,7 +14,7 @@ tokenizers==0.22.2
 numpy==2.2.6
 ```
 
-Download only the approved model assets from the official Apache-2.0 source [pinned Hugging Face release](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/e8f8c211226b894fcb81acc59f3b34ba3efd5f42). The service independently checks fixed byte lengths and SHA-256 values for the official FP32 ONNX graph, tokenizer, pooling configuration and SentenceTransformers sequence configuration. It explicitly loads the model and runs a harmless local readiness check at startup, uses CPU only, a bounded single encoder session, 128-token truncation, masked mean and L2 normalization. The production PyTorch implementation is not assumed numerically equivalent. No asset downloads at startup, plugin path, model family selection or quantized fallback.
+Download only the approved model assets from the official Apache-2.0 source [pinned Hugging Face release](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/e8f8c211226b894fcb81acc59f3b34ba3efd5f42). In dense and hybrid modes the service independently checks fixed byte lengths and SHA-256 values for the official FP32 ONNX graph, tokenizer, pooling configuration and SentenceTransformers sequence configuration. It explicitly loads the model and runs a harmless local readiness check at startup, uses CPU only, a bounded single encoder session, 128-token truncation, masked mean and L2 normalization. The production PyTorch implementation is not assumed numerically equivalent. No asset downloads at startup, plugin path, model family selection or quantized fallback.
 
 Only a local PostgreSQL 16+ reader is accepted, with preprovisioned corpus, release/grant tables, excerpt vector table and lifecycle triggers (see the isolated lifecycle provisions). The candidate does not run migrations, seed data or install extensions. The DSN must be supplied through `ECARGO_MCP_DATABASE_URL` in the private process environment; never in JSON, stdout or Git. Driver must be `postgresql+psycopg`, explicit 127.0.0.1 TCP, password, port and database; no connection string query overrides. An operator-created separate role must not own the database, application relations or schema; have administrator roles/membership, CREATE/TEMP or write grants. Grant SELECT on only `papers,paper_chunks,mcp_evidence_releases,mcp_evidence_grants,mcp_excerpt_vectors` and USAGE on public schema. Startup and health recheck effective write/ownership privileges. Every connection uses a read-only transaction default with bounded connection, statement and lock timeouts. The application also applies current per-item ACL, licensing, exact version and excerpt hash/profile checks; role privilege is not a substitute for those checks.
 

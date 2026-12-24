@@ -190,3 +190,21 @@ def test_operator_file_mode(candidate):
     path.chmod(0o666)
     with pytest.raises(ValueError):
         runtime.read_settings(Path(path))
+
+
+def test_lexical_only_requires_no_model_files_but_dense_requires_a_complete_profile(candidate):
+    path, conf, _, _ = candidate
+    lean = {k: v for k, v in conf.items() if k not in {"model_dir", "model_revision", "model_id"}}
+    lean["retrieval_mode"] = "bm25"
+    path.write_text(json.dumps(lean))
+    assert runtime.read_settings(path).model_dir is None
+    path.write_text(json.dumps({**conf, "retrieval_mode": "bm25"}))
+    assert runtime.read_settings(path).model_dir is None
+    for changes in (
+        {"retrieval_mode": "dense"},
+        {"retrieval_mode": "hybrid"},
+        {"model_id": "unconfigured"},
+    ):
+        path.write_text(json.dumps({**lean, **changes}))
+        with pytest.raises(ValueError):
+            runtime.read_settings(path)

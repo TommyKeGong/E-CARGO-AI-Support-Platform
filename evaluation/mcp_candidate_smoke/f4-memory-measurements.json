@@ -1,0 +1,107 @@
+{
+  "scope": "three observations per mode on one isolated Linux environment; authorized source/subject and query identical; candidate worker only, not PostgreSQL/client",
+  "acquisition": "one new isolated PG and worker/session per observation; first readiness is polled, VmHWM in KiB sampled before worker stops",
+  "reference_worker_commit": "b75c83be5d567a6a48fbdb5259a479b6c3547f7c",
+  "all_pairs_zero_vectors": true,
+  "new_lexical_dependencies_absent": [
+    "onnxruntime",
+    "tokenizers",
+    "numpy"
+  ],
+  "raw": {
+    "before": [
+      {
+        "startup_to_readiness_s": 6.096,
+        "worker_peak_rss_kib": 1274992,
+        "onnxruntime_mapped": true,
+        "fixture_excerpt_vector_rows": 0,
+        "bm25_only_fresh_query": {
+          "visible": 5,
+          "top_doi": "10.3390/app162010298",
+          "top_url": "https://www.mdpi.com/2076-3417/16/20/10298/pdf#page=19",
+          "id": "ev1_da70a9481958058c9359f70838b52d43543f7b4d1114e5189797c11e59f1598b",
+          "returned_excerpt_sha256": "ead406d9d5710ff736175be74f156316d9f4bca0215f1f85e1187b154eb7b5cd"
+        },
+        "private_cluster_stopped": true,
+        "startup_rejects_write_capable_reader": true
+      },
+      {
+        "startup_to_readiness_s": 5.618,
+        "worker_peak_rss_kib": 1274824,
+        "onnxruntime_mapped": true,
+        "fixture_excerpt_vector_rows": 0,
+        "bm25_only_fresh_query": {
+          "visible": 5,
+          "top_doi": "10.3390/app162010298",
+          "top_url": "https://www.mdpi.com/2076-3417/16/20/10298/pdf#page=19",
+          "id": "ev1_da70a9481958058c9359f70838b52d43543f7b4d1114e5189797c11e59f1598b",
+          "returned_excerpt_sha256": "ead406d9d5710ff736175be74f156316d9f4bca0215f1f85e1187b154eb7b5cd"
+        },
+        "private_cluster_stopped": true,
+        "startup_rejects_write_capable_reader": true
+      },
+      {
+        "startup_to_readiness_s": 5.595,
+        "worker_peak_rss_kib": 1274752,
+        "onnxruntime_mapped": true,
+        "fixture_excerpt_vector_rows": 0,
+        "bm25_only_fresh_query": {
+          "visible": 5,
+          "top_doi": "10.3390/app162010298",
+          "top_url": "https://www.mdpi.com/2076-3417/16/20/10298/pdf#page=19",
+          "id": "ev1_da70a9481958058c9359f70838b52d43543f7b4d1114e5189797c11e59f1598b",
+          "returned_excerpt_sha256": "ead406d9d5710ff736175be74f156316d9f4bca0215f1f85e1187b154eb7b5cd"
+        },
+        "private_cluster_stopped": true,
+        "startup_rejects_write_capable_reader": true
+      }
+    ],
+    "after": [
+      {
+        "startup_to_readiness_s": 2.095,
+        "worker_peak_rss_kib": 109952,
+        "onnxruntime_mapped": false,
+        "fixture_excerpt_vector_rows": 0,
+        "bm25_only_fresh_query": {
+          "visible": 5,
+          "top_doi": "10.3390/app162010298",
+          "top_url": "https://www.mdpi.com/2076-3417/16/20/10298/pdf#page=19",
+          "id": "ev1_da70a9481958058c9359f70838b52d43543f7b4d1114e5189797c11e59f1598b",
+          "returned_excerpt_sha256": "ead406d9d5710ff736175be74f156316d9f4bca0215f1f85e1187b154eb7b5cd"
+        },
+        "private_cluster_stopped": true,
+        "startup_rejects_write_capable_reader": true
+      },
+      {
+        "startup_to_readiness_s": 2.088,
+        "worker_peak_rss_kib": 110016,
+        "onnxruntime_mapped": false,
+        "fixture_excerpt_vector_rows": 0,
+        "bm25_only_fresh_query": {
+          "visible": 5,
+          "top_doi": "10.3390/app162010298",
+          "top_url": "https://www.mdpi.com/2076-3417/16/20/10298/pdf#page=19",
+          "id": "ev1_da70a9481958058c9359f70838b52d43543f7b4d1114e5189797c11e59f1598b",
+          "returned_excerpt_sha256": "ead406d9d5710ff736175be74f156316d9f4bca0215f1f85e1187b154eb7b5cd"
+        },
+        "private_cluster_stopped": true,
+        "startup_rejects_write_capable_reader": true
+      },
+      {
+        "startup_to_readiness_s": 1.615,
+        "worker_peak_rss_kib": 109944,
+        "onnxruntime_mapped": false,
+        "fixture_excerpt_vector_rows": 0,
+        "bm25_only_fresh_query": {
+          "visible": 5,
+          "top_doi": "10.3390/app162010298",
+          "top_url": "https://www.mdpi.com/2076-3417/16/20/10298/pdf#page=19",
+          "id": "ev1_da70a9481958058c9359f70838b52d43543f7b4d1114e5189797c11e59f1598b",
+          "returned_excerpt_sha256": "ead406d9d5710ff736175be74f156316d9f4bca0215f1f85e1187b154eb7b5cd"
+        },
+        "private_cluster_stopped": true,
+        "startup_rejects_write_capable_reader": true
+      }
+    ]
+  }
+}

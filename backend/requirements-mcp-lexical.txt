@@ -1,0 +1,5 @@
+# No ONNX runtime, tokenizer, weights or vector generation required.
+-r requirements-mcp-sql.txt
+psycopg[binary]==3.3.2
+PyJWT==2.15.1
+cryptography==51.0.1

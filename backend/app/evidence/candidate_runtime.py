@@ -102,27 +102,34 @@ class Settings:
     public_keys: dict[str, Path]
     clients: frozenset[str]
     registry: Path
-    model_dir: Path
+    model_dir: Path | None
     db_role: str
     retrieval_mode: str
 
 
 def read_settings(config_path: Path) -> Settings:
     doc = _object(config_path)
-    if set(doc) != {
+    common = {
         "issuer",
         "resource",
         "public_keys",
         "clients",
         "registry",
-        "model_dir",
-        "model_id",
-        "model_revision",
         "db_role",
         "retrieval_mode",
-    }:
+    }
+    model = {"model_dir", "model_id", "model_revision"}
+    # A legacy BM25 config may have the complete recognized model fields. They
+    # are never loaded in lexical mode. An incomplete or unknown profile is an error.
+    has_profile = set(doc) == common | model
+    if not has_profile and not (set(doc) == common and doc.get("retrieval_mode") == "bm25"):
         raise ValueError("Missing or unexpected candidate settings")
-    if doc["model_id"] != PROFILE.model_id or doc["model_revision"] != PROFILE.revision:
+    if has_profile and (
+        doc["model_id"] != PROFILE.model_id
+        or doc["model_revision"] != PROFILE.revision
+        or not isinstance(doc["model_dir"], str)
+        or not doc["model_dir"]
+    ):
         raise ValueError("Unsupported encoder profile")
     clients = doc["clients"]
     keys = doc["public_keys"]
@@ -139,7 +146,8 @@ def read_settings(config_path: Path) -> Settings:
         or doc["retrieval_mode"] not in {"bm25", "dense", "hybrid"}
         or not isinstance(doc["issuer"], str)
         or not isinstance(doc["resource"], str)
-        or not all(isinstance(doc[n], str) and doc[n] for n in ("registry", "model_dir"))
+        or not isinstance(doc["registry"], str)
+        or not doc["registry"]
     ):
         raise ValueError("Invalid candidate settings")
     _loopback_resource(doc["resource"])
@@ -163,7 +171,7 @@ def read_settings(config_path: Path) -> Settings:
         {k: root / v for k, v in keys.items()},
         frozenset(clients),
         root / doc["registry"],
-        root / doc["model_dir"],
+        root / doc["model_dir"] if has_profile and doc["retrieval_mode"] != "bm25" else None,
         doc["db_role"],
         doc["retrieval_mode"],
     )
@@ -403,10 +411,15 @@ def build_candidate(config_path: str | Path):
             },
         )
         _reader_preflight(engine, settings.db_role)
-        encoder = LocalONNXEncoder(settings.model_dir)
+        dense_ranker = None
+        if settings.retrieval_mode != "bm25":
+            if settings.model_dir is None:
+                raise ValueError("The requested ranking mode requires an encoder")
+            encoder = LocalONNXEncoder(settings.model_dir)
+            dense_ranker = scoped_excerpt_ranker(engine, PROFILE, encoder.encode_query)
         service = SafeEvidenceService(
             SQLRepository(engine),
-            scoped_dense=scoped_excerpt_ranker(engine, PROFILE, encoder.encode_query),
+            scoped_dense=dense_ranker,
             retrieval_mode=settings.retrieval_mode,
             receipt_resource=settings.resource,
         )

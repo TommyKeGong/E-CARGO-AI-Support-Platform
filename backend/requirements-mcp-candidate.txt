@@ -1,8 +1,5 @@
 # Independent, optional Linux CPU candidate; no model provider or web deployment required.
--r requirements-mcp-sql.txt
-psycopg[binary]==3.3.2
-PyJWT==2.15.1
-cryptography==51.0.1
+-r requirements-mcp-lexical.txt
 onnxruntime==1.24.2
 tokenizers==0.22.2
 numpy==2.2.6

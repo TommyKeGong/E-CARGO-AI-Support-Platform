@@ -144,6 +144,7 @@ async def exercise(
     stored,
     owner,
     trace,
+    started,
 ):
     endpoint = origin + "/mcp"
     body = {"jsonrpc": "2.0", "id": 10, "method": "tools/list"}
@@ -168,6 +169,7 @@ async def exercise(
             raise TimeoutError("Candidate did not become ready")
         assert len(ready.content) < 128 and "ready" in ready.text.lower()
         trace["health_without_secret"] = ready.status_code
+        trace["startup_to_readiness_s"] = round(time.monotonic() - started, 3)
         anon = await http.post(endpoint, json=body, headers=headers)
         assert anon.status_code == 401 and "location" not in anon.headers
         assert (
@@ -275,7 +277,7 @@ async def exercise(
             assert (
                 doc["url"].startswith("https://www.mdpi.com/") and len(doc["text"]) > 0
             )
-            trace["dense_only_fresh_query"] = {
+            trace[conf["retrieval_mode"] + "_only_fresh_query"] = {
                 "visible": len(hits),
                 "top_doi": doc["metadata"]["doi"],
                 "top_url": doc["url"],
@@ -344,34 +346,61 @@ async def exercise(
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    for name in [
-        "fixture-dir",
-        "inputs",
-        "vectors",
-        "encoder-receipt",
-        "model-dir",
-        "pg-bin",
-        "scratch",
-        "out",
-    ]:
+    p.add_argument("--mode", choices=["dense", "bm25"], default="dense")
+    p.add_argument(
+        "--reference-checkout",
+        type=Path,
+        help="Optional clean, pinned G1 worktree for a paired old BM25 worker measurement",
+    )
+    reference = "b75c83be5d567a6a48fbdb5259a479b6c3547f7c"
+    for name in ("fixture-dir", "pg-bin", "scratch", "out"):
         p.add_argument("--" + name, type=Path, required=True)
+    for name in ("inputs", "vectors", "encoder-receipt", "model-dir"):
+        p.add_argument("--" + name, type=Path)
     args = p.parse_args()
     corpus, _, texts = e2.inputs(args.fixture_dir)
-    contents = e2.canonical_texts(texts)
-    assert args.inputs.read_bytes() == contents
-    receipt = json.loads(args.encoder_receipt.read_text())
-    assert (
-        receipt["local_only"]
-        and receipt["revision"] == e2.PROFILE.revision
-        and receipt["dimension"] == 384
-    )
-    assert receipt["input_file_sha256"] == e2.digest(contents) and receipt[
-        "vector_file_sha256"
-    ] == e2.digest(args.vectors.read_bytes())
-    encoded = dict(zip(texts, json.loads(args.vectors.read_text()), strict=True))
+    assets = (args.inputs, args.vectors, args.encoder_receipt, args.model_dir)
+    if args.mode == "bm25":
+        if args.reference_checkout:
+            if any(x is not None for x in assets[:3]) or not args.model_dir:
+                p.error(
+                    "Prior BM25 reference needs model-dir only; use no stored vectors"
+                )
+            checkout = args.reference_checkout.resolve()
+            head = subprocess.check_output(
+                ["git", "-C", str(checkout), "rev-parse", "HEAD"], text=True
+            ).strip()
+            dirty = subprocess.check_output(
+                ["git", "-C", str(checkout), "status", "--porcelain", "--", "backend"],
+                text=True,
+            ).strip()
+            if head != reference or dirty or (checkout / "backend/app").is_symlink():
+                p.error("Use a clean, independently checked-out G1 reference commit")
+        elif any(x is not None for x in assets):
+            p.error(
+                "Do not supply encoder or vector assets for the new BM25-only smoke"
+            )
+        encoded = None
+    else:
+        if args.reference_checkout:
+            p.error("This before/after study compares BM25 only")
+        if any(x is None for x in assets):
+            p.error("Dense smoke requires all four encoder/vector inputs")
+        contents = e2.canonical_texts(texts)
+        assert args.inputs.read_bytes() == contents
+        receipt = json.loads(args.encoder_receipt.read_text())
+        assert (
+            receipt["local_only"]
+            and receipt["revision"] == e2.PROFILE.revision
+            and receipt["dimension"] == 384
+        )
+        assert receipt["input_file_sha256"] == e2.digest(contents) and receipt[
+            "vector_file_sha256"
+        ] == e2.digest(args.vectors.read_bytes())
+        encoded = dict(zip(texts, json.loads(args.vectors.read_text()), strict=True))
     trace = {
         "scope": "test-only loopback; two licensed papers; isolated pgvector; mock issuer, real evidence service",
-        "retrieval_mode": "dense",
+        "retrieval_mode": args.mode,
         "qwen_calls": 0,
         "external_ai_hosts": 0,
     }
@@ -398,9 +427,15 @@ def main():
             conn.execute(
                 insert(grants).values(principal="licensed-reader-b", item_id=only_b[0])
             )
-        assert index_approved_excerpt(
-            owner, "licensed-reader-b", only_b[0], e2.PROFILE, encoded.__getitem__
-        )
+        if encoded is not None:
+            assert index_approved_excerpt(
+                owner, "licensed-reader-b", only_b[0], e2.PROFILE, encoded.__getitem__
+            )
+        with owner.connect() as conn:
+            trace["fixture_excerpt_vector_rows"] = conn.scalar(
+                text("SELECT count(*) FROM mcp_excerpt_vectors")
+            )
+        assert (trace["fixture_excerpt_vector_rows"] == 0) == (args.mode == "bm25")
         dsn = authorize_connection(owner)
         with socket.socket() as s:
             s.bind(("127.0.0.1", 0))
@@ -420,12 +455,15 @@ def main():
             "public_keys": {"test-kid": "public.pem"},
             "clients": ["registered-test"],
             "registry": "registry.json",
-            "model_dir": str(args.model_dir.resolve()),
-            "model_revision": e2.PROFILE.revision,
-            "model_id": e2.PROFILE.model_id,
             "db_role": ROLE,
-            "retrieval_mode": "dense",
+            "retrieval_mode": args.mode,
         }
+        if args.mode == "dense" or args.reference_checkout:
+            conf.update(
+                model_dir=str(args.model_dir.resolve()),
+                model_id=e2.PROFILE.model_id,
+                model_revision=e2.PROFILE.revision,
+            )
         now = int(time.time())
         tokenrows = [
             {
@@ -483,8 +521,17 @@ def main():
             NO_PROXY="127.0.0.1,localhost",
             no_proxy="127.0.0.1,localhost",
         )
+        if args.reference_checkout:
+            # Invoke the checked-in reference implementation in its own process.
+            env["PYTHONPATH"] = (
+                str(args.reference_checkout.resolve() / "backend")
+                + os.pathsep
+                + env.get("PYTHONPATH", "")
+            )
+            trace["reference_worker_commit"] = reference
         # Do not serialize the complete environment, database URL, or fixture credentials.
         with (work / "server.log").open("wb") as log:
+            started = time.monotonic()
             child = subprocess.Popen(
                 [
                     sys.executable,
@@ -512,7 +559,22 @@ def main():
                         stored,
                         owner,
                         trace,
+                        started,
                     )
+                )
+                status = Path(f"/proc/{child.pid}/status").read_text()
+                trace["worker_peak_rss_kib"] = int(
+                    next(
+                        line.split()[1]
+                        for line in status.splitlines()
+                        if line.startswith("VmHWM:")
+                    )
+                )
+                trace["onnxruntime_mapped"] = (
+                    "onnxruntime" in Path(f"/proc/{child.pid}/maps").read_text()
+                )
+                assert trace["onnxruntime_mapped"] == (
+                    args.mode == "dense" or bool(args.reference_checkout)
                 )
             finally:
                 if child.poll() is None:
