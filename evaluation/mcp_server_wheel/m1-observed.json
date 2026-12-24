@@ -1,0 +1,13 @@
+{
+  "legacy": true,
+  "recipient": true,
+  "m1_location_metadata_verified": true,
+  "m1_schema_and_content_hash_unchanged": "8b07e96f6ad8ec4c71039f518db7f9f545a07e4dc1a0366ae0c8cda974e31e38",
+  "m1_revoked_metadata_absent": true,
+  "native_pg": true,
+  "no_model_dependencies": true,
+  "no_source_path": true,
+  "cluster_stopped": true,
+  "external_hosts": 0,
+  "model_calls": 0
+}

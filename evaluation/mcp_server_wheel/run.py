@@ -141,7 +141,7 @@ def write(path, obj):
     path.chmod(0o600)
 
 
-async def wire(origin, token, item, owner, *, recipient):
+async def wire(origin, token, item, owner, *, recipient, m1=False, locations=False):
     async with httpx2.AsyncClient(trust_env=False) as http:
         res = await http.get(origin + "/healthz")
         assert res.status_code == 200 and res.json() == {"status": "ready"}
@@ -161,6 +161,49 @@ async def wire(origin, token, item, owner, *, recipient):
         assert [r["id"] for r in found.structured_content["results"]] == [item.id]
         fetched = await sdk.call_tool("fetch", {"id": item.id})
         assert fetched.structured_content["text"] == item.text
+        meta_key = "dev.kegong.ecargo/locations"
+        if locations:
+            assert found.meta[meta_key] == {
+                "version": 1,
+                "offset_unit": "normalized-page-codepoints",
+                "locations": [
+                    {
+                        "id": item.id,
+                        "physical_pdf_page": 1,
+                        "start": 0,
+                        "end": len(item.text),
+                    }
+                ],
+            }
+        else:
+            assert meta_key not in (found.meta or {})
+        assert meta_key not in (fetched.meta or {})
+        # Private metadata and schema are never archived; hash only.
+        fetch_doc = fetched.structured_content
+        receipt = fetch_doc["metadata"]["receipt_url"]
+        assert receipt == f"{origin}/mcp/receipts/{item.id}"
+        normalized_fetch = {
+            **fetch_doc,
+            "metadata": {
+                **fetch_doc["metadata"],
+                "receipt_url": f"<loopback>/mcp/receipts/{item.id}",
+            },
+        }
+        probe = digest(
+            json.dumps(
+                {
+                    "tools": [
+                        tool.model_dump(mode="json", by_alias=True) for tool in tools
+                    ],
+                    "search": found.structured_content,
+                    "search_content": [
+                        x.model_dump(mode="json", by_alias=True) for x in found.content
+                    ],
+                    "fetch": normalized_fetch,
+                },
+                sort_keys=True,
+            )
+        )
         with owner.begin() as conn:
             if recipient:
                 conn.execute(transfers.update().values(active=False))
@@ -169,9 +212,11 @@ async def wire(origin, token, item, owner, *, recipient):
         found = await sdk.call_tool("search", {"query": item.doi})
         assert found.structured_content["results"] == []
         assert (await sdk.call_tool("fetch", {"id": item.id})).is_error
+        assert meta_key not in (found.meta or {})
+        return probe if m1 else True
 
 
-def serve(root, owner, *, recipient):
+def serve(root, owner, *, recipient, m1=False, locations=False):
     role = "fixture_reader"
     password = secrets.token_hex(24)
     with owner.begin() as conn:
@@ -200,8 +245,8 @@ def serve(root, owner, *, recipient):
             conn.exec_driver_sql(f"ALTER ROLE {role} PASSWORD '{password}'")
     item = Evidence(
         "synthetic",
-        "v1",
-        "p1",
+        digest("v1") if m1 else "v1",
+        f"p1:0-{len('Owned synthetic evidence about amber.')}" if m1 else "p1",
         "Synthetic",
         "Owned synthetic evidence about amber.",
         "https://example.invalid/synthetic",
@@ -261,6 +306,37 @@ def serve(root, owner, *, recipient):
         "starts_at": now - 1,
         "expires_at": now + 600,
     }
+    if locations:
+        assert recipient and m1
+        config["listing_locations_manifest"] = "locations.json"
+        write(root / "config.json", config)
+        write(
+            root / "locations.json",
+            {
+                "profile": "listing-locations-v1",
+                "resource": origin + "/mcp",
+                "issuer": issuer,
+                "rows": [
+                    {
+                        "client_id": "registered",
+                        "principal": "reader",
+                        "binding_id": binding["binding_id"],
+                        "recipient_id": binding["recipient_id"],
+                        "item_id": item.id,
+                        "edition": item.edition,
+                        "excerpt_sha256": digest(item.text),
+                        "locator": item.locator,
+                        "physical_pdf_page": 1,
+                        "start": 0,
+                        "end": len(item.text),
+                        "current": True,
+                        "expires_at": now + 300,
+                        "permission": "explicit-listing-location",
+                        "review_sha256": digest("synthetic position review"),
+                    }
+                ],
+            },
+        )
     dh = digest("synthetic doc")
     with owner.begin() as conn:
         for table in (transfers, bindings, grants, exports, chunks, papers):
@@ -374,12 +450,22 @@ def serve(root, owner, *, recipient):
                     time.sleep(0.1)
             else:
                 raise RuntimeError("Candidate startup timeout")
-            asyncio.run(wire(origin, token, item, owner, recipient=recipient))
+            probe = asyncio.run(
+                wire(
+                    origin,
+                    token,
+                    item,
+                    owner,
+                    recipient=recipient,
+                    m1=m1,
+                    locations=locations,
+                )
+            )
         finally:
             process.terminate()
             process.wait(timeout=15)
         assert process.returncode in (0, -15)
-    return True
+    return probe
 
 
 def main():
@@ -387,6 +473,7 @@ def main():
     p.add_argument("--pg-bin", type=Path, required=True)
     p.add_argument("--scratch", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--m1", action="store_true")
     a = p.parse_args()
     assert not os.environ.get("PYTHONPATH")
     assert importlib.util.find_spec("app") is None
@@ -410,6 +497,20 @@ def main():
             "legacy": serve(first, owner, recipient=False),
             "recipient": serve(second, owner, recipient=True),
         }
+        if a.m1:
+            baseline, opted = root / "m1-off", root / "m1-on"
+            baseline.mkdir()
+            opted.mkdir()
+            before = serve(baseline, owner, recipient=True, m1=True)
+            after = serve(opted, owner, recipient=True, m1=True, locations=True)
+            assert before == after
+            result.update(
+                {
+                    "m1_location_metadata_verified": True,
+                    "m1_schema_and_content_hash_unchanged": before,
+                    "m1_revoked_metadata_absent": True,
+                }
+            )
     result.update(
         {
             "native_pg": True,

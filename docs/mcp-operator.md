@@ -9,6 +9,8 @@ Copilot, Personal RAG or a production database. It is not a general PDF corpus
 ingestion service. The only remote-client features remain read-only search and
 fetch. For an independently reviewed additional paper without modifying the Python loader, see the [deployment-pinned data-only external approval catalog](../evaluation/mcp_approval_catalog/README.md). It does not permit automatic rights inference or unreviewed catalog swaps.
 
+**Reproducing a PDF excerpt:** pin both the source bytes and the extraction environment. [One fixed-edition diagnostic](../evaluation/mcp_source_reconstruction_profile/README.md) changed normalized output when an optional font parser was present with the same version of pypdf. Use the exact expected page/range digests and the documented verifier's **strict** mode. If verification fails, stop that item or independently review and version a new extraction; do not relax checks or change the computer's global packages.
+
 ## Try the disposable smoke
 
 From the repository root with the candidate Python environment (including

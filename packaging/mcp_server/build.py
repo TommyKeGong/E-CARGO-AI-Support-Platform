@@ -14,6 +14,7 @@ from email.parser import BytesParser
 from pathlib import Path
 
 COMMIT = "07a4d71bce096bdbacd92e439f0ae219bb5ee0aa"
+M1_COMMIT = "9bf5f803c9b5c86e9c5014e9ac72f06369f23e4e"
 PACKAGE = "ecargo_evidence_server"
 FILES = {
     **{
@@ -49,13 +50,18 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def build(repo, out, python):
+def build(repo, out, python, *, m1=False):
+    commit = M1_COMMIT if m1 else COMMIT
+    files = dict(FILES)
+    if m1:
+        files["backend/app/evidence/listing_locations.py"] = "listing_locations.py"
+
     def git(*args):
         return subprocess.check_output(
             ["git", "--no-replace-objects", "-C", str(repo), *args]
         )
 
-    assert git("cat-file", "-t", COMMIT).strip() == b"commit"
+    assert git("cat-file", "-t", commit).strip() == b"commit"
     tool_versions = (
         subprocess.check_output(
             [
@@ -77,8 +83,8 @@ def build(repo, out, python):
         entries = {}
         template = Path(__file__).with_name("pyproject.toml").read_bytes()
         (root / "pyproject.toml").write_bytes(template)
-        for source, dest in FILES.items():
-            fields = git("ls-tree", COMMIT, "--", source).strip().split()
+        for source, dest in files.items():
+            fields = git("ls-tree", commit, "--", source).strip().split()
             assert fields[0] in (b"100644", b"100755") and fields[1] == b"blob"
             data = git("cat-file", "blob", fields[2].decode())
             original = sha(data)
@@ -87,9 +93,9 @@ def build(repo, out, python):
                 data = data.replace(old, new)
             (pkg / dest).write_bytes(data)
             entries[dest] = {"git_blob_sha256": original, "packaged_sha256": sha(data)}
-        (pkg / "_version.py").write_text(f"__version__ = '1.0.0+git.{COMMIT[:12]}'\n")
+        (pkg / "_version.py").write_text(f"__version__ = '1.0.0+git.{commit[:12]}'\n")
         manifest = {
-            "source_commit": COMMIT,
+            "source_commit": commit,
             "files": entries,
             "template_sha256": sha(template),
         }
@@ -112,7 +118,7 @@ def build(repo, out, python):
             check=True,
             env={**os.environ, "SOURCE_DATE_EPOCH": "315532800"},
         )
-        wheel = next(out.glob(f"{PACKAGE}-1.0.0+git.{COMMIT[:12]}-*.whl"))
+        wheel = next(out.glob(f"{PACKAGE}-1.0.0+git.{commit[:12]}-*.whl"))
         with zipfile.ZipFile(wheel) as z:
             names = z.namelist()
             assert len(names) == len(set(names))
@@ -165,5 +171,6 @@ if __name__ == "__main__":
     p.add_argument("--repo", required=True, type=Path)
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--build-python", required=True, type=Path)
+    p.add_argument("--m1", action="store_true")
     a = p.parse_args()
-    build(a.repo.resolve(), a.out.resolve(), a.build_python.absolute())
+    build(a.repo.resolve(), a.out.resolve(), a.build_python.absolute(), m1=a.m1)
