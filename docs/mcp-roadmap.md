@@ -21,7 +21,7 @@ A [five-paper evidence evaluation](../evaluation/mcp_academic_scope/scoring/READ
 show the current limitation: on nine new answerable research questions, the
 three methods each fully supported zero under the fixed evidence alternatives
 and one under both reviewers' Top5 semantic judgments. No generated answers were
-evaluated. A working transport is not a substitute for academic evidence quality.
+evaluated. A working transport is not a substitute for academic evidence quality. A [sixth, independently chosen paper](../evaluation/mcp_external_source_pairs/scoring/README.md) confirmed that discovering the right paper is not the same as finding the required evidence. The [actual local package for Windows and Linux](../evaluation/mcp_local_distribution/README.md) demonstrates the two-tool client contract, not a remote hosted model connection.
 
 [Reviewed local export](../evaluation/mcp_pack_export/README.md) creates an
 explicit single-recipient snapshot; later remote revocation cannot claw back a

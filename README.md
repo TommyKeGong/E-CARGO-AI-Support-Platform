@@ -10,9 +10,9 @@ The next development track exposes authorized E-CARGO literature through a read-
 
 **Current status: a runnable, protected local candidate, not a public connector.** The [standalone service](docs/mcp-candidate-runtime.md) lets an authorized MCP client search approved excerpts and fetch their exact text, edition, page and attribution. No platform-side generative model is called. The BM25-only profile needs no embedding weights; dense/hybrid optionally use a local encoder. The existing Research Copilot website is unchanged.
 
-- **Try a local desktop process:** [installable local wheel](docs/mcp-local-wheel.md), [portable source kit](docs/mcp-local-kit.md) and [stdio quick start](docs/mcp-local-stdio.md) run two tools without a web server, database, Qwen or API key. The included sample is fictional; an [offline trial with two real licensed excerpts](evaluation/mcp_local_paper_trial/README.md) is separate. This option is for clients that can launch local processes, not ChatGPT on the web.
+- **Try a local desktop process:** [short Windows guide and exact tested snapshot](evaluation/mcp_local_distribution/START-HERE.zh.md), [installable local wheel](docs/mcp-local-wheel.md), [portable source kit](docs/mcp-local-kit.md) and [stdio quick start](docs/mcp-local-stdio.md) run two tools without a web server, database, Qwen or API key. The included sample is fictional; an [offline trial with two real licensed excerpts](evaluation/mcp_local_paper_trial/README.md) is separate. This option is for clients that can launch local processes, not ChatGPT on the web.
 - **Try and operate it:** [First connection: what works today](docs/mcp-first-connection.md), [how to run it](docs/mcp-candidate-runtime.md), [what the two citation links mean](docs/mcp-evidence-receipt.md).
-- **What was tested:** [three official client generations](docs/mcp-host-compatibility.md), [local OAuth grant/refresh/revocation](docs/mcp-oauth-flow.md), [two-paper](evaluation/mcp_licensed_retrieval/README.md) and [four-paper retrieval evaluations](evaluation/mcp_multisource_retrieval/README.md). See the [five-paper research scorecard](docs/mcp-evidence-scorecard.md) to reproduce the results without Docker or a model. Neither protocol success nor a retrieved citation proves answer quality. The live academic index was not exposed or migrated.
+- **What was tested:** [three official client generations](docs/mcp-host-compatibility.md), [local OAuth grant/refresh/revocation](docs/mcp-oauth-flow.md), [two-paper](evaluation/mcp_licensed_retrieval/README.md) and [four-paper retrieval evaluations](evaluation/mcp_multisource_retrieval/README.md). The [evidence scorecard](docs/mcp-evidence-scorecard.md) distinguishes the five-paper evaluation from a [sixth-paper transfer test](evaluation/mcp_external_source_pairs/scoring/README.md): finding the right paper was easier than collecting the evidence needed to answer. The historical five-paper scores can be reproduced without Docker or a model. Neither protocol success nor a retrieved citation proves answer quality. The live academic index was not exposed or migrated.
 - **What's next:** [architecture and release gates](docs/mcp-roadmap.md). Connecting ChatGPT or Claude to the real site requires an approved HTTPS endpoint, a real issuer, an eligible client/account, and approved external-transfer rights to the selected material. No public connection URL has been issued.
 
 ## Project vision
@@ -127,7 +127,7 @@ This source checkpoint covers the constraint-discovery foundation: typed drafts,
 |---|---|
 | Shared knowledge infrastructure | **VERIFIED — INTEGRATED** |
 | Reliable RAG and Research Copilot | **IN PROGRESS** |
-| E-CARGO MCP Server (current development priority) | **PLANNED - ARCHITECTURE ONLY** |
+| E-CARGO MCP Server (current development priority) | **RUNNABLE LOCAL CANDIDATE — no public connector or commercial-host acceptance** |
 | Advanced research features | **PLANNED** |
 | Solution Advisor intake/readiness foundation | **FOUNDATION IMPLEMENTED — LOCAL CLI AND SYNTHETIC UI; REAL CHAT UNVERIFIED** |
 | Constraint Discovery Engine | **PARTIAL PROTOTYPE — SYNTHETIC FIXTURE VERIFIED; QWEN EXTRACTION QUALITY FAILED SMOKE** |
@@ -185,7 +185,7 @@ The default RAG provider is `mock`, which exercises retrieval/evidence contracts
 
 ## Documentation
 
-- [MCP Server roadmap](docs/mcp-roadmap.md): planned retrieval-only service, client contracts and release gates.
+- [MCP Server roadmap](docs/mcp-roadmap.md): implemented local retrieval service, client contracts and remaining pilot gates.
 
 - [Development Roadmap](docs/DEVELOPMENT_ROADMAP.md) — canonical product milestones and progress
 - [Project State](PROJECT_STATE.md) — detailed engineering status and handoff

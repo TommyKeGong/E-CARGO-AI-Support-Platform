@@ -1,0 +1,17 @@
+{
+  "tests_passed": 4,
+  "tests_failed": 0,
+  "synthetic_http_modes": 9,
+  "default_and_invalid_configuration_no_network": true,
+  "offline_port_not_ready": true,
+  "exact_three_requests_per_synthetic_mode": true,
+  "proxy_environment_ignored": true,
+  "redirects_not_followed": true,
+  "credential_headers_absent": true,
+  "real_mcp_sdk_protected_discovery_and_401": true,
+  "real_sdk_health": "synthetic route; no PostgreSQL candidate preflight",
+  "mcp_sdk": "2.4.1",
+  "public_endpoint": false,
+  "authorized_search": false,
+  "generation_calls": 0
+}
