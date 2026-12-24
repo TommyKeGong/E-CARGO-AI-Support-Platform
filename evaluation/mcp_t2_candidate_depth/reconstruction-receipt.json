@@ -1,0 +1,18 @@
+{
+  "questions_sha256": "56e57aa525074702ccedf1d5189fd6c30e17f38eed77187637ed6ef4c77e4fef",
+  "draft_qrels_sha256": "001d0f70f60587b5938df7e3978e745946d6a69084ace77860ff185521695171",
+  "verified_source_versions": 6,
+  "verified_approved_spans": 384,
+  "per_source_approved_counts": {
+    "privacy": 48,
+    "maintenance": 64,
+    "training": 46,
+    "agra": 107,
+    "offload": 50,
+    "gmraccf": 69
+  },
+  "verified_source_and_pool_refs": 52,
+  "verified_question_group_structures": 25,
+  "source_text_emitted": false,
+  "independent_semantic_review_done": false
+}

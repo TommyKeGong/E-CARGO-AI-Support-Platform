@@ -1,0 +1,1437 @@
+{
+  "status": "draft source/approved-pool review, not independently adjudicated",
+  "question_sha256": "56e57aa525074702ccedf1d5189fd6c30e17f38eed77187637ed6ef4c77e4fef",
+  "approved_metadata_sha256": {
+    "evaluation/mcp_academic_scope/approved-315-metadata.jsonl": "e94bce4aecc00c309fec6e881fb58b1000c493d20d16c65ca530e4c4d9f63906",
+    "evaluation/mcp_gmraccf_pool/approved-metadata.jsonl": "97c79744b4fdf3de692421f05435481b6e57e180f46bb1f8f3314534c81855a4"
+  },
+  "approved_pool_size": 384,
+  "source_metadata": {
+    "privacy": {
+      "doi": "10.3390/math10101675",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "title": "Balancing Privacy Risk and Benefit in Service Selection for Multiprovision Cloud Service Composition",
+      "attribution": "Linyuan Liu, Haibin Zhu & Shenglei Chen (2022); Balancing Privacy Risk and Benefit in Service Selection for Multiprovision Cloud Service Composition; CC BY 4.0. Extracted prose; whitespace, line-break hyphens and Unicode normalization.",
+      "publisher": "https://www.mdpi.com/2227-7390/10/10/1675",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "physical_pages": 33,
+      "approved_count": 48
+    },
+    "maintenance": {
+      "doi": "10.3390/app132212483",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "title": "Resource Scheduling Method for Equipment Maintenance Based on Dynamic Pricing Model in Cloud Manufacturing",
+      "attribution": "Ying Wu, Xianzhong Zhou, Qingfeng Xia & Lisha Peng (2023); Resource Scheduling Method for Equipment Maintenance Based on Dynamic Pricing Model in Cloud Manufacturing; CC BY 4.0. Extracted prose; whitespace, line-break hyphens and Unicode normalization.",
+      "publisher": "https://www.mdpi.com/2076-3417/13/22/12483",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "physical_pages": 25,
+      "approved_count": 64
+    },
+    "training": {
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "title": "Multi-Role Collaborative Behavior in the Construction Industry through Training Strategies",
+      "attribution": "Xue Yan, Ruisi Yang, Heap-Yih Chong & Minyu Feng (2023); Multi-Role Collaborative Behavior in the Construction Industry through Training Strategies; CC BY 4.0. Extracted prose; whitespace, line-break hyphens and Unicode normalization.",
+      "publisher": "https://www.mdpi.com/2075-5309/13/2/482",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "physical_pages": 16,
+      "approved_count": 46
+    },
+    "agra": {
+      "doi": "10.3390/app162010298",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "title": "Adaptive Group Role Assignment for Reducing Project Makespan",
+      "attribution": "Yin Sheng, Haibin Zhu, Xiaopeng Huang & Yuhang Zhang (2026); Adaptive Group Role Assignment for Reducing Project Makespan; CC BY 4.0. Extracted prose; whitespace, line-break hyphens and Unicode normalization.",
+      "publisher": "https://www.mdpi.com/2076-3417/16/20/10298",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "physical_pages": 35,
+      "approved_count": 107
+    },
+    "offload": {
+      "doi": "10.3390/electronics13020313",
+      "edition": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+      "title": "A Fast and Efficient Task Offloading Approach in Edge-Cloud Collaboration Environment",
+      "attribution": "Linyuan Liu; Haibin Zhu; Tianxing Wang; Mingwei Tang; A Fast and Efficient Task Offloading Approach in Edge-Cloud Collaboration Environment; CC BY 4.0; normalized whitespace, Unicode and line-break hyphens from pinned publisher PDF",
+      "publisher": "https://www.mdpi.com/2079-9292/13/2/313",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "physical_pages": 31,
+      "approved_count": 50
+    },
+    "gmraccf": {
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "title": "Improve GMRACCF Qualifications via Collaborative Filtering in Vehicle Sales Chain",
+      "attribution": "Beiteng Yang; Haibin Zhu; Dongning Liu; Improve GMRACCF Qualifications via Collaborative Filtering in Vehicle Sales Chain; CC BY 4.0; normalized line-break hyphens, whitespace and Unicode from pinned publisher PDF",
+      "publisher": "https://www.sciopen.com/article/10.26599/TST.2023.9010145",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "physical_pages": 15,
+      "approved_count": 69
+    }
+  },
+  "physical_source_refs": [
+    {
+      "id": "S203-roles",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_pdf_page": 8,
+      "printed_page": 8,
+      "locator": "p8:1489-1707",
+      "start_char": 1489,
+      "end_char": 1707,
+      "sha256": "7496dbf61d120aeb915e9821d71e4deac2e40f6b676ff71f9b9b60c1352be6ca",
+      "unicode_chars": 218,
+      "pool_approved": false,
+      "note": "Practitioner types listed in prose, before table."
+    },
+    {
+      "id": "S204-purpose",
+      "paper": "privacy",
+      "doi": "10.3390/math10101675",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "physical_pdf_page": 9,
+      "printed_page": 9,
+      "locator": "p9:3375-3738",
+      "start_char": 3375,
+      "end_char": 3738,
+      "sha256": "86b1703f793753a30bb0691980ab995ce0a10a47f5b25b57403cfeba7e780e73",
+      "unicode_chars": 363,
+      "pool_approved": false,
+      "note": "Description and displayed branch condition (set inclusion/Jaccard distance); conceptual answer not equation reproduction."
+    },
+    {
+      "id": "S204-location",
+      "paper": "privacy",
+      "doi": "10.3390/math10101675",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "physical_pdf_page": 9,
+      "printed_page": 9,
+      "locator": "p9:3739-4063",
+      "start_char": 3739,
+      "end_char": 4063,
+      "sha256": "1eac57c0972d809965f924feabdd83113763e71db6924c11d5be8ce23d4cf3f5",
+      "unicode_chars": 324,
+      "pool_approved": false,
+      "note": "Prose describes matching storage location to user's allowed set; continuation next page."
+    },
+    {
+      "id": "S204-retention",
+      "paper": "privacy",
+      "doi": "10.3390/math10101675",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "physical_pdf_page": 10,
+      "printed_page": 10,
+      "locator": "p10:95-1109",
+      "start_char": 95,
+      "end_char": 1109,
+      "sha256": "79cf9c798a2491e695c8793e346742be06cf703584076e1a949df85e013e2880",
+      "unicode_chars": 1014,
+      "pool_approved": false,
+      "note": "Retention and location are binary and either violation makes policy dissatisfaction maximal; includes formula context only."
+    },
+    {
+      "id": "S205-monitor",
+      "paper": "privacy",
+      "doi": "10.3390/math10101675",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "physical_pdf_page": 9,
+      "printed_page": 9,
+      "locator": "p9:345-1310",
+      "start_char": 345,
+      "end_char": 1310,
+      "sha256": "a871a51e4ee3d2f43e30077c1f073811fbb8806db776aa75c91a2673608b7b02",
+      "unicode_chars": 965,
+      "pool_approved": false,
+      "note": "Two trust-computation phases, security and service-behavior observations, time windows and decay."
+    },
+    {
+      "id": "S207-length",
+      "paper": "maintenance",
+      "doi": "10.3390/app132212483",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "physical_pdf_page": 11,
+      "printed_page": 11,
+      "locator": "p11:2703-3355",
+      "start_char": 2703,
+      "end_char": 3355,
+      "sha256": "8584923ac4fde8c18b38aa023fdcc77f8cfaf6d3747bcb86395fcfd5b6a1ebf1",
+      "unicode_chars": 652,
+      "pool_approved": false,
+      "note": "Allocation encoding contains one resource-group identifier per needed assignment; prose/math context."
+    },
+    {
+      "id": "S207-demand",
+      "paper": "maintenance",
+      "doi": "10.3390/app132212483",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "physical_pdf_page": 6,
+      "printed_page": 6,
+      "locator": "p6:499-1190",
+      "start_char": 499,
+      "end_char": 1190,
+      "sha256": "db24be20f7e73a1a04b6072b586de89aeedebdb3baf5450b7294d2ead7a3b87f",
+      "unicode_chars": 691,
+      "pool_approved": false,
+      "note": "Role counts and their sum, including definition of task count; prose/math context."
+    },
+    {
+      "id": "S208-network",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "edition": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+      "physical_pdf_page": 13,
+      "printed_page": 13,
+      "locator": "p13:952-2047",
+      "start_char": 952,
+      "end_char": 2047,
+      "sha256": "396b39026452984f718957afe4f3c781e7de850e76ada9dacf668e6785c0e21c",
+      "unicode_chars": 1095,
+      "pool_approved": false,
+      "note": "Wireless edge via associated station; wired cloud; co-location and small return-data simplifications. No formulas needed."
+    },
+    {
+      "id": "S209-edge",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "edition": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+      "physical_pdf_page": 19,
+      "printed_page": 19,
+      "locator": "p19:2398-2596",
+      "start_char": 2398,
+      "end_char": 2596,
+      "sha256": "05b6acfe4a3ac571375c7371cb2d62dd3caeb8ae97acfedb648f980efc8e3631",
+      "unicode_chars": 198,
+      "pool_approved": false,
+      "note": "Edge-first comparator policy with cloud fallback."
+    },
+    {
+      "id": "S209-balance",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "edition": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+      "physical_pdf_page": 19,
+      "printed_page": 19,
+      "locator": "p19:2597-2905",
+      "start_char": 2597,
+      "end_char": 2905,
+      "sha256": "4ab0f6a134d38d977559aa520566db835c230762e8471fbf7f02f250a4e67aa1",
+      "unicode_chars": 308,
+      "pool_approved": false,
+      "note": "Even distribution by arrival order and comparison heuristic names."
+    },
+    {
+      "id": "S211-dealer",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 5,
+      "printed_page": 251,
+      "locator": "p5:1116-1324",
+      "start_char": 1116,
+      "end_char": 1324,
+      "sha256": "d69b37cfa09aab904acffb535dbc54ea1157f632d6c69e4f1525dfb7fe3220ad",
+      "unicode_chars": 208,
+      "pool_approved": false,
+      "note": "Dealer preference indicators."
+    },
+    {
+      "id": "S211-manufacturer",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 5,
+      "printed_page": 251,
+      "locator": "p5:1548-1739",
+      "start_char": 1548,
+      "end_char": 1739,
+      "sha256": "9242035afc30c0de39f9b3dd8014905bc64c20375d84d38eb067ab457951fe75",
+      "unicode_chars": 191,
+      "pool_approved": false,
+      "note": "Manufacturer preference indicators."
+    },
+    {
+      "id": "S211-market",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 5,
+      "printed_page": 251,
+      "locator": "p5:1934-2107",
+      "start_char": 1934,
+      "end_char": 2107,
+      "sha256": "c151ede6af0ca2f015300c150d28812863efcb6da66f3c4f6c07eb053590873a",
+      "unicode_chars": 173,
+      "pool_approved": false,
+      "note": "Market-share-based evaluation criterion."
+    },
+    {
+      "id": "S212-sign",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 3,
+      "printed_page": 249,
+      "locator": "p3:1287-1503",
+      "start_char": 1287,
+      "end_char": 1503,
+      "sha256": "6e5aeaba980e28250cc6c8f32a64c89729ed45ef7882164f0f954c3e63aae319",
+      "unicode_chars": 216,
+      "pool_approved": false,
+      "note": "Sign convention and omitted pairs set to zero; excludes data table."
+    },
+    {
+      "id": "S212-bias",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 4,
+      "printed_page": 250,
+      "locator": "p4:236-317",
+      "start_char": 236,
+      "end_char": 317,
+      "sha256": "6f4ee09ac4665c4987bccd1fb2e493066acf37dc763a9a39e106d2b95cbc9b87",
+      "unicode_chars": 81,
+      "pool_approved": false,
+      "note": "Explicit unbiased-response assumption."
+    },
+    {
+      "id": "agra-dag",
+      "paper": "agra",
+      "doi": "10.3390/app162010298",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "physical_pdf_page": 27,
+      "printed_page": 27,
+      "locator": "p27:390-609",
+      "start_char": 390,
+      "end_char": 609,
+      "sha256": "93fe36f4fd57b2c7f881dc5c2be5f2523e43ed7b78f4caebf83a1ee53b4f8c4d",
+      "unicode_chars": 219,
+      "pool_approved": true
+    },
+    {
+      "id": "agra-scale-runtime",
+      "paper": "agra",
+      "doi": "10.3390/app162010298",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "physical_pdf_page": 32,
+      "printed_page": 32,
+      "locator": "p32:440-853",
+      "start_char": 440,
+      "end_char": 853,
+      "sha256": "8f2314d34d9dd2d9797bcf53f9987898b340c31d2a237690831cc3737999771b",
+      "unicode_chars": 413,
+      "pool_approved": true
+    },
+    {
+      "id": "training-construction-stages",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_pdf_page": 8,
+      "printed_page": 8,
+      "locator": "p8:1106-1488",
+      "start_char": 1106,
+      "end_char": 1488,
+      "sha256": "d243690cb92bca3a4af8a0d79a95753bf8f9a0b01cdaa7f48b4ca378965a36ea",
+      "unicode_chars": 382,
+      "pool_approved": true
+    },
+    {
+      "id": "maintenance-general-equipment",
+      "paper": "maintenance",
+      "doi": "10.3390/app132212483",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "physical_pdf_page": 6,
+      "printed_page": 6,
+      "locator": "p6:1818-2230",
+      "start_char": 1818,
+      "end_char": 2230,
+      "sha256": "1d277e52da2f592bcca2605ec563f76130ef8da4ceca4ec72ca5cc0375372d14",
+      "unicode_chars": 412,
+      "pool_approved": true
+    },
+    {
+      "id": "maintenance-market-constraints",
+      "paper": "maintenance",
+      "doi": "10.3390/app132212483",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "physical_pdf_page": 7,
+      "printed_page": 7,
+      "locator": "p7:4560-4890",
+      "start_char": 4560,
+      "end_char": 4890,
+      "sha256": "cf8f8a60d14c289d696b37036175958e7fb7390cc84c7332157b6c7766126718",
+      "unicode_chars": 330,
+      "pool_approved": true
+    },
+    {
+      "id": "maintenance-fitness-fallback",
+      "paper": "maintenance",
+      "doi": "10.3390/app132212483",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "physical_pdf_page": 13,
+      "printed_page": 13,
+      "locator": "p13:36-453",
+      "start_char": 36,
+      "end_char": 453,
+      "sha256": "d7850662785805f871a34a49a276f9db2bad52c5787bf9afc5cc7e099d5dc913",
+      "unicode_chars": 417,
+      "pool_approved": true
+    },
+    {
+      "id": "offload-p16-s03",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "edition": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+      "physical_pdf_page": 16,
+      "printed_page": 16,
+      "locator": "p16:1932-2191",
+      "start_char": 1932,
+      "end_char": 2191,
+      "sha256": "2a4b1e7df5ee81404e07041c3fade3e01e239e913b8d58ca9abaf251f8caf02f",
+      "unicode_chars": 259,
+      "pool_approved": true
+    },
+    {
+      "id": "offload-p16-s04",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "edition": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+      "physical_pdf_page": 16,
+      "printed_page": 16,
+      "locator": "p16:2375-2686",
+      "start_char": 2375,
+      "end_char": 2686,
+      "sha256": "d9b806b83777b841f15c2c3dac31770737765fbbf414082139dfed2a9603c316",
+      "unicode_chars": 311,
+      "pool_approved": true
+    },
+    {
+      "id": "offload-p02-s06",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "edition": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+      "physical_pdf_page": 2,
+      "printed_page": 2,
+      "locator": "p2:4182-4400",
+      "start_char": 4182,
+      "end_char": 4400,
+      "sha256": "84fd0c4d939609dddd509982349384196351258dbee675bfcb2d9539248065c7",
+      "unicode_chars": 218,
+      "pool_approved": true
+    },
+    {
+      "id": "offload-p06-s02",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "edition": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+      "physical_pdf_page": 6,
+      "printed_page": 6,
+      "locator": "p6:309-651",
+      "start_char": 309,
+      "end_char": 651,
+      "sha256": "36548730c5eb4e141b6f0fa3c9aa6e99cec5edec2a04cf289bea60609c520939",
+      "unicode_chars": 342,
+      "pool_approved": true
+    },
+    {
+      "id": "offload-p06-s01",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "edition": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+      "physical_pdf_page": 6,
+      "printed_page": 6,
+      "locator": "p6:96-308",
+      "start_char": 96,
+      "end_char": 308,
+      "sha256": "4d9fee84ea0234ebddeb666c5909804dc81a79219f58d684965593b20f353fd1",
+      "unicode_chars": 212,
+      "pool_approved": true
+    },
+    {
+      "id": "agra-scope-robustness",
+      "paper": "agra",
+      "doi": "10.3390/app162010298",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "physical_pdf_page": 32,
+      "printed_page": 32,
+      "locator": "p32:1055-1303",
+      "start_char": 1055,
+      "end_char": 1303,
+      "sha256": "26c7063f931fd56cdf2718b0cdbf877dbfdf212ac336cf53de8d947f691070a3",
+      "unicode_chars": 248,
+      "pool_approved": true
+    },
+    {
+      "id": "training-decision-maker",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_pdf_page": 8,
+      "printed_page": 8,
+      "locator": "p8:2022-2237",
+      "start_char": 2022,
+      "end_char": 2237,
+      "sha256": "8332c06db1c5c7e91a4843492c3acfd08455e30f3fe0fb26224294ff5631f523",
+      "unicode_chars": 215,
+      "pool_approved": true
+    },
+    {
+      "id": "training-construction-worker",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_pdf_page": 8,
+      "printed_page": 8,
+      "locator": "p8:2238-2400",
+      "start_char": 2238,
+      "end_char": 2400,
+      "sha256": "3fc3ab75c4db8b5f1251aaaf4b3b1a58af1e70d1b16da73273cc582ea4ae1c21",
+      "unicode_chars": 162,
+      "pool_approved": true
+    },
+    {
+      "id": "training-other-practitioners",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "physical_pdf_page": 8,
+      "printed_page": 8,
+      "locator": "p8:2401-2637",
+      "start_char": 2401,
+      "end_char": 2637,
+      "sha256": "1c4a40debeeedf0b97ffb9b49b8ec65904f0e934c60caa23776678a5764d5603",
+      "unicode_chars": 236,
+      "pool_approved": true
+    },
+    {
+      "id": "privacy-risk-model",
+      "paper": "privacy",
+      "doi": "10.3390/math10101675",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "physical_pdf_page": 3,
+      "printed_page": 3,
+      "locator": "p3:4336-4622",
+      "start_char": 4336,
+      "end_char": 4622,
+      "sha256": "9cd3fa517025582e66090c5b5e297d7ba6867d58ca1a727e6fe58ab34d8161d0",
+      "unicode_chars": 286,
+      "pool_approved": true
+    },
+    {
+      "id": "privacy-preference-attributes",
+      "paper": "privacy",
+      "doi": "10.3390/math10101675",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "physical_pdf_page": 5,
+      "printed_page": 5,
+      "locator": "p5:2007-2325",
+      "start_char": 2007,
+      "end_char": 2325,
+      "sha256": "27a071aba4dc7077e80422f3d63c5acf14bc40c5912e7000c6d9fa6fd9709f3d",
+      "unicode_chars": 318,
+      "pool_approved": true
+    },
+    {
+      "id": "privacy-gdpr-context",
+      "paper": "privacy",
+      "doi": "10.3390/math10101675",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "physical_pdf_page": 7,
+      "printed_page": 7,
+      "locator": "p7:883-1275",
+      "start_char": 883,
+      "end_char": 1275,
+      "sha256": "8d399db9c623b24b643b7f60f54303557163409e83ce511dc2bd191cf5ffc5be",
+      "unicode_chars": 392,
+      "pool_approved": true
+    },
+    {
+      "id": "privacy-qualitative-gap",
+      "paper": "privacy",
+      "doi": "10.3390/math10101675",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "physical_pdf_page": 3,
+      "printed_page": 3,
+      "locator": "p3:1073-1275",
+      "start_char": 1073,
+      "end_char": 1275,
+      "sha256": "f1a06c597c2259a8dc9eda3e6abe15487509ac50516a3a7a147bf7b2d74a0072",
+      "unicode_chars": 202,
+      "pool_approved": true
+    },
+    {
+      "id": "privacy-risk-indicators",
+      "paper": "privacy",
+      "doi": "10.3390/math10101675",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "physical_pdf_page": 5,
+      "printed_page": 5,
+      "locator": "p5:1550-2006",
+      "start_char": 1550,
+      "end_char": 2006,
+      "sha256": "0547782459993b6c3f0b2e1c07d44f1447f755849eab127bb8928fe6d5791311",
+      "unicode_chars": 456,
+      "pool_approved": true
+    },
+    {
+      "id": "maintenance-scarcity",
+      "paper": "maintenance",
+      "doi": "10.3390/app132212483",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "physical_pdf_page": 8,
+      "printed_page": 8,
+      "locator": "p8:2407-2701",
+      "start_char": 2407,
+      "end_char": 2701,
+      "sha256": "ead03ed871b3e77b3e19c997cf93c70e45d4da67de1db33a8a439ca646555cbd",
+      "unicode_chars": 294,
+      "pool_approved": true
+    },
+    {
+      "id": "maintenance-resource-count",
+      "paper": "maintenance",
+      "doi": "10.3390/app132212483",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "physical_pdf_page": 6,
+      "printed_page": 6,
+      "locator": "p6:499-653",
+      "start_char": 499,
+      "end_char": 653,
+      "sha256": "a411d70ee9abd44530a2ba4e0949465ae3cf9417dece3b156693d0e3f8220436",
+      "unicode_chars": 154,
+      "pool_approved": true
+    },
+    {
+      "id": "maintenance-feasible-coding",
+      "paper": "maintenance",
+      "doi": "10.3390/app132212483",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "physical_pdf_page": 12,
+      "printed_page": 12,
+      "locator": "p12:170-572",
+      "start_char": 170,
+      "end_char": 572,
+      "sha256": "2945b185c1066012cda21e732fb41f3e7906261a4bbde7646c2a9c1d31f65368",
+      "unicode_chars": 402,
+      "pool_approved": true
+    },
+    {
+      "id": "offload-p13-s02",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "edition": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+      "physical_pdf_page": 13,
+      "printed_page": 13,
+      "locator": "p13:1146-1397",
+      "start_char": 1146,
+      "end_char": 1397,
+      "sha256": "29198c27470eef6761ef09535460baab9242df8e155724a983c55e40cc8d8fde",
+      "unicode_chars": 251,
+      "pool_approved": true
+    },
+    {
+      "id": "offload-p13-s03",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "edition": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+      "physical_pdf_page": 13,
+      "printed_page": 13,
+      "locator": "p13:1771-1973",
+      "start_char": 1771,
+      "end_char": 1973,
+      "sha256": "93df0c65a966949f81d56bac9d8474a2d8e8ed5c14eed0e19d009db10965d926",
+      "unicode_chars": 202,
+      "pool_approved": true
+    },
+    {
+      "id": "offload-p21-s06",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "edition": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+      "physical_pdf_page": 21,
+      "printed_page": 21,
+      "locator": "p21:3293-3502",
+      "start_char": 3293,
+      "end_char": 3502,
+      "sha256": "681b962215c6e1c89b1ff36ff885c6953c885a8eee097e823332f60af726f322",
+      "unicode_chars": 209,
+      "pool_approved": true
+    },
+    {
+      "id": "offload-p05-s09",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "edition": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+      "physical_pdf_page": 5,
+      "printed_page": 5,
+      "locator": "p5:4251-4579",
+      "start_char": 4251,
+      "end_char": 4579,
+      "sha256": "ca293391de52fa8c0384c795296b812e3327268563d773a6440efc1ae7043a5d",
+      "unicode_chars": 328,
+      "pool_approved": true
+    },
+    {
+      "id": "gmraccf-p05-s015",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 5,
+      "printed_page": 251,
+      "locator": "p5:2784-2997",
+      "start_char": 2784,
+      "end_char": 2997,
+      "sha256": "0dd9dcbe703f76a94fd50f85d07126bb67638d660a1923c81c00e8023503a9a1",
+      "unicode_chars": 213,
+      "pool_approved": true
+    },
+    {
+      "id": "gmraccf-p05-s016",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 5,
+      "printed_page": 251,
+      "locator": "p5:2998-3144",
+      "start_char": 2998,
+      "end_char": 3144,
+      "sha256": "c3967fff05d0da4cac3bffad8c094f76bce32a3d82ce229f881901ce500a3fd6",
+      "unicode_chars": 146,
+      "pool_approved": true
+    },
+    {
+      "id": "gmraccf-p05-s014",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 5,
+      "printed_page": 251,
+      "locator": "p5:2609-2783",
+      "start_char": 2609,
+      "end_char": 2783,
+      "sha256": "cb5170b520ec2068e75d8f548c4b0181ee3722c8639024587c2a910946757ad8",
+      "unicode_chars": 174,
+      "pool_approved": true
+    },
+    {
+      "id": "gmraccf-p03-s005",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 3,
+      "printed_page": 249,
+      "locator": "p3:917-1045",
+      "start_char": 917,
+      "end_char": 1045,
+      "sha256": "c6ca61c5b8df7b02c648e3518667d074d71039ec74cc1c398eb30847f781d0d4",
+      "unicode_chars": 128,
+      "pool_approved": true
+    },
+    {
+      "id": "gmraccf-p03-s006",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 3,
+      "printed_page": 249,
+      "locator": "p3:1046-1182",
+      "start_char": 1046,
+      "end_char": 1182,
+      "sha256": "6a038d5b8f9f9c7b5e3d3a92de643703f6f2706f0e3893bf2d13d188d80f9690",
+      "unicode_chars": 136,
+      "pool_approved": true
+    },
+    {
+      "id": "gmraccf-p04-s002",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "edition": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+      "physical_pdf_page": 4,
+      "printed_page": 250,
+      "locator": "p4:103-235",
+      "start_char": 103,
+      "end_char": 235,
+      "sha256": "6435fa9b241f48d5cfd5cf619767838e482811474b87e7a1fe0942cea7d546ed",
+      "unicode_chars": 132,
+      "pool_approved": true
+    },
+    {
+      "id": "offload-p11-s01",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "edition": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+      "physical_pdf_page": 11,
+      "printed_page": 11,
+      "locator": "p11:388-665",
+      "start_char": 388,
+      "end_char": 665,
+      "sha256": "d8a8f9b5ead07bf234e2ea3a0e35fcc87623af298ed635d4511bd9e2149ec02e",
+      "unicode_chars": 277,
+      "pool_approved": true
+    },
+    {
+      "id": "offload-p20-s02",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "edition": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+      "physical_pdf_page": 20,
+      "printed_page": 20,
+      "locator": "p20:2049-2347",
+      "start_char": 2049,
+      "end_char": 2347,
+      "sha256": "34a40a945652da015d17654c4ca7995ec7d0f1dab132ec1a9bfc6dd4ea064a80",
+      "unicode_chars": 298,
+      "pool_approved": true
+    },
+    {
+      "id": "privacy-risk-normalization",
+      "paper": "privacy",
+      "doi": "10.3390/math10101675",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "physical_pdf_page": 5,
+      "printed_page": 5,
+      "locator": "p5:2860-3092",
+      "start_char": 2860,
+      "end_char": 3092,
+      "sha256": "9d6c7987f4556a48b409b3a74dc3f7633246f7fa27ad0a65e791e200b793970f",
+      "unicode_chars": 232,
+      "pool_approved": true
+    },
+    {
+      "id": "privacy-random-simulation",
+      "paper": "privacy",
+      "doi": "10.3390/math10101675",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "physical_pdf_page": 18,
+      "printed_page": 18,
+      "locator": "p18:1089-1511",
+      "start_char": 1089,
+      "end_char": 1511,
+      "sha256": "b90c07c38dce92ed8f67d21e39aaf3a1a6504f8bc56b972c727553fd5a64f297",
+      "unicode_chars": 422,
+      "pool_approved": true
+    }
+  ],
+  "questions": [
+    {
+      "id": "T201",
+      "paper": "agra",
+      "doi": "10.3390/app162010298",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "evidence_groups": [
+        {
+          "name": "G1",
+          "target": "Random role-relation matrices are upper triangular, so generated graph is acyclic and a feasible execution order exists.",
+          "source_refs": [
+            "agra-dag"
+          ],
+          "alternatives": [
+            [
+              "agra-dag"
+            ]
+          ],
+          "partial_aliases": [],
+          "note": ""
+        }
+      ],
+      "oracle": {
+        "required_groups": 1,
+        "pool_available_groups": 1,
+        "minimum_items_for_available_groups": 1,
+        "min_chars_at_min_item_count": 219,
+        "all_groups_coverable_top5_pool_oracle": true,
+        "all_groups_coverable_3_2400_pool_oracle": true,
+        "available_groups_coverable_3_2400": true
+      },
+      "source_oracle_required_group_count": 1
+    },
+    {
+      "id": "T202",
+      "paper": "agra",
+      "doi": "10.3390/app162010298",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "evidence_groups": [
+        {
+          "name": "G1",
+          "target": "Stress test: 40→200 members, adaptive mean runtime 1.70→11.71 s vs static 0.47→2.59 s.",
+          "source_refs": [
+            "agra-scale-runtime"
+          ],
+          "alternatives": [
+            [
+              "agra-scale-runtime"
+            ]
+          ],
+          "partial_aliases": [],
+          "note": ""
+        },
+        {
+          "name": "G2",
+          "target": "Extra runtime from repeated GGRA within adaptive executable sets; authors call it acceptable for offline planning.",
+          "source_refs": [
+            "agra-scale-runtime"
+          ],
+          "alternatives": [
+            [
+              "agra-scale-runtime"
+            ]
+          ],
+          "partial_aliases": [
+            "agra-scope-robustness"
+          ],
+          "note": ""
+        }
+      ],
+      "oracle": {
+        "required_groups": 2,
+        "pool_available_groups": 2,
+        "minimum_items_for_available_groups": 1,
+        "min_chars_at_min_item_count": 413,
+        "all_groups_coverable_top5_pool_oracle": true,
+        "all_groups_coverable_3_2400_pool_oracle": true,
+        "available_groups_coverable_3_2400": true
+      },
+      "source_oracle_required_group_count": 2
+    },
+    {
+      "id": "T203",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "source_status": "complete",
+      "pool_status": "partial",
+      "evidence_groups": [
+        {
+          "name": "G1",
+          "target": "Four stages: investment decision, survey/design, construction, completion acceptance/operation.",
+          "source_refs": [
+            "training-construction-stages"
+          ],
+          "alternatives": [
+            [
+              "training-construction-stages"
+            ]
+          ],
+          "partial_aliases": [],
+          "note": ""
+        },
+        {
+          "name": "G2",
+          "target": "Practitioner types include decision makers, surveyors, program designers, construction workers, acceptance staff and maintenance operators.",
+          "source_refs": [
+            "S203-roles"
+          ],
+          "alternatives": [],
+          "partial_aliases": [
+            "training-decision-maker",
+            "training-construction-worker",
+            "training-other-practitioners"
+          ],
+          "note": "Approved spans cover a few types/training priorities but not the lifecycle practitioner enumeration."
+        }
+      ],
+      "oracle": {
+        "required_groups": 2,
+        "pool_available_groups": 1,
+        "minimum_items_for_available_groups": 1,
+        "min_chars_at_min_item_count": 382,
+        "all_groups_coverable_top5_pool_oracle": false,
+        "all_groups_coverable_3_2400_pool_oracle": false,
+        "available_groups_coverable_3_2400": true
+      },
+      "source_oracle_required_group_count": 2
+    },
+    {
+      "id": "T204",
+      "paper": "privacy",
+      "doi": "10.3390/math10101675",
+      "source_status": "complete",
+      "pool_status": "not-supported-in-approved-pool",
+      "evidence_groups": [
+        {
+          "name": "G1",
+          "target": "Prohibited storage location or overlong retention each produce a binary mismatch; either makes whole policy dissatisfaction maximal despite acceptable purpose.",
+          "source_refs": [
+            "S204-location",
+            "S204-retention"
+          ],
+          "alternatives": [],
+          "partial_aliases": [
+            "privacy-risk-model",
+            "privacy-preference-attributes",
+            "privacy-gdpr-context"
+          ],
+          "note": "Pool gives general policy preference attributes and dissatisfaction but no dominance rule."
+        },
+        {
+          "name": "G2",
+          "target": "Purpose mismatch is set-based: permitted subset has no dissatisfaction, otherwise Jaccard-based distance; differs from binary location/retention.",
+          "source_refs": [
+            "S204-purpose",
+            "S204-retention"
+          ],
+          "alternatives": [],
+          "partial_aliases": [
+            "privacy-qualitative-gap",
+            "privacy-risk-model"
+          ],
+          "note": "Source conceptual inference from explicit description plus branch conditions; no formula answer requested."
+        }
+      ],
+      "oracle": {
+        "required_groups": 2,
+        "pool_available_groups": 0,
+        "minimum_items_for_available_groups": 0,
+        "min_chars_at_min_item_count": 0,
+        "all_groups_coverable_top5_pool_oracle": false,
+        "all_groups_coverable_3_2400_pool_oracle": false,
+        "available_groups_coverable_3_2400": null
+      },
+      "source_oracle_required_group_count": 2
+    },
+    {
+      "id": "T205",
+      "paper": "privacy",
+      "doi": "10.3390/math10101675",
+      "source_status": "complete",
+      "pool_status": "not-supported-in-approved-pool",
+      "evidence_groups": [
+        {
+          "name": "G1",
+          "target": "Distributed monitoring agents gather provider VM security and QoS-related behavior; examples include protective mechanisms and operational metrics.",
+          "source_refs": [
+            "S205-monitor"
+          ],
+          "alternatives": [],
+          "partial_aliases": [
+            "privacy-risk-indicators",
+            "privacy-risk-model"
+          ],
+          "note": "Approved pool mentions provider trust, not how observations are gathered."
+        },
+        {
+          "name": "G2",
+          "target": "Time-window and time-decay computation over recent, multidimensional behavior estimates trustworthiness.",
+          "source_refs": [
+            "S205-monitor"
+          ],
+          "alternatives": [],
+          "partial_aliases": [],
+          "note": ""
+        }
+      ],
+      "oracle": {
+        "required_groups": 2,
+        "pool_available_groups": 0,
+        "minimum_items_for_available_groups": 0,
+        "min_chars_at_min_item_count": 0,
+        "all_groups_coverable_top5_pool_oracle": false,
+        "all_groups_coverable_3_2400_pool_oracle": false,
+        "available_groups_coverable_3_2400": null
+      },
+      "source_oracle_required_group_count": 2
+    },
+    {
+      "id": "T206",
+      "paper": "maintenance",
+      "doi": "10.3390/app132212483",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "evidence_groups": [
+        {
+          "name": "G1",
+          "target": "The paper models general intelligent devices and relatively standardized maintenance deliverable by cloud resource allocation, not arbitrary bespoke work.",
+          "source_refs": [
+            "maintenance-general-equipment"
+          ],
+          "alternatives": [
+            [
+              "maintenance-general-equipment"
+            ]
+          ],
+          "partial_aliases": [],
+          "note": ""
+        },
+        {
+          "name": "G2",
+          "target": "Pricing parameters use normal market conditions, excluding unusual shortages or excessive demand as pricing standards.",
+          "source_refs": [
+            "maintenance-market-constraints"
+          ],
+          "alternatives": [
+            [
+              "maintenance-market-constraints"
+            ]
+          ],
+          "partial_aliases": [
+            "maintenance-scarcity"
+          ],
+          "note": ""
+        }
+      ],
+      "oracle": {
+        "required_groups": 2,
+        "pool_available_groups": 2,
+        "minimum_items_for_available_groups": 2,
+        "min_chars_at_min_item_count": 742,
+        "all_groups_coverable_top5_pool_oracle": true,
+        "all_groups_coverable_3_2400_pool_oracle": true,
+        "available_groups_coverable_3_2400": true
+      },
+      "source_oracle_required_group_count": 2
+    },
+    {
+      "id": "T207",
+      "paper": "maintenance",
+      "doi": "10.3390/app132212483",
+      "source_status": "complete",
+      "pool_status": "partial",
+      "evidence_groups": [
+        {
+          "name": "G1",
+          "target": "When encoding length equals task count, genetic procedure is replaced by Hungarian method.",
+          "source_refs": [
+            "maintenance-fitness-fallback"
+          ],
+          "alternatives": [
+            [
+              "maintenance-fitness-fallback"
+            ]
+          ],
+          "partial_aliases": [],
+          "note": ""
+        },
+        {
+          "name": "G2",
+          "target": "Encoding length is the total needed resource-group assignment slots across tasks, with one group identifier per slot.",
+          "source_refs": [
+            "S207-length",
+            "S207-demand"
+          ],
+          "alternatives": [],
+          "partial_aliases": [
+            "maintenance-resource-count",
+            "maintenance-feasible-coding"
+          ],
+          "note": "Pool describes per-task demand and coding constraints but not precise aggregate encoding length."
+        }
+      ],
+      "oracle": {
+        "required_groups": 2,
+        "pool_available_groups": 1,
+        "minimum_items_for_available_groups": 1,
+        "min_chars_at_min_item_count": 417,
+        "all_groups_coverable_top5_pool_oracle": false,
+        "all_groups_coverable_3_2400_pool_oracle": false,
+        "available_groups_coverable_3_2400": true
+      },
+      "source_oracle_required_group_count": 2
+    },
+    {
+      "id": "T208",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "source_status": "complete",
+      "pool_status": "not-supported-in-approved-pool",
+      "evidence_groups": [
+        {
+          "name": "G1",
+          "target": "Edge delivery uses wireless network via a nearby associated base station, while cloud delivery uses a wired network; these are distinct modeled transfer paths.",
+          "source_refs": [
+            "S208-network"
+          ],
+          "alternatives": [],
+          "partial_aliases": [
+            "offload-p13-s02",
+            "offload-p13-s03"
+          ],
+          "note": "Approved spans describe paths/delay components without medium distinction."
+        },
+        {
+          "name": "G2",
+          "target": "Transfer between co-located base station/edge server neglected; small result return time neglected for edge and cloud.",
+          "source_refs": [
+            "S208-network"
+          ],
+          "alternatives": [],
+          "partial_aliases": [
+            "offload-p13-s02",
+            "offload-p13-s03"
+          ],
+          "note": "These approved spans list return delay as a component, not the simplifying assumptions."
+        }
+      ],
+      "oracle": {
+        "required_groups": 2,
+        "pool_available_groups": 0,
+        "minimum_items_for_available_groups": 0,
+        "min_chars_at_min_item_count": 0,
+        "all_groups_coverable_top5_pool_oracle": false,
+        "all_groups_coverable_3_2400_pool_oracle": false,
+        "available_groups_coverable_3_2400": null
+      },
+      "source_oracle_required_group_count": 2
+    },
+    {
+      "id": "T209",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "source_status": "complete",
+      "pool_status": "not-supported-in-approved-pool",
+      "evidence_groups": [
+        {
+          "name": "G1",
+          "target": "ETO prioritizes edge if enough resources available, otherwise falls back to cloud.",
+          "source_refs": [
+            "S209-edge"
+          ],
+          "alternatives": [],
+          "partial_aliases": [
+            "offload-p21-s06"
+          ],
+          "note": "Approved comparison names ETO only as contrast, not the placement rule."
+        },
+        {
+          "name": "G2",
+          "target": "ATO distributes tasks equally between edge and cloud in submission order to balance load.",
+          "source_refs": [
+            "S209-balance"
+          ],
+          "alternatives": [],
+          "partial_aliases": [
+            "offload-p21-s06"
+          ],
+          "note": "Pool gives balanced edge/cloud strategy but not exact arrival-order/equal rule."
+        }
+      ],
+      "oracle": {
+        "required_groups": 2,
+        "pool_available_groups": 0,
+        "minimum_items_for_available_groups": 0,
+        "min_chars_at_min_item_count": 0,
+        "all_groups_coverable_top5_pool_oracle": false,
+        "all_groups_coverable_3_2400_pool_oracle": false,
+        "available_groups_coverable_3_2400": null
+      },
+      "source_oracle_required_group_count": 2
+    },
+    {
+      "id": "T210",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "evidence_groups": [
+        {
+          "name": "G1",
+          "target": "Task/server counts, characteristics, resource requirements and available capacities are collected periodically; at each period ECB updates inputs and reruns optimization.",
+          "source_refs": [
+            "offload-p16-s03",
+            "offload-p16-s04"
+          ],
+          "alternatives": [
+            [
+              "offload-p16-s03",
+              "offload-p16-s04"
+            ],
+            [
+              "offload-p16-s03",
+              "offload-p06-s02"
+            ]
+          ],
+          "partial_aliases": [],
+          "note": ""
+        },
+        {
+          "name": "G2",
+          "target": "Some learned methods require new training samples and retraining when environment changes; periodic optimization is the proposed alternative.",
+          "source_refs": [
+            "offload-p02-s06",
+            "offload-p06-s02"
+          ],
+          "alternatives": [
+            [
+              "offload-p02-s06"
+            ],
+            [
+              "offload-p06-s01"
+            ]
+          ],
+          "partial_aliases": [
+            "offload-p05-s09"
+          ],
+          "note": "Group captures retraining burden; the proposed periodic counterpart is counted in G1."
+        }
+      ],
+      "oracle": {
+        "required_groups": 2,
+        "pool_available_groups": 2,
+        "minimum_items_for_available_groups": 3,
+        "min_chars_at_min_item_count": 782,
+        "all_groups_coverable_top5_pool_oracle": true,
+        "all_groups_coverable_3_2400_pool_oracle": true,
+        "available_groups_coverable_3_2400": true
+      },
+      "source_oracle_required_group_count": 2
+    },
+    {
+      "id": "T211",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "source_status": "complete",
+      "pool_status": "not-supported-in-approved-pool",
+      "evidence_groups": [
+        {
+          "name": "G1",
+          "target": "Dealer preference for manufacturers reflects local income, consumption and logistics distance; manufacturer preference for dealers reflects local sales and logistics costs.",
+          "source_refs": [
+            "S211-dealer",
+            "S211-manufacturer"
+          ],
+          "alternatives": [],
+          "partial_aliases": [
+            "gmraccf-p05-s015",
+            "gmraccf-p05-s016"
+          ],
+          "note": ""
+        },
+        {
+          "name": "G2",
+          "target": "Separate quantitative manufacturer ability criterion is based on normalized local market share.",
+          "source_refs": [
+            "S211-market"
+          ],
+          "alternatives": [],
+          "partial_aliases": [
+            "gmraccf-p05-s014",
+            "gmraccf-p05-s015"
+          ],
+          "note": "Pool names omitted non-sales factors but does not state the normalized market-share criterion."
+        }
+      ],
+      "oracle": {
+        "required_groups": 2,
+        "pool_available_groups": 0,
+        "minimum_items_for_available_groups": 0,
+        "min_chars_at_min_item_count": 0,
+        "all_groups_coverable_top5_pool_oracle": false,
+        "all_groups_coverable_3_2400_pool_oracle": false,
+        "available_groups_coverable_3_2400": null
+      },
+      "source_oracle_required_group_count": 2
+    },
+    {
+      "id": "T212",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "source_status": "complete",
+      "pool_status": "not-supported-in-approved-pool",
+      "evidence_groups": [
+        {
+          "name": "G1",
+          "target": "Positive means cooperation, negative conflict, zero neither; unreported pairs in example initially set to zero.",
+          "source_refs": [
+            "S212-sign"
+          ],
+          "alternatives": [],
+          "partial_aliases": [
+            "gmraccf-p03-s005",
+            "gmraccf-p03-s006"
+          ],
+          "note": "No coded signs or default treatment in reviewed pool."
+        },
+        {
+          "name": "G2",
+          "target": "Original example explicitly assumes questionnaires have no response bias; this is an assumption not established empirical validation.",
+          "source_refs": [
+            "S212-bias"
+          ],
+          "alternatives": [],
+          "partial_aliases": [
+            "gmraccf-p04-s002"
+          ],
+          "note": ""
+        }
+      ],
+      "oracle": {
+        "required_groups": 2,
+        "pool_available_groups": 0,
+        "minimum_items_for_available_groups": 0,
+        "min_chars_at_min_item_count": 0,
+        "all_groups_coverable_top5_pool_oracle": false,
+        "all_groups_coverable_3_2400_pool_oracle": false,
+        "available_groups_coverable_3_2400": null
+      },
+      "source_oracle_required_group_count": 2
+    },
+    {
+      "id": "T213",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "source_status": "insufficient",
+      "pool_status": "not-supported-in-approved-pool",
+      "evidence_groups": [
+        {
+          "name": "G1",
+          "target": "Actual per-server measured field failure frequencies and measurement duration at factory Y.",
+          "source_refs": [],
+          "alternatives": [],
+          "partial_aliases": [
+            "offload-p11-s01",
+            "offload-p20-s02"
+          ],
+          "note": "Paper describes experience-based average failure-rate estimates and simulation parameter choices, not measured per-server field failures with observed duration."
+        }
+      ],
+      "oracle": {
+        "required_groups": 1,
+        "pool_available_groups": 0,
+        "minimum_items_for_available_groups": 0,
+        "min_chars_at_min_item_count": 0,
+        "all_groups_coverable_top5_pool_oracle": false,
+        "all_groups_coverable_3_2400_pool_oracle": false,
+        "available_groups_coverable_3_2400": null
+      },
+      "source_oracle_required_group_count": 0
+    },
+    {
+      "id": "T214",
+      "paper": "privacy",
+      "doi": "10.3390/math10101675",
+      "source_status": "insufficient",
+      "pool_status": "not-supported-in-approved-pool",
+      "evidence_groups": [
+        {
+          "name": "G1",
+          "target": "Observed breach monetary losses in dollars used to calibrate risk scale.",
+          "source_refs": [],
+          "alternatives": [],
+          "partial_aliases": [
+            "privacy-risk-indicators",
+            "privacy-risk-normalization",
+            "privacy-random-simulation"
+          ],
+          "note": "Risk score combines indicator estimates and normalizes to 0–1; randomized scenario validation does not report the requested observed breach-dollar calibration."
+        }
+      ],
+      "oracle": {
+        "required_groups": 1,
+        "pool_available_groups": 0,
+        "minimum_items_for_available_groups": 0,
+        "min_chars_at_min_item_count": 0,
+        "all_groups_coverable_top5_pool_oracle": false,
+        "all_groups_coverable_3_2400_pool_oracle": false,
+        "available_groups_coverable_3_2400": null
+      },
+      "source_oracle_required_group_count": 0
+    }
+  ],
+  "budget": {
+    "top5": 5,
+    "pack_items": 3,
+    "pack_unicode_chars": 2400
+  },
+  "limitations": "Question author also produced this candidate source/pool screen after question-text freeze. Prior questions checked for novelty, no T2 rankings accessed. Independent qrels review required; source-only ranges not eligible for candidate retrieval. Explicitly distinguishes complete source from incomplete approved excerpts and exact OR/AND full target groups."
+}

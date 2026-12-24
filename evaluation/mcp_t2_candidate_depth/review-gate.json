@@ -1,0 +1,33 @@
+{
+  "budget": [
+    5,
+    3,
+    2400
+  ],
+  "candidate_depths": [
+    5,
+    10,
+    20
+  ],
+  "candidate_reviewer": {
+    "eligible_full_families": 4,
+    "eligible_groups": 9,
+    "required_groups": 23
+  },
+  "frozen_inputs": {
+    "qrels-candidate.json": "001d0f70f60587b5938df7e3978e745946d6a69084ace77860ff185521695171",
+    "qrels-independent.json": "dd466222f5671c54b3e73cd252cca64ee186f76e057ea4e542d053f0ec125606",
+    "questions-frozen.jsonl": "56e57aa525074702ccedf1d5189fd6c30e17f38eed77187637ed6ef4c77e4fef"
+  },
+  "full_source_positive_families": 12,
+  "interpretation": "Separate original reviewer labels and scores; do not collapse differences into a new gold. Common family-level completeness is descriptive agreement only. Neither reviewer is a professor or expert adjudicator.",
+  "query_only_sha256": "8b388ab1853f3a664dfec41da1239aa697476ae44613c34b8f854e3bdfb63c12",
+  "registered_before_any_real_t2_query": true,
+  "schema": "mcp-t2-independent-review-gate-v1",
+  "second_blind_reviewer": {
+    "eligible_full_families": 5,
+    "eligible_groups": 10,
+    "required_groups": 24
+  },
+  "source_bounded_controls": 2
+}

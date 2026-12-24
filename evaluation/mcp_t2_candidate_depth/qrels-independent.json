@@ -1,0 +1,772 @@
+{
+  "reviewer": "Second independent AI source reviewer, not human/expert gold",
+  "questions_sha256": "56e57aa525074702ccedf1d5189fd6c30e17f38eed77187637ed6ef4c77e4fef",
+  "historic_pool_sha256": "8474dca6ca78cc51a0892e181dc3cb704edc1c74e1eaca113305d042c5cef956",
+  "sixth_pool_sha256": "539248c57850e9a28faae049c77b0355583c30d4f07e540c5d5e63fb62e48b32",
+  "scope": "6 exact source PDFs and 384 approved excerpts; reviewed original relevant source sections and approved relevant sentences; no T2 candidate labels, ranking or output read.",
+  "source_pdf_sha256": {
+    "agra": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+    "training": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+    "privacy": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+    "maintenance": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+    "offload": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+    "gmraccf": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167"
+  },
+  "criteria": "Group necessity follows minimum sufficient source claim, not question wording alone. Alternatives OR of jointly sufficient alias sets (AND within each). Partial supporting aliases are not sufficient. No source absence universal claim. Source-level, approved-pool and 5/10/20 TopK, <=3 whole-passage 2400 Unicode budgets distinguished. Only metadata and original paraphrases.",
+  "questions": [
+    {
+      "id": "T201",
+      "family": "dag_generation",
+      "paper": "agra",
+      "doi": "10.3390/app162010298",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "The generated project role-relation matrix is upper triangular with diagonal excluded; dependencies follow the ordering and hence cannot produce a cycle. This ensures an executable topological order exists for the generated graphs.",
+      "evidence_groups": [
+        {
+          "name": "No circular precedence; upper-triangular relation matrix ensures a DAG and feasible order",
+          "source_physical_pages": [
+            27
+          ],
+          "alternatives": [
+            [
+              "agra-dag"
+            ]
+          ],
+          "note": "Direct source sentence is sufficient. The diagonal exclusion is in the source algorithm, but exact generator pseudocode not required.",
+          "partial_support_aliases": [],
+          "alias_pages": {
+            "agra-dag": 27
+          }
+        }
+      ],
+      "caveats": [],
+      "oracle": {
+        "required_groups": 1,
+        "available_groups": 1,
+        "minimum_ids_available_groups": 1,
+        "minimum_chars_at_min_ids": 219,
+        "min_chars_available_groups": 219,
+        "min_ids_at_min_chars": 1,
+        "top5_complete": true,
+        "top10_complete": true,
+        "top20_complete": true,
+        "pack_complete": true,
+        "pack_available_groups_possible": true
+      }
+    },
+    {
+      "id": "T202",
+      "family": "offline_runtime_scaling",
+      "paper": "agra",
+      "doi": "10.3390/app162010298",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "When members increase from 40 to 200, mean AGRA runtime rises from 1.70 to 11.71 seconds and Static GRA from 0.47 to 2.59 seconds. Reapplication of GGRA inside adaptive executable role sets adds computation; authors view that runtime as acceptable for offline project planning.",
+      "evidence_groups": [
+        {
+          "name": "Both observed runtime ranges, repeated local GGRA cause and offline planning context",
+          "source_physical_pages": [
+            32
+          ],
+          "alternatives": [
+            [
+              "agra-scale-runtime"
+            ]
+          ],
+          "note": null,
+          "partial_support_aliases": [],
+          "alias_pages": {
+            "agra-scale-runtime": 32
+          }
+        }
+      ],
+      "caveats": [
+        "These are reported stress-test averages, not a general timing bound or online real-time guarantee."
+      ],
+      "oracle": {
+        "required_groups": 1,
+        "available_groups": 1,
+        "minimum_ids_available_groups": 1,
+        "minimum_chars_at_min_ids": 413,
+        "min_chars_available_groups": 413,
+        "min_ids_at_min_chars": 1,
+        "top5_complete": true,
+        "top10_complete": true,
+        "top20_complete": true,
+        "pack_complete": true,
+        "pack_available_groups_possible": true
+      }
+    },
+    {
+      "id": "T203",
+      "family": "construction_lifecycle_context",
+      "paper": "training",
+      "doi": "10.3390/buildings13020482",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "Four stages are investment decision, survey/design, construction, completion acceptance/operation. Practitioners include decision makers, surveyors, program designers, construction workers, acceptance personnel and maintenance/operation staff.",
+      "evidence_groups": [
+        {
+          "name": "Four lifecycle stages",
+          "source_physical_pages": [
+            8
+          ],
+          "alternatives": [
+            [
+              "training-construction-stages"
+            ]
+          ],
+          "note": null,
+          "partial_support_aliases": [],
+          "alias_pages": {
+            "training-construction-stages": 8
+          }
+        },
+        {
+          "name": "Kinds of practitioners spanning the four stages",
+          "source_physical_pages": [
+            1,
+            8
+          ],
+          "alternatives": [
+            [
+              "training-construction-team"
+            ]
+          ],
+          "note": null,
+          "partial_support_aliases": [],
+          "alias_pages": {
+            "training-construction-team": 1
+          }
+        }
+      ],
+      "caveats": [
+        "The prose groups maintenance operators; the p8 table separately lists operator and maintainer. The question asks kinds of practitioners rather than exact table contribution rates. No independently approved table data needed."
+      ],
+      "oracle": {
+        "required_groups": 2,
+        "available_groups": 2,
+        "minimum_ids_available_groups": 2,
+        "minimum_chars_at_min_ids": 847,
+        "min_chars_available_groups": 847,
+        "min_ids_at_min_chars": 2,
+        "top5_complete": true,
+        "top10_complete": true,
+        "top20_complete": true,
+        "pack_complete": true,
+        "pack_available_groups_possible": true
+      }
+    },
+    {
+      "id": "T204",
+      "family": "policy_dissatisfaction_precedence",
+      "paper": "privacy",
+      "doi": "10.3390/math10101675",
+      "source_status": "complete",
+      "pool_status": "not-supported-in-approved-pool",
+      "answer_summary": "The model assigns location and retention violations a binary dissatisfaction of one; either makes the whole corresponding privacy-policy dissatisfaction maximal regardless of permitted purposes. Purpose dissatisfaction is zero when proposed uses are a subset of allowed uses; otherwise measured by Jaccard distance of the sets.",
+      "evidence_groups": [
+        {
+          "name": "Either forbidden location or excessive retention causes maximal combined dissatisfaction, so allowed purposes cannot compensate",
+          "source_physical_pages": [
+            9,
+            10
+          ],
+          "alternatives": [],
+          "note": "Exact binary and precedence definitions excluded from approval.",
+          "partial_support_aliases": [
+            "privacy-preference-attributes",
+            "privacy-gdpr-context",
+            "privacy-risk-model"
+          ],
+          "alias_pages": {
+            "privacy-gdpr-context": 7,
+            "privacy-preference-attributes": 5,
+            "privacy-risk-model": 3
+          }
+        },
+        {
+          "name": "Purpose is zero for subset, otherwise graded Jaccard distance",
+          "source_physical_pages": [
+            9
+          ],
+          "alternatives": [],
+          "note": "Approved pool states preferences include purposes but not this graded formula/method.",
+          "partial_support_aliases": [
+            "privacy-preference-attributes",
+            "privacy-preference-gaps"
+          ],
+          "alias_pages": {
+            "privacy-preference-attributes": 5,
+            "privacy-preference-gaps": 2
+          }
+        }
+      ],
+      "caveats": [],
+      "oracle": {
+        "required_groups": 2,
+        "available_groups": 0,
+        "minimum_ids_available_groups": 0,
+        "minimum_chars_at_min_ids": 0,
+        "min_chars_available_groups": 0,
+        "min_ids_at_min_chars": 0,
+        "top5_complete": false,
+        "top10_complete": false,
+        "top20_complete": false,
+        "pack_complete": false,
+        "pack_available_groups_possible": false
+      }
+    },
+    {
+      "id": "T205",
+      "family": "trust_measurement_pipeline",
+      "paper": "privacy",
+      "doi": "10.3390/math10101675",
+      "source_status": "complete",
+      "pool_status": "not-supported-in-approved-pool",
+      "answer_summary": "The adopted trust scheme uses distributed VM monitors capturing security and QoS-related behavior: security controls and unauthorized access indicators, and resource utilization/response/success observations. A time-window plus time-decay mechanism aggregates multidimensional real-time data into VM trustworthiness; detailed computation is referred to prior work.",
+      "evidence_groups": [
+        {
+          "name": "Distributed monitoring of security and QoS behavior",
+          "source_physical_pages": [
+            8,
+            9
+          ],
+          "alternatives": [],
+          "note": "Available passages identify trust as a risk criterion, not observed behaviors/monitor agents.",
+          "partial_support_aliases": [
+            "privacy-risk-factors",
+            "privacy-risk-indicators"
+          ],
+          "alias_pages": {
+            "privacy-risk-factors": 2,
+            "privacy-risk-indicators": 5
+          }
+        },
+        {
+          "name": "Time window plus time decay aggregation",
+          "source_physical_pages": [
+            9
+          ],
+          "alternatives": [],
+          "note": "Neither temporal combination method occurs in approved privacy excerpts.",
+          "partial_support_aliases": [],
+          "alias_pages": {}
+        }
+      ],
+      "caveats": [
+        "The source adopts a referenced method; do not assert a custom formula or that an external field experiment validated this article\u2019s trust estimator."
+      ],
+      "oracle": {
+        "required_groups": 2,
+        "available_groups": 0,
+        "minimum_ids_available_groups": 0,
+        "minimum_chars_at_min_ids": 0,
+        "min_chars_available_groups": 0,
+        "min_ids_at_min_chars": 0,
+        "top5_complete": false,
+        "top10_complete": false,
+        "top20_complete": false,
+        "pack_complete": false,
+        "pack_available_groups_possible": false
+      }
+    },
+    {
+      "id": "T206",
+      "family": "pricing_and_equipment_domain",
+      "paper": "maintenance",
+      "doi": "10.3390/app132212483",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "The model targets relatively standardized maintenance of common intelligent equipment that a cloud platform can assign resources to, not bespoke atypical repairs. Pricing parameters use general market conditions rather than unusual shortage or excessive demand; the allocation model also assumes adequate resources.",
+      "evidence_groups": [
+        {
+          "name": "Relatively general equipment and standardized cloud maintenance domain",
+          "source_physical_pages": [
+            6
+          ],
+          "alternatives": [
+            [
+              "maintenance-general-equipment"
+            ]
+          ],
+          "note": null,
+          "partial_support_aliases": [],
+          "alias_pages": {
+            "maintenance-general-equipment": 6
+          }
+        },
+        {
+          "name": "General market pricing excludes supply shortage or excess demand conditions",
+          "source_physical_pages": [
+            7,
+            8
+          ],
+          "alternatives": [
+            [
+              "maintenance-market-constraints"
+            ]
+          ],
+          "note": null,
+          "partial_support_aliases": [],
+          "alias_pages": {
+            "maintenance-market-constraints": 7
+          }
+        }
+      ],
+      "caveats": [
+        "Resource scarcity is explicitly a limitation; the source separately discusses queueing/reduced expectation when resources are insufficient, not guaranteed performance on a bespoke extreme case."
+      ],
+      "oracle": {
+        "required_groups": 2,
+        "available_groups": 2,
+        "minimum_ids_available_groups": 2,
+        "minimum_chars_at_min_ids": 742,
+        "min_chars_available_groups": 742,
+        "min_ids_at_min_chars": 2,
+        "top5_complete": true,
+        "top10_complete": true,
+        "top20_complete": true,
+        "pack_complete": true,
+        "pack_available_groups_possible": true
+      }
+    },
+    {
+      "id": "T207",
+      "family": "one_to_one_solver_fallback",
+      "paper": "maintenance",
+      "doi": "10.3390/app132212483",
+      "source_status": "complete",
+      "pool_status": "partial",
+      "answer_summary": "The encoding length is the sum of required resource-group slots across maintenance tasks; each integer locates a specific resource group and nonduplicate values enforce unique use. The paper explicitly says to use the Hungarian algorithm instead of genetic calculation when the total encoded length equals the task count.",
+      "evidence_groups": [
+        {
+          "name": "Hungarian fallback when encoding length equals number of tasks",
+          "source_physical_pages": [
+            13
+          ],
+          "alternatives": [
+            [
+              "maintenance-fitness-fallback"
+            ]
+          ],
+          "note": null,
+          "partial_support_aliases": [],
+          "alias_pages": {
+            "maintenance-fitness-fallback": 13
+          }
+        },
+        {
+          "name": "Encoding length counts aggregate required resource group positions across all tasks",
+          "source_physical_pages": [
+            6,
+            11,
+            12
+          ],
+          "alternatives": [],
+          "note": "Approved L vector and encoding feasibility passages do not explicitly link encoded length to sum of all per-task demands; partial conceptual evidence only.",
+          "partial_support_aliases": [
+            "maintenance-resource-count",
+            "maintenance-feasible-coding",
+            "maintenance-exclusive-allocation"
+          ],
+          "alias_pages": {
+            "maintenance-exclusive-allocation": 8,
+            "maintenance-feasible-coding": 12,
+            "maintenance-resource-count": 6
+          }
+        }
+      ],
+      "caveats": [
+        "Do not claim that generic GA search is exact. The source\u2019s special-case wording is accepted as its stated choice, not a proof of every mathematical case."
+      ],
+      "oracle": {
+        "required_groups": 2,
+        "available_groups": 1,
+        "minimum_ids_available_groups": 1,
+        "minimum_chars_at_min_ids": 417,
+        "min_chars_available_groups": 417,
+        "min_ids_at_min_chars": 1,
+        "top5_complete": false,
+        "top10_complete": false,
+        "top20_complete": false,
+        "pack_complete": false,
+        "pack_available_groups_possible": true
+      }
+    },
+    {
+      "id": "T208",
+      "family": "transmission_delay_simplifications",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "source_status": "complete",
+      "pool_status": "partial",
+      "answer_summary": "Edge sends task data by wireless link through a nearby base station; cloud uses wired transmission to remote server. The model disregards data transfer between the co-located edge server and its base station, and ignores small processing-result return times on both paths.",
+      "evidence_groups": [
+        {
+          "name": "Path distinction: edge via base station versus direct broker-to-cloud transfer",
+          "source_physical_pages": [
+            13
+          ],
+          "alternatives": [
+            [
+              "offload-p13-s02",
+              "offload-p13-s03"
+            ]
+          ],
+          "note": "Approved pair supports path difference broadly, not the exact wireless/wired property.",
+          "partial_support_aliases": [],
+          "alias_pages": {
+            "offload-p13-s02": 13,
+            "offload-p13-s03": 13
+          }
+        },
+        {
+          "name": "Wireless edge, wired cloud link types",
+          "source_physical_pages": [
+            13
+          ],
+          "alternatives": [],
+          "note": "Explicit link-medium descriptions are excluded.",
+          "partial_support_aliases": [],
+          "alias_pages": {}
+        },
+        {
+          "name": "Ignore base-station-to-co-located-edge transfer and both result return delays",
+          "source_physical_pages": [
+            13
+          ],
+          "alternatives": [],
+          "note": "The approved utterances list candidate timing components, not exclusions; do not treat mention of return timing as \"ignored\".",
+          "partial_support_aliases": [
+            "offload-p13-s02",
+            "offload-p13-s03"
+          ],
+          "alias_pages": {
+            "offload-p13-s02": 13,
+            "offload-p13-s03": 13
+          }
+        }
+      ],
+      "caveats": [],
+      "oracle": {
+        "required_groups": 3,
+        "available_groups": 1,
+        "minimum_ids_available_groups": 2,
+        "minimum_chars_at_min_ids": 453,
+        "min_chars_available_groups": 453,
+        "min_ids_at_min_chars": 2,
+        "top5_complete": false,
+        "top10_complete": false,
+        "top20_complete": false,
+        "pack_complete": false,
+        "pack_available_groups_possible": true
+      }
+    },
+    {
+      "id": "T209",
+      "family": "heuristic_dispatch_policies",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "source_status": "complete",
+      "pool_status": "not-supported-in-approved-pool",
+      "answer_summary": "ETO places a task at the edge if a sufficiently resourced edge server exists, otherwise in the cloud. ATO distributes incoming tasks equally between edge and cloud based on submission order to balance load. These are the two heuristic comparators.",
+      "evidence_groups": [
+        {
+          "name": "ETO edge-first when capacity exists, otherwise cloud",
+          "source_physical_pages": [
+            19,
+            21
+          ],
+          "alternatives": [],
+          "note": "Approved comparative excerpt states relative ETO cost only and does not specify the if-capacity-else-cloud rule.",
+          "partial_support_aliases": [
+            "offload-p21-s06"
+          ],
+          "alias_pages": {
+            "offload-p21-s06": 21
+          }
+        },
+        {
+          "name": "ATO equal edge/cloud placement by request order",
+          "source_physical_pages": [
+            19,
+            21
+          ],
+          "alternatives": [],
+          "note": "Approved comparison says that ATO balances edge and cloud; it does not supply equal-placement/order dispatch rule.",
+          "partial_support_aliases": [
+            "offload-p21-s06"
+          ],
+          "alias_pages": {
+            "offload-p21-s06": 21
+          }
+        }
+      ],
+      "caveats": [],
+      "oracle": {
+        "required_groups": 2,
+        "available_groups": 0,
+        "minimum_ids_available_groups": 0,
+        "minimum_chars_at_min_ids": 0,
+        "min_chars_available_groups": 0,
+        "min_ids_at_min_chars": 0,
+        "top5_complete": false,
+        "top10_complete": false,
+        "top20_complete": false,
+        "pack_complete": false,
+        "pack_available_groups_possible": false
+      }
+    },
+    {
+      "id": "T210",
+      "family": "periodic_state_adaptation",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "The broker monitors current task and server counts, task attributes/resource demands and available server resources. It updates these at the next offloading period, then reruns the PBTO optimization with current inputs. Some learned offloading methods instead must collect new training samples and retrain as the environment changes.",
+      "evidence_groups": [
+        {
+          "name": "Recollect counts, task characteristics/demand and server availability, rerun periodically",
+          "source_physical_pages": [
+            6,
+            16
+          ],
+          "alternatives": [
+            [
+              "offload-p16-s03",
+              "offload-p16-s04"
+            ],
+            [
+              "offload-p16-s03",
+              "offload-p06-s02"
+            ]
+          ],
+          "note": null,
+          "partial_support_aliases": [],
+          "alias_pages": {
+            "offload-p06-s02": 6,
+            "offload-p16-s03": 16,
+            "offload-p16-s04": 16
+          }
+        },
+        {
+          "name": "Contrast with learned methods collecting new samples and retraining",
+          "source_physical_pages": [
+            2,
+            6
+          ],
+          "alternatives": [
+            [
+              "offload-p02-s06"
+            ],
+            [
+              "offload-p06-s01"
+            ]
+          ],
+          "note": null,
+          "partial_support_aliases": [],
+          "alias_pages": {
+            "offload-p02-s06": 2,
+            "offload-p06-s01": 6
+          }
+        }
+      ],
+      "caveats": [
+        "Source says adapts to dynamic changes to a certain extent, not guarantees optimal instantaneous response."
+      ],
+      "oracle": {
+        "required_groups": 2,
+        "available_groups": 2,
+        "minimum_ids_available_groups": 3,
+        "minimum_chars_at_min_ids": 782,
+        "min_chars_available_groups": 782,
+        "min_ids_at_min_chars": 3,
+        "top5_complete": true,
+        "top10_complete": true,
+        "top20_complete": true,
+        "pack_complete": true,
+        "pack_available_groups_possible": true
+      }
+    },
+    {
+      "id": "T211",
+      "family": "bilateral_preference_evaluation",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "source_status": "complete",
+      "pool_status": "not-supported-in-approved-pool",
+      "answer_summary": "Dealership preferences toward automakers are normalized from local income, consumption level and logistics distance. Automaker preferences toward city dealers are normalized from local sales levels and logistics costs. A separate criteria-evaluation measure is normalized automaker city market share, representing supply ability; these inputs form qualification.",
+      "evidence_groups": [
+        {
+          "name": "Dealer-side preference factors toward automakers",
+          "source_physical_pages": [
+            5
+          ],
+          "alternatives": [],
+          "note": "Approved P5 preference discussion is general, not direction-specific factors.",
+          "partial_support_aliases": [
+            "gmraccf-p05-s016"
+          ],
+          "alias_pages": {
+            "gmraccf-p05-s016": 5
+          }
+        },
+        {
+          "name": "Automaker-side preference factors toward dealerships",
+          "source_physical_pages": [
+            5
+          ],
+          "alternatives": [],
+          "note": "Approved P5 says logistics costs/car prices were omitted by earlier evaluations, not what enters this preference direction.",
+          "partial_support_aliases": [
+            "gmraccf-p05-s015",
+            "gmraccf-p05-s016"
+          ],
+          "alias_pages": {
+            "gmraccf-p05-s015": 5,
+            "gmraccf-p05-s016": 5
+          }
+        },
+        {
+          "name": "Independent criterion: normalized automaker market share in city",
+          "source_physical_pages": [
+            5
+          ],
+          "alternatives": [],
+          "note": "The precise C criterion is not in any approved excerpt. Historical sales or historical cooperation scale is not the same field.",
+          "partial_support_aliases": [],
+          "alias_pages": {}
+        }
+      ],
+      "caveats": [
+        "Definition 5 prose initially describes P in generic agent/role terms inconsistently; its example note and Eq1 explanation identify P as role-to-agent preference and Pa as agent-to-role. Direction follows the explicit application examples."
+      ],
+      "oracle": {
+        "required_groups": 3,
+        "available_groups": 0,
+        "minimum_ids_available_groups": 0,
+        "minimum_chars_at_min_ids": 0,
+        "min_chars_available_groups": 0,
+        "min_ids_at_min_chars": 0,
+        "top5_complete": false,
+        "top10_complete": false,
+        "top20_complete": false,
+        "pack_complete": false,
+        "pack_available_groups_possible": false
+      }
+    },
+    {
+      "id": "T212",
+      "family": "elicitation_sign_and_assumption",
+      "paper": "gmraccf",
+      "doi": "10.26599/TST.2023.9010145",
+      "source_status": "complete",
+      "pool_status": "not-supported-in-approved-pool",
+      "answer_summary": "In the example positive values represent cooperation, negative conflict and zero no recorded cooperation/conflict; pair entries outside the reported table are assigned zero. Questionnaire outcomes are assumed unbiased. This is input convention, not proof that unreported links do not exist.",
+      "evidence_groups": [
+        {
+          "name": "Sign meanings and unreported pairs treated as zero in original input",
+          "source_physical_pages": [
+            3
+          ],
+          "alternatives": [],
+          "note": "Exact sign/zero conventions are absent; approved paragraphs simply note some cooperation and conflict.",
+          "partial_support_aliases": [
+            "gmraccf-p03-s005",
+            "gmraccf-p03-s006",
+            "gmraccf-p06-s007"
+          ],
+          "alias_pages": {
+            "gmraccf-p03-s005": 3,
+            "gmraccf-p03-s006": 3,
+            "gmraccf-p06-s007": 6
+          }
+        },
+        {
+          "name": "Questionnaire assumed unbiased",
+          "source_physical_pages": [
+            4
+          ],
+          "alternatives": [],
+          "note": "Original source assumption excluded; approved statement about respondent interests is not an unbiasedness guarantee.",
+          "partial_support_aliases": [
+            "gmraccf-p04-s002"
+          ],
+          "alias_pages": {
+            "gmraccf-p04-s002": 4
+          }
+        }
+      ],
+      "caveats": [
+        "The paper explicitly later discusses a sparse matrix and infers missing links, so zero input does not establish true nonexistence."
+      ],
+      "oracle": {
+        "required_groups": 2,
+        "available_groups": 0,
+        "minimum_ids_available_groups": 0,
+        "minimum_chars_at_min_ids": 0,
+        "min_chars_available_groups": 0,
+        "min_ids_at_min_chars": 0,
+        "top5_complete": false,
+        "top10_complete": false,
+        "top20_complete": false,
+        "pack_complete": false,
+        "pack_available_groups_possible": false
+      }
+    },
+    {
+      "id": "T213",
+      "family": "unmeasured_factory_failure",
+      "paper": "offload",
+      "doi": "10.3390/electronics13020313",
+      "source_status": "not-supported-in-this-paper",
+      "pool_status": "not-supported-in-this-paper",
+      "answer_summary": "The source describes an illustrative factory and a preliminary experience-based estimate of average server failure rate, combined with length and criticality. The simulations do not supply actual per-server observed failure frequencies or a real field observation period.",
+      "source_physical_pages": [
+        6,
+        7,
+        8,
+        11,
+        19,
+        20
+      ],
+      "evidence_groups": [],
+      "boundary_alternatives": [
+        [
+          "offload-p11-s01"
+        ]
+      ],
+      "caveat": "An experience-based estimate is not recorded per-server field-frequency data; absence is limited to pinned paper."
+    },
+    {
+      "id": "T214",
+      "family": "unmeasured_breach_cost",
+      "paper": "privacy",
+      "doi": "10.3390/math10101675",
+      "source_status": "not-supported-in-this-paper",
+      "pool_status": "not-supported-in-this-paper",
+      "answer_summary": "Privacy risk combines policy dissatisfaction, data sensitivity and provider trust, normalized to 0\u20131. Simulated parameters are generated rather than calibrated to observed customer breach losses in dollars; no actual monetary loss is established.",
+      "source_physical_pages": [
+        5,
+        8,
+        9,
+        10,
+        18,
+        19,
+        31
+      ],
+      "evidence_groups": [],
+      "boundary_alternatives": [
+        [
+          "privacy-risk-indicators",
+          "privacy-risk-normalization",
+          "privacy-random-simulation"
+        ]
+      ],
+      "caveat": "Do not substitute the utility/benefit score, privacy-risk scale or unrelated price claim for monetary loss."
+    }
+  ]
+}
