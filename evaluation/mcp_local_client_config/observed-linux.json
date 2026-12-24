@@ -1,0 +1,24 @@
+{
+  "platform": "linux",
+  "sdk_version": "2.4.1",
+  "wheel_version": "1.0.0+git.d2b119bb1884",
+  "wheel_sha256": "f2565fad05b74f86754dea55845992d6f56f3f11d7c3b4ceb00dce46600b6a36",
+  "script_sha256": "e978f5de86860b4fdc695897e94bf0aa2ad48c729bdae180866f16708794ba17",
+  "fixture_sha256": "e0ab9a5cb3d80620b3097e929574a3a9b3f7d7215d57d24ae0aa9d5293b08973",
+  "rejected_synthetic_install_cases": 4,
+  "json_windows_roundtrip": true,
+  "two_json_formats_equal": true,
+  "unknown_corpus_path_option_rejected": true,
+  "host_config_read": false,
+  "network_requests": 0,
+  "model_calls": 0,
+  "tools": [
+    "fetch",
+    "search"
+  ],
+  "search_fetch_verified": true,
+  "search_calls": 1,
+  "exact_generated_argv": true,
+  "direct_eof_exit_zero": true,
+  "fetch_calls": 1
+}
