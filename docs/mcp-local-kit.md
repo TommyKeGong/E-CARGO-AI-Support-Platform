@@ -31,7 +31,6 @@ A clean install needs official PyPI explicitly authorized or a local wheel
 directory matched to the platform. No CI publishes or triggers remotely; use the
 portable manual script.
 
-Actual test status is supplied separately by the owner/runner after the committed
-snapshot is built. Instructions for an operating system do not establish that
+[Linux acceptance](../evaluation/mcp_local_kit/observed-linux.json): two identical 52,936-byte source archives from commit `2a643d90a21445b0e581ef269de04569a0b0cd66` (SHA-256 `d35151335082d1a5e0de6b1568a8536bf44f22e5ca3c7a607289d9abe59171dc`), two independent CPython 3.12.16 temporary virtual environments, each 11 actual SDK calls and two raw JSON-RPC messages. These exercised only deliberately invented data. The broader J1 test separately used two licensed real excerpts. The parent branch later may include additional changes; verify the exact kit commit in its manifest. Instructions for an operating system do not establish that
 operating system has been tested. See the kit README and licensing notice for
 permission and source-only redistribution constraints.

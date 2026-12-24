@@ -1,0 +1,87 @@
+{
+  "archive": {
+    "builds": 2,
+    "byte_identical": true,
+    "bytes": 52936,
+    "file_count_excluding_manifest": 13,
+    "fixed_zip_metadata": true,
+    "name": "ecargo-mcp-local-kit-v1-2a643d90a214.zip",
+    "sha256": "d35151335082d1a5e0de6b1568a8536bf44f22e5ca3c7a607289d9abe59171dc",
+    "source_commit": "2a643d90a21445b0e581ef269de04569a0b0cd66",
+    "source_only_allowlist_verified": true
+  },
+  "independent_temp_workdirs": 2,
+  "limits": "Two fresh Linux Python 3.12 virtual environments, synthetic sample only, no external AI/DB/PDF. Version constraints, not an independently signed supply-chain lock. Actual SDK calls include one tool-list call.",
+  "linux_clean_runs": [
+    {
+      "clean_venv": true,
+      "dependency_freeze_sha256": "3648fd5ee26c25764b0a60ebf3a96a530f4f2fff592d1d32d63d41d78f151531",
+      "install_mode": "offline-wheel-directory",
+      "package": {
+        "file_count": 13,
+        "kit_version": "1",
+        "manifest_sha256": "10a557b9649ad96602edceeaa197547f7f2fdfb15a931f51e1cd868733f5ef3b",
+        "manifest_verified": true,
+        "source_commit": "2a643d90a21445b0e581ef269de04569a0b0cd66"
+      },
+      "smoke": {
+        "authorized_fetch_hashes_verified": 1,
+        "authorized_search_listings": 1,
+        "denied_ids_checked": 1,
+        "empty_startup": true,
+        "incorrect_principal_empty": true,
+        "mcp": "2.4.1",
+        "official_sdk_calls": 11,
+        "overlong_rejected": true,
+        "platform": "linux",
+        "python": "3.12.16",
+        "raw_stdout_jsonrpc_messages": 2,
+        "revocation_rechecked": true,
+        "status": "passed",
+        "synthetic_sample_sha256": "e0ab9a5cb3d80620b3097e929574a3a9b3f7d7215d57d24ae0aa9d5293b08973",
+        "unknown_doi_empty": true
+      },
+      "status": "passed",
+      "system_site_packages": false
+    },
+    {
+      "clean_venv": true,
+      "dependency_freeze_sha256": "3648fd5ee26c25764b0a60ebf3a96a530f4f2fff592d1d32d63d41d78f151531",
+      "install_mode": "offline-wheel-directory",
+      "package": {
+        "file_count": 13,
+        "kit_version": "1",
+        "manifest_sha256": "10a557b9649ad96602edceeaa197547f7f2fdfb15a931f51e1cd868733f5ef3b",
+        "manifest_verified": true,
+        "source_commit": "2a643d90a21445b0e581ef269de04569a0b0cd66"
+      },
+      "smoke": {
+        "authorized_fetch_hashes_verified": 1,
+        "authorized_search_listings": 1,
+        "denied_ids_checked": 1,
+        "empty_startup": true,
+        "incorrect_principal_empty": true,
+        "mcp": "2.4.1",
+        "official_sdk_calls": 11,
+        "overlong_rejected": true,
+        "platform": "linux",
+        "python": "3.12.16",
+        "raw_stdout_jsonrpc_messages": 2,
+        "revocation_rechecked": true,
+        "status": "passed",
+        "synthetic_sample_sha256": "e0ab9a5cb3d80620b3097e929574a3a9b3f7d7215d57d24ae0aa9d5293b08973",
+        "unknown_doi_empty": true
+      },
+      "status": "passed",
+      "system_site_packages": false
+    }
+  ],
+  "status": "passed",
+  "wheel_cache": {
+    "filename_size_digest_manifest_sha256": "cc2250197f461aeb8c497ec0ab25909928d483d69d651a78fb08c6fb44ce232c",
+    "included_in_zip": false,
+    "source": "Official public PyPI; downloaded before isolated offline installs",
+    "wheel_count": 28
+  },
+  "windows_macos_execution": "Not tested by this Linux receipt; separate verification required"
+}
