@@ -4,6 +4,8 @@
 
 **Status (December 24):** a [standalone protected candidate](mcp-candidate-runtime.md) serves two read-only tools against a separately provisioned PostgreSQL/pgvector database. A [pinned-excerpt receipt](mcp-evidence-receipt.md) is available to an authorized client. Real local embeddings, controlled lexical/dense/hybrid comparisons, and official TypeScript/Python interoperability have been exercised; see the [four-paper diagnostic](../evaluation/mcp_multisource_retrieval/README.md), [host matrix](mcp-host-compatibility.md), and [fixture OAuth flow](mcp-oauth-flow.md). This is not an integration with the live v15 database, a real issuer or a commercial chat host. The research results do not establish better generated answers.
 
+The separate [local operator workflow](mcp-operator.md) can grant a new explicitly approved excerpt, revoke or retire it, and replace a version transactionally on the isolated candidate database. It is not a normal MCP tool or a production intake pipeline. For up to 2,000 eligible rows an operator may explicitly select the [bounded BM25 profile](mcp-bounded-capacity.md); the default remains 500. A [matched-budget comparison](../evaluation/mcp_decomposed_search/RESULTS.md) found no complete multi-document evidence gain from splitting queries on its small test batch.
+
 **Development branch:** `feature/mcp-server`. Retain the existing website and benchmark history; defer Solution Advisor development.
 
 ## 1. Product objective
