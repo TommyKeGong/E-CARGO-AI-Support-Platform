@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-24
 
+## MCP: authorized excerpt vectors (December 24)
+
+An optional [excerpt-only cache](docs/mcp-excerpt-vectors.md) is now verified against disposable, native PostgreSQL. Only the exact allowed span reaches the injected local encoder; reader, version, text hash, source range, and model profile are rechecked at ranking. Withdrawal purges cached embeddings, preventing stale reuse on regrant. Four SDK calls plus native lifecycle tests passed on invented fixtures. This measures safety/behavior, not learned encoder retrieval quality or a public release.
+
 ## MCP: native PostgreSQL/pgvector regression (December 24)
 
 The [isolated test](evaluation/mcp_pgvector_smoke/README.md) ran the actual SQLAlchemy schema and cosine operator in native PostgreSQL 16.16 with pgvector 0.8.7. Eight fictional entries and three calls to a hand-set query-vector function exercised ranking, revoked/partial/nonmatching releases, isolated readers, and version/dimension filters. Eight real SDK tool calls and no generative calls. This is database/transport correctness, not evidence of semantic retrieval quality. No production database, model or external AI was used.
