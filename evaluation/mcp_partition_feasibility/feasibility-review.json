@@ -1,0 +1,1057 @@
+{
+  "protocol_sha256": "5c7478a8d74be6bbf07f5c88f908b719ce8527f55ed63dab124ebd2fb7496ce5",
+  "prescreen_sha256": "294f8706123ea3701ebf4607a730d0431f525f67e86bdc83a28a6a4f77dea49c",
+  "scan_sha256": "af893d91b64ad342540b9b7515aa71b391c6e4d91483c9de99deae0b4c184312",
+  "scope": "exact six preauthorized local research fixtures only; no new grant; no external transfer",
+  "review": "Single question-blind AI-assisted manual sentence/provenance review of local normalized spans; final independent reviewer not yet obtained. All 384 spans verified using exact historical interpreter with seed 0. No candidate in GMRACCF after successful provenance reconstruction. No query, answer, rank, evaluation result, retrieval/index/generation. No raw prose saved.",
+  "source_summary": {
+    "agra": {
+      "input_rows": 107,
+      "stage_counts": {
+        "a_intact_sentence": 38,
+        "no_sentence_cut": 35,
+        "parent_boundary": 2,
+        "manual_review_required": 21,
+        "difference": 9,
+        "no_space": 1,
+        "length": 1
+      },
+      "manual_hold": 4,
+      "provisional_accepted": 17,
+      "physical_pages": [
+        2,
+        6,
+        9,
+        14,
+        19,
+        21,
+        26,
+        28,
+        29,
+        30,
+        31
+      ],
+      "parent_chars": 8073,
+      "cut_distance": {
+        "min": 25,
+        "median": 48,
+        "max": 103
+      },
+      "provisional_source_gate": true
+    },
+    "training": {
+      "input_rows": 46,
+      "stage_counts": {
+        "manual_review_required": 7,
+        "a_intact_sentence": 11,
+        "difference": 5,
+        "no_sentence_cut": 21,
+        "parent_boundary": 1,
+        "length": 1
+      },
+      "manual_hold": 2,
+      "provisional_accepted": 5,
+      "physical_pages": [
+        1,
+        4,
+        9,
+        12,
+        13
+      ],
+      "parent_chars": 2389,
+      "cut_distance": {
+        "min": 21,
+        "median": 42,
+        "max": 106
+      },
+      "provisional_source_gate": false
+    },
+    "privacy": {
+      "input_rows": 48,
+      "stage_counts": {
+        "no_sentence_cut": 19,
+        "difference": 6,
+        "a_intact_sentence": 11,
+        "length": 1,
+        "manual_review_required": 8,
+        "parent_boundary": 3
+      },
+      "manual_hold": 0,
+      "provisional_accepted": 8,
+      "physical_pages": [
+        2,
+        3,
+        4,
+        20,
+        27,
+        28,
+        31
+      ],
+      "parent_chars": 4202,
+      "cut_distance": {
+        "min": 37,
+        "median": 55.0,
+        "max": 97
+      },
+      "provisional_source_gate": true
+    },
+    "maintenance": {
+      "input_rows": 64,
+      "stage_counts": {
+        "a_intact_sentence": 28,
+        "manual_review_required": 15,
+        "no_sentence_cut": 12,
+        "difference": 6,
+        "parent_boundary": 3
+      },
+      "manual_hold": 3,
+      "provisional_accepted": 12,
+      "physical_pages": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12
+      ],
+      "parent_chars": 5420,
+      "cut_distance": {
+        "min": 21,
+        "median": 52.5,
+        "max": 93
+      },
+      "provisional_source_gate": true
+    },
+    "offload": {
+      "input_rows": 50,
+      "stage_counts": {
+        "no_sentence_cut": 49,
+        "difference": 1
+      },
+      "manual_hold": 0,
+      "provisional_accepted": 0,
+      "physical_pages": [],
+      "parent_chars": 0,
+      "cut_distance": null,
+      "provisional_source_gate": false
+    },
+    "gmraccf": {
+      "input_rows": 69,
+      "stage_counts": {
+        "length": 30,
+        "no_sentence_cut": 38,
+        "no_space": 1
+      },
+      "manual_hold": 0,
+      "provisional_accepted": 0,
+      "physical_pages": [],
+      "parent_chars": 0,
+      "cut_distance": null,
+      "provisional_source_gate": false
+    }
+  },
+  "provisional_qualifying_sources": [
+    "agra",
+    "privacy",
+    "maintenance"
+  ],
+  "qualifying_parents": 37,
+  "children_across_both_arms": 148,
+  "provisional_geometry_gate": true,
+  "actual_independent_review_gate": false,
+  "next_step": "If provisional geometry gate passes, obtain independent question-blind source/cut confirmation first; no new benchmark questions or retrieval until confirmation and separate authorization.",
+  "manual_decisions": [
+    {
+      "id": "agra-aggregate-motive",
+      "source": "agra",
+      "physical_page": 2,
+      "normalized_half_open": [
+        1295,
+        1702
+      ],
+      "parent_sha256": "611b09503260fd44d505ba7d82fe5e09311a07c1510acdfadbcad9ea78041f9a",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 207,
+      "b_cut": 251,
+      "distance": 44,
+      "unicode_chars": 407,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "agra-task-complexity",
+      "source": "agra",
+      "physical_page": 2,
+      "normalized_half_open": [
+        1703,
+        2251
+      ],
+      "parent_sha256": "0ee49fdf91aa582ca06533e996e87ea80f83429a09e1a6446bcb4af7470b325a",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 275,
+      "b_cut": 300,
+      "distance": 25,
+      "unicode_chars": 548,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "agra-rbc-process",
+      "source": "agra",
+      "physical_page": 2,
+      "normalized_half_open": [
+        2967,
+        3362
+      ],
+      "parent_sha256": "88cfe4055de7ff6a557678666e95aeb7e1b4de36ecd55e743beedaf2e472ee1e",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 197,
+      "b_cut": 243,
+      "distance": 46,
+      "unicode_chars": 395,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "agra-cpm-estimate",
+      "source": "agra",
+      "physical_page": 6,
+      "normalized_half_open": [
+        33,
+        497
+      ],
+      "parent_sha256": "4f87fea58951d62dc0283ee11e66ee2657640ac445bb74dca580c900c883cd29",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 231,
+      "b_cut": 178,
+      "distance": 53,
+      "unicode_chars": 464,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "agra-assignment-estimate",
+      "source": "agra",
+      "physical_page": 6,
+      "normalized_half_open": [
+        498,
+        1092
+      ],
+      "parent_sha256": "535f20a88f0b2895786dd68df23d6a9b09243aa70f75c216ee3285ae95499949",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 296,
+      "b_cut": 347,
+      "distance": 51,
+      "unicode_chars": 594,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "agra-project-order",
+      "source": "agra",
+      "physical_page": 7,
+      "normalized_half_open": [
+        982,
+        1410
+      ],
+      "parent_sha256": "abb1bb1fa791b091d5173a6b0e4a252679377fc10a4e33b126f3ab61d3e99fed",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 214,
+      "b_cut": 293,
+      "distance": 79,
+      "unicode_chars": 428,
+      "status": "hold",
+      "category": "uncertain extraction spacing and role-list punctuation"
+    },
+    {
+      "id": "agra-bottleneck",
+      "source": "agra",
+      "physical_page": 9,
+      "normalized_half_open": [
+        432,
+        890
+      ],
+      "parent_sha256": "7850a7eb4c12cbe1a040792f577bd820075f6d299b93b61945fb00ff4cf7e9e8",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 229,
+      "b_cut": 329,
+      "distance": 100,
+      "unicode_chars": 458,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "agra-parallel-states",
+      "source": "agra",
+      "physical_page": 14,
+      "normalized_half_open": [
+        58,
+        430
+      ],
+      "parent_sha256": "74de6e5a8c14dca1a8e18037f188170a1ae6ad99b17033e461abb632b3501ae1",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 188,
+      "b_cut": 135,
+      "distance": 53,
+      "unicode_chars": 372,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "agra-advance-clock",
+      "source": "agra",
+      "physical_page": 19,
+      "normalized_half_open": [
+        127,
+        595
+      ],
+      "parent_sha256": "9eb0e86aedbf09b7daf05937fefb7aebfb80aa99a249b991771dcbf134f3b7d2",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 236,
+      "b_cut": 135,
+      "distance": 101,
+      "unicode_chars": 468,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "agra-early-release",
+      "source": "agra",
+      "physical_page": 21,
+      "normalized_half_open": [
+        175,
+        555
+      ],
+      "parent_sha256": "6c27aedaf355dfa18bbbba1b9a7b795e3979a3ccfc1c62def06a230d8c7f3da9",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 188,
+      "b_cut": 256,
+      "distance": 68,
+      "unicode_chars": 380,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "agra-unfinished-work",
+      "source": "agra",
+      "physical_page": 21,
+      "normalized_half_open": [
+        556,
+        885
+      ],
+      "parent_sha256": "dfa64595442d926de80f114a42085a416eed0d6cfebe2b855b553be38ff7dc48",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 162,
+      "b_cut": 232,
+      "distance": 70,
+      "unicode_chars": 329,
+      "status": "hold",
+      "category": "symbolic-expression context not clearly prose-only"
+    },
+    {
+      "id": "agra-adaptive-pool",
+      "source": "agra",
+      "physical_page": 21,
+      "normalized_half_open": [
+        1537,
+        2154
+      ],
+      "parent_sha256": "abca2946192cf86c86b80378a3a15fb3f50975c9a1b55af1e16d11bf23701e28",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 304,
+      "b_cut": 266,
+      "distance": 38,
+      "unicode_chars": 617,
+      "status": "hold",
+      "category": "inline symbolic notation context; conservative prose-only hold"
+    },
+    {
+      "id": "agra-exact-solver",
+      "source": "agra",
+      "physical_page": 26,
+      "normalized_half_open": [
+        1332,
+        1847
+      ],
+      "parent_sha256": "7526722c652882ae465ebb432654f31c84632cda4ba25146682ecc6a8134b09d",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 259,
+      "b_cut": 156,
+      "distance": 103,
+      "unicode_chars": 515,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "agra-exact-gap",
+      "source": "agra",
+      "physical_page": 26,
+      "normalized_half_open": [
+        1994,
+        2401
+      ],
+      "parent_sha256": "b1d43a398fe25b9fc8446ffafa7fe838bc29a22c04c0c842357167fcd7c41266",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 205,
+      "b_cut": 253,
+      "distance": 48,
+      "unicode_chars": 407,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "agra-nonchain-results",
+      "source": "agra",
+      "physical_page": 28,
+      "normalized_half_open": [
+        1501,
+        2021
+      ],
+      "parent_sha256": "431ffcb55bd77ca80080e0a29a47a1edd801f05a9604616fee3690dc18e83f62",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 262,
+      "b_cut": 304,
+      "distance": 42,
+      "unicode_chars": 520,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "agra-main-driver",
+      "source": "agra",
+      "physical_page": 28,
+      "normalized_half_open": [
+        2421,
+        2952
+      ],
+      "parent_sha256": "d3c9202af0f928b1e1267b0aa3ccf818a103a65d8c7e3090caa0f054d1aa890a",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 269,
+      "b_cut": 294,
+      "distance": 25,
+      "unicode_chars": 531,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "agra-gap-setting",
+      "source": "agra",
+      "physical_page": 29,
+      "normalized_half_open": [
+        898,
+        1328
+      ],
+      "parent_sha256": "59e816990937671c3c96dd4663bf6c7056b64bc9b83e8587bcdc1616aa609a3b",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 213,
+      "b_cut": 254,
+      "distance": 41,
+      "unicode_chars": 430,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "agra-ablation-purpose",
+      "source": "agra",
+      "physical_page": 30,
+      "normalized_half_open": [
+        3089,
+        3483
+      ],
+      "parent_sha256": "3b4ec457a380e462a42dc14d0c8c1575c61ff761d0c06df0bfc82a480285a82f",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 198,
+      "b_cut": 233,
+      "distance": 35,
+      "unicode_chars": 394,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "agra-density-trend",
+      "source": "agra",
+      "physical_page": 31,
+      "normalized_half_open": [
+        2386,
+        2924
+      ],
+      "parent_sha256": "f46cfd827834c5f11b9ebf56a1b68e6ac71f1e449422f25064538bd879a1ef16",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 270,
+      "b_cut": 209,
+      "distance": 61,
+      "unicode_chars": 538,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "agra-nonlinear",
+      "source": "agra",
+      "physical_page": 13,
+      "normalized_half_open": [
+        500,
+        1012
+      ],
+      "parent_sha256": "bc3c41ac9b908fd169c9f8bf503c02d6c6d917d137ab025bece49d5df4023910",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 256,
+      "b_cut": 325,
+      "distance": 69,
+      "unicode_chars": 512,
+      "status": "hold",
+      "category": "explicit mathematical expressions"
+    },
+    {
+      "id": "agra-rr-update",
+      "source": "agra",
+      "physical_page": 19,
+      "normalized_half_open": [
+        1018,
+        1670
+      ],
+      "parent_sha256": "ead406d9d5710ff736175be74f156316d9f4bca0215f1f85e1187b154eb7b5cd",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "a_cut": 324,
+      "b_cut": 367,
+      "distance": 43,
+      "unicode_chars": 652,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "training-abstract-growth",
+      "source": "training",
+      "physical_page": 1,
+      "normalized_half_open": [
+        1178,
+        1638
+      ],
+      "parent_sha256": "8b042ce513a92b8f8077f2bfeafa52611145d48b55eb7ed8cdc9628077f670a9",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "a_cut": 228,
+      "b_cut": 168,
+      "distance": 60,
+      "unicode_chars": 460,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "training-no-redundancy",
+      "source": "training",
+      "physical_page": 4,
+      "normalized_half_open": [
+        773,
+        1310
+      ],
+      "parent_sha256": "25428b8a0df8248674c3c0424f2976607776892553b000345db98f1f8352b686",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "a_cut": 271,
+      "b_cut": 229,
+      "distance": 42,
+      "unicode_chars": 537,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "training-experiment1",
+      "source": "training",
+      "physical_page": 7,
+      "normalized_half_open": [
+        1420,
+        1915
+      ],
+      "parent_sha256": "741ab29e3a36a9b6f0a776c9aa45ad5306fbaa0e8a2dd74c64a46d6d363ff05d",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "a_cut": 249,
+      "b_cut": 175,
+      "distance": 74,
+      "unicode_chars": 495,
+      "status": "hold",
+      "category": "symbolic parameters and irregular extracted algorithm punctuation"
+    },
+    {
+      "id": "training-working-days",
+      "source": "training",
+      "physical_page": 9,
+      "normalized_half_open": [
+        890,
+        1277
+      ],
+      "parent_sha256": "b29268315b70d6f4f1ef76201f5f4fb48b11b898a221d6eef724bfd6c8549401",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "a_cut": 194,
+      "b_cut": 173,
+      "distance": 21,
+      "unicode_chars": 387,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "training-cost-sensitivity",
+      "source": "training",
+      "physical_page": 11,
+      "normalized_half_open": [
+        908,
+        1476
+      ],
+      "parent_sha256": "280d8a553c3059afa8480d5eb022985375da858d7df188b80ac9e1d6b5a0fc4c",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "a_cut": 285,
+      "b_cut": 191,
+      "distance": 94,
+      "unicode_chars": 568,
+      "status": "hold",
+      "category": "symbolic notation and experimental table-dependent context"
+    },
+    {
+      "id": "training-contributions",
+      "source": "training",
+      "physical_page": 12,
+      "normalized_half_open": [
+        2647,
+        3066
+      ],
+      "parent_sha256": "126d800e3349ce9e0ecb67d60169ee359dd8766b978fbf5d80f29056afb0adc0",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "a_cut": 208,
+      "b_cut": 314,
+      "distance": 106,
+      "unicode_chars": 419,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "training-limitations",
+      "source": "training",
+      "physical_page": 13,
+      "normalized_half_open": [
+        3012,
+        3598
+      ],
+      "parent_sha256": "83c5cf5239fcf24035cac7a0e2d8b0d357d925bd0522905e878fcb1e2b48c5a1",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "a_cut": 292,
+      "b_cut": 263,
+      "distance": 29,
+      "unicode_chars": 586,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "privacy-assignment-type",
+      "source": "privacy",
+      "physical_page": 2,
+      "normalized_half_open": [
+        3964,
+        4402
+      ],
+      "parent_sha256": "cdf367e3dc26bed70de2e4ad89bb530c62c7eac5dd8c7c61598213b3ae35dc99",
+      "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "a_cut": 221,
+      "b_cut": 161,
+      "distance": 60,
+      "unicode_chars": 438,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "privacy-benefit-gap",
+      "source": "privacy",
+      "physical_page": 3,
+      "normalized_half_open": [
+        1276,
+        1888
+      ],
+      "parent_sha256": "069ba839e45af7be57100a4e159dd82dba5feea1b5e353abe4c877e029ed3426",
+      "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "a_cut": 311,
+      "b_cut": 367,
+      "distance": 56,
+      "unicode_chars": 612,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "privacy-approach",
+      "source": "privacy",
+      "physical_page": 3,
+      "normalized_half_open": [
+        3491,
+        4034
+      ],
+      "parent_sha256": "90edfe1db525b9427b2bbb76473119c163f8185df92f3e884af9bab122bb1851",
+      "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "a_cut": 276,
+      "b_cut": 319,
+      "distance": 43,
+      "unicode_chars": 543,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "privacy-consumer-priorities",
+      "source": "privacy",
+      "physical_page": 4,
+      "normalized_half_open": [
+        2509,
+        3161
+      ],
+      "parent_sha256": "fae24e2bf1168d000108c836d9d342063334784fdfdb916c4ca81126bd7635df",
+      "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "a_cut": 325,
+      "b_cut": 267,
+      "distance": 58,
+      "unicode_chars": 652,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "privacy-overall-results",
+      "source": "privacy",
+      "physical_page": 20,
+      "normalized_half_open": [
+        1153,
+        1423
+      ],
+      "parent_sha256": "fd03ea7a5fcc0c6ef5be5ba66731157632ab70b1dc9e3c41b077664319660e87",
+      "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "a_cut": 134,
+      "b_cut": 185,
+      "distance": 51,
+      "unicode_chars": 270,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "privacy-comparative-performance",
+      "source": "privacy",
+      "physical_page": 27,
+      "normalized_half_open": [
+        40,
+        603
+      ],
+      "parent_sha256": "87eb1996a6e1e6de6547b6eee2e39737f0d1349b2f4ea6a4c8ff4e4e8138b35a",
+      "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "a_cut": 283,
+      "b_cut": 246,
+      "distance": 37,
+      "unicode_chars": 563,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "privacy-multi-source",
+      "source": "privacy",
+      "physical_page": 28,
+      "normalized_half_open": [
+        405,
+        953
+      ],
+      "parent_sha256": "5c7ff3925dafbb5a86e64fbbe78b439c07ec3c1e40f9002dc4b2724ce3844fcd",
+      "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "a_cut": 272,
+      "b_cut": 326,
+      "distance": 54,
+      "unicode_chars": 548,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "privacy-conclusion-method",
+      "source": "privacy",
+      "physical_page": 31,
+      "normalized_half_open": [
+        605,
+        1181
+      ],
+      "parent_sha256": "990b4de31f117f691e2a497ba983f5ba6ebb42f6dd50124051016fbc00f8ecf4",
+      "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "a_cut": 289,
+      "b_cut": 386,
+      "distance": 97,
+      "unicode_chars": 576,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "maintenance-goal",
+      "source": "maintenance",
+      "physical_page": 1,
+      "normalized_half_open": [
+        1690,
+        2105
+      ],
+      "parent_sha256": "f0fc74f3887ab2ce9ed1adc211f999cc8a5f125ff3298f7c2478b51adda7b526",
+      "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "a_cut": 208,
+      "b_cut": 243,
+      "distance": 35,
+      "unicode_chars": 415,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "maintenance-ecargo-pricing",
+      "source": "maintenance",
+      "physical_page": 1,
+      "normalized_half_open": [
+        2106,
+        2571
+      ],
+      "parent_sha256": "49215af443e21dd642bb2bc393b9cffb784ecbfa7d772f020b5b3420ae543001",
+      "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "a_cut": 231,
+      "b_cut": 175,
+      "distance": 56,
+      "unicode_chars": 465,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "maintenance-fuzzy-genetic",
+      "source": "maintenance",
+      "physical_page": 1,
+      "normalized_half_open": [
+        2572,
+        3122
+      ],
+      "parent_sha256": "6fc0bc4237780b61274ae7dbbc7ca5bd59992aa6ffde2ae8c71f925180833682",
+      "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "a_cut": 274,
+      "b_cut": 227,
+      "distance": 47,
+      "unicode_chars": 550,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "maintenance-satisfaction-method",
+      "source": "maintenance",
+      "physical_page": 3,
+      "normalized_half_open": [
+        1163,
+        1478
+      ],
+      "parent_sha256": "927aa875a71072d8c82dec9383171c4be6acfe5f8942266c02672f32ed8e85b4",
+      "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "a_cut": 156,
+      "b_cut": 202,
+      "distance": 46,
+      "unicode_chars": 315,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "maintenance-research-gap",
+      "source": "maintenance",
+      "physical_page": 3,
+      "normalized_half_open": [
+        2732,
+        3109
+      ],
+      "parent_sha256": "717bede2c2a638aba56ea543a66632080528844634e49647087fa33e1673e0c8",
+      "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "a_cut": 189,
+      "b_cut": 116,
+      "distance": 73,
+      "unicode_chars": 377,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "maintenance-balance",
+      "source": "maintenance",
+      "physical_page": 3,
+      "normalized_half_open": [
+        3110,
+        3556
+      ],
+      "parent_sha256": "f01835d6e79048dfe49703c1cd7f9d5a04c17d061de87050671a567512792eb8",
+      "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "a_cut": 221,
+      "b_cut": 196,
+      "distance": 25,
+      "unicode_chars": 446,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "maintenance-formalization",
+      "source": "maintenance",
+      "physical_page": 4,
+      "normalized_half_open": [
+        2793,
+        3378
+      ],
+      "parent_sha256": "4058428f9f79b14ebf41b24f35a1b8c7da7e3e72dfd55bdae84d79bb16915fca",
+      "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "a_cut": 296,
+      "b_cut": 238,
+      "distance": 58,
+      "unicode_chars": 585,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "maintenance-allocations",
+      "source": "maintenance",
+      "physical_page": 5,
+      "normalized_half_open": [
+        468,
+        997
+      ],
+      "parent_sha256": "eaf9fc45951a4d52f86655888627f0f6b303c2bf1ba6dd1a7f7a8d0babdfe097",
+      "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "a_cut": 264,
+      "b_cut": 303,
+      "distance": 39,
+      "unicode_chars": 529,
+      "status": "hold",
+      "category": "explicit inline mathematical equalities and uncertain subscript extraction"
+    },
+    {
+      "id": "maintenance-evaluation",
+      "source": "maintenance",
+      "physical_page": 5,
+      "normalized_half_open": [
+        1120,
+        1660
+      ],
+      "parent_sha256": "e5c08f5dad234c254a3881d567648ae95cdaef23c1f71f4e7d7bd893cf8f8a71",
+      "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "a_cut": 270,
+      "b_cut": 236,
+      "distance": 34,
+      "unicode_chars": 540,
+      "status": "hold",
+      "category": "uncertain extracted notation/subscript spacing"
+    },
+    {
+      "id": "maintenance-separate-metrics",
+      "source": "maintenance",
+      "physical_page": 5,
+      "normalized_half_open": [
+        1765,
+        2159
+      ],
+      "parent_sha256": "69c70c472a8df70b1d28e5c76aa6af5c22c57822b85bbb322bb7e50ff51891c7",
+      "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "a_cut": 196,
+      "b_cut": 130,
+      "distance": 66,
+      "unicode_chars": 394,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "maintenance-speed-price",
+      "source": "maintenance",
+      "physical_page": 6,
+      "normalized_half_open": [
+        2742,
+        3198
+      ],
+      "parent_sha256": "3f195f03c4af4ddafe35f7b5fde4bfaec73b808f854d44afb004b78a250871aa",
+      "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "a_cut": 229,
+      "b_cut": 164,
+      "distance": 65,
+      "unicode_chars": 456,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "maintenance-price-information",
+      "source": "maintenance",
+      "physical_page": 9,
+      "normalized_half_open": [
+        862,
+        1289
+      ],
+      "parent_sha256": "8a3d92c4a633add7c3ea92c19f66288af57d68c07f011331486539ee14b5e589",
+      "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "a_cut": 213,
+      "b_cut": 164,
+      "distance": 49,
+      "unicode_chars": 427,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "maintenance-objective-conflict",
+      "source": "maintenance",
+      "physical_page": 9,
+      "normalized_half_open": [
+        1290,
+        1878
+      ],
+      "parent_sha256": "9f1e6230341c8bc1e77f369d53ae1219758c311432906253c1fca1f1ded68f1b",
+      "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "a_cut": 296,
+      "b_cut": 203,
+      "distance": 93,
+      "unicode_chars": 588,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "maintenance-feasible-coding",
+      "source": "maintenance",
+      "physical_page": 12,
+      "normalized_half_open": [
+        170,
+        572
+      ],
+      "parent_sha256": "2945b185c1066012cda21e732fb41f3e7906261a4bbde7646c2a9c1d31f65368",
+      "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "a_cut": 203,
+      "b_cut": 224,
+      "distance": 21,
+      "unicode_chars": 402,
+      "status": "provisional_accept",
+      "category": "authorial coherent English prose and complete sentence evidence on both sides of each frozen cut; no closer unambiguous sentence cut observed"
+    },
+    {
+      "id": "maintenance-fitness-fallback",
+      "source": "maintenance",
+      "physical_page": 13,
+      "normalized_half_open": [
+        36,
+        453
+      ],
+      "parent_sha256": "d7850662785805f871a34a49a276f9db2bad52c5787bf9afc5cc7e099d5dc913",
+      "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "a_cut": 210,
+      "b_cut": 176,
+      "distance": 34,
+      "unicode_chars": 417,
+      "status": "hold",
+      "category": "explicit inline mathematical equality"
+    }
+  ],
+  "reproduction": {
+    "command": "PYTHONHASHSEED=0 PYTHONPATH=backend:. ../.venv/bin/python -B evaluation/mcp_partition_feasibility/scan.py --output",
+    "loader_checks": {
+      "exact_historical_venv_seed0": 384,
+      "seed1": 384,
+      "seed2": 384,
+      "random_seed": 384
+    },
+    "historical_venv": {
+      "python": "3.12.16",
+      "pypdf": "6.21.4",
+      "fontTools_present": false
+    },
+    "initial_system_interpreter": {
+      "python": "3.12.16",
+      "pypdf": "6.21.4",
+      "fontTools_present": true,
+      "loader_error": "Exact normalized excerpt differs",
+      "mismatches": "30 GMRACCF page digest failures; 3 also span digest; other 315 passed"
+    },
+    "diagnosis": "Environment-sensitive extraction; optional fontTools difference observed, causal attribution not established. No metadata or frozen geometry adjusted. Initial metadata-only diagnostics preserved. All 315 non-GMRACCF rows identical across environments.",
+    "initial_prescreen_sha256": "d63f02de8f435130b341002be26baa5772bbc2e7e1a1e122c3fa04479041b9fd",
+    "initial_review_sha256": "a13dce69e675bbc8cb4bd6dc42b264765d76e117b98008950d0f9da1767fa08c"
+  }
+}

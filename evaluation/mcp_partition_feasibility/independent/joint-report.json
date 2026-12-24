@@ -1,0 +1,296 @@
+{
+  "protocol_sha256": "5c7478a8d74be6bbf07f5c88f908b719ce8527f55ed63dab124ebd2fb7496ce5",
+  "prescreen_sha256": "294f8706123ea3701ebf4607a730d0431f525f67e86bdc83a28a6a4f77dea49c",
+  "first_review_sha256": "2708cdd5497e5de287662d837d6743266de1ea9732a9cda214fac0bd16ab989c",
+  "second_review_sha256": "28f6f2b0b49f16329d7612d3cea32cd36a6aff567d60aadeebcb986ec9831138",
+  "scope": "Two AI manual independent decisions intersected without renegotiation; same familiar sources, not human expert and no external authorization. Geometry only.",
+  "sources": {
+    "agra": {
+      "original_parents": 107,
+      "mechanical_candidates": 21,
+      "first_accept": 17,
+      "second_accept": 20,
+      "joint_accept": 17,
+      "joint_pages": [
+        2,
+        6,
+        9,
+        14,
+        19,
+        21,
+        26,
+        28,
+        29,
+        30,
+        31
+      ],
+      "joint_source_gate": true,
+      "joint_original_chars": 8073,
+      "cut_distance": {
+        "min": 25,
+        "median": 48,
+        "max": 103
+      },
+      "mechanical_hold_categories": {
+        "a_intact_sentence": 38,
+        "no_sentence_cut": 35,
+        "parent_boundary": 2,
+        "difference": 9,
+        "no_space": 1,
+        "length": 1
+      },
+      "joint_nonaccept": 4
+    },
+    "training": {
+      "original_parents": 46,
+      "mechanical_candidates": 7,
+      "first_accept": 5,
+      "second_accept": 7,
+      "joint_accept": 5,
+      "joint_pages": [
+        1,
+        4,
+        9,
+        12,
+        13
+      ],
+      "joint_source_gate": false,
+      "joint_original_chars": 2389,
+      "cut_distance": {
+        "min": 21,
+        "median": 42,
+        "max": 106
+      },
+      "mechanical_hold_categories": {
+        "a_intact_sentence": 11,
+        "difference": 5,
+        "no_sentence_cut": 21,
+        "parent_boundary": 1,
+        "length": 1
+      },
+      "joint_nonaccept": 2
+    },
+    "privacy": {
+      "original_parents": 48,
+      "mechanical_candidates": 8,
+      "first_accept": 8,
+      "second_accept": 8,
+      "joint_accept": 8,
+      "joint_pages": [
+        2,
+        3,
+        4,
+        20,
+        27,
+        28,
+        31
+      ],
+      "joint_source_gate": true,
+      "joint_original_chars": 4202,
+      "cut_distance": {
+        "min": 37,
+        "median": 55.0,
+        "max": 97
+      },
+      "mechanical_hold_categories": {
+        "no_sentence_cut": 19,
+        "difference": 6,
+        "a_intact_sentence": 11,
+        "length": 1,
+        "parent_boundary": 3
+      },
+      "joint_nonaccept": 0
+    },
+    "maintenance": {
+      "original_parents": 64,
+      "mechanical_candidates": 15,
+      "first_accept": 12,
+      "second_accept": 13,
+      "joint_accept": 12,
+      "joint_pages": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12
+      ],
+      "joint_source_gate": true,
+      "joint_original_chars": 5420,
+      "cut_distance": {
+        "min": 21,
+        "median": 52.5,
+        "max": 93
+      },
+      "mechanical_hold_categories": {
+        "a_intact_sentence": 28,
+        "no_sentence_cut": 12,
+        "difference": 6,
+        "parent_boundary": 3
+      },
+      "joint_nonaccept": 3
+    },
+    "offload": {
+      "original_parents": 50,
+      "mechanical_candidates": 0,
+      "first_accept": 0,
+      "second_accept": 0,
+      "joint_accept": 0,
+      "joint_pages": [],
+      "joint_source_gate": false,
+      "joint_original_chars": 0,
+      "cut_distance": null,
+      "mechanical_hold_categories": {
+        "no_sentence_cut": 49,
+        "difference": 1
+      },
+      "joint_nonaccept": 0
+    },
+    "gmraccf": {
+      "original_parents": 69,
+      "mechanical_candidates": 0,
+      "first_accept": 0,
+      "second_accept": 0,
+      "joint_accept": 0,
+      "joint_pages": [],
+      "joint_source_gate": false,
+      "joint_original_chars": 0,
+      "cut_distance": null,
+      "mechanical_hold_categories": {
+        "length": 30,
+        "no_sentence_cut": 38,
+        "no_space": 1
+      },
+      "joint_nonaccept": 0
+    }
+  },
+  "joint_accepted_total_before_source_gate": 42,
+  "joint_qualifying_sources": [
+    "agra",
+    "privacy",
+    "maintenance"
+  ],
+  "joint_bank_parent_count": 37,
+  "joint_child_count_all_arms": 148,
+  "equal_counts_and_characters": {
+    "agra": {
+      "a": {
+        "rows": 34,
+        "chars": 8073
+      },
+      "b": {
+        "rows": 34,
+        "chars": 8073
+      }
+    },
+    "privacy": {
+      "a": {
+        "rows": 16,
+        "chars": 4202
+      },
+      "b": {
+        "rows": 16,
+        "chars": 4202
+      }
+    },
+    "maintenance": {
+      "a": {
+        "rows": 24,
+        "chars": 5420
+      },
+      "b": {
+        "rows": 24,
+        "chars": 5420
+      }
+    },
+    "overall": {
+      "a": {
+        "rows": 74,
+        "chars": 17695
+      },
+      "b": {
+        "rows": 74,
+        "chars": 17695
+      }
+    }
+  },
+  "joint_parent_blind_sha256": "5b02bef9b8aa57e0d270d11e715156ee152f58da63bebc474d737e9f6cb63442",
+  "joint_children_sha256": "c37a3e6570cfa4b247ce4052d9bc5eccccfe5ce57c5906cb7d808e1da3782ce6",
+  "exclusions_at_manual_review": [
+    {
+      "id": "agra-project-order",
+      "source": "agra",
+      "first_status": "hold",
+      "first_category": "uncertain extraction spacing and role-list punctuation",
+      "second_status": "accept",
+      "second_reason": "Both source ends delimit complete authorial prose; selected B cut is a genuine terminal sentence boundary; each arm half keeps an intact English sentence. References to tables/figures or simple technical symbols in prose do not themselves constitute a table, caption or equation."
+    },
+    {
+      "id": "agra-unfinished-work",
+      "source": "agra",
+      "first_status": "hold",
+      "first_category": "symbolic-expression context not clearly prose-only",
+      "second_status": "accept",
+      "second_reason": "Both source ends delimit complete authorial prose; selected B cut is a genuine terminal sentence boundary; each arm half keeps an intact English sentence. References to tables/figures or simple technical symbols in prose do not themselves constitute a table, caption or equation."
+    },
+    {
+      "id": "agra-adaptive-pool",
+      "source": "agra",
+      "first_status": "hold",
+      "first_category": "inline symbolic notation context; conservative prose-only hold",
+      "second_status": "accept",
+      "second_reason": "Both source ends delimit complete authorial prose; selected B cut is a genuine terminal sentence boundary; each arm half keeps an intact English sentence. References to tables/figures or simple technical symbols in prose do not themselves constitute a table, caption or equation."
+    },
+    {
+      "id": "agra-nonlinear",
+      "source": "agra",
+      "first_status": "hold",
+      "first_category": "explicit mathematical expressions",
+      "second_status": "hold_equation_content",
+      "second_reason": "Contains a displayed-in-prose mathematical expression spanning the artificial cut; conservative prose-only screen."
+    },
+    {
+      "id": "training-experiment1",
+      "source": "training",
+      "first_status": "hold",
+      "first_category": "symbolic parameters and irregular extracted algorithm punctuation",
+      "second_status": "accept",
+      "second_reason": "Both source ends delimit complete authorial prose; selected B cut is a genuine terminal sentence boundary; each arm half keeps an intact English sentence. References to tables/figures or simple technical symbols in prose do not themselves constitute a table, caption or equation."
+    },
+    {
+      "id": "training-cost-sensitivity",
+      "source": "training",
+      "first_status": "hold",
+      "first_category": "symbolic notation and experimental table-dependent context",
+      "second_status": "accept",
+      "second_reason": "Both source ends delimit complete authorial prose; selected B cut is a genuine terminal sentence boundary; each arm half keeps an intact English sentence. References to tables/figures or simple technical symbols in prose do not themselves constitute a table, caption or equation."
+    },
+    {
+      "id": "maintenance-allocations",
+      "source": "maintenance",
+      "first_status": "hold",
+      "first_category": "explicit inline mathematical equalities and uncertain subscript extraction",
+      "second_status": "hold_equation_content",
+      "second_reason": "Contains two actual inline assignment equations rather than exclusively explanatory prose; conservative equation exclusion."
+    },
+    {
+      "id": "maintenance-evaluation",
+      "source": "maintenance",
+      "first_status": "hold",
+      "first_category": "uncertain extracted notation/subscript spacing",
+      "second_status": "accept",
+      "second_reason": "Both source ends delimit complete authorial prose; selected B cut is a genuine terminal sentence boundary; each arm half keeps an intact English sentence. References to tables/figures or simple technical symbols in prose do not themselves constitute a table, caption or equation."
+    },
+    {
+      "id": "maintenance-fitness-fallback",
+      "source": "maintenance",
+      "first_status": "hold",
+      "first_category": "explicit inline mathematical equality",
+      "second_status": "hold_equation_content",
+      "second_reason": "Contains a symbolic equality condition embedded in the final sentence; conservative equation exclusion applied consistently."
+    }
+  ],
+  "strict_geometry_gate": true,
+  "quality_or_retrieval_validated": false
+}
