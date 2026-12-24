@@ -1,0 +1,20 @@
+{
+  "sdk": "2.4.1",
+  "http_client": "httpx2 2.18.2",
+  "test_methods_passed": 4,
+  "test_methods_failed": 0,
+  "authority_transport": "MockTransport invented responses",
+  "actual_sdk_resource_transport": "in-process ASGI",
+  "authority_requests_in_sdk_fixture": 4,
+  "anonymous_401": true,
+  "rfc9728_resource_and_issuer_match": true,
+  "authorized_search_and_exact_fetch": true,
+  "unauthorized_fixture_fetch_denied": true,
+  "fresh_revoked_token_401": true,
+  "real_idp_connections": 0,
+  "real_credentials_read": false,
+  "external_host_calls": 0,
+  "generation_calls": 0,
+  "production_changes": false,
+  "enabled_by_default": false
+}
