@@ -109,7 +109,21 @@ class Settings:
     max_visible: int = 500
 
 
-def read_settings(config_path: Path) -> Settings:
+def _local_https_resource(value: str):
+    """Explicit local TLS profile, never a public hostname or implicit listener."""
+    u = urlsplit(value)
+    if (
+        u.scheme != "https"
+        or u.hostname != "127.0.0.1"
+        or u.port is None
+        or not 1 <= u.port <= 65535
+        or value != f"https://127.0.0.1:{u.port}/mcp"
+    ):
+        raise ValueError("Candidate requires explicit HTTPS loopback resource")
+    return u.port
+
+
+def read_settings(config_path: Path, *, transport_profile: str = "loopback") -> Settings:
     doc = _object(config_path)
     common = {
         "issuer",
@@ -163,8 +177,15 @@ def read_settings(config_path: Path) -> Settings:
         or not doc["registry"]
     ):
         raise ValueError("Invalid candidate settings")
-    _loopback_resource(doc["resource"])
+    if transport_profile == "loopback":
+        _loopback_resource(doc["resource"])
+    elif transport_profile == "local_https":
+        _local_https_resource(doc["resource"])
+    else:
+        raise ValueError("Invalid explicit transport profile")
     issuer = urlsplit(doc["issuer"])
+    if transport_profile == "local_https" and issuer.scheme != "https":
+        raise ValueError("Local HTTPS profile requires HTTPS issuer")
     if (
         not issuer.hostname
         or issuer.query
@@ -403,11 +424,11 @@ class SafeEvidenceService(EvidenceService):
             raise ToolError("Service unavailable") from None
 
 
-def build_candidate(config_path: str | Path):
+def build_candidate(config_path: str | Path, *, transport_profile: str = "loopback"):
     """Build only after mandatory model, registry, PG and reader preflights pass."""
     engine = None
     try:
-        settings = read_settings(Path(config_path))
+        settings = read_settings(Path(config_path), transport_profile=transport_profile)
         verifier = RegistryVerifier(settings)
         read_registry(settings)
         engine = create_engine(
