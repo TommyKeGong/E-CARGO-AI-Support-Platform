@@ -7,6 +7,23 @@ from .operator_input import Excerpt, exact_dict, principals
 from .service import Evidence
 
 
+def evidence_for_entry(item, body):
+    locator = f"p{item.page}:{item.low}-{item.high}"
+    evidence = Evidence(
+        item.source_key,
+        item.artifact_sha,
+        locator,
+        item.title,
+        body,
+        item.citation_base + ("#page=" + str(item.page) if item.source_type == "cc-by-pdf" else ""),
+        item.page,
+        item.doi,
+        attribution=item.attribution,
+        license_url=item.license_url,
+    )
+    return evidence
+
+
 class ReviewedLoader:
     def __init__(self, catalog: ApprovalCatalog):
         self.catalog = catalog
@@ -20,20 +37,7 @@ class ReviewedLoader:
             raise ValueError("Requested edition/excerpt differs from reviewed scope")
         callers = principals(row["principals"], allowed & frozenset(item.recipients))
         body = self.catalog.text(item)
-        locator = f"p{item.page}:{item.low}-{item.high}"
-        evidence = Evidence(
-            item.source_key,
-            item.artifact_sha,
-            locator,
-            item.title,
-            body,
-            item.citation_base
-            + ("#page=" + str(item.page) if item.source_type == "cc-by-pdf" else ""),
-            item.page,
-            item.doi,
-            attribution=item.attribution,
-            license_url=item.license_url,
-        )
+        evidence = evidence_for_entry(item, body)
         approval = {
             "catalog_sha": self.catalog.sha,
             "catalog_id": self.catalog.id,
