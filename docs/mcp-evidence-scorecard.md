@@ -53,3 +53,16 @@ This single-source test used six editions and 384 eligible excerpts in a local b
 ## Independent six-source depth diagnostic (T2)
 
 [Results by fixed reviewer and method](../evaluation/mcp_candidate_depth/scoring/RESULTS.md) and [identical rank replay](../evaluation/mcp_candidate_depth/capture-comparison.json). Fourteen new question families (12 source-answerable + two controls), 384 authorized excerpts and two pre-rank, non-expert source judgments. All methods returned the target paper in their real Top5 for each of the 12 positive families. At the actual three-excerpt/2,400-character budget, complete claim evidence was 2/12 BM25, 1/12 Dense and 1/12 Hybrid under both judgments. The entire current approved bank itself covered 4/12 or 5/12 depending on reviewer. If labels were known, rearranging the private Hybrid Top20 under exactly the same public output budget *could* reach 3/12 or 4/12; the tested public service did not deliver those hindsight gains. Both controls retrieved related passages without establishing the requested measurements. Two independent rebuilt runs each made 42 actual searches and 210 actual public fetches; 840 separate private candidate-ID rechecks per run were not additional public fetches. No generated answers, production traffic or new public tool.
+
+## Equal-source passage-boundary test (V2)
+
+The question was whether splitting the **same allowed text** at a nearby sentence boundary, rather than at a word near its midpoint, delivers more of a claim intact. We changed no ranking formula. Both arms contained exactly 74 passages and 17,695 normalized Unicode characters from the same 37 reviewed parent intervals in three fixed paper editions. Each used BM25, five retrieved items and a rank-order simulated budget of up to three passages/2,400 characters. A genuine MCP client searched and fetched the candidates; it did not generate an answer.
+
+| Complete evidence in the three-passage pack | Midpoint | Sentence boundary |
+| --- | ---: | ---: |
+| Original source-conditioned editorial labels | 2/9 | 5/9 |
+| Independently written source labels, same questions | 2/9 | 4/9 |
+
+The second reviewer saw the original unsplit passages and questions, not the first review or search results. The three bank-insufficient controls returned related candidates in both arms; that is not evidence of a correct response or a hallucination. Four independently initialized databases in AB/BA order gave identical rank sequences; these repeats are not more question families. Source-ranking and packed-support scores, the one partial-claim regression, measured tool-call costs and exact-coordinate caveats are preserved in the [formal report and per-question CSVs](../evaluation/mcp_partition_metrics/FORMAL-REPORT.md).
+
+This is an encouraging mechanism test in a deliberately evidence-conditioned small sample, not a broadly representative improvement or an E-CARGO-specific algorithm. The [independently preregistered natural-question check](../evaluation/mcp_natural_boundary/PROTOCOL.md) uses the same unchanged system but asks questions authored from paper titles alone. Keep its eventual result separate; do not pool the two question sets.
