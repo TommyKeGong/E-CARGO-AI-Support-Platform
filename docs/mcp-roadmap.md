@@ -2,7 +2,7 @@
 
 **Decision date:** December 23, 2026.
 
-**Status (December 24):** the [synthetic-only local prototype](mcp-local-preview.md) now implements protocol-neutral search/fetch and stateless Streamable HTTP. Its official SDK client was tested over loopback; the live scholarly index, hosted client connections, and deployment remain unverified.
+**Status (December 24):** the [local prototype](mcp-local-preview.md) implements protocol-neutral search/fetch and Streamable HTTP. The official SDK client was tested over loopback with synthetic data and an isolated [two-paper licensed smoke test](../evaluation/mcp_licensed_smoke/README.md). The live v15 database, remote authentication, hosted-client interoperability and deployment remain unverified.
 
 **Development branch:** `feature/mcp-server`. Retain the existing website and benchmark history; defer Solution Advisor development.
 

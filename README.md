@@ -8,7 +8,7 @@ The E-CARGO AI Platform aims to connect E-CARGO and Role-Based Collaboration (RB
 
 The next development track exposes authorized E-CARGO literature through a read-only Model Context Protocol (MCP) service. Users of compatible AI clients, such as ChatGPT or Claude where custom connections are available, will be able to search and fetch citable evidence from the shared index while their own AI handles conversation and answer generation. This path will not invoke the platform's Qwen or require the platform to collect the user's model API key. Client eligibility, access policies and usage limits still apply.
 
-**Status: [runnable local prototype](docs/mcp-local-preview.md).** The official MCP SDK client can search and fetch invented, export-approved evidence over loopback HTTP. This is not yet a deployed literature connector: the live scholarly index, remote OAuth, and real AI hosts have not been connected. The existing Research Copilot website is unchanged; Solution Advisor remains lower priority.
+**Status: [runnable local prototype](docs/mcp-local-preview.md).** The official MCP SDK client can search and fetch invented, export-approved evidence over loopback HTTP. A separate [two-paper test](evaluation/mcp_licensed_smoke/README.md) verified that a local SDK client can retrieve approved, edition-checked passages and their publisher page links. This is not yet a deployed literature connector: the live scholarly index, remote OAuth, and real AI hosts have not been connected. The existing Research Copilot website is unchanged; Solution Advisor remains lower priority.
 
 See the [MCP roadmap](docs/mcp-roadmap.md) for architecture, tool contracts, authorization and source-rights boundaries, stages and acceptance tests.
 

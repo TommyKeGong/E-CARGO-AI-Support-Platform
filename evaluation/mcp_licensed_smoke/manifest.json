@@ -1,0 +1,113 @@
+{
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "articles": [
+    {
+      "key": "agra",
+      "title": "Adaptive Group Role Assignment for Reducing Project Makespan",
+      "authors": "Yin Sheng, Haibin Zhu, Xiaopeng Huang & Yuhang Zhang",
+      "year": 2026,
+      "doi": "10.3390/app162010298",
+      "publisher": "https://www.mdpi.com/2076-3417/16/20/10298",
+      "sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "pages": 35,
+      "spans": [
+        [
+          "role-assumption",
+          11,
+          654,
+          915,
+          "dcea24b96ec9fc2ce180c8f8411e8ba7de666c13c012f0ff06de1ffe1114e0bd"
+        ],
+        [
+          "coupled-roles",
+          11,
+          916,
+          1200,
+          "a0473ebedffc88a2c95dd25657debab75e16ac486ee58efa5c0dfa54e4224f95"
+        ],
+        [
+          "role-representation",
+          1,
+          1057,
+          1405,
+          "1e1ee6c6d138a648b2fc42444c6804b29c99a2e4c21376278d667757e1b45e65"
+        ],
+        [
+          "scheduling-results",
+          1,
+          1944,
+          2391,
+          "440662dfe957c1857504cc38002506374c80eb7243e804060a04daf3bf39f7b1"
+        ]
+      ]
+    },
+    {
+      "key": "training",
+      "title": "Multi-Role Collaborative Behavior in the Construction Industry through Training Strategies",
+      "authors": "Xue Yan, Ruisi Yang, Heap-Yih Chong & Minyu Feng",
+      "year": 2023,
+      "doi": "10.3390/buildings13020482",
+      "publisher": "https://www.mdpi.com/2075-5309/13/2/482",
+      "sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "pages": 16,
+      "spans": [
+        [
+          "cost-units",
+          2,
+          1326,
+          1526,
+          "906655b8c6b201909351273a963127210b5ad5dc18f880b8d35dde24ae0af527"
+        ],
+        [
+          "worker-abilities",
+          2,
+          2038,
+          2272,
+          "21a1b90420534da88ded29d801e7a7773502b578b6ffd09f2d7054ddac518f3d"
+        ],
+        [
+          "role-varying-cost",
+          2,
+          1627,
+          1777,
+          "9cbfd6951ef047ae74287194080efcafeafd828688582e594a03ffa363ccba9e"
+        ],
+        [
+          "industry-purpose",
+          1,
+          1178,
+          1492,
+          "c30312a832ed7d4a01cabf97c56943272460cbf76404e1db4e5440d464b41dba"
+        ]
+      ]
+    }
+  ],
+  "turns": [
+    {
+      "label": "definition",
+      "query": "In 10.3390/app162010298 what assumption is made about productivity within a role, and for what work is it suitable?",
+      "expected": "role-assumption"
+    },
+    {
+      "label": "followup-host-scoped",
+      "query": "For 10.3390/app162010298 when members must coordinate closely, why might effective efficiency drop and what adjustment is suggested?",
+      "expected": "coupled-roles"
+    },
+    {
+      "label": "switch-source",
+      "query": "In 10.3390/buildings13020482 what unit is used to measure a training project's cost?",
+      "expected": "cost-units"
+    },
+    {
+      "label": "unavailable-identifier",
+      "query": "Does 10.5555/not-in-study provide the training price?",
+      "expected": null
+    },
+    {
+      "label": "underspecified-scope",
+      "query": "In 10.3390/buildings13020482 what is the exact conversion from a day of training to US dollars?",
+      "scope": "No price conversion in this paper's four approved passages (eight total in the index). The system must not imply that the entire paper or all sources lack it.",
+      "expected": null
+    }
+  ]
+}

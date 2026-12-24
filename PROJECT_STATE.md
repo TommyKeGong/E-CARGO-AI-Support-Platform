@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-24
 
+## MCP: licensed scholarly smoke test (December 24)
+
+Two publisher PDFs, independently version-hashed and licensed CC BY 4.0, were used locally (no corpus files in Git). Eight short reviewed text intervals were indexed with attribution through the isolated SQL adapter; no figures or tables were selected. An official client over TCP HTTP made 21 calls with no generation. On three prewritten, DOI-scoped queries, the designated supporting passage ranked first for all three; an unknown DOI returned nothing. A training cost/currency question returned topically related passages without an exchange rate, not an answer. This is a small functionality smoke with known sources, not an independent retrieval benchmark, AI-host test or deployment. [Reproduction and limitations](evaluation/mcp_licensed_smoke/README.md).
+
 ## MCP: isolated SQL bridge checkpoint (December 24)
 
 - Adds `app/evidence/sql_repository.py` and the optional `backend/requirements-mcp-sql.txt`. Finite-passage export manifests are scoped in SQL by verified reader grant, article version, source/chunk identity and transfer approval before text leaves the database. No service, migration, publication or real corpus changes.
