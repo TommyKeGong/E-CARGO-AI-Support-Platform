@@ -19,6 +19,8 @@ For an offline check that the published scholarly evaluation numbers really reco
 
 ## Before inviting someone in ChatGPT or Claude
 
+The qualified launcher explicitly restricts its canonical resource to loopback in both the ordinary HTTP and the isolated HTTPS profiles. Its token verifier also assumes preconfigured signing keys, RFC 9068 style access-token claims and a currently active local issuance record. A new real provider or external canonical host is not enabled by changing DNS alone. The remote pilot needs a separate ingress and an actually compatible token lifecycle; an existing website login does not demonstrate either.
+
 There is **no public MCP URL to paste yet**. A remote AI host cannot connect to an operator's `127.0.0.1`. Do not expose the test issuer, copy a bearer token into a URL, publish a private PDF, or point a test command at the website's database.
 
 | Owner decision | What a private pilot needs |
