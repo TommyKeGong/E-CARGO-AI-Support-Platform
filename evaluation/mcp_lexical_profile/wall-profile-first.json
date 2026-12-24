@@ -1,0 +1,2028 @@
+{
+  "scope": "invented existing H1 fixture, no model, external host or live DB",
+  "cohorts": [
+    {
+      "protocol": "2026-07-28",
+      "schema_sha256": "7ab5cdef0312562a796b5f63af6cf98d1a158831ff3844ebd8ab973cfe429653",
+      "latency": {
+        "first_broad": {
+          "n": 1,
+          "p50_ms": 87.055,
+          "p95_ms": 87.055,
+          "min_ms": 87.055,
+          "max_ms": 87.055
+        },
+        "warm_broad": {
+          "n": 12,
+          "p50_ms": 31.745,
+          "p95_ms": 108.363,
+          "min_ms": 29.994,
+          "max_ms": 108.363
+        },
+        "warm_doi": {
+          "n": 8,
+          "p50_ms": 10.841,
+          "p95_ms": 13.791,
+          "min_ms": 8.785,
+          "max_ms": 13.791
+        },
+        "warm_fetch": {
+          "n": 8,
+          "p50_ms": 8.842,
+          "p95_ms": 17.543,
+          "min_ms": 7.903,
+          "max_ms": 17.543
+        },
+        "concurrent_broad": {
+          "n": 16,
+          "p50_ms": 108.765,
+          "p95_ms": 238.418,
+          "min_ms": 52.17,
+          "max_ms": 238.418
+        }
+      },
+      "calls": {
+        "first_broad": 1,
+        "warm_broad": 12,
+        "warm_doi": 8,
+        "warm_fetch": 8,
+        "concurrent_broad": 16
+      },
+      "wave_latency": {
+        "n": 4,
+        "p50_ms": 130.49,
+        "p95_ms": 238.65,
+        "min_ms": 109.923,
+        "max_ms": 238.65
+      },
+      "unexpected_errors": 0,
+      "negative_controls": true,
+      "full_expected_result_verified": true,
+      "server_peak_rss_kib": 111488,
+      "n": 500,
+      "cap": 500,
+      "instrumented": false,
+      "startup_to_ready_ms": 1619.3174079999153
+    },
+    {
+      "protocol": "2026-07-28",
+      "schema_sha256": "7ab5cdef0312562a796b5f63af6cf98d1a158831ff3844ebd8ab973cfe429653",
+      "latency": {
+        "first_broad": {
+          "n": 1,
+          "p50_ms": 156.846,
+          "p95_ms": 156.846,
+          "min_ms": 156.846,
+          "max_ms": 156.846
+        },
+        "warm_broad": {
+          "n": 3,
+          "p50_ms": 98.503,
+          "p95_ms": 103.114,
+          "min_ms": 66.303,
+          "max_ms": 103.114
+        },
+        "warm_doi": {
+          "n": 3,
+          "p50_ms": 22.807,
+          "p95_ms": 38.092,
+          "min_ms": 21.925,
+          "max_ms": 38.092
+        },
+        "warm_fetch": {
+          "n": 3,
+          "p50_ms": 42.899,
+          "p95_ms": 44.704,
+          "min_ms": 29.67,
+          "max_ms": 44.704
+        },
+        "concurrent_broad": {
+          "n": 0
+        }
+      },
+      "calls": {
+        "first_broad": 1,
+        "warm_broad": 3,
+        "warm_doi": 3,
+        "warm_fetch": 3,
+        "concurrent_broad": 0
+      },
+      "wave_latency": {
+        "n": 0
+      },
+      "unexpected_errors": 0,
+      "negative_controls": false,
+      "full_expected_result_verified": true,
+      "server_peak_rss_kib": 111112,
+      "n": 500,
+      "cap": 500,
+      "instrumented": true,
+      "startup_to_ready_ms": 1868.9861050006584,
+      "instrumentation": [
+        {
+          "kind": "broad",
+          "ok": true,
+          "service_wall_ms": 128.70242400094867,
+          "service_thread_cpu_ms": 119.760476,
+          "sql_cursor_execute_wall_ms": 10.1464510007645,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 1505,
+              "primitive_calls": 1505,
+              "self_wall_ms": 13.307769,
+              "inclusive_wall_ms": 13.307769
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.139633,
+              "inclusive_wall_ms": 83.77488500000001
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.091008,
+              "inclusive_wall_ms": 2.335798
+            },
+            "service.__post_init__": {
+              "calls": 500,
+              "primitive_calls": 500,
+              "self_wall_ms": 7.119744000000001,
+              "inclusive_wall_ms": 45.256537
+            },
+            "service.search": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.28423200000000004,
+              "inclusive_wall_ms": 128.238998
+            },
+            "service.lexical": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.9438890000000001,
+              "inclusive_wall_ms": 18.021405
+            },
+            "service.id": {
+              "calls": 1505,
+              "primitive_calls": 1505,
+              "self_wall_ms": 6.353123,
+              "inclusive_wall_ms": 40.82922
+            },
+            "service.listing": {
+              "calls": 5,
+              "primitive_calls": 5,
+              "self_wall_ms": 0.004311,
+              "inclusive_wall_ms": 0.047474
+            },
+            "service._tokens": {
+              "calls": 501,
+              "primitive_calls": 501,
+              "self_wall_ms": 0.21757800000000002,
+              "inclusive_wall_ms": 5.185952
+            },
+            "repository.decoded": {
+              "calls": 500,
+              "primitive_calls": 500,
+              "self_wall_ms": 1.1730870000000002,
+              "inclusive_wall_ms": 64.12567100000001
+            },
+            "json.encode": {
+              "calls": 1505,
+              "primitive_calls": 1505,
+              "self_wall_ms": 5.019576000000001,
+              "inclusive_wall_ms": 19.855287000000004
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 86.20467400032794,
+              "thread_cpu_ms": 77.612456
+            },
+            "lexical": {
+              "wall_ms": 29.44399799889652,
+              "thread_cpu_ms": 29.10336300000001
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Results",
+          "wall_ms": 0.1140709991886979,
+          "thread_cpu_ms": 0.11168500000002801
+        },
+        {
+          "kind": "broad",
+          "ok": true,
+          "service_wall_ms": 52.994756000771304,
+          "service_thread_cpu_ms": 46.35987299999999,
+          "sql_cursor_execute_wall_ms": 6.786543999623973,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 1505,
+              "primitive_calls": 1505,
+              "self_wall_ms": 4.0016620000000005,
+              "inclusive_wall_ms": 4.0016620000000005
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.14735700000000002,
+              "inclusive_wall_ms": 36.90956500000001
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.087997,
+              "inclusive_wall_ms": 1.9931140000000003
+            },
+            "service.__post_init__": {
+              "calls": 500,
+              "primitive_calls": 500,
+              "self_wall_ms": 2.4716690000000003,
+              "inclusive_wall_ms": 18.616203000000002
+            },
+            "service.search": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.293099,
+              "inclusive_wall_ms": 52.746453
+            },
+            "service.lexical": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 1.1727410000000003,
+              "inclusive_wall_ms": 11.503509000000001
+            },
+            "service.id": {
+              "calls": 1505,
+              "primitive_calls": 1505,
+              "self_wall_ms": 2.5191550000000005,
+              "inclusive_wall_ms": 11.967675
+            },
+            "service.listing": {
+              "calls": 5,
+              "primitive_calls": 5,
+              "self_wall_ms": 0.003634,
+              "inclusive_wall_ms": 0.056546000000000006
+            },
+            "service._tokens": {
+              "calls": 501,
+              "primitive_calls": 501,
+              "self_wall_ms": 0.314709,
+              "inclusive_wall_ms": 2.119314
+            },
+            "repository.decoded": {
+              "calls": 500,
+              "primitive_calls": 500,
+              "self_wall_ms": 0.8748030000000001,
+              "inclusive_wall_ms": 24.364585
+            },
+            "json.encode": {
+              "calls": 1505,
+              "primitive_calls": 1505,
+              "self_wall_ms": 1.3827630000000002,
+              "inclusive_wall_ms": 5.9015070000000005
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 37.05139799967583,
+              "thread_cpu_ms": 30.425563999999987
+            },
+            "lexical": {
+              "wall_ms": 11.646844001006684,
+              "thread_cpu_ms": 11.65000599999999
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Results",
+          "wall_ms": 0.10782199933601078,
+          "thread_cpu_ms": 0.10595699999993435
+        },
+        {
+          "kind": "broad",
+          "ok": true,
+          "service_wall_ms": 86.80248800010304,
+          "service_thread_cpu_ms": 72.50885500000001,
+          "sql_cursor_execute_wall_ms": 16.87481200133334,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 1505,
+              "primitive_calls": 1505,
+              "self_wall_ms": 4.954113,
+              "inclusive_wall_ms": 4.954113
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.137828,
+              "inclusive_wall_ms": 61.89787
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.070735,
+              "inclusive_wall_ms": 2.346425
+            },
+            "service.__post_init__": {
+              "calls": 500,
+              "primitive_calls": 500,
+              "self_wall_ms": 3.929249,
+              "inclusive_wall_ms": 26.142854
+            },
+            "service.search": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 1.2674070000000002,
+              "inclusive_wall_ms": 86.406413
+            },
+            "service.lexical": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 3.5940140000000005,
+              "inclusive_wall_ms": 18.982182
+            },
+            "service.id": {
+              "calls": 1505,
+              "primitive_calls": 1505,
+              "self_wall_ms": 3.0128380000000003,
+              "inclusive_wall_ms": 17.865351
+            },
+            "service.listing": {
+              "calls": 5,
+              "primitive_calls": 5,
+              "self_wall_ms": 0.004126,
+              "inclusive_wall_ms": 0.051938000000000005
+            },
+            "service._tokens": {
+              "calls": 501,
+              "primitive_calls": 501,
+              "self_wall_ms": 0.36276200000000003,
+              "inclusive_wall_ms": 2.570665
+            },
+            "repository.decoded": {
+              "calls": 500,
+              "primitive_calls": 500,
+              "self_wall_ms": 1.3025120000000001,
+              "inclusive_wall_ms": 33.56391800000001
+            },
+            "json.encode": {
+              "calls": 1505,
+              "primitive_calls": 1505,
+              "self_wall_ms": 1.4891050000000001,
+              "inclusive_wall_ms": 7.215663000000001
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 62.12965700069617,
+              "thread_cpu_ms": 47.843790999999996
+            },
+            "lexical": {
+              "wall_ms": 19.136633000016445,
+              "thread_cpu_ms": 19.139313999999963
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Results",
+          "wall_ms": 0.5609020008705556,
+          "thread_cpu_ms": 0.5603990000000447
+        },
+        {
+          "kind": "broad",
+          "ok": true,
+          "service_wall_ms": 83.51130400114926,
+          "service_thread_cpu_ms": 74.25185,
+          "sql_cursor_execute_wall_ms": 9.736195001096348,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 1505,
+              "primitive_calls": 1505,
+              "self_wall_ms": 7.478896000000001,
+              "inclusive_wall_ms": 7.478896000000001
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.31389900000000004,
+              "inclusive_wall_ms": 53.725804000000004
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.070244,
+              "inclusive_wall_ms": 2.379033
+            },
+            "service.__post_init__": {
+              "calls": 500,
+              "primitive_calls": 500,
+              "self_wall_ms": 4.034186,
+              "inclusive_wall_ms": 28.080883
+            },
+            "service.search": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.33855100000000005,
+              "inclusive_wall_ms": 80.960863
+            },
+            "service.lexical": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 3.190687,
+              "inclusive_wall_ms": 19.409875
+            },
+            "service.id": {
+              "calls": 1505,
+              "primitive_calls": 1505,
+              "self_wall_ms": 4.394636,
+              "inclusive_wall_ms": 20.324664000000002
+            },
+            "service.listing": {
+              "calls": 5,
+              "primitive_calls": 5,
+              "self_wall_ms": 0.003976,
+              "inclusive_wall_ms": 0.04290600000000001
+            },
+            "service._tokens": {
+              "calls": 501,
+              "primitive_calls": 501,
+              "self_wall_ms": 0.294659,
+              "inclusive_wall_ms": 4.3277920000000005
+            },
+            "repository.decoded": {
+              "calls": 500,
+              "primitive_calls": 500,
+              "self_wall_ms": 1.8667170000000002,
+              "inclusive_wall_ms": 37.591801000000004
+            },
+            "json.encode": {
+              "calls": 1505,
+              "primitive_calls": 1505,
+              "self_wall_ms": 1.811708,
+              "inclusive_wall_ms": 10.002207
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 53.90802799956873,
+              "thread_cpu_ms": 44.66465000000003
+            },
+            "lexical": {
+              "wall_ms": 19.569284000681364,
+              "thread_cpu_ms": 19.569689999999973
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Results",
+          "wall_ms": 0.13239899999462068,
+          "thread_cpu_ms": 0.13054299999981644
+        },
+        {
+          "kind": "doi",
+          "ok": true,
+          "service_wall_ms": 10.103316000822815,
+          "service_thread_cpu_ms": 7.4648709999999845,
+          "sql_cursor_execute_wall_ms": 2.93980499918689,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_wall_ms": 0.027502000000000002,
+              "inclusive_wall_ms": 0.027502000000000002
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.039478000000000006,
+              "inclusive_wall_ms": 9.598236000000002
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.16059299999999999,
+              "inclusive_wall_ms": 1.6063630000000002
+            },
+            "service.__post_init__": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.020811,
+              "inclusive_wall_ms": 0.063405
+            },
+            "service.search": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.03777,
+              "inclusive_wall_ms": 9.983045
+            },
+            "service.lexical": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.025857,
+              "inclusive_wall_ms": 0.09725600000000001
+            },
+            "service.id": {
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_wall_ms": 0.026942,
+              "inclusive_wall_ms": 0.103606
+            },
+            "service.listing": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.0011520000000000002,
+              "inclusive_wall_ms": 0.010386
+            },
+            "service._tokens": {
+              "calls": 2,
+              "primitive_calls": 2,
+              "self_wall_ms": 0.0033770000000000002,
+              "inclusive_wall_ms": 0.021683
+            },
+            "repository.decoded": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.010485000000000001,
+              "inclusive_wall_ms": 0.138598
+            },
+            "json.encode": {
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_wall_ms": 0.008755,
+              "inclusive_wall_ms": 0.038949000000000004
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 9.614220000003115,
+              "thread_cpu_ms": 6.980403999999996
+            },
+            "lexical": {
+              "wall_ms": 0.1664199990045745,
+              "thread_cpu_ms": 0.1662959999999547
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Results",
+          "wall_ms": 0.09688600039226003,
+          "thread_cpu_ms": 0.09519099999999447
+        },
+        {
+          "kind": "doi",
+          "ok": true,
+          "service_wall_ms": 6.467795001299237,
+          "service_thread_cpu_ms": 4.086370000000006,
+          "sql_cursor_execute_wall_ms": 2.4247119999927236,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_wall_ms": 0.022254,
+              "inclusive_wall_ms": 0.022254
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.08303700000000001,
+              "inclusive_wall_ms": 6.069225
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.072464,
+              "inclusive_wall_ms": 1.4315300000000002
+            },
+            "service.__post_init__": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.020587,
+              "inclusive_wall_ms": 0.064016
+            },
+            "service.search": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.035973000000000005,
+              "inclusive_wall_ms": 6.362006000000001
+            },
+            "service.lexical": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.025754000000000003,
+              "inclusive_wall_ms": 0.08933400000000001
+            },
+            "service.id": {
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_wall_ms": 0.021612000000000003,
+              "inclusive_wall_ms": 0.08839400000000001
+            },
+            "service.listing": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.001172,
+              "inclusive_wall_ms": 0.009745
+            },
+            "service._tokens": {
+              "calls": 2,
+              "primitive_calls": 2,
+              "self_wall_ms": 0.0037270000000000003,
+              "inclusive_wall_ms": 0.021412
+            },
+            "repository.decoded": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.009824000000000001,
+              "inclusive_wall_ms": 0.138438
+            },
+            "json.encode": {
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_wall_ms": 0.007601000000000001,
+              "inclusive_wall_ms": 0.031937
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 6.104908999986947,
+              "thread_cpu_ms": 3.7280789999999953
+            },
+            "lexical": {
+              "wall_ms": 0.09323000085714739,
+              "thread_cpu_ms": 0.09336800000003809
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Results",
+          "wall_ms": 0.09432200022274628,
+          "thread_cpu_ms": 0.09280700000013908
+        },
+        {
+          "kind": "doi",
+          "ok": true,
+          "service_wall_ms": 16.471206001369865,
+          "service_thread_cpu_ms": 12.282918999999948,
+          "sql_cursor_execute_wall_ms": 5.607592000160366,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_wall_ms": 0.02716,
+              "inclusive_wall_ms": 0.02716
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.204068,
+              "inclusive_wall_ms": 15.257953
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.178283,
+              "inclusive_wall_ms": 5.543853
+            },
+            "service.__post_init__": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.024857000000000004,
+              "inclusive_wall_ms": 0.07127700000000001
+            },
+            "service.search": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.04386400000000001,
+              "inclusive_wall_ms": 15.766518
+            },
+            "service.lexical": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.026928,
+              "inclusive_wall_ms": 0.098417
+            },
+            "service.id": {
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_wall_ms": 0.052484,
+              "inclusive_wall_ms": 0.136434
+            },
+            "service.listing": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.0010420000000000002,
+              "inclusive_wall_ms": 0.010005
+            },
+            "service._tokens": {
+              "calls": 2,
+              "primitive_calls": 2,
+              "self_wall_ms": 0.003256,
+              "inclusive_wall_ms": 0.023786
+            },
+            "repository.decoded": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.013931,
+              "inclusive_wall_ms": 0.184006
+            },
+            "json.encode": {
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_wall_ms": 0.009745,
+              "inclusive_wall_ms": 0.040281000000000004
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 15.46225099991716,
+              "thread_cpu_ms": 11.27833100000003
+            },
+            "lexical": {
+              "wall_ms": 0.1028950009640539,
+              "thread_cpu_ms": 0.10299299999999567
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Results",
+          "wall_ms": 0.09650500032876153,
+          "thread_cpu_ms": 0.09431900000000937
+        },
+        {
+          "kind": "fetch",
+          "ok": true,
+          "service_wall_ms": 10.560663000433124,
+          "service_thread_cpu_ms": 7.681682000000023,
+          "sql_cursor_execute_wall_ms": 3.422920999582857,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 3,
+              "primitive_calls": 3,
+              "self_wall_ms": 0.020462,
+              "inclusive_wall_ms": 0.020462
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.049453000000000004,
+              "inclusive_wall_ms": 8.969222
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.059865,
+              "inclusive_wall_ms": 1.1459620000000001
+            },
+            "service.__post_init__": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.023729000000000004,
+              "inclusive_wall_ms": 0.06646
+            },
+            "service.id": {
+              "calls": 3,
+              "primitive_calls": 3,
+              "self_wall_ms": 0.022592,
+              "inclusive_wall_ms": 0.08314600000000001
+            },
+            "service.listing": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.0008510000000000001,
+              "inclusive_wall_ms": 0.009554
+            },
+            "service.document": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.005078,
+              "inclusive_wall_ms": 0.014632000000000001
+            },
+            "service.fetch": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.011456000000000001,
+              "inclusive_wall_ms": 10.178098
+            },
+            "repository.decoded": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.010406,
+              "inclusive_wall_ms": 0.14618
+            },
+            "json.encode": {
+              "calls": 3,
+              "primitive_calls": 3,
+              "self_wall_ms": 0.007149000000000001,
+              "inclusive_wall_ms": 0.029453
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 10.13755699932517,
+              "thread_cpu_ms": 7.264734999999966
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Document",
+          "wall_ms": 0.10496799950487912,
+          "thread_cpu_ms": 0.10235100000000052
+        },
+        {
+          "kind": "fetch",
+          "ok": true,
+          "service_wall_ms": 9.042062001753948,
+          "service_thread_cpu_ms": 4.737533999999988,
+          "sql_cursor_execute_wall_ms": 4.108099999939441,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 3,
+              "primitive_calls": 3,
+              "self_wall_ms": 0.020021,
+              "inclusive_wall_ms": 0.020021
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.059411000000000005,
+              "inclusive_wall_ms": 8.446857
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.06385500000000001,
+              "inclusive_wall_ms": 1.606373
+            },
+            "service.__post_init__": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.024429000000000003,
+              "inclusive_wall_ms": 0.069635
+            },
+            "service.id": {
+              "calls": 3,
+              "primitive_calls": 3,
+              "self_wall_ms": 0.021265,
+              "inclusive_wall_ms": 0.08544
+            },
+            "service.listing": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.000821,
+              "inclusive_wall_ms": 0.009665
+            },
+            "service.document": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.005658000000000001,
+              "inclusive_wall_ms": 0.015323000000000002
+            },
+            "service.fetch": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.383516,
+              "inclusive_wall_ms": 8.935652000000001
+            },
+            "repository.decoded": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.01281,
+              "inclusive_wall_ms": 0.155394
+            },
+            "json.encode": {
+              "calls": 3,
+              "primitive_calls": 3,
+              "self_wall_ms": 0.008651,
+              "inclusive_wall_ms": 0.030806000000000004
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 8.496672000546823,
+              "thread_cpu_ms": 4.1962430000000435
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Document",
+          "wall_ms": 0.10796200149343349,
+          "thread_cpu_ms": 0.10664800000004249
+        },
+        {
+          "kind": "fetch",
+          "ok": true,
+          "service_wall_ms": 8.502044998749625,
+          "service_thread_cpu_ms": 6.744434999999993,
+          "sql_cursor_execute_wall_ms": 1.5157060006458778,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 3,
+              "primitive_calls": 3,
+              "self_wall_ms": 0.021011000000000002,
+              "inclusive_wall_ms": 0.021011000000000002
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.23980200000000002,
+              "inclusive_wall_ms": 8.287482
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.072296,
+              "inclusive_wall_ms": 2.5938460000000005
+            },
+            "service.__post_init__": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.027158,
+              "inclusive_wall_ms": 0.177887
+            },
+            "service.id": {
+              "calls": 3,
+              "primitive_calls": 3,
+              "self_wall_ms": 0.022042,
+              "inclusive_wall_ms": 0.085518
+            },
+            "service.listing": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.0009220000000000001,
+              "inclusive_wall_ms": 0.009445
+            },
+            "service.document": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.005478000000000001,
+              "inclusive_wall_ms": 0.014923
+            },
+            "service.fetch": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.010805,
+              "inclusive_wall_ms": 8.392059
+            },
+            "repository.decoded": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.013231000000000001,
+              "inclusive_wall_ms": 0.263927
+            },
+            "json.encode": {
+              "calls": 3,
+              "primitive_calls": 3,
+              "self_wall_ms": 0.009235,
+              "inclusive_wall_ms": 0.032388
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 8.330347000082838,
+              "thread_cpu_ms": 6.578939000000005
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Document",
+          "wall_ms": 0.2924489999713842,
+          "thread_cpu_ms": 0.2905900000000905
+        }
+      ]
+    },
+    {
+      "protocol": "2026-07-28",
+      "schema_sha256": "7ab5cdef0312562a796b5f63af6cf98d1a158831ff3844ebd8ab973cfe429653",
+      "latency": {
+        "first_broad": {
+          "n": 1,
+          "p50_ms": 110.193,
+          "p95_ms": 110.193,
+          "min_ms": 110.193,
+          "max_ms": 110.193
+        },
+        "warm_broad": {
+          "n": 12,
+          "p50_ms": 90.23,
+          "p95_ms": 254.755,
+          "min_ms": 75.272,
+          "max_ms": 254.755
+        },
+        "warm_doi": {
+          "n": 8,
+          "p50_ms": 16.188,
+          "p95_ms": 41.94,
+          "min_ms": 13.388,
+          "max_ms": 41.94
+        },
+        "warm_fetch": {
+          "n": 8,
+          "p50_ms": 11.136,
+          "p95_ms": 15.21,
+          "min_ms": 8.486,
+          "max_ms": 15.21
+        },
+        "concurrent_broad": {
+          "n": 16,
+          "p50_ms": 373.091,
+          "p95_ms": 436.812,
+          "min_ms": 169.921,
+          "max_ms": 436.812
+        }
+      },
+      "calls": {
+        "first_broad": 1,
+        "warm_broad": 12,
+        "warm_doi": 8,
+        "warm_fetch": 8,
+        "concurrent_broad": 16
+      },
+      "wave_latency": {
+        "n": 4,
+        "p50_ms": 399.343,
+        "p95_ms": 437.642,
+        "min_ms": 379.357,
+        "max_ms": 437.642
+      },
+      "unexpected_errors": 0,
+      "negative_controls": true,
+      "full_expected_result_verified": true,
+      "server_peak_rss_kib": 122816,
+      "n": 1687,
+      "cap": 2000,
+      "instrumented": false,
+      "startup_to_ready_ms": 1879.6246359997895
+    },
+    {
+      "protocol": "2026-07-28",
+      "schema_sha256": "7ab5cdef0312562a796b5f63af6cf98d1a158831ff3844ebd8ab973cfe429653",
+      "latency": {
+        "first_broad": {
+          "n": 1,
+          "p50_ms": 240.023,
+          "p95_ms": 240.023,
+          "min_ms": 240.023,
+          "max_ms": 240.023
+        },
+        "warm_broad": {
+          "n": 3,
+          "p50_ms": 254.08,
+          "p95_ms": 254.318,
+          "min_ms": 252.15,
+          "max_ms": 254.318
+        },
+        "warm_doi": {
+          "n": 3,
+          "p50_ms": 42.803,
+          "p95_ms": 130.037,
+          "min_ms": 37.875,
+          "max_ms": 130.037
+        },
+        "warm_fetch": {
+          "n": 3,
+          "p50_ms": 36.323,
+          "p95_ms": 47.104,
+          "min_ms": 18.82,
+          "max_ms": 47.104
+        },
+        "concurrent_broad": {
+          "n": 0
+        }
+      },
+      "calls": {
+        "first_broad": 1,
+        "warm_broad": 3,
+        "warm_doi": 3,
+        "warm_fetch": 3,
+        "concurrent_broad": 0
+      },
+      "wave_latency": {
+        "n": 0
+      },
+      "unexpected_errors": 0,
+      "negative_controls": false,
+      "full_expected_result_verified": true,
+      "server_peak_rss_kib": 114052,
+      "n": 1687,
+      "cap": 2000,
+      "instrumented": true,
+      "startup_to_ready_ms": 1852.7537909994862,
+      "instrumentation": [
+        {
+          "kind": "broad",
+          "ok": true,
+          "service_wall_ms": 221.94343600131106,
+          "service_thread_cpu_ms": 202.235937,
+          "sql_cursor_execute_wall_ms": 21.32251299917698,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 5066,
+              "primitive_calls": 5066,
+              "self_wall_ms": 16.217314000000002,
+              "inclusive_wall_ms": 16.217314000000002
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.5870420000000001,
+              "inclusive_wall_ms": 91.09204300000002
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.20725100000000002,
+              "inclusive_wall_ms": 2.086294
+            },
+            "service.__post_init__": {
+              "calls": 1687,
+              "primitive_calls": 1687,
+              "self_wall_ms": 13.748362,
+              "inclusive_wall_ms": 90.900795
+            },
+            "service.search": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 1.118926,
+              "inclusive_wall_ms": 221.14782000000002
+            },
+            "service.lexical": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 4.024602000000001,
+              "inclusive_wall_ms": 42.683842
+            },
+            "service.id": {
+              "calls": 5066,
+              "primitive_calls": 5066,
+              "self_wall_ms": 10.428817,
+              "inclusive_wall_ms": 53.39121600000001
+            },
+            "service.listing": {
+              "calls": 5,
+              "primitive_calls": 5,
+              "self_wall_ms": 0.006079,
+              "inclusive_wall_ms": 0.091488
+            },
+            "service._tokens": {
+              "calls": 1688,
+              "primitive_calls": 1688,
+              "self_wall_ms": 1.482115,
+              "inclusive_wall_ms": 8.552321
+            },
+            "repository.decoded": {
+              "calls": 1687,
+              "primitive_calls": 1687,
+              "self_wall_ms": 7.791213000000001,
+              "inclusive_wall_ms": 125.24661200000001
+            },
+            "json.encode": {
+              "calls": 5066,
+              "primitive_calls": 5066,
+              "self_wall_ms": 6.675915,
+              "inclusive_wall_ms": 25.113551
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 159.29685199989763,
+              "thread_cpu_ms": 140.33877999999999
+            },
+            "lexical": {
+              "wall_ms": 43.29332700035593,
+              "thread_cpu_ms": 43.29391099999999
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Results",
+          "wall_ms": 0.23387100009131245,
+          "thread_cpu_ms": 0.23214399999993418
+        },
+        {
+          "kind": "broad",
+          "ok": true,
+          "service_wall_ms": 238.48626200015133,
+          "service_thread_cpu_ms": 217.610287,
+          "sql_cursor_execute_wall_ms": 21.401815998615348,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 5066,
+              "primitive_calls": 5066,
+              "self_wall_ms": 15.931697000000002,
+              "inclusive_wall_ms": 15.931697000000002
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.262791,
+              "inclusive_wall_ms": 128.62368600000002
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.11130100000000001,
+              "inclusive_wall_ms": 1.8540940000000001
+            },
+            "service.__post_init__": {
+              "calls": 1687,
+              "primitive_calls": 1687,
+              "self_wall_ms": 13.615169000000002,
+              "inclusive_wall_ms": 95.47703200000001
+            },
+            "service.search": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 1.255791,
+              "inclusive_wall_ms": 237.79242
+            },
+            "service.lexical": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 4.44847,
+              "inclusive_wall_ms": 43.5614
+            },
+            "service.id": {
+              "calls": 5066,
+              "primitive_calls": 5066,
+              "self_wall_ms": 10.790343,
+              "inclusive_wall_ms": 63.785043
+            },
+            "service.listing": {
+              "calls": 5,
+              "primitive_calls": 5,
+              "self_wall_ms": 0.0038860000000000006,
+              "inclusive_wall_ms": 0.135053
+            },
+            "service._tokens": {
+              "calls": 1688,
+              "primitive_calls": 1688,
+              "self_wall_ms": 0.9039510000000001,
+              "inclusive_wall_ms": 8.567937
+            },
+            "repository.decoded": {
+              "calls": 1687,
+              "primitive_calls": 1687,
+              "self_wall_ms": 4.366021,
+              "inclusive_wall_ms": 134.57723000000001
+            },
+            "json.encode": {
+              "calls": 5066,
+              "primitive_calls": 5066,
+              "self_wall_ms": 7.9567000000000005,
+              "inclusive_wall_ms": 31.508764000000003
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 166.04883800027892,
+              "thread_cpu_ms": 145.255164
+            },
+            "lexical": {
+              "wall_ms": 44.1172849987197,
+              "thread_cpu_ms": 44.04764699999997
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Results",
+          "wall_ms": 0.19410200002312195,
+          "thread_cpu_ms": 0.1365019999999273
+        },
+        {
+          "kind": "broad",
+          "ok": true,
+          "service_wall_ms": 235.1479240005574,
+          "service_thread_cpu_ms": 214.31599600000007,
+          "sql_cursor_execute_wall_ms": 21.349492999434005,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 5066,
+              "primitive_calls": 5066,
+              "self_wall_ms": 24.933013,
+              "inclusive_wall_ms": 24.933013
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.12141500000000001,
+              "inclusive_wall_ms": 48.280478
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.09248700000000001,
+              "inclusive_wall_ms": 1.6948860000000001
+            },
+            "service.__post_init__": {
+              "calls": 1687,
+              "primitive_calls": 1687,
+              "self_wall_ms": 11.748125,
+              "inclusive_wall_ms": 86.393355
+            },
+            "service.search": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 3.397708,
+              "inclusive_wall_ms": 233.543294
+            },
+            "service.lexical": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.849318,
+              "inclusive_wall_ms": 20.608094
+            },
+            "service.id": {
+              "calls": 5066,
+              "primitive_calls": 5066,
+              "self_wall_ms": 11.844497,
+              "inclusive_wall_ms": 68.245789
+            },
+            "service.listing": {
+              "calls": 5,
+              "primitive_calls": 5,
+              "self_wall_ms": 0.0048579999999999995,
+              "inclusive_wall_ms": 0.110136
+            },
+            "service._tokens": {
+              "calls": 1688,
+              "primitive_calls": 1688,
+              "self_wall_ms": 1.130905,
+              "inclusive_wall_ms": 9.263476
+            },
+            "repository.decoded": {
+              "calls": 1687,
+              "primitive_calls": 1687,
+              "self_wall_ms": 5.224262,
+              "inclusive_wall_ms": 122.22551700000001
+            },
+            "json.encode": {
+              "calls": 5066,
+              "primitive_calls": 5066,
+              "self_wall_ms": 7.384378000000001,
+              "inclusive_wall_ms": 36.385152000000005
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 151.2313989987888,
+              "thread_cpu_ms": 130.689245
+            },
+            "lexical": {
+              "wall_ms": 62.44475300081831,
+              "thread_cpu_ms": 62.26793200000002
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Results",
+          "wall_ms": 0.1000400006887503,
+          "thread_cpu_ms": 0.09806499999998053
+        },
+        {
+          "kind": "broad",
+          "ok": true,
+          "service_wall_ms": 237.70787399917026,
+          "service_thread_cpu_ms": 219.14382100000006,
+          "sql_cursor_execute_wall_ms": 20.48590999947919,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 5066,
+              "primitive_calls": 5066,
+              "self_wall_ms": 19.485617,
+              "inclusive_wall_ms": 19.485617
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.295317,
+              "inclusive_wall_ms": 103.30649300000002
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.06044600000000001,
+              "inclusive_wall_ms": 1.905072
+            },
+            "service.__post_init__": {
+              "calls": 1687,
+              "primitive_calls": 1687,
+              "self_wall_ms": 11.392715,
+              "inclusive_wall_ms": 95.97966100000001
+            },
+            "service.search": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 1.4219519999999999,
+              "inclusive_wall_ms": 74.73207000000001
+            },
+            "service.lexical": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 4.814710000000001,
+              "inclusive_wall_ms": 48.51698400000001
+            },
+            "service.id": {
+              "calls": 5066,
+              "primitive_calls": 5066,
+              "self_wall_ms": 11.652049000000002,
+              "inclusive_wall_ms": 59.67053200000001
+            },
+            "service.listing": {
+              "calls": 5,
+              "primitive_calls": 5,
+              "self_wall_ms": 0.004316,
+              "inclusive_wall_ms": 0.091977
+            },
+            "service._tokens": {
+              "calls": 1688,
+              "primitive_calls": 1688,
+              "self_wall_ms": 0.914215,
+              "inclusive_wall_ms": 11.081889
+            },
+            "repository.decoded": {
+              "calls": 1687,
+              "primitive_calls": 1687,
+              "self_wall_ms": 5.6349730000000005,
+              "inclusive_wall_ms": 129.12018799999998
+            },
+            "json.encode": {
+              "calls": 5066,
+              "primitive_calls": 5066,
+              "self_wall_ms": 6.978546000000001,
+              "inclusive_wall_ms": 28.890165000000003
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 159.70227100115153,
+              "thread_cpu_ms": 141.7109310000001
+            },
+            "lexical": {
+              "wall_ms": 49.043164999602595,
+              "thread_cpu_ms": 49.04173000000001
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Results",
+          "wall_ms": 0.10092199954669923,
+          "thread_cpu_ms": 0.09936700000001686
+        },
+        {
+          "kind": "doi",
+          "ok": true,
+          "service_wall_ms": 18.427999000778073,
+          "service_thread_cpu_ms": 9.042627000000024,
+          "sql_cursor_execute_wall_ms": 10.085929001434124,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_wall_ms": 0.093582,
+              "inclusive_wall_ms": 0.093582
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.041533,
+              "inclusive_wall_ms": 14.716214000000003
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.159161,
+              "inclusive_wall_ms": 1.5720010000000002
+            },
+            "service.__post_init__": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.023404,
+              "inclusive_wall_ms": 0.082353
+            },
+            "service.search": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.030568,
+              "inclusive_wall_ms": 18.151164
+            },
+            "service.lexical": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.026817,
+              "inclusive_wall_ms": 0.09883800000000001
+            },
+            "service.id": {
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_wall_ms": 0.026733000000000003,
+              "inclusive_wall_ms": 0.173131
+            },
+            "service.listing": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.001041,
+              "inclusive_wall_ms": 0.009354000000000001
+            },
+            "service._tokens": {
+              "calls": 2,
+              "primitive_calls": 2,
+              "self_wall_ms": 0.0031960000000000005,
+              "inclusive_wall_ms": 0.024066000000000004
+            },
+            "repository.decoded": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.013841000000000001,
+              "inclusive_wall_ms": 0.243235
+            },
+            "json.encode": {
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_wall_ms": 0.012168000000000002,
+              "inclusive_wall_ms": 0.108973
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 17.9429709987744,
+              "thread_cpu_ms": 8.562716999999997
+            },
+            "lexical": {
+              "wall_ms": 0.10366600145061966,
+              "thread_cpu_ms": 0.10364299999998661
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Results",
+          "wall_ms": 0.09283899998990819,
+          "thread_cpu_ms": 0.09148500000000226
+        },
+        {
+          "kind": "doi",
+          "ok": true,
+          "service_wall_ms": 89.00812799947744,
+          "service_thread_cpu_ms": 49.81838599999999,
+          "sql_cursor_execute_wall_ms": 27.54427299987583,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_wall_ms": 0.21765800000000002,
+              "inclusive_wall_ms": 0.21765800000000002
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.088594,
+              "inclusive_wall_ms": 11.418291
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.139877,
+              "inclusive_wall_ms": 1.5590510000000002
+            },
+            "service.__post_init__": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 1.0846410000000002,
+              "inclusive_wall_ms": 2.398953
+            },
+            "service.search": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.28031300000000003,
+              "inclusive_wall_ms": 88.22244800000001
+            },
+            "service.lexical": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.163254,
+              "inclusive_wall_ms": 0.783967
+            },
+            "service.id": {
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_wall_ms": 3.816765,
+              "inclusive_wall_ms": 7.228739000000001
+            },
+            "service.listing": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.0015320000000000002,
+              "inclusive_wall_ms": 0.012489
+            },
+            "service._tokens": {
+              "calls": 2,
+              "primitive_calls": 2,
+              "self_wall_ms": 0.005921000000000001,
+              "inclusive_wall_ms": 0.32177400000000006
+            },
+            "repository.decoded": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.5361960000000001,
+              "inclusive_wall_ms": 7.668810000000001
+            },
+            "json.encode": {
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_wall_ms": 0.24905400000000003,
+              "inclusive_wall_ms": 0.4990800000000001
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 86.60075200168649,
+              "thread_cpu_ms": 47.4380419999999
+            },
+            "lexical": {
+              "wall_ms": 0.7960149996506516,
+              "thread_cpu_ms": 0.7958779999999166
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Results",
+          "wall_ms": 1.8958079999720212,
+          "thread_cpu_ms": 1.8948559999998338
+        },
+        {
+          "kind": "doi",
+          "ok": true,
+          "service_wall_ms": 14.43106000078842,
+          "service_thread_cpu_ms": 4.707377999999984,
+          "sql_cursor_execute_wall_ms": 9.943048999048187,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_wall_ms": 0.023056,
+              "inclusive_wall_ms": 0.023056
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.059159,
+              "inclusive_wall_ms": 13.886172
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.09338700000000001,
+              "inclusive_wall_ms": 1.3762280000000002
+            },
+            "service.__post_init__": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.019479,
+              "inclusive_wall_ms": 0.062865
+            },
+            "service.search": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.035494000000000005,
+              "inclusive_wall_ms": 14.328135000000001
+            },
+            "service.lexical": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.025458,
+              "inclusive_wall_ms": 0.092258
+            },
+            "service.id": {
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_wall_ms": 0.023243,
+              "inclusive_wall_ms": 0.096984
+            },
+            "service.listing": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.0013620000000000001,
+              "inclusive_wall_ms": 0.009704
+            },
+            "service._tokens": {
+              "calls": 2,
+              "primitive_calls": 2,
+              "self_wall_ms": 0.0034040000000000003,
+              "inclusive_wall_ms": 0.022484
+            },
+            "repository.decoded": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.009815,
+              "inclusive_wall_ms": 0.14253400000000002
+            },
+            "json.encode": {
+              "calls": 4,
+              "primitive_calls": 4,
+              "self_wall_ms": 0.008211,
+              "inclusive_wall_ms": 0.033972
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 14.067384001464234,
+              "thread_cpu_ms": 4.34965899999995
+            },
+            "lexical": {
+              "wall_ms": 0.09603399848856498,
+              "thread_cpu_ms": 0.09618200000005572
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Results",
+          "wall_ms": 0.20604999917850364,
+          "thread_cpu_ms": 0.12960299999997815
+        },
+        {
+          "kind": "fetch",
+          "ok": true,
+          "service_wall_ms": 9.689614000308211,
+          "service_thread_cpu_ms": 7.607743,
+          "sql_cursor_execute_wall_ms": 1.798571998733678,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 3,
+              "primitive_calls": 3,
+              "self_wall_ms": 0.019691,
+              "inclusive_wall_ms": 0.019691
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.18349800000000002,
+              "inclusive_wall_ms": 8.772746000000001
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.055148,
+              "inclusive_wall_ms": 1.151299
+            },
+            "service.__post_init__": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.021693,
+              "inclusive_wall_ms": 0.06396700000000001
+            },
+            "service.id": {
+              "calls": 3,
+              "primitive_calls": 3,
+              "self_wall_ms": 0.044457,
+              "inclusive_wall_ms": 0.107131
+            },
+            "service.listing": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.001051,
+              "inclusive_wall_ms": 0.009474000000000002
+            },
+            "service.document": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.005729000000000001,
+              "inclusive_wall_ms": 0.015203000000000001
+            },
+            "service.fetch": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.016143,
+              "inclusive_wall_ms": 9.143173
+            },
+            "repository.decoded": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.011838000000000001,
+              "inclusive_wall_ms": 0.171348
+            },
+            "json.encode": {
+              "calls": 3,
+              "primitive_calls": 3,
+              "self_wall_ms": 0.007412,
+              "inclusive_wall_ms": 0.029064000000000003
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 8.792446998995729,
+              "thread_cpu_ms": 6.715851999999911
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Document",
+          "wall_ms": 0.12390600022627041,
+          "thread_cpu_ms": 0.12219099999999372
+        },
+        {
+          "kind": "fetch",
+          "ok": true,
+          "service_wall_ms": 8.989317000668962,
+          "service_thread_cpu_ms": 5.855305999999949,
+          "sql_cursor_execute_wall_ms": 3.3086849998653634,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 3,
+              "primitive_calls": 3,
+              "self_wall_ms": 0.017597,
+              "inclusive_wall_ms": 0.017597
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.12093200000000001,
+              "inclusive_wall_ms": 8.721915000000001
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.12350000000000003,
+              "inclusive_wall_ms": 1.5764580000000001
+            },
+            "service.__post_init__": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.024836,
+              "inclusive_wall_ms": 0.07037500000000001
+            },
+            "service.id": {
+              "calls": 3,
+              "primitive_calls": 3,
+              "self_wall_ms": 0.020901000000000003,
+              "inclusive_wall_ms": 0.081002
+            },
+            "service.listing": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.000831,
+              "inclusive_wall_ms": 0.009304000000000002
+            },
+            "service.document": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.005468,
+              "inclusive_wall_ms": 0.014772
+            },
+            "service.fetch": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.018338,
+              "inclusive_wall_ms": 8.839562
+            },
+            "repository.decoded": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.009735,
+              "inclusive_wall_ms": 0.149315
+            },
+            "json.encode": {
+              "calls": 3,
+              "primitive_calls": 3,
+              "self_wall_ms": 0.008203,
+              "inclusive_wall_ms": 0.027722000000000004
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 8.76444999994419,
+              "thread_cpu_ms": 5.636221999999913
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Document",
+          "wall_ms": 0.21459300114656799,
+          "thread_cpu_ms": 0.21323600000000553
+        },
+        {
+          "kind": "fetch",
+          "ok": true,
+          "service_wall_ms": 5.6834459992387565,
+          "service_thread_cpu_ms": 4.3476959999999565,
+          "sql_cursor_execute_wall_ms": 1.4061519996175775,
+          "sql_cursor_execute_count": 1,
+          "groups": {
+            "json.iterencode": {
+              "calls": 3,
+              "primitive_calls": 3,
+              "self_wall_ms": 0.020521,
+              "inclusive_wall_ms": 0.020521
+            },
+            "repository.visible": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.04878300000000001,
+              "inclusive_wall_ms": 5.2569360000000005
+            },
+            "repository.permitted_select": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.06543600000000001,
+              "inclusive_wall_ms": 1.5108890000000001
+            },
+            "service.__post_init__": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.020391000000000003,
+              "inclusive_wall_ms": 0.061813
+            },
+            "service.id": {
+              "calls": 3,
+              "primitive_calls": 3,
+              "self_wall_ms": 0.021296000000000002,
+              "inclusive_wall_ms": 0.18493900000000002
+            },
+            "service.listing": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.001471,
+              "inclusive_wall_ms": 0.111457
+            },
+            "service.document": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.004697,
+              "inclusive_wall_ms": 0.11615400000000001
+            },
+            "service.fetch": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.015834,
+              "inclusive_wall_ms": 5.504258000000001
+            },
+            "repository.decoded": {
+              "calls": 1,
+              "primitive_calls": 1,
+              "self_wall_ms": 0.009856,
+              "inclusive_wall_ms": 0.140041
+            },
+            "json.encode": {
+              "calls": 3,
+              "primitive_calls": 3,
+              "self_wall_ms": 0.084657,
+              "inclusive_wall_ms": 0.107382
+            }
+          },
+          "coarse_stages": {
+            "repository_visible": {
+              "wall_ms": 5.2981980006734375,
+              "thread_cpu_ms": 3.9959849999999797
+            }
+          }
+        },
+        {
+          "kind": "sdk_convert",
+          "model_type": "Document",
+          "wall_ms": 0.1626739995117532,
+          "thread_cpu_ms": 0.1609789999998945
+        }
+      ]
+    }
+  ],
+  "private_cluster_stopped": true,
+  "model_calls": 0,
+  "external_calls": 0
+}

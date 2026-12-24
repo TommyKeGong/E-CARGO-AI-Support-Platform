@@ -1,0 +1,23 @@
+{
+  "scope": "standalone preconstructed synthetic immutable Evidence ID operation, excludes authorization, SQL, SDK, ranking, allocation outside operation; no production cache",
+  "measurements": [
+    {
+      "n": 500,
+      "repeats_each": 12,
+      "median_ms": {
+        "three_id_computations": 6.9585,
+        "one_id_plus_local_reuse": 2.8356
+      },
+      "identical_values": true
+    },
+    {
+      "n": 1687,
+      "repeats_each": 12,
+      "median_ms": {
+        "three_id_computations": 21.6933,
+        "one_id_plus_local_reuse": 7.7041
+      },
+      "identical_values": true
+    }
+  ]
+}
