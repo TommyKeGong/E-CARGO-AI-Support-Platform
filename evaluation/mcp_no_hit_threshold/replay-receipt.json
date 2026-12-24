@@ -1,0 +1,21 @@
+{
+  "scope": "Local retrieval diagnostic, no label access",
+  "question_sha256": "dd26f9d94c664574973b7a6802c336df8abf962bbfd3c58e7c5707d2d9a40948",
+  "protocol_sha256": "191a48e7e07fe210ca5687a8ed3d37da815fd407f94ea03f0f76f374fb9b189c",
+  "runner_sha256": "d89089d008be670765cfb615d01ec1b3be0b4491e79e0e8dba16dbcf0c93bb7c",
+  "approved_ids_sha256": "0c92b4a0830a4a12c70501585e1d3120eb8672232c024dcb6e7c9742a7695611",
+  "ranking_first_sha256": "057d75d4b136fa2665a242ff5411c196ecf091b4e1e8b732e7c3971bf6ff1a50",
+  "ranking_replay_sha256": "057d75d4b136fa2665a242ff5411c196ecf091b4e1e8b732e7c3971bf6ff1a50",
+  "byte_identical": true,
+  "approved_count": 384,
+  "query_count": 24,
+  "successful_statuses": 24,
+  "baseline_top5_count": 24,
+  "candidate_top5_unchanged_ids": ["NT05", "NT13"],
+  "candidate_emptied_count": 22,
+  "provider_calls": 0,
+  "pg_calls": 0,
+  "external_host_calls": 0,
+  "independent_labels_read": false,
+  "scoring": "separate evaluator required"
+}

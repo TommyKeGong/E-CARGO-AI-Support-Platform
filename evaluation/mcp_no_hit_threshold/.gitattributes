@@ -1,0 +1,3 @@
+*.json -text
+PROTOCOL.md text eol=lf
+run.py text eol=lf
