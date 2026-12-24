@@ -1,0 +1,3 @@
+# Private disposable PostgreSQL, runtime credentials and unfinished sampling must stay out of Git.
+.work/
+observed-live.json
