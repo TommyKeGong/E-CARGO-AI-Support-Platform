@@ -1,0 +1,15 @@
+{
+  "calls_total": {
+    "fetch": 204,
+    "search": 70
+  },
+  "children_maxrss_kib": 139600,
+  "exit": 0,
+  "private_clusters_stopped": 4,
+  "repeat_seconds": [
+    12.312,
+    13.13
+  ],
+  "self_maxrss_kib": 139600,
+  "wall_seconds": 25.444
+}

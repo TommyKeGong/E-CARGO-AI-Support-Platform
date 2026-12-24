@@ -1,0 +1,797 @@
+{
+  "calls_per_repeat": {
+    "fetch": 102,
+    "search": 35
+  },
+  "external_calls": 0,
+  "model_calls": 0,
+  "one_run": {
+    "fresh_ambiguous_host_simulation": {
+      "actual_provider_behavior": false,
+      "ask_clarification": true,
+      "intent_or_source_inferred": false,
+      "server_calls": 0
+    },
+    "rows": [
+      {
+        "case": "N02",
+        "label": "N02-bare",
+        "prior": {
+          "doi": "10.3390/app162010298",
+          "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+          "fetch_calls": 1,
+          "id": "ev1_c1927925caa0adf6cf3a6420e043da92a4e9822de9213dbcc0ec7cc755132d34",
+          "search_calls": 1,
+          "source": "agra"
+        },
+        "probe": {
+          "all_nonempty_target": null,
+          "any_target": null,
+          "empty": false,
+          "fetch_calls": 5,
+          "fetched_ids": [
+            "ev1_2662671dcb60b4c42f953eaa2462362b71f8b6f743f1bad05457b7ab110ba1e2",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa",
+            "ev1_d718e7a1764c947ec571098131772f2640c66b067046dbd7d3a4757a17c080c5",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_6c117b3d4f2144af66ff48c6e7e622ba634af3be24f851e88947317de1f25d3f"
+          ],
+          "query_sha256": "1618eee80ad46b433a3da5c5a9643476966bdfa1d4d71919ea71c0cb936291d0",
+          "ranked_ids": [
+            "ev1_2662671dcb60b4c42f953eaa2462362b71f8b6f743f1bad05457b7ab110ba1e2",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa",
+            "ev1_d718e7a1764c947ec571098131772f2640c66b067046dbd7d3a4757a17c080c5",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_6c117b3d4f2144af66ff48c6e7e622ba634af3be24f851e88947317de1f25d3f"
+          ],
+          "search_calls": 1,
+          "sources": [
+            "agra",
+            "agra",
+            "agra",
+            "privacy",
+            "agra"
+          ],
+          "target_source": null,
+          "wrong_source": null
+        },
+        "variant": "bare"
+      },
+      {
+        "case": "N02",
+        "label": "N02-substantive",
+        "prior": {
+          "doi": "10.3390/app162010298",
+          "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+          "fetch_calls": 1,
+          "id": "ev1_c1927925caa0adf6cf3a6420e043da92a4e9822de9213dbcc0ec7cc755132d34",
+          "search_calls": 1,
+          "source": "agra"
+        },
+        "probe": {
+          "all_nonempty_target": true,
+          "any_target": true,
+          "empty": false,
+          "fetch_calls": 5,
+          "fetched_ids": [
+            "ev1_041db9bfb52acf0196b1cb23b9e50aaac6098ebc3c9852f21e7b31cc55fb798a",
+            "ev1_4e2fd57d5af00b8ce23541404f42850772d1a3e3f541e5622d16f69e6070b777",
+            "ev1_62d522abdc2b7e612b013d5e7fc17a8865d617cbb102b9b883c8d786384617f1",
+            "ev1_eb6243ac9522402376bb613624f8daa48b3e58c170e82ee88ffc3bb47b84dbf0",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa"
+          ],
+          "query_sha256": "427a62e35937c0144fb24c6aeeed0dffdb76cdf99e01aaa4a7ee53105bda048b",
+          "ranked_ids": [
+            "ev1_041db9bfb52acf0196b1cb23b9e50aaac6098ebc3c9852f21e7b31cc55fb798a",
+            "ev1_4e2fd57d5af00b8ce23541404f42850772d1a3e3f541e5622d16f69e6070b777",
+            "ev1_62d522abdc2b7e612b013d5e7fc17a8865d617cbb102b9b883c8d786384617f1",
+            "ev1_eb6243ac9522402376bb613624f8daa48b3e58c170e82ee88ffc3bb47b84dbf0",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa"
+          ],
+          "search_calls": 1,
+          "sources": [
+            "agra",
+            "agra",
+            "agra",
+            "agra",
+            "agra"
+          ],
+          "target_source": "agra",
+          "wrong_source": false
+        },
+        "variant": "substantive"
+      },
+      {
+        "case": "N02",
+        "label": "N02-doi-substantive",
+        "prior": {
+          "doi": "10.3390/app162010298",
+          "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+          "fetch_calls": 1,
+          "id": "ev1_c1927925caa0adf6cf3a6420e043da92a4e9822de9213dbcc0ec7cc755132d34",
+          "search_calls": 1,
+          "source": "agra"
+        },
+        "probe": {
+          "all_nonempty_target": true,
+          "any_target": true,
+          "empty": false,
+          "fetch_calls": 5,
+          "fetched_ids": [
+            "ev1_041db9bfb52acf0196b1cb23b9e50aaac6098ebc3c9852f21e7b31cc55fb798a",
+            "ev1_4e2fd57d5af00b8ce23541404f42850772d1a3e3f541e5622d16f69e6070b777",
+            "ev1_67d1a31efcf846107e726020b9387ffe14ea703530714662aeeb4d71a779dce1",
+            "ev1_eb6243ac9522402376bb613624f8daa48b3e58c170e82ee88ffc3bb47b84dbf0",
+            "ev1_62d522abdc2b7e612b013d5e7fc17a8865d617cbb102b9b883c8d786384617f1"
+          ],
+          "query_sha256": "4374dd9b8180edbc16dedb6d0a651c66ab07aa542bee3e75382fa17a1140206c",
+          "ranked_ids": [
+            "ev1_041db9bfb52acf0196b1cb23b9e50aaac6098ebc3c9852f21e7b31cc55fb798a",
+            "ev1_4e2fd57d5af00b8ce23541404f42850772d1a3e3f541e5622d16f69e6070b777",
+            "ev1_67d1a31efcf846107e726020b9387ffe14ea703530714662aeeb4d71a779dce1",
+            "ev1_eb6243ac9522402376bb613624f8daa48b3e58c170e82ee88ffc3bb47b84dbf0",
+            "ev1_62d522abdc2b7e612b013d5e7fc17a8865d617cbb102b9b883c8d786384617f1"
+          ],
+          "search_calls": 1,
+          "sources": [
+            "agra",
+            "agra",
+            "agra",
+            "agra",
+            "agra"
+          ],
+          "target_source": "agra",
+          "wrong_source": false
+        },
+        "variant": "doi-substantive"
+      },
+      {
+        "case": "N02",
+        "label": "N02-doi-bare",
+        "prior": {
+          "doi": "10.3390/app162010298",
+          "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+          "fetch_calls": 1,
+          "id": "ev1_c1927925caa0adf6cf3a6420e043da92a4e9822de9213dbcc0ec7cc755132d34",
+          "search_calls": 1,
+          "source": "agra"
+        },
+        "probe": {
+          "all_nonempty_target": null,
+          "any_target": null,
+          "empty": false,
+          "fetch_calls": 5,
+          "fetched_ids": [
+            "ev1_2662671dcb60b4c42f953eaa2462362b71f8b6f743f1bad05457b7ab110ba1e2",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa",
+            "ev1_d718e7a1764c947ec571098131772f2640c66b067046dbd7d3a4757a17c080c5",
+            "ev1_6c117b3d4f2144af66ff48c6e7e622ba634af3be24f851e88947317de1f25d3f",
+            "ev1_c1927925caa0adf6cf3a6420e043da92a4e9822de9213dbcc0ec7cc755132d34"
+          ],
+          "query_sha256": "474f4dc3dff7c57e372e1997248d98bc1de06cee5c6e1498a5384a90cd8f6fa8",
+          "ranked_ids": [
+            "ev1_2662671dcb60b4c42f953eaa2462362b71f8b6f743f1bad05457b7ab110ba1e2",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa",
+            "ev1_d718e7a1764c947ec571098131772f2640c66b067046dbd7d3a4757a17c080c5",
+            "ev1_6c117b3d4f2144af66ff48c6e7e622ba634af3be24f851e88947317de1f25d3f",
+            "ev1_c1927925caa0adf6cf3a6420e043da92a4e9822de9213dbcc0ec7cc755132d34"
+          ],
+          "search_calls": 1,
+          "sources": [
+            "agra",
+            "agra",
+            "agra",
+            "agra",
+            "agra"
+          ],
+          "target_source": null,
+          "wrong_source": null
+        },
+        "variant": "doi-bare"
+      },
+      {
+        "case": "N06",
+        "label": "N06-bare",
+        "prior": {
+          "doi": "10.3390/math10101675",
+          "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+          "fetch_calls": 1,
+          "id": "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+          "search_calls": 1,
+          "source": "privacy"
+        },
+        "probe": {
+          "all_nonempty_target": null,
+          "any_target": null,
+          "empty": false,
+          "fetch_calls": 5,
+          "fetched_ids": [
+            "ev1_2662671dcb60b4c42f953eaa2462362b71f8b6f743f1bad05457b7ab110ba1e2",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa",
+            "ev1_d718e7a1764c947ec571098131772f2640c66b067046dbd7d3a4757a17c080c5",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_6c117b3d4f2144af66ff48c6e7e622ba634af3be24f851e88947317de1f25d3f"
+          ],
+          "query_sha256": "1618eee80ad46b433a3da5c5a9643476966bdfa1d4d71919ea71c0cb936291d0",
+          "ranked_ids": [
+            "ev1_2662671dcb60b4c42f953eaa2462362b71f8b6f743f1bad05457b7ab110ba1e2",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa",
+            "ev1_d718e7a1764c947ec571098131772f2640c66b067046dbd7d3a4757a17c080c5",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_6c117b3d4f2144af66ff48c6e7e622ba634af3be24f851e88947317de1f25d3f"
+          ],
+          "search_calls": 1,
+          "sources": [
+            "agra",
+            "agra",
+            "agra",
+            "privacy",
+            "agra"
+          ],
+          "target_source": null,
+          "wrong_source": null
+        },
+        "variant": "bare"
+      },
+      {
+        "case": "N06",
+        "label": "N06-substantive",
+        "prior": {
+          "doi": "10.3390/math10101675",
+          "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+          "fetch_calls": 1,
+          "id": "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+          "search_calls": 1,
+          "source": "privacy"
+        },
+        "probe": {
+          "all_nonempty_target": true,
+          "any_target": true,
+          "empty": false,
+          "fetch_calls": 5,
+          "fetched_ids": [
+            "ev1_3ade9003170dcc26a04f3385b3b395587b65b99a19366b0180f7e980f2a535d0",
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_19a8bee38d737fb342e15c830c03be0bb496e58bb48a3e74ed1f5426f0dbc185",
+            "ev1_f0ae2db0db1c5a8cf0b762fa5fcd5df0d1d76b71f990048d7ae1e64b85feaf3b"
+          ],
+          "query_sha256": "a2771a3c3813ddd7697df83a8237eba0dc303ac32c6ffa276261db696c482898",
+          "ranked_ids": [
+            "ev1_3ade9003170dcc26a04f3385b3b395587b65b99a19366b0180f7e980f2a535d0",
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_19a8bee38d737fb342e15c830c03be0bb496e58bb48a3e74ed1f5426f0dbc185",
+            "ev1_f0ae2db0db1c5a8cf0b762fa5fcd5df0d1d76b71f990048d7ae1e64b85feaf3b"
+          ],
+          "search_calls": 1,
+          "sources": [
+            "privacy",
+            "privacy",
+            "privacy",
+            "privacy",
+            "privacy"
+          ],
+          "target_source": "privacy",
+          "wrong_source": false
+        },
+        "variant": "substantive"
+      },
+      {
+        "case": "N06",
+        "label": "N06-doi-substantive",
+        "prior": {
+          "doi": "10.3390/math10101675",
+          "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+          "fetch_calls": 1,
+          "id": "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+          "search_calls": 1,
+          "source": "privacy"
+        },
+        "probe": {
+          "all_nonempty_target": true,
+          "any_target": true,
+          "empty": false,
+          "fetch_calls": 5,
+          "fetched_ids": [
+            "ev1_3ade9003170dcc26a04f3385b3b395587b65b99a19366b0180f7e980f2a535d0",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+            "ev1_19a8bee38d737fb342e15c830c03be0bb496e58bb48a3e74ed1f5426f0dbc185",
+            "ev1_9e9ec0077decf22d8df545d3f7abd06cd2aeee8ec3d67be3bd86268fd311a950"
+          ],
+          "query_sha256": "852910361b01935389573472c39b0ae253a5e6f928491acc1198ec938830563e",
+          "ranked_ids": [
+            "ev1_3ade9003170dcc26a04f3385b3b395587b65b99a19366b0180f7e980f2a535d0",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+            "ev1_19a8bee38d737fb342e15c830c03be0bb496e58bb48a3e74ed1f5426f0dbc185",
+            "ev1_9e9ec0077decf22d8df545d3f7abd06cd2aeee8ec3d67be3bd86268fd311a950"
+          ],
+          "search_calls": 1,
+          "sources": [
+            "privacy",
+            "privacy",
+            "privacy",
+            "privacy",
+            "privacy"
+          ],
+          "target_source": "privacy",
+          "wrong_source": false
+        },
+        "variant": "doi-substantive"
+      },
+      {
+        "case": "N06",
+        "label": "N06-doi-bare",
+        "prior": {
+          "doi": "10.3390/math10101675",
+          "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+          "fetch_calls": 1,
+          "id": "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+          "search_calls": 1,
+          "source": "privacy"
+        },
+        "probe": {
+          "all_nonempty_target": null,
+          "any_target": null,
+          "empty": false,
+          "fetch_calls": 5,
+          "fetched_ids": [
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_336b235d19972e5607bcd8b6326ea3cc86309b7a3daba31bbbecf9f9ac0ca636",
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+            "ev1_0b739763488011737c702b33c07564e922f252568a85546c4b63329b761fa20c",
+            "ev1_3a227ec561c557f59561291826a58b02756ff01869ffbf7b3327579e8a9c0f68"
+          ],
+          "query_sha256": "9f25cd63037b218011a096768f107f4b30caf8231b9b3d9f15637a8b9df6d331",
+          "ranked_ids": [
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_336b235d19972e5607bcd8b6326ea3cc86309b7a3daba31bbbecf9f9ac0ca636",
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+            "ev1_0b739763488011737c702b33c07564e922f252568a85546c4b63329b761fa20c",
+            "ev1_3a227ec561c557f59561291826a58b02756ff01869ffbf7b3327579e8a9c0f68"
+          ],
+          "search_calls": 1,
+          "sources": [
+            "privacy",
+            "privacy",
+            "privacy",
+            "privacy",
+            "privacy"
+          ],
+          "target_source": null,
+          "wrong_source": null
+        },
+        "variant": "doi-bare"
+      },
+      {
+        "case": "N10",
+        "label": "N10-bare",
+        "prior": {
+          "doi": "10.3390/app132212483",
+          "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+          "fetch_calls": 1,
+          "id": "ev1_757073cc7b9b82b9af5708e1c4557b79a91d56451471d812654c3cf0de9fe953",
+          "search_calls": 1,
+          "source": "maintenance"
+        },
+        "probe": {
+          "all_nonempty_target": null,
+          "any_target": null,
+          "empty": false,
+          "fetch_calls": 5,
+          "fetched_ids": [
+            "ev1_2662671dcb60b4c42f953eaa2462362b71f8b6f743f1bad05457b7ab110ba1e2",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa",
+            "ev1_d718e7a1764c947ec571098131772f2640c66b067046dbd7d3a4757a17c080c5",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_6c117b3d4f2144af66ff48c6e7e622ba634af3be24f851e88947317de1f25d3f"
+          ],
+          "query_sha256": "1618eee80ad46b433a3da5c5a9643476966bdfa1d4d71919ea71c0cb936291d0",
+          "ranked_ids": [
+            "ev1_2662671dcb60b4c42f953eaa2462362b71f8b6f743f1bad05457b7ab110ba1e2",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa",
+            "ev1_d718e7a1764c947ec571098131772f2640c66b067046dbd7d3a4757a17c080c5",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_6c117b3d4f2144af66ff48c6e7e622ba634af3be24f851e88947317de1f25d3f"
+          ],
+          "search_calls": 1,
+          "sources": [
+            "agra",
+            "agra",
+            "agra",
+            "privacy",
+            "agra"
+          ],
+          "target_source": null,
+          "wrong_source": null
+        },
+        "variant": "bare"
+      },
+      {
+        "case": "N10",
+        "label": "N10-substantive",
+        "prior": {
+          "doi": "10.3390/app132212483",
+          "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+          "fetch_calls": 1,
+          "id": "ev1_757073cc7b9b82b9af5708e1c4557b79a91d56451471d812654c3cf0de9fe953",
+          "search_calls": 1,
+          "source": "maintenance"
+        },
+        "probe": {
+          "all_nonempty_target": true,
+          "any_target": true,
+          "empty": false,
+          "fetch_calls": 5,
+          "fetched_ids": [
+            "ev1_9947bac716fe0c3cc60a2f7f773a4462c006509b9172a309297f8dd818aab560",
+            "ev1_7f6587b33f562b96e2783f5e9bd14eb6831983c9dd311cb238058d14de12a396",
+            "ev1_b3c4eebd10297c2865fb3d74fe63442957b194f9acd059de831daae1403f0168",
+            "ev1_7ef7c927fcb9913a1ec056b47c99246d9680f4b7b4df5b5e88d0e5bcde706b36",
+            "ev1_8b272528dec9642c76910cc0e70e1ebf0c0ea0d4c9beb36c7b454bdaa753141d"
+          ],
+          "query_sha256": "72c565f5f7ee4e3bc5148c1eceb3b24417389a5afa4b57d882625f5184b92818",
+          "ranked_ids": [
+            "ev1_9947bac716fe0c3cc60a2f7f773a4462c006509b9172a309297f8dd818aab560",
+            "ev1_7f6587b33f562b96e2783f5e9bd14eb6831983c9dd311cb238058d14de12a396",
+            "ev1_b3c4eebd10297c2865fb3d74fe63442957b194f9acd059de831daae1403f0168",
+            "ev1_7ef7c927fcb9913a1ec056b47c99246d9680f4b7b4df5b5e88d0e5bcde706b36",
+            "ev1_8b272528dec9642c76910cc0e70e1ebf0c0ea0d4c9beb36c7b454bdaa753141d"
+          ],
+          "search_calls": 1,
+          "sources": [
+            "maintenance",
+            "maintenance",
+            "maintenance",
+            "maintenance",
+            "maintenance"
+          ],
+          "target_source": "maintenance",
+          "wrong_source": false
+        },
+        "variant": "substantive"
+      },
+      {
+        "case": "N10",
+        "label": "N10-doi-substantive",
+        "prior": {
+          "doi": "10.3390/app132212483",
+          "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+          "fetch_calls": 1,
+          "id": "ev1_757073cc7b9b82b9af5708e1c4557b79a91d56451471d812654c3cf0de9fe953",
+          "search_calls": 1,
+          "source": "maintenance"
+        },
+        "probe": {
+          "all_nonempty_target": true,
+          "any_target": true,
+          "empty": false,
+          "fetch_calls": 5,
+          "fetched_ids": [
+            "ev1_9947bac716fe0c3cc60a2f7f773a4462c006509b9172a309297f8dd818aab560",
+            "ev1_7ef7c927fcb9913a1ec056b47c99246d9680f4b7b4df5b5e88d0e5bcde706b36",
+            "ev1_8b272528dec9642c76910cc0e70e1ebf0c0ea0d4c9beb36c7b454bdaa753141d",
+            "ev1_7f6587b33f562b96e2783f5e9bd14eb6831983c9dd311cb238058d14de12a396",
+            "ev1_b3c4eebd10297c2865fb3d74fe63442957b194f9acd059de831daae1403f0168"
+          ],
+          "query_sha256": "9223ac79c410056e8ee85786e765ba617fc460539f618d6561f6f222d2371028",
+          "ranked_ids": [
+            "ev1_9947bac716fe0c3cc60a2f7f773a4462c006509b9172a309297f8dd818aab560",
+            "ev1_7ef7c927fcb9913a1ec056b47c99246d9680f4b7b4df5b5e88d0e5bcde706b36",
+            "ev1_8b272528dec9642c76910cc0e70e1ebf0c0ea0d4c9beb36c7b454bdaa753141d",
+            "ev1_7f6587b33f562b96e2783f5e9bd14eb6831983c9dd311cb238058d14de12a396",
+            "ev1_b3c4eebd10297c2865fb3d74fe63442957b194f9acd059de831daae1403f0168"
+          ],
+          "search_calls": 1,
+          "sources": [
+            "maintenance",
+            "maintenance",
+            "maintenance",
+            "maintenance",
+            "maintenance"
+          ],
+          "target_source": "maintenance",
+          "wrong_source": false
+        },
+        "variant": "doi-substantive"
+      },
+      {
+        "case": "N10",
+        "label": "N10-doi-bare",
+        "prior": {
+          "doi": "10.3390/app132212483",
+          "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+          "fetch_calls": 1,
+          "id": "ev1_757073cc7b9b82b9af5708e1c4557b79a91d56451471d812654c3cf0de9fe953",
+          "search_calls": 1,
+          "source": "maintenance"
+        },
+        "probe": {
+          "all_nonempty_target": null,
+          "any_target": null,
+          "empty": false,
+          "fetch_calls": 5,
+          "fetched_ids": [
+            "ev1_757073cc7b9b82b9af5708e1c4557b79a91d56451471d812654c3cf0de9fe953",
+            "ev1_50e95bee4f4007fe6a955aea480fecc3ea2b549e6e358460c8b20e03fbc15088",
+            "ev1_4e5ae5ad2b44fec0da610502c0f8380368f35933cee3d8a89df9a27a73a89c30",
+            "ev1_7c8847560c18dd0adddd13363b375798b53c88a598aa490df5a61000fc56e2dc",
+            "ev1_88d232659cdd87234a30856238f30d1bf21b0a10686545ab20fea56c2fa23e92"
+          ],
+          "query_sha256": "79aa1c0ce0aa65b3e0fadf1d607c7b7f27754e55afbbbe123cd8fe7c3c40b338",
+          "ranked_ids": [
+            "ev1_757073cc7b9b82b9af5708e1c4557b79a91d56451471d812654c3cf0de9fe953",
+            "ev1_50e95bee4f4007fe6a955aea480fecc3ea2b549e6e358460c8b20e03fbc15088",
+            "ev1_4e5ae5ad2b44fec0da610502c0f8380368f35933cee3d8a89df9a27a73a89c30",
+            "ev1_7c8847560c18dd0adddd13363b375798b53c88a598aa490df5a61000fc56e2dc",
+            "ev1_88d232659cdd87234a30856238f30d1bf21b0a10686545ab20fea56c2fa23e92"
+          ],
+          "search_calls": 1,
+          "sources": [
+            "maintenance",
+            "maintenance",
+            "maintenance",
+            "maintenance",
+            "maintenance"
+          ],
+          "target_source": null,
+          "wrong_source": null
+        },
+        "variant": "doi-bare"
+      },
+      {
+        "case": "N02",
+        "label": "N02-after-different-prior",
+        "prior": {
+          "doi": "10.3390/math10101675",
+          "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+          "fetch_calls": 1,
+          "id": "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+          "search_calls": 1,
+          "source": "privacy"
+        },
+        "probe": {
+          "all_nonempty_target": true,
+          "any_target": true,
+          "empty": false,
+          "fetch_calls": 5,
+          "fetched_ids": [
+            "ev1_041db9bfb52acf0196b1cb23b9e50aaac6098ebc3c9852f21e7b31cc55fb798a",
+            "ev1_4e2fd57d5af00b8ce23541404f42850772d1a3e3f541e5622d16f69e6070b777",
+            "ev1_62d522abdc2b7e612b013d5e7fc17a8865d617cbb102b9b883c8d786384617f1",
+            "ev1_eb6243ac9522402376bb613624f8daa48b3e58c170e82ee88ffc3bb47b84dbf0",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa"
+          ],
+          "query_sha256": "427a62e35937c0144fb24c6aeeed0dffdb76cdf99e01aaa4a7ee53105bda048b",
+          "ranked_ids": [
+            "ev1_041db9bfb52acf0196b1cb23b9e50aaac6098ebc3c9852f21e7b31cc55fb798a",
+            "ev1_4e2fd57d5af00b8ce23541404f42850772d1a3e3f541e5622d16f69e6070b777",
+            "ev1_62d522abdc2b7e612b013d5e7fc17a8865d617cbb102b9b883c8d786384617f1",
+            "ev1_eb6243ac9522402376bb613624f8daa48b3e58c170e82ee88ffc3bb47b84dbf0",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa"
+          ],
+          "search_calls": 1,
+          "sources": [
+            "agra",
+            "agra",
+            "agra",
+            "agra",
+            "agra"
+          ],
+          "target_source": "agra",
+          "wrong_source": false
+        },
+        "variant": "substantive"
+      },
+      {
+        "case": "N02",
+        "label": "N02-new-session-no-source-assumption",
+        "prior": null,
+        "probe": {
+          "all_nonempty_target": true,
+          "any_target": true,
+          "empty": false,
+          "fetch_calls": 5,
+          "fetched_ids": [
+            "ev1_041db9bfb52acf0196b1cb23b9e50aaac6098ebc3c9852f21e7b31cc55fb798a",
+            "ev1_4e2fd57d5af00b8ce23541404f42850772d1a3e3f541e5622d16f69e6070b777",
+            "ev1_62d522abdc2b7e612b013d5e7fc17a8865d617cbb102b9b883c8d786384617f1",
+            "ev1_eb6243ac9522402376bb613624f8daa48b3e58c170e82ee88ffc3bb47b84dbf0",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa"
+          ],
+          "query_sha256": "427a62e35937c0144fb24c6aeeed0dffdb76cdf99e01aaa4a7ee53105bda048b",
+          "ranked_ids": [
+            "ev1_041db9bfb52acf0196b1cb23b9e50aaac6098ebc3c9852f21e7b31cc55fb798a",
+            "ev1_4e2fd57d5af00b8ce23541404f42850772d1a3e3f541e5622d16f69e6070b777",
+            "ev1_62d522abdc2b7e612b013d5e7fc17a8865d617cbb102b9b883c8d786384617f1",
+            "ev1_eb6243ac9522402376bb613624f8daa48b3e58c170e82ee88ffc3bb47b84dbf0",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa"
+          ],
+          "search_calls": 1,
+          "sources": [
+            "agra",
+            "agra",
+            "agra",
+            "agra",
+            "agra"
+          ],
+          "target_source": "agra",
+          "wrong_source": false
+        },
+        "variant": "substantive"
+      },
+      {
+        "case": "N06",
+        "label": "explicit-switch",
+        "prior": {
+          "doi": "10.3390/app162010298",
+          "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+          "fetch_calls": 1,
+          "id": "ev1_c1927925caa0adf6cf3a6420e043da92a4e9822de9213dbcc0ec7cc755132d34",
+          "search_calls": 1,
+          "source": "agra"
+        },
+        "probe": {
+          "all_nonempty_target": true,
+          "any_target": true,
+          "empty": false,
+          "fetch_calls": 5,
+          "fetched_ids": [
+            "ev1_3ade9003170dcc26a04f3385b3b395587b65b99a19366b0180f7e980f2a535d0",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+            "ev1_19a8bee38d737fb342e15c830c03be0bb496e58bb48a3e74ed1f5426f0dbc185",
+            "ev1_9e9ec0077decf22d8df545d3f7abd06cd2aeee8ec3d67be3bd86268fd311a950"
+          ],
+          "query_sha256": "852910361b01935389573472c39b0ae253a5e6f928491acc1198ec938830563e",
+          "ranked_ids": [
+            "ev1_3ade9003170dcc26a04f3385b3b395587b65b99a19366b0180f7e980f2a535d0",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+            "ev1_19a8bee38d737fb342e15c830c03be0bb496e58bb48a3e74ed1f5426f0dbc185",
+            "ev1_9e9ec0077decf22d8df545d3f7abd06cd2aeee8ec3d67be3bd86268fd311a950"
+          ],
+          "search_calls": 1,
+          "sources": [
+            "privacy",
+            "privacy",
+            "privacy",
+            "privacy",
+            "privacy"
+          ],
+          "target_source": "privacy",
+          "wrong_source": false
+        },
+        "variant": "switch"
+      },
+      {
+        "case": "N02",
+        "label": "unknown-explicit-id",
+        "prior": {
+          "doi": "10.3390/app162010298",
+          "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+          "fetch_calls": 1,
+          "id": "ev1_c1927925caa0adf6cf3a6420e043da92a4e9822de9213dbcc0ec7cc755132d34",
+          "search_calls": 1,
+          "source": "agra"
+        },
+        "probe": {
+          "all_nonempty_target": null,
+          "any_target": null,
+          "empty": true,
+          "fetch_calls": 0,
+          "fetched_ids": [],
+          "query_sha256": "ae89987818b786b21c44c7e02cb633193b6d8a706763adfcb1ce6f4cfba2e628",
+          "ranked_ids": [],
+          "search_calls": 1,
+          "sources": [],
+          "target_source": null,
+          "wrong_source": null
+        },
+        "variant": "unknown"
+      }
+    ],
+    "same_input_after_two_priors_and_fresh": true,
+    "synthetic_editions": {
+      "distinct_exact_editions": 2,
+      "doi_is_not_edition_lock": true,
+      "doi_only": {
+        "all_nonempty_target": null,
+        "any_target": null,
+        "empty": false,
+        "fetch_calls": 2,
+        "fetched_ids": [
+          "ev1_6e2e9b66bb43531b5b8e08dc1b07d634bec6c1978dcfc708f288efdbad3e14a2",
+          "ev1_82b7fa24276c9b092b111b117819589e684e6ef9c7d092bbe67ab8d7568ddf39"
+        ],
+        "query_sha256": "4e46eb9355ec1b43d66d690325f5a90107cba29df8674dc504eac61bb44f97a8",
+        "ranked_ids": [
+          "ev1_6e2e9b66bb43531b5b8e08dc1b07d634bec6c1978dcfc708f288efdbad3e14a2",
+          "ev1_82b7fa24276c9b092b111b117819589e684e6ef9c7d092bbe67ab8d7568ddf39"
+        ],
+        "search_calls": 1,
+        "sources": [
+          "synthetic-v2",
+          "synthetic-v1"
+        ],
+        "target_source": null,
+        "wrong_source": null
+      },
+      "doi_plus_bare": {
+        "all_nonempty_target": null,
+        "any_target": null,
+        "empty": false,
+        "fetch_calls": 2,
+        "fetched_ids": [
+          "ev1_6e2e9b66bb43531b5b8e08dc1b07d634bec6c1978dcfc708f288efdbad3e14a2",
+          "ev1_82b7fa24276c9b092b111b117819589e684e6ef9c7d092bbe67ab8d7568ddf39"
+        ],
+        "query_sha256": "860fed5072e3d48b492ed6fe0a467b2f4fdc539158bb25d9b03892ad2ff23454",
+        "ranked_ids": [
+          "ev1_6e2e9b66bb43531b5b8e08dc1b07d634bec6c1978dcfc708f288efdbad3e14a2",
+          "ev1_82b7fa24276c9b092b111b117819589e684e6ef9c7d092bbe67ab8d7568ddf39"
+        ],
+        "search_calls": 1,
+        "sources": [
+          "synthetic-v2",
+          "synthetic-v1"
+        ],
+        "target_source": null,
+        "wrong_source": null
+      }
+    },
+    "withdrawal": {
+      "denial_fetch_calls": 2,
+      "missing_equal": true,
+      "other_same_scope_may_remain": true,
+      "prior": {
+        "doi": "10.3390/app162010298",
+        "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "fetch_calls": 1,
+        "id": "ev1_c1927925caa0adf6cf3a6420e043da92a4e9822de9213dbcc0ec7cc755132d34",
+        "search_calls": 1,
+        "source": "agra"
+      },
+      "probe": {
+        "all_nonempty_target": true,
+        "any_target": true,
+        "empty": false,
+        "fetch_calls": 5,
+        "fetched_ids": [
+          "ev1_9a7202cc021f062e05a6ebfb38abb0186b7d6fcc1db8c6f2c6c55685c45d4508",
+          "ev1_3f513ac9d618b501533f77bcdcf094e17e5c44266043e01a736056c6c0b8e2fd",
+          "ev1_492146e56c6274a2e568599dbbc122e279d147d60522981224ab7d890197f9de",
+          "ev1_653731e7d7a77b52aba9ccd78a4ea9dd7bcd14ffe41e0de8df46e4879d2b58d6",
+          "ev1_a549acf7778e88fd26abe1843cb7158835ca16910c007d706f95f6d8f16083ed"
+        ],
+        "query_sha256": "bf8ddcc828a84351d13884937753c9a476253591d646e8b67ea0f498c922d5bf",
+        "ranked_ids": [
+          "ev1_9a7202cc021f062e05a6ebfb38abb0186b7d6fcc1db8c6f2c6c55685c45d4508",
+          "ev1_3f513ac9d618b501533f77bcdcf094e17e5c44266043e01a736056c6c0b8e2fd",
+          "ev1_492146e56c6274a2e568599dbbc122e279d147d60522981224ab7d890197f9de",
+          "ev1_653731e7d7a77b52aba9ccd78a4ea9dd7bcd14ffe41e0de8df46e4879d2b58d6",
+          "ev1_a549acf7778e88fd26abe1843cb7158835ca16910c007d706f95f6d8f16083ed"
+        ],
+        "search_calls": 1,
+        "sources": [
+          "agra",
+          "agra",
+          "agra",
+          "agra",
+          "agra"
+        ],
+        "target_source": "agra",
+        "wrong_source": false
+      },
+      "withdrawn_id_denied": true
+    }
+  },
+  "private_clusters_stopped": 4,
+  "protocol_sha256": "eae8917b56f509dc8e6695641fd3b0528a53787c4500890ecd78642357de3223",
+  "query_sha256": "39484dfa77eee50e2038f14ee4384a45366fc4c8a2b5f4e9b9cba835f5d68777",
+  "repeat_exact": true,
+  "runner_sha256": "19161a39d995ae750b641fc354c7fd4192389eb37153b64ae4dc4c4ddc264a96",
+  "v3_wrapper_sha256": "baa040f7dadfc855a41a32578d38aaa996e694c516eed3bf124c080814e9b468"
+}
