@@ -1,0 +1,4117 @@
+{
+  "pins": {
+    "mcp_natural_boundary/queries.json": "39484dfa77eee50e2038f14ee4384a45366fc4c8a2b5f4e9b9cba835f5d68777",
+    "mcp_natural_boundary/scope.json": "a5f1cf43e676b33cbab95027c25065db70ec634e423218e60705edaebbfc9855",
+    "mcp_natural_boundary/review-a.json": "90f5f932d5ed376f08b2cc8fcf16cdfb7d0e1e8a1909b23559e678158dbf2058",
+    "mcp_natural_boundary/review-b.json": "20a881c02ff06981e6dce2488423b1c094d8d09c0ba85860cf284f47a264b0e4",
+    "mcp_partition_feasibility/independent/joint-parents-blind.json": "5b02bef9b8aa57e0d270d11e715156ee152f58da63bebc474d737e9f6cb63442",
+    "mcp_partition_feasibility/independent/joint-children-metadata.json": "c37a3e6570cfa4b247ce4052d9bc5eccccfe5ce57c5906cb7d808e1da3782ce6",
+    "mcp_boundary_comparison/scoring/canonical-pages-six.json": "a614378c92c4606d770cbb75f32e9d224fdf11b6633b3278c497212dcafdab52"
+  },
+  "parents": [
+    {
+      "id": "agra-aggregate-motive",
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 2,
+      "page_sha256": "0a654c0bda9b07974986e2abf9c43ab56109dd4e90cabf1036498ccc0f490337",
+      "start": 1295,
+      "end": 1702,
+      "parent_sha256": "611b09503260fd44d505ba7d82fe5e09311a07c1510acdfadbcad9ea78041f9a"
+    },
+    {
+      "id": "agra-task-complexity",
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 2,
+      "page_sha256": "0a654c0bda9b07974986e2abf9c43ab56109dd4e90cabf1036498ccc0f490337",
+      "start": 1703,
+      "end": 2251,
+      "parent_sha256": "0ee49fdf91aa582ca06533e996e87ea80f83429a09e1a6446bcb4af7470b325a"
+    },
+    {
+      "id": "agra-rbc-process",
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 2,
+      "page_sha256": "0a654c0bda9b07974986e2abf9c43ab56109dd4e90cabf1036498ccc0f490337",
+      "start": 2967,
+      "end": 3362,
+      "parent_sha256": "88cfe4055de7ff6a557678666e95aeb7e1b4de36ecd55e743beedaf2e472ee1e"
+    },
+    {
+      "id": "agra-cpm-estimate",
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 6,
+      "page_sha256": "8f5524e827c7856778514419027ced07d2b480d7e98cd15cc08d07ee1876a10b",
+      "start": 33,
+      "end": 497,
+      "parent_sha256": "4f87fea58951d62dc0283ee11e66ee2657640ac445bb74dca580c900c883cd29"
+    },
+    {
+      "id": "agra-assignment-estimate",
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 6,
+      "page_sha256": "8f5524e827c7856778514419027ced07d2b480d7e98cd15cc08d07ee1876a10b",
+      "start": 498,
+      "end": 1092,
+      "parent_sha256": "535f20a88f0b2895786dd68df23d6a9b09243aa70f75c216ee3285ae95499949"
+    },
+    {
+      "id": "agra-bottleneck",
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 9,
+      "page_sha256": "46c83dfab8088da679d2c68b2fe10c18b61ec5619c7f2af7ddaf2f6755369285",
+      "start": 432,
+      "end": 890,
+      "parent_sha256": "7850a7eb4c12cbe1a040792f577bd820075f6d299b93b61945fb00ff4cf7e9e8"
+    },
+    {
+      "id": "agra-parallel-states",
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 14,
+      "page_sha256": "4b59afc5b054953ef745df2607303d47330e087096c6459d5d30cd5860881b28",
+      "start": 58,
+      "end": 430,
+      "parent_sha256": "74de6e5a8c14dca1a8e18037f188170a1ae6ad99b17033e461abb632b3501ae1"
+    },
+    {
+      "id": "agra-advance-clock",
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 19,
+      "page_sha256": "08a22edaf342c346ac34dcd12a1e52b25700cad868f2da24e266bcec8a02f527",
+      "start": 127,
+      "end": 595,
+      "parent_sha256": "9eb0e86aedbf09b7daf05937fefb7aebfb80aa99a249b991771dcbf134f3b7d2"
+    },
+    {
+      "id": "agra-early-release",
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 21,
+      "page_sha256": "3526cd542778cbe99ebafb5256a51fa4eb9ff21ba0660ce8460e66d4f92be26c",
+      "start": 175,
+      "end": 555,
+      "parent_sha256": "6c27aedaf355dfa18bbbba1b9a7b795e3979a3ccfc1c62def06a230d8c7f3da9"
+    },
+    {
+      "id": "agra-exact-solver",
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 26,
+      "page_sha256": "b326a70832ad44e29d589f78ec4c66f31d4fe096476adf300c7f01b1cfe3c5c9",
+      "start": 1332,
+      "end": 1847,
+      "parent_sha256": "7526722c652882ae465ebb432654f31c84632cda4ba25146682ecc6a8134b09d"
+    },
+    {
+      "id": "agra-exact-gap",
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 26,
+      "page_sha256": "b326a70832ad44e29d589f78ec4c66f31d4fe096476adf300c7f01b1cfe3c5c9",
+      "start": 1994,
+      "end": 2401,
+      "parent_sha256": "b1d43a398fe25b9fc8446ffafa7fe838bc29a22c04c0c842357167fcd7c41266"
+    },
+    {
+      "id": "agra-nonchain-results",
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 28,
+      "page_sha256": "b19b2dcbd92fca716d94135665f2f86a00ad7137b755a50f8bbf0de9785f2b53",
+      "start": 1501,
+      "end": 2021,
+      "parent_sha256": "431ffcb55bd77ca80080e0a29a47a1edd801f05a9604616fee3690dc18e83f62"
+    },
+    {
+      "id": "agra-main-driver",
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 28,
+      "page_sha256": "b19b2dcbd92fca716d94135665f2f86a00ad7137b755a50f8bbf0de9785f2b53",
+      "start": 2421,
+      "end": 2952,
+      "parent_sha256": "d3c9202af0f928b1e1267b0aa3ccf818a103a65d8c7e3090caa0f054d1aa890a"
+    },
+    {
+      "id": "agra-gap-setting",
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 29,
+      "page_sha256": "66dc375586120d4a96ee2c42948ee6e417ad8028c2d2ec5d72b40580f7124421",
+      "start": 898,
+      "end": 1328,
+      "parent_sha256": "59e816990937671c3c96dd4663bf6c7056b64bc9b83e8587bcdc1616aa609a3b"
+    },
+    {
+      "id": "agra-ablation-purpose",
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 30,
+      "page_sha256": "6ec3fb7563c5e2b99dfe9f7dddd75e790a75d975fee368813229ecc3424496ff",
+      "start": 3089,
+      "end": 3483,
+      "parent_sha256": "3b4ec457a380e462a42dc14d0c8c1575c61ff761d0c06df0bfc82a480285a82f"
+    },
+    {
+      "id": "agra-density-trend",
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 31,
+      "page_sha256": "3f0a809ff56ffcde54d08136ae000f204ca964b45750556b347f3e01fc5397b6",
+      "start": 2386,
+      "end": 2924,
+      "parent_sha256": "f46cfd827834c5f11b9ebf56a1b68e6ac71f1e449422f25064538bd879a1ef16"
+    },
+    {
+      "id": "agra-rr-update",
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 19,
+      "page_sha256": "08a22edaf342c346ac34dcd12a1e52b25700cad868f2da24e266bcec8a02f527",
+      "start": 1018,
+      "end": 1670,
+      "parent_sha256": "ead406d9d5710ff736175be74f156316d9f4bca0215f1f85e1187b154eb7b5cd"
+    },
+    {
+      "id": "privacy-assignment-type",
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 2,
+      "page_sha256": "334d164a4cf3c2fbe0848c03859d4499f7b10e14e17448cdad424be3abb4e872",
+      "start": 3964,
+      "end": 4402,
+      "parent_sha256": "cdf367e3dc26bed70de2e4ad89bb530c62c7eac5dd8c7c61598213b3ae35dc99"
+    },
+    {
+      "id": "privacy-benefit-gap",
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 3,
+      "page_sha256": "f103e7fbc5382ca02df6eabc5ff81dc5da0e3b9fde9bfeac20e27f9a92027391",
+      "start": 1276,
+      "end": 1888,
+      "parent_sha256": "069ba839e45af7be57100a4e159dd82dba5feea1b5e353abe4c877e029ed3426"
+    },
+    {
+      "id": "privacy-approach",
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 3,
+      "page_sha256": "f103e7fbc5382ca02df6eabc5ff81dc5da0e3b9fde9bfeac20e27f9a92027391",
+      "start": 3491,
+      "end": 4034,
+      "parent_sha256": "90edfe1db525b9427b2bbb76473119c163f8185df92f3e884af9bab122bb1851"
+    },
+    {
+      "id": "privacy-consumer-priorities",
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 4,
+      "page_sha256": "6db4a3d2d6fe07d84917c226d20f26fbf1dcc4a7c10e24d2221ddf6e5cf1cf3f",
+      "start": 2509,
+      "end": 3161,
+      "parent_sha256": "fae24e2bf1168d000108c836d9d342063334784fdfdb916c4ca81126bd7635df"
+    },
+    {
+      "id": "privacy-overall-results",
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 20,
+      "page_sha256": "3e1cfa9574dd2993824b209a79eafb15525a889909f7a2eeead5cabf48578927",
+      "start": 1153,
+      "end": 1423,
+      "parent_sha256": "fd03ea7a5fcc0c6ef5be5ba66731157632ab70b1dc9e3c41b077664319660e87"
+    },
+    {
+      "id": "privacy-comparative-performance",
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 27,
+      "page_sha256": "ccba541e7575bb1434728a3d6b3f0cc9f6e503f1aae21b7fb231b0d58a376072",
+      "start": 40,
+      "end": 603,
+      "parent_sha256": "87eb1996a6e1e6de6547b6eee2e39737f0d1349b2f4ea6a4c8ff4e4e8138b35a"
+    },
+    {
+      "id": "privacy-multi-source",
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 28,
+      "page_sha256": "d8927a52dbc2575e7d55e6cfc5afddcdef72869264ff3040e99077add17eee1f",
+      "start": 405,
+      "end": 953,
+      "parent_sha256": "5c7ff3925dafbb5a86e64fbbe78b439c07ec3c1e40f9002dc4b2724ce3844fcd"
+    },
+    {
+      "id": "privacy-conclusion-method",
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 31,
+      "page_sha256": "7effb3efb965c0ec6dc5e3e930b5a1b9c419cd0555c8c6c38475f6067d99eee0",
+      "start": 605,
+      "end": 1181,
+      "parent_sha256": "990b4de31f117f691e2a497ba983f5ba6ebb42f6dd50124051016fbc00f8ecf4"
+    },
+    {
+      "id": "maintenance-goal",
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 1,
+      "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+      "start": 1690,
+      "end": 2105,
+      "parent_sha256": "f0fc74f3887ab2ce9ed1adc211f999cc8a5f125ff3298f7c2478b51adda7b526"
+    },
+    {
+      "id": "maintenance-ecargo-pricing",
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 1,
+      "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+      "start": 2106,
+      "end": 2571,
+      "parent_sha256": "49215af443e21dd642bb2bc393b9cffb784ecbfa7d772f020b5b3420ae543001"
+    },
+    {
+      "id": "maintenance-fuzzy-genetic",
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 1,
+      "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+      "start": 2572,
+      "end": 3122,
+      "parent_sha256": "6fc0bc4237780b61274ae7dbbc7ca5bd59992aa6ffde2ae8c71f925180833682"
+    },
+    {
+      "id": "maintenance-satisfaction-method",
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 3,
+      "page_sha256": "099f045c05c15b18bc19f2168eb1711f0bdcc78a7cd7cae2f5d877751d5437ce",
+      "start": 1163,
+      "end": 1478,
+      "parent_sha256": "927aa875a71072d8c82dec9383171c4be6acfe5f8942266c02672f32ed8e85b4"
+    },
+    {
+      "id": "maintenance-research-gap",
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 3,
+      "page_sha256": "099f045c05c15b18bc19f2168eb1711f0bdcc78a7cd7cae2f5d877751d5437ce",
+      "start": 2732,
+      "end": 3109,
+      "parent_sha256": "717bede2c2a638aba56ea543a66632080528844634e49647087fa33e1673e0c8"
+    },
+    {
+      "id": "maintenance-balance",
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 3,
+      "page_sha256": "099f045c05c15b18bc19f2168eb1711f0bdcc78a7cd7cae2f5d877751d5437ce",
+      "start": 3110,
+      "end": 3556,
+      "parent_sha256": "f01835d6e79048dfe49703c1cd7f9d5a04c17d061de87050671a567512792eb8"
+    },
+    {
+      "id": "maintenance-formalization",
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 4,
+      "page_sha256": "d30e40e93849c3cdbd9a9d29b3d1e8bc60015a10a883f73558f112d5313861f9",
+      "start": 2793,
+      "end": 3378,
+      "parent_sha256": "4058428f9f79b14ebf41b24f35a1b8c7da7e3e72dfd55bdae84d79bb16915fca"
+    },
+    {
+      "id": "maintenance-separate-metrics",
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 5,
+      "page_sha256": "86434e1c50d6552f8be88f88c6e258b43eb9446dc41b353fa33560a4e0ee3152",
+      "start": 1765,
+      "end": 2159,
+      "parent_sha256": "69c70c472a8df70b1d28e5c76aa6af5c22c57822b85bbb322bb7e50ff51891c7"
+    },
+    {
+      "id": "maintenance-speed-price",
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 6,
+      "page_sha256": "de85330944df0911e60b6f94efc4b28e15cca26aef42cb36960826392d331b1d",
+      "start": 2742,
+      "end": 3198,
+      "parent_sha256": "3f195f03c4af4ddafe35f7b5fde4bfaec73b808f854d44afb004b78a250871aa"
+    },
+    {
+      "id": "maintenance-price-information",
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 9,
+      "page_sha256": "7c559379e7df35648d901f7fe2d68b1c716ac9009833471f8d1af59b7671e423",
+      "start": 862,
+      "end": 1289,
+      "parent_sha256": "8a3d92c4a633add7c3ea92c19f66288af57d68c07f011331486539ee14b5e589"
+    },
+    {
+      "id": "maintenance-objective-conflict",
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 9,
+      "page_sha256": "7c559379e7df35648d901f7fe2d68b1c716ac9009833471f8d1af59b7671e423",
+      "start": 1290,
+      "end": 1878,
+      "parent_sha256": "9f1e6230341c8bc1e77f369d53ae1219758c311432906253c1fca1f1ded68f1b"
+    },
+    {
+      "id": "maintenance-feasible-coding",
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 12,
+      "page_sha256": "e90f17e67f1dad9b8d30b2605f97282e588624606104ec4475e605240aaf9870",
+      "start": 170,
+      "end": 572,
+      "parent_sha256": "2945b185c1066012cda21e732fb41f3e7906261a4bbde7646c2a9c1d31f65368"
+    }
+  ],
+  "children": [
+    {
+      "id": "a:agra-aggregate-motive:1",
+      "parent_id": "agra-aggregate-motive",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 2,
+      "page_sha256": "0a654c0bda9b07974986e2abf9c43ab56109dd4e90cabf1036498ccc0f490337",
+      "start": 1295,
+      "end": 1502,
+      "len": 207,
+      "span_sha256": "91d9fa79f73b9e6b109c2f01b693a781f6cad5e5b81a1a7685714df01d160914"
+    },
+    {
+      "id": "a:agra-aggregate-motive:2",
+      "parent_id": "agra-aggregate-motive",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 2,
+      "page_sha256": "0a654c0bda9b07974986e2abf9c43ab56109dd4e90cabf1036498ccc0f490337",
+      "start": 1502,
+      "end": 1702,
+      "len": 200,
+      "span_sha256": "6f88c2df54512a961f80b80b58fe0dfdf161ca69904b5f850311af846a551c23"
+    },
+    {
+      "id": "b:agra-aggregate-motive:1",
+      "parent_id": "agra-aggregate-motive",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 2,
+      "page_sha256": "0a654c0bda9b07974986e2abf9c43ab56109dd4e90cabf1036498ccc0f490337",
+      "start": 1295,
+      "end": 1546,
+      "len": 251,
+      "span_sha256": "2439d9b2515e741a4fcba596010e8826d55d66fc6bd68eb310e813e8fd361e79"
+    },
+    {
+      "id": "b:agra-aggregate-motive:2",
+      "parent_id": "agra-aggregate-motive",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 2,
+      "page_sha256": "0a654c0bda9b07974986e2abf9c43ab56109dd4e90cabf1036498ccc0f490337",
+      "start": 1546,
+      "end": 1702,
+      "len": 156,
+      "span_sha256": "a8d8e15098931572060f721c5be4cde9a1ab461bd4f6c6b6b813c833ef40afc9"
+    },
+    {
+      "id": "a:agra-task-complexity:1",
+      "parent_id": "agra-task-complexity",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 2,
+      "page_sha256": "0a654c0bda9b07974986e2abf9c43ab56109dd4e90cabf1036498ccc0f490337",
+      "start": 1703,
+      "end": 1978,
+      "len": 275,
+      "span_sha256": "7297bd7efd8d1a97aa839299608126b6f733abc2a368090a9b186cb3e3add1b4"
+    },
+    {
+      "id": "a:agra-task-complexity:2",
+      "parent_id": "agra-task-complexity",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 2,
+      "page_sha256": "0a654c0bda9b07974986e2abf9c43ab56109dd4e90cabf1036498ccc0f490337",
+      "start": 1978,
+      "end": 2251,
+      "len": 273,
+      "span_sha256": "bcefb8789edd254d0d89014bc742eea13df046d698d6372fd220b29e39f756a8"
+    },
+    {
+      "id": "b:agra-task-complexity:1",
+      "parent_id": "agra-task-complexity",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 2,
+      "page_sha256": "0a654c0bda9b07974986e2abf9c43ab56109dd4e90cabf1036498ccc0f490337",
+      "start": 1703,
+      "end": 2003,
+      "len": 300,
+      "span_sha256": "53b2fcf37e5b9c1d0849e9b0fadc8bef348a39d475ba116908dc87bc78659645"
+    },
+    {
+      "id": "b:agra-task-complexity:2",
+      "parent_id": "agra-task-complexity",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 2,
+      "page_sha256": "0a654c0bda9b07974986e2abf9c43ab56109dd4e90cabf1036498ccc0f490337",
+      "start": 2003,
+      "end": 2251,
+      "len": 248,
+      "span_sha256": "c5c05a0b77c0eeef039aeef728e838a200bcaa3d145bd30b080d855156eb5dcb"
+    },
+    {
+      "id": "a:agra-rbc-process:1",
+      "parent_id": "agra-rbc-process",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 2,
+      "page_sha256": "0a654c0bda9b07974986e2abf9c43ab56109dd4e90cabf1036498ccc0f490337",
+      "start": 2967,
+      "end": 3164,
+      "len": 197,
+      "span_sha256": "33dc5fbbad63d26fbb7fdf4c3e8a46badd5aec398533f31b56409a99ff262da2"
+    },
+    {
+      "id": "a:agra-rbc-process:2",
+      "parent_id": "agra-rbc-process",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 2,
+      "page_sha256": "0a654c0bda9b07974986e2abf9c43ab56109dd4e90cabf1036498ccc0f490337",
+      "start": 3164,
+      "end": 3362,
+      "len": 198,
+      "span_sha256": "6b427115fb0a14adbddac9ed5feb6d3d759e47ea79be2390dedd70123ec9a356"
+    },
+    {
+      "id": "b:agra-rbc-process:1",
+      "parent_id": "agra-rbc-process",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 2,
+      "page_sha256": "0a654c0bda9b07974986e2abf9c43ab56109dd4e90cabf1036498ccc0f490337",
+      "start": 2967,
+      "end": 3210,
+      "len": 243,
+      "span_sha256": "4d7d00aa4837f5ac5a71423845591606e47405312124237652a864afdff473f5"
+    },
+    {
+      "id": "b:agra-rbc-process:2",
+      "parent_id": "agra-rbc-process",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 2,
+      "page_sha256": "0a654c0bda9b07974986e2abf9c43ab56109dd4e90cabf1036498ccc0f490337",
+      "start": 3210,
+      "end": 3362,
+      "len": 152,
+      "span_sha256": "7352037894ad3f41c4e64f161b1995d918c2e0bf71f86a2c0da6fae97a42fcca"
+    },
+    {
+      "id": "a:agra-cpm-estimate:1",
+      "parent_id": "agra-cpm-estimate",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 6,
+      "page_sha256": "8f5524e827c7856778514419027ced07d2b480d7e98cd15cc08d07ee1876a10b",
+      "start": 33,
+      "end": 264,
+      "len": 231,
+      "span_sha256": "2f0fcb7c1c1b21579747b2834f32f3bcf4fcdecb00181b2c0cd10b3ee151ef84"
+    },
+    {
+      "id": "a:agra-cpm-estimate:2",
+      "parent_id": "agra-cpm-estimate",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 6,
+      "page_sha256": "8f5524e827c7856778514419027ced07d2b480d7e98cd15cc08d07ee1876a10b",
+      "start": 264,
+      "end": 497,
+      "len": 233,
+      "span_sha256": "3e99bc709b52cee2f3d71315727ee655ebbb0ead24f062b280287b225a153203"
+    },
+    {
+      "id": "b:agra-cpm-estimate:1",
+      "parent_id": "agra-cpm-estimate",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 6,
+      "page_sha256": "8f5524e827c7856778514419027ced07d2b480d7e98cd15cc08d07ee1876a10b",
+      "start": 33,
+      "end": 211,
+      "len": 178,
+      "span_sha256": "343b4f846ecc6c973a54a28a1d28811635cdda86b4643fea05ea6049f6e924be"
+    },
+    {
+      "id": "b:agra-cpm-estimate:2",
+      "parent_id": "agra-cpm-estimate",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 6,
+      "page_sha256": "8f5524e827c7856778514419027ced07d2b480d7e98cd15cc08d07ee1876a10b",
+      "start": 211,
+      "end": 497,
+      "len": 286,
+      "span_sha256": "32c55e04e6e3727f305aab687a397b2822a0f86f4b654515bd6e276340417ea2"
+    },
+    {
+      "id": "a:agra-assignment-estimate:1",
+      "parent_id": "agra-assignment-estimate",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 6,
+      "page_sha256": "8f5524e827c7856778514419027ced07d2b480d7e98cd15cc08d07ee1876a10b",
+      "start": 498,
+      "end": 794,
+      "len": 296,
+      "span_sha256": "c0eca10c5b8078cb87a0dfa60fbdf4a69f67af589b4abdc4a093e7b44d8d78df"
+    },
+    {
+      "id": "a:agra-assignment-estimate:2",
+      "parent_id": "agra-assignment-estimate",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 6,
+      "page_sha256": "8f5524e827c7856778514419027ced07d2b480d7e98cd15cc08d07ee1876a10b",
+      "start": 794,
+      "end": 1092,
+      "len": 298,
+      "span_sha256": "47f3763233868e59358bde21108bd03e470731fc7068702b74bd5255fb020d0f"
+    },
+    {
+      "id": "b:agra-assignment-estimate:1",
+      "parent_id": "agra-assignment-estimate",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 6,
+      "page_sha256": "8f5524e827c7856778514419027ced07d2b480d7e98cd15cc08d07ee1876a10b",
+      "start": 498,
+      "end": 845,
+      "len": 347,
+      "span_sha256": "c14445a79b7af7af04306fbb83318fa14d8de0ab098fa2c854690ed48a847553"
+    },
+    {
+      "id": "b:agra-assignment-estimate:2",
+      "parent_id": "agra-assignment-estimate",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 6,
+      "page_sha256": "8f5524e827c7856778514419027ced07d2b480d7e98cd15cc08d07ee1876a10b",
+      "start": 845,
+      "end": 1092,
+      "len": 247,
+      "span_sha256": "fc869fa67d04496c1ed9ec86fb35be3420165fba1fb4cacaffbdcf296d87a354"
+    },
+    {
+      "id": "a:agra-bottleneck:1",
+      "parent_id": "agra-bottleneck",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 9,
+      "page_sha256": "46c83dfab8088da679d2c68b2fe10c18b61ec5619c7f2af7ddaf2f6755369285",
+      "start": 432,
+      "end": 661,
+      "len": 229,
+      "span_sha256": "a36504a425dbb8f1744b76f36667bb63830544269d4928b54c8b2c314c3336ab"
+    },
+    {
+      "id": "a:agra-bottleneck:2",
+      "parent_id": "agra-bottleneck",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 9,
+      "page_sha256": "46c83dfab8088da679d2c68b2fe10c18b61ec5619c7f2af7ddaf2f6755369285",
+      "start": 661,
+      "end": 890,
+      "len": 229,
+      "span_sha256": "f12144af5f2a3a1ead6c3d46842dde15cc5828e4cf1a223729953c7de9d58704"
+    },
+    {
+      "id": "b:agra-bottleneck:1",
+      "parent_id": "agra-bottleneck",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 9,
+      "page_sha256": "46c83dfab8088da679d2c68b2fe10c18b61ec5619c7f2af7ddaf2f6755369285",
+      "start": 432,
+      "end": 761,
+      "len": 329,
+      "span_sha256": "101ca0ab33eb4c9414d8bf216cdf866ac8725a745f19e84a57a529d1cb4374f7"
+    },
+    {
+      "id": "b:agra-bottleneck:2",
+      "parent_id": "agra-bottleneck",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 9,
+      "page_sha256": "46c83dfab8088da679d2c68b2fe10c18b61ec5619c7f2af7ddaf2f6755369285",
+      "start": 761,
+      "end": 890,
+      "len": 129,
+      "span_sha256": "13c49423efef63e6e01f156d85c6ce9522014261b8f26bfcb874a82760e8ac27"
+    },
+    {
+      "id": "a:agra-parallel-states:1",
+      "parent_id": "agra-parallel-states",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 14,
+      "page_sha256": "4b59afc5b054953ef745df2607303d47330e087096c6459d5d30cd5860881b28",
+      "start": 58,
+      "end": 246,
+      "len": 188,
+      "span_sha256": "725352876ef1f1b08aeb4c12fbd51bc427eb567cc4f739e9dff154d987b763a6"
+    },
+    {
+      "id": "a:agra-parallel-states:2",
+      "parent_id": "agra-parallel-states",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 14,
+      "page_sha256": "4b59afc5b054953ef745df2607303d47330e087096c6459d5d30cd5860881b28",
+      "start": 246,
+      "end": 430,
+      "len": 184,
+      "span_sha256": "1539380883ce927f008c64c836b453c9908bdeb7dfc1ce08fdc321fe783271ee"
+    },
+    {
+      "id": "b:agra-parallel-states:1",
+      "parent_id": "agra-parallel-states",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 14,
+      "page_sha256": "4b59afc5b054953ef745df2607303d47330e087096c6459d5d30cd5860881b28",
+      "start": 58,
+      "end": 193,
+      "len": 135,
+      "span_sha256": "e96b565032382455990a9756988896ebcf16ef0749e42834c4569c3ecf60c14a"
+    },
+    {
+      "id": "b:agra-parallel-states:2",
+      "parent_id": "agra-parallel-states",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 14,
+      "page_sha256": "4b59afc5b054953ef745df2607303d47330e087096c6459d5d30cd5860881b28",
+      "start": 193,
+      "end": 430,
+      "len": 237,
+      "span_sha256": "35cd29622a2b3a66b457c1b1325cfb4eef398eb3acd9dd9ac7847ed69a16cba7"
+    },
+    {
+      "id": "a:agra-advance-clock:1",
+      "parent_id": "agra-advance-clock",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 19,
+      "page_sha256": "08a22edaf342c346ac34dcd12a1e52b25700cad868f2da24e266bcec8a02f527",
+      "start": 127,
+      "end": 363,
+      "len": 236,
+      "span_sha256": "e2eddad9ec5e803d4b73328d40f819f1e4444474bb265d75a183ce9c26d0358e"
+    },
+    {
+      "id": "a:agra-advance-clock:2",
+      "parent_id": "agra-advance-clock",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 19,
+      "page_sha256": "08a22edaf342c346ac34dcd12a1e52b25700cad868f2da24e266bcec8a02f527",
+      "start": 363,
+      "end": 595,
+      "len": 232,
+      "span_sha256": "2a5e8a2e7d7a34e03e78209849b8099c7033f0c919dae9e2cd54b7f3bbacb3bb"
+    },
+    {
+      "id": "b:agra-advance-clock:1",
+      "parent_id": "agra-advance-clock",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 19,
+      "page_sha256": "08a22edaf342c346ac34dcd12a1e52b25700cad868f2da24e266bcec8a02f527",
+      "start": 127,
+      "end": 262,
+      "len": 135,
+      "span_sha256": "3d5d7b55e1dbdb7cec02312830d2dcd9710a5faa9322e380e514ffd7d7c7cb57"
+    },
+    {
+      "id": "b:agra-advance-clock:2",
+      "parent_id": "agra-advance-clock",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 19,
+      "page_sha256": "08a22edaf342c346ac34dcd12a1e52b25700cad868f2da24e266bcec8a02f527",
+      "start": 262,
+      "end": 595,
+      "len": 333,
+      "span_sha256": "d680a1dcfe33f9c0eaf18cf68aa64862330da932226dec33514cff87ac579f41"
+    },
+    {
+      "id": "a:agra-early-release:1",
+      "parent_id": "agra-early-release",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 21,
+      "page_sha256": "3526cd542778cbe99ebafb5256a51fa4eb9ff21ba0660ce8460e66d4f92be26c",
+      "start": 175,
+      "end": 363,
+      "len": 188,
+      "span_sha256": "039c53190d6ddefb0d22ab9f0763695630477260662b37f63aab00f997238a46"
+    },
+    {
+      "id": "a:agra-early-release:2",
+      "parent_id": "agra-early-release",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 21,
+      "page_sha256": "3526cd542778cbe99ebafb5256a51fa4eb9ff21ba0660ce8460e66d4f92be26c",
+      "start": 363,
+      "end": 555,
+      "len": 192,
+      "span_sha256": "b8e8d37746ce6b00516fd47223d476f3595d24170a928422317b409b310c4777"
+    },
+    {
+      "id": "b:agra-early-release:1",
+      "parent_id": "agra-early-release",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 21,
+      "page_sha256": "3526cd542778cbe99ebafb5256a51fa4eb9ff21ba0660ce8460e66d4f92be26c",
+      "start": 175,
+      "end": 431,
+      "len": 256,
+      "span_sha256": "50afc32371943c324ad619cd674d8e1a0e936980e01a4e20e62eb1b0b6e97955"
+    },
+    {
+      "id": "b:agra-early-release:2",
+      "parent_id": "agra-early-release",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 21,
+      "page_sha256": "3526cd542778cbe99ebafb5256a51fa4eb9ff21ba0660ce8460e66d4f92be26c",
+      "start": 431,
+      "end": 555,
+      "len": 124,
+      "span_sha256": "0aae899ece50632e2a56440a7f66280c42bb55d29cec702d2dfa870fd93fda43"
+    },
+    {
+      "id": "a:agra-exact-solver:1",
+      "parent_id": "agra-exact-solver",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 26,
+      "page_sha256": "b326a70832ad44e29d589f78ec4c66f31d4fe096476adf300c7f01b1cfe3c5c9",
+      "start": 1332,
+      "end": 1591,
+      "len": 259,
+      "span_sha256": "05d0c8d870286f96ba9c1c6fc3dfad42eb9cc895ec0fd09d64cf6b77f3d50e5d"
+    },
+    {
+      "id": "a:agra-exact-solver:2",
+      "parent_id": "agra-exact-solver",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 26,
+      "page_sha256": "b326a70832ad44e29d589f78ec4c66f31d4fe096476adf300c7f01b1cfe3c5c9",
+      "start": 1591,
+      "end": 1847,
+      "len": 256,
+      "span_sha256": "fa1d8137a212d2ca898ee35a5b33b7541c3eaeb77c4b721eebf0ba92333fd579"
+    },
+    {
+      "id": "b:agra-exact-solver:1",
+      "parent_id": "agra-exact-solver",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 26,
+      "page_sha256": "b326a70832ad44e29d589f78ec4c66f31d4fe096476adf300c7f01b1cfe3c5c9",
+      "start": 1332,
+      "end": 1488,
+      "len": 156,
+      "span_sha256": "9e90f6b59a0899612e88f4b64157cc3a19dc2990c0e55ac8a2d2bfbd5200e75b"
+    },
+    {
+      "id": "b:agra-exact-solver:2",
+      "parent_id": "agra-exact-solver",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 26,
+      "page_sha256": "b326a70832ad44e29d589f78ec4c66f31d4fe096476adf300c7f01b1cfe3c5c9",
+      "start": 1488,
+      "end": 1847,
+      "len": 359,
+      "span_sha256": "294aaf6579826be9f4e88702d1bdb73fbec5dd053314c70e8d4f9bdfa716e9bf"
+    },
+    {
+      "id": "a:agra-exact-gap:1",
+      "parent_id": "agra-exact-gap",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 26,
+      "page_sha256": "b326a70832ad44e29d589f78ec4c66f31d4fe096476adf300c7f01b1cfe3c5c9",
+      "start": 1994,
+      "end": 2199,
+      "len": 205,
+      "span_sha256": "dbf8c904c919da5d369c32446355f4a6537a67b7631418d0f7646188565d5548"
+    },
+    {
+      "id": "a:agra-exact-gap:2",
+      "parent_id": "agra-exact-gap",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 26,
+      "page_sha256": "b326a70832ad44e29d589f78ec4c66f31d4fe096476adf300c7f01b1cfe3c5c9",
+      "start": 2199,
+      "end": 2401,
+      "len": 202,
+      "span_sha256": "65104f6562b683bb5840dc2ecfd076fae2455cd3aa15db31f603082cbd4aec7d"
+    },
+    {
+      "id": "b:agra-exact-gap:1",
+      "parent_id": "agra-exact-gap",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 26,
+      "page_sha256": "b326a70832ad44e29d589f78ec4c66f31d4fe096476adf300c7f01b1cfe3c5c9",
+      "start": 1994,
+      "end": 2247,
+      "len": 253,
+      "span_sha256": "c4ce87ce5ea19c30b4584d47b8d757822bf35fec11396fbca8c3109b9377b9d2"
+    },
+    {
+      "id": "b:agra-exact-gap:2",
+      "parent_id": "agra-exact-gap",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 26,
+      "page_sha256": "b326a70832ad44e29d589f78ec4c66f31d4fe096476adf300c7f01b1cfe3c5c9",
+      "start": 2247,
+      "end": 2401,
+      "len": 154,
+      "span_sha256": "fb53edb3f78b0ca14d6a978496121220c8c7a5a30e95e2121217d7cfa4135516"
+    },
+    {
+      "id": "a:agra-nonchain-results:1",
+      "parent_id": "agra-nonchain-results",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 28,
+      "page_sha256": "b19b2dcbd92fca716d94135665f2f86a00ad7137b755a50f8bbf0de9785f2b53",
+      "start": 1501,
+      "end": 1763,
+      "len": 262,
+      "span_sha256": "7961076dbc153a21a297794edab80da7a6886c3f3dfb8ae4308d3b8088262931"
+    },
+    {
+      "id": "a:agra-nonchain-results:2",
+      "parent_id": "agra-nonchain-results",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 28,
+      "page_sha256": "b19b2dcbd92fca716d94135665f2f86a00ad7137b755a50f8bbf0de9785f2b53",
+      "start": 1763,
+      "end": 2021,
+      "len": 258,
+      "span_sha256": "87058abaf5f76a560a59c52bd521d6b41b8bf72027d1fb1b3c58c5789016c9b5"
+    },
+    {
+      "id": "b:agra-nonchain-results:1",
+      "parent_id": "agra-nonchain-results",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 28,
+      "page_sha256": "b19b2dcbd92fca716d94135665f2f86a00ad7137b755a50f8bbf0de9785f2b53",
+      "start": 1501,
+      "end": 1805,
+      "len": 304,
+      "span_sha256": "c31cba41406317e0591f72a9bcd65d375fda549109c32cbba01a1e77bfbfb679"
+    },
+    {
+      "id": "b:agra-nonchain-results:2",
+      "parent_id": "agra-nonchain-results",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 28,
+      "page_sha256": "b19b2dcbd92fca716d94135665f2f86a00ad7137b755a50f8bbf0de9785f2b53",
+      "start": 1805,
+      "end": 2021,
+      "len": 216,
+      "span_sha256": "d374407c3570fe946bb4656bc5d1c6399492e2392574da057d444caa2cad6380"
+    },
+    {
+      "id": "a:agra-main-driver:1",
+      "parent_id": "agra-main-driver",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 28,
+      "page_sha256": "b19b2dcbd92fca716d94135665f2f86a00ad7137b755a50f8bbf0de9785f2b53",
+      "start": 2421,
+      "end": 2690,
+      "len": 269,
+      "span_sha256": "952209872bc4670717a871401eed1d4ccf1a3090bc176a04324c4cb115696bfc"
+    },
+    {
+      "id": "a:agra-main-driver:2",
+      "parent_id": "agra-main-driver",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 28,
+      "page_sha256": "b19b2dcbd92fca716d94135665f2f86a00ad7137b755a50f8bbf0de9785f2b53",
+      "start": 2690,
+      "end": 2952,
+      "len": 262,
+      "span_sha256": "13170a7aabcde117db4bce98eb4769722e6093ce67b3fb9a976f7a49d0668099"
+    },
+    {
+      "id": "b:agra-main-driver:1",
+      "parent_id": "agra-main-driver",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 28,
+      "page_sha256": "b19b2dcbd92fca716d94135665f2f86a00ad7137b755a50f8bbf0de9785f2b53",
+      "start": 2421,
+      "end": 2715,
+      "len": 294,
+      "span_sha256": "5fca5c373aa358d6779095f6fc7b465593b61711aedab2753121b80b9f9280d0"
+    },
+    {
+      "id": "b:agra-main-driver:2",
+      "parent_id": "agra-main-driver",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 28,
+      "page_sha256": "b19b2dcbd92fca716d94135665f2f86a00ad7137b755a50f8bbf0de9785f2b53",
+      "start": 2715,
+      "end": 2952,
+      "len": 237,
+      "span_sha256": "e3a6724038182193770451cbe082fbe7f25777dc84310e3c0983c089b27761bb"
+    },
+    {
+      "id": "a:agra-gap-setting:1",
+      "parent_id": "agra-gap-setting",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 29,
+      "page_sha256": "66dc375586120d4a96ee2c42948ee6e417ad8028c2d2ec5d72b40580f7124421",
+      "start": 898,
+      "end": 1111,
+      "len": 213,
+      "span_sha256": "dca29ad144d50f8c24d9cfa4f93a8146d9710a7b048709aec4c9b77e2eb28c3b"
+    },
+    {
+      "id": "a:agra-gap-setting:2",
+      "parent_id": "agra-gap-setting",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 29,
+      "page_sha256": "66dc375586120d4a96ee2c42948ee6e417ad8028c2d2ec5d72b40580f7124421",
+      "start": 1111,
+      "end": 1328,
+      "len": 217,
+      "span_sha256": "34ef34f96dc0fa9c6e806d0d8763c5fdbe3d4ccfa9f2afb384045fdcd217bbb6"
+    },
+    {
+      "id": "b:agra-gap-setting:1",
+      "parent_id": "agra-gap-setting",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 29,
+      "page_sha256": "66dc375586120d4a96ee2c42948ee6e417ad8028c2d2ec5d72b40580f7124421",
+      "start": 898,
+      "end": 1152,
+      "len": 254,
+      "span_sha256": "384c52e609a1e1327d643c9495ee18a4be89a238b5dde1125e7410f7fcd0a815"
+    },
+    {
+      "id": "b:agra-gap-setting:2",
+      "parent_id": "agra-gap-setting",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 29,
+      "page_sha256": "66dc375586120d4a96ee2c42948ee6e417ad8028c2d2ec5d72b40580f7124421",
+      "start": 1152,
+      "end": 1328,
+      "len": 176,
+      "span_sha256": "4441f29a6a311cb17031b310e25db6344eca02df448803ce9cd151556fe299bb"
+    },
+    {
+      "id": "a:agra-ablation-purpose:1",
+      "parent_id": "agra-ablation-purpose",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 30,
+      "page_sha256": "6ec3fb7563c5e2b99dfe9f7dddd75e790a75d975fee368813229ecc3424496ff",
+      "start": 3089,
+      "end": 3287,
+      "len": 198,
+      "span_sha256": "937aade4fb54d053caec1fdf192f47524053bab120b2c56722ffa8fe7124232e"
+    },
+    {
+      "id": "a:agra-ablation-purpose:2",
+      "parent_id": "agra-ablation-purpose",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 30,
+      "page_sha256": "6ec3fb7563c5e2b99dfe9f7dddd75e790a75d975fee368813229ecc3424496ff",
+      "start": 3287,
+      "end": 3483,
+      "len": 196,
+      "span_sha256": "1d36b0bbea82d5c97903da78d40e35202a80127a2eb7fe3cb5e32fab8d83eb26"
+    },
+    {
+      "id": "b:agra-ablation-purpose:1",
+      "parent_id": "agra-ablation-purpose",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 30,
+      "page_sha256": "6ec3fb7563c5e2b99dfe9f7dddd75e790a75d975fee368813229ecc3424496ff",
+      "start": 3089,
+      "end": 3322,
+      "len": 233,
+      "span_sha256": "e0aab2df02d64c003bcb6b8ce5fcad6e1afaf2a8563070bccb79900138752705"
+    },
+    {
+      "id": "b:agra-ablation-purpose:2",
+      "parent_id": "agra-ablation-purpose",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 30,
+      "page_sha256": "6ec3fb7563c5e2b99dfe9f7dddd75e790a75d975fee368813229ecc3424496ff",
+      "start": 3322,
+      "end": 3483,
+      "len": 161,
+      "span_sha256": "313eaadca0cefe2cd081249c481352ab626ac3d108c9669c7c616c0df4f028a9"
+    },
+    {
+      "id": "a:agra-density-trend:1",
+      "parent_id": "agra-density-trend",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 31,
+      "page_sha256": "3f0a809ff56ffcde54d08136ae000f204ca964b45750556b347f3e01fc5397b6",
+      "start": 2386,
+      "end": 2656,
+      "len": 270,
+      "span_sha256": "4921bc2fde08e24dbb4819e4ffd72f8b5e39c08289de9b087c08b32744f823a8"
+    },
+    {
+      "id": "a:agra-density-trend:2",
+      "parent_id": "agra-density-trend",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 31,
+      "page_sha256": "3f0a809ff56ffcde54d08136ae000f204ca964b45750556b347f3e01fc5397b6",
+      "start": 2656,
+      "end": 2924,
+      "len": 268,
+      "span_sha256": "b69cdc6a12bd7ca247dd69d3fe49533a708e466543d39a54c542436c18c76b18"
+    },
+    {
+      "id": "b:agra-density-trend:1",
+      "parent_id": "agra-density-trend",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 31,
+      "page_sha256": "3f0a809ff56ffcde54d08136ae000f204ca964b45750556b347f3e01fc5397b6",
+      "start": 2386,
+      "end": 2595,
+      "len": 209,
+      "span_sha256": "96af417feaa5cc5f7f7471133b6d14aeb3c2ead6b77f6e82efa2854726018cf5"
+    },
+    {
+      "id": "b:agra-density-trend:2",
+      "parent_id": "agra-density-trend",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 31,
+      "page_sha256": "3f0a809ff56ffcde54d08136ae000f204ca964b45750556b347f3e01fc5397b6",
+      "start": 2595,
+      "end": 2924,
+      "len": 329,
+      "span_sha256": "5888044ca590b29eb5f4925dc1b69936ed1e77de5565c703dbc14355cc993a04"
+    },
+    {
+      "id": "a:agra-rr-update:1",
+      "parent_id": "agra-rr-update",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 19,
+      "page_sha256": "08a22edaf342c346ac34dcd12a1e52b25700cad868f2da24e266bcec8a02f527",
+      "start": 1018,
+      "end": 1342,
+      "len": 324,
+      "span_sha256": "5133ef3f913ed3e35a20fed32169c7bef50cb70762d770f60f7fad9a4a625b35"
+    },
+    {
+      "id": "a:agra-rr-update:2",
+      "parent_id": "agra-rr-update",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 19,
+      "page_sha256": "08a22edaf342c346ac34dcd12a1e52b25700cad868f2da24e266bcec8a02f527",
+      "start": 1342,
+      "end": 1670,
+      "len": 328,
+      "span_sha256": "64af0164fc02b9d21114e89d227a1b7571f9c85e60e73605592f121d7287234f"
+    },
+    {
+      "id": "b:agra-rr-update:1",
+      "parent_id": "agra-rr-update",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 19,
+      "page_sha256": "08a22edaf342c346ac34dcd12a1e52b25700cad868f2da24e266bcec8a02f527",
+      "start": 1018,
+      "end": 1385,
+      "len": 367,
+      "span_sha256": "aa8e7cd5c26963f43201adaecff6437a5fd226fdeccc49e0d2593a9a034c0df3"
+    },
+    {
+      "id": "b:agra-rr-update:2",
+      "parent_id": "agra-rr-update",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "agra",
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "page": 19,
+      "page_sha256": "08a22edaf342c346ac34dcd12a1e52b25700cad868f2da24e266bcec8a02f527",
+      "start": 1385,
+      "end": 1670,
+      "len": 285,
+      "span_sha256": "89d961993b0e7488a85e3e8d5ce1dd0d9cf28538f72170d8331fb06433b2a31d"
+    },
+    {
+      "id": "a:privacy-assignment-type:1",
+      "parent_id": "privacy-assignment-type",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 2,
+      "page_sha256": "334d164a4cf3c2fbe0848c03859d4499f7b10e14e17448cdad424be3abb4e872",
+      "start": 3964,
+      "end": 4185,
+      "len": 221,
+      "span_sha256": "aef76995c6162a18e25f50586f2289bf67aa386a4249807e4e494000ba4b7d30"
+    },
+    {
+      "id": "a:privacy-assignment-type:2",
+      "parent_id": "privacy-assignment-type",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 2,
+      "page_sha256": "334d164a4cf3c2fbe0848c03859d4499f7b10e14e17448cdad424be3abb4e872",
+      "start": 4185,
+      "end": 4402,
+      "len": 217,
+      "span_sha256": "59b01ada7795ff94a59360b312bd0195eec56d770a69c235d9e5b88bf40aabf5"
+    },
+    {
+      "id": "b:privacy-assignment-type:1",
+      "parent_id": "privacy-assignment-type",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 2,
+      "page_sha256": "334d164a4cf3c2fbe0848c03859d4499f7b10e14e17448cdad424be3abb4e872",
+      "start": 3964,
+      "end": 4125,
+      "len": 161,
+      "span_sha256": "8e969a204917a95016084e4495e876e28efef6db41734e1d7cf8262b79fbafd4"
+    },
+    {
+      "id": "b:privacy-assignment-type:2",
+      "parent_id": "privacy-assignment-type",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 2,
+      "page_sha256": "334d164a4cf3c2fbe0848c03859d4499f7b10e14e17448cdad424be3abb4e872",
+      "start": 4125,
+      "end": 4402,
+      "len": 277,
+      "span_sha256": "6fcff9c81970a556c0610e3e64d94d19eb4c574f61baa7a11aef210bb30bb7e7"
+    },
+    {
+      "id": "a:privacy-benefit-gap:1",
+      "parent_id": "privacy-benefit-gap",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 3,
+      "page_sha256": "f103e7fbc5382ca02df6eabc5ff81dc5da0e3b9fde9bfeac20e27f9a92027391",
+      "start": 1276,
+      "end": 1587,
+      "len": 311,
+      "span_sha256": "565bde19afd9ad521cee1b9d30801fac1bf57eac00f3a75d7daf3b921e0e1a90"
+    },
+    {
+      "id": "a:privacy-benefit-gap:2",
+      "parent_id": "privacy-benefit-gap",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 3,
+      "page_sha256": "f103e7fbc5382ca02df6eabc5ff81dc5da0e3b9fde9bfeac20e27f9a92027391",
+      "start": 1587,
+      "end": 1888,
+      "len": 301,
+      "span_sha256": "5b650bde5ad08f380dba2333c2245490d17395c60a437de2516d791012d92565"
+    },
+    {
+      "id": "b:privacy-benefit-gap:1",
+      "parent_id": "privacy-benefit-gap",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 3,
+      "page_sha256": "f103e7fbc5382ca02df6eabc5ff81dc5da0e3b9fde9bfeac20e27f9a92027391",
+      "start": 1276,
+      "end": 1643,
+      "len": 367,
+      "span_sha256": "e47021f867b86c7639333e850b556e777194c47e768a1e43ea924902509bf924"
+    },
+    {
+      "id": "b:privacy-benefit-gap:2",
+      "parent_id": "privacy-benefit-gap",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 3,
+      "page_sha256": "f103e7fbc5382ca02df6eabc5ff81dc5da0e3b9fde9bfeac20e27f9a92027391",
+      "start": 1643,
+      "end": 1888,
+      "len": 245,
+      "span_sha256": "0eefa1d38175e55f7ef2328f495597c30494ffec897a57f1c9bd185f1eeabd41"
+    },
+    {
+      "id": "a:privacy-approach:1",
+      "parent_id": "privacy-approach",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 3,
+      "page_sha256": "f103e7fbc5382ca02df6eabc5ff81dc5da0e3b9fde9bfeac20e27f9a92027391",
+      "start": 3491,
+      "end": 3767,
+      "len": 276,
+      "span_sha256": "51ef615753d94cf38180d03c78291e39850f91b757078026a2fad1bc33e3c2b4"
+    },
+    {
+      "id": "a:privacy-approach:2",
+      "parent_id": "privacy-approach",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 3,
+      "page_sha256": "f103e7fbc5382ca02df6eabc5ff81dc5da0e3b9fde9bfeac20e27f9a92027391",
+      "start": 3767,
+      "end": 4034,
+      "len": 267,
+      "span_sha256": "2b26b3133d7f86e28aff1836531cda6f728e7c514fa1736b2cfb064f084a4cbe"
+    },
+    {
+      "id": "b:privacy-approach:1",
+      "parent_id": "privacy-approach",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 3,
+      "page_sha256": "f103e7fbc5382ca02df6eabc5ff81dc5da0e3b9fde9bfeac20e27f9a92027391",
+      "start": 3491,
+      "end": 3810,
+      "len": 319,
+      "span_sha256": "c427c6dbff4a890d31da5668a2731711ebcbe84d6bba6b583ccbd274cd869f50"
+    },
+    {
+      "id": "b:privacy-approach:2",
+      "parent_id": "privacy-approach",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 3,
+      "page_sha256": "f103e7fbc5382ca02df6eabc5ff81dc5da0e3b9fde9bfeac20e27f9a92027391",
+      "start": 3810,
+      "end": 4034,
+      "len": 224,
+      "span_sha256": "e27c4c7b55655ea67461c21ef8f9df42fac63a21b95cb971edcf6715963e7028"
+    },
+    {
+      "id": "a:privacy-consumer-priorities:1",
+      "parent_id": "privacy-consumer-priorities",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 4,
+      "page_sha256": "6db4a3d2d6fe07d84917c226d20f26fbf1dcc4a7c10e24d2221ddf6e5cf1cf3f",
+      "start": 2509,
+      "end": 2834,
+      "len": 325,
+      "span_sha256": "8f72f630be49e497963c314ad568ecacbf69a3c8e59a76acfbec8091d74b2ea6"
+    },
+    {
+      "id": "a:privacy-consumer-priorities:2",
+      "parent_id": "privacy-consumer-priorities",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 4,
+      "page_sha256": "6db4a3d2d6fe07d84917c226d20f26fbf1dcc4a7c10e24d2221ddf6e5cf1cf3f",
+      "start": 2834,
+      "end": 3161,
+      "len": 327,
+      "span_sha256": "1ac7efa55550cb63ed668e30948e1ef6bcd32dfe8d97eccfc17d9cad638b7d02"
+    },
+    {
+      "id": "b:privacy-consumer-priorities:1",
+      "parent_id": "privacy-consumer-priorities",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 4,
+      "page_sha256": "6db4a3d2d6fe07d84917c226d20f26fbf1dcc4a7c10e24d2221ddf6e5cf1cf3f",
+      "start": 2509,
+      "end": 2776,
+      "len": 267,
+      "span_sha256": "e6768e38e5cf39ff28bb3346d250d4785c738782845d273d73084c97ee7f30d3"
+    },
+    {
+      "id": "b:privacy-consumer-priorities:2",
+      "parent_id": "privacy-consumer-priorities",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 4,
+      "page_sha256": "6db4a3d2d6fe07d84917c226d20f26fbf1dcc4a7c10e24d2221ddf6e5cf1cf3f",
+      "start": 2776,
+      "end": 3161,
+      "len": 385,
+      "span_sha256": "b7a2a0d5093109dbfc4dc651f4d26201e4d4b7773e151e18d6db00d54e7916a8"
+    },
+    {
+      "id": "a:privacy-overall-results:1",
+      "parent_id": "privacy-overall-results",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 20,
+      "page_sha256": "3e1cfa9574dd2993824b209a79eafb15525a889909f7a2eeead5cabf48578927",
+      "start": 1153,
+      "end": 1287,
+      "len": 134,
+      "span_sha256": "1eebd133d96fc8d7619e0b7d6d000d8030dba4ec0e37b9dd45d0f79fc1dc9dc5"
+    },
+    {
+      "id": "a:privacy-overall-results:2",
+      "parent_id": "privacy-overall-results",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 20,
+      "page_sha256": "3e1cfa9574dd2993824b209a79eafb15525a889909f7a2eeead5cabf48578927",
+      "start": 1287,
+      "end": 1423,
+      "len": 136,
+      "span_sha256": "1b359dc7ddabaee066a4673e77e085f98f094252a2ea7bb116da6769ea591878"
+    },
+    {
+      "id": "b:privacy-overall-results:1",
+      "parent_id": "privacy-overall-results",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 20,
+      "page_sha256": "3e1cfa9574dd2993824b209a79eafb15525a889909f7a2eeead5cabf48578927",
+      "start": 1153,
+      "end": 1338,
+      "len": 185,
+      "span_sha256": "efb1e840bfd1c36bd5f0a7a8f8b7a3d28f991eb1e7f56129a0a1fec2846c83f8"
+    },
+    {
+      "id": "b:privacy-overall-results:2",
+      "parent_id": "privacy-overall-results",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 20,
+      "page_sha256": "3e1cfa9574dd2993824b209a79eafb15525a889909f7a2eeead5cabf48578927",
+      "start": 1338,
+      "end": 1423,
+      "len": 85,
+      "span_sha256": "6aeebce58b8b13af949a791507895d33bfb8798d1b4fd4bff7e65d9fc9c1d6fe"
+    },
+    {
+      "id": "a:privacy-comparative-performance:1",
+      "parent_id": "privacy-comparative-performance",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 27,
+      "page_sha256": "ccba541e7575bb1434728a3d6b3f0cc9f6e503f1aae21b7fb231b0d58a376072",
+      "start": 40,
+      "end": 323,
+      "len": 283,
+      "span_sha256": "5b08e2e6d0643cbc78764d41d96887fa6106bbc3faf44ac3a74a2905253ab963"
+    },
+    {
+      "id": "a:privacy-comparative-performance:2",
+      "parent_id": "privacy-comparative-performance",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 27,
+      "page_sha256": "ccba541e7575bb1434728a3d6b3f0cc9f6e503f1aae21b7fb231b0d58a376072",
+      "start": 323,
+      "end": 603,
+      "len": 280,
+      "span_sha256": "9348fd6c2f40088431777703d1a4018879c826c16d04241c0114e6ec278ba4cb"
+    },
+    {
+      "id": "b:privacy-comparative-performance:1",
+      "parent_id": "privacy-comparative-performance",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 27,
+      "page_sha256": "ccba541e7575bb1434728a3d6b3f0cc9f6e503f1aae21b7fb231b0d58a376072",
+      "start": 40,
+      "end": 286,
+      "len": 246,
+      "span_sha256": "a42447dac3184dec3b8ffbc7a71d02d07d25ddef15b72271ca493d819cbda9e0"
+    },
+    {
+      "id": "b:privacy-comparative-performance:2",
+      "parent_id": "privacy-comparative-performance",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 27,
+      "page_sha256": "ccba541e7575bb1434728a3d6b3f0cc9f6e503f1aae21b7fb231b0d58a376072",
+      "start": 286,
+      "end": 603,
+      "len": 317,
+      "span_sha256": "fecb2b8c98555e40a5fb30694c65daa98e0272b5467ee1c546e66e596bacfdc6"
+    },
+    {
+      "id": "a:privacy-multi-source:1",
+      "parent_id": "privacy-multi-source",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 28,
+      "page_sha256": "d8927a52dbc2575e7d55e6cfc5afddcdef72869264ff3040e99077add17eee1f",
+      "start": 405,
+      "end": 677,
+      "len": 272,
+      "span_sha256": "298d3e9892417422696cd978a8e1c5811d58b146c602edfb743efdba589a4b50"
+    },
+    {
+      "id": "a:privacy-multi-source:2",
+      "parent_id": "privacy-multi-source",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 28,
+      "page_sha256": "d8927a52dbc2575e7d55e6cfc5afddcdef72869264ff3040e99077add17eee1f",
+      "start": 677,
+      "end": 953,
+      "len": 276,
+      "span_sha256": "81062aa0447b771d57f30c834c5395a73d5e425543b14db78b7145c69a148b23"
+    },
+    {
+      "id": "b:privacy-multi-source:1",
+      "parent_id": "privacy-multi-source",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 28,
+      "page_sha256": "d8927a52dbc2575e7d55e6cfc5afddcdef72869264ff3040e99077add17eee1f",
+      "start": 405,
+      "end": 731,
+      "len": 326,
+      "span_sha256": "0d4005d5c90ea0926c2473849e0d778c4ff4366f7cf64668f747a7e8849b55e3"
+    },
+    {
+      "id": "b:privacy-multi-source:2",
+      "parent_id": "privacy-multi-source",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 28,
+      "page_sha256": "d8927a52dbc2575e7d55e6cfc5afddcdef72869264ff3040e99077add17eee1f",
+      "start": 731,
+      "end": 953,
+      "len": 222,
+      "span_sha256": "80fb7f179ce712de1483ec04758d63dace317e438ee98b65dc25b7bff56cd011"
+    },
+    {
+      "id": "a:privacy-conclusion-method:1",
+      "parent_id": "privacy-conclusion-method",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 31,
+      "page_sha256": "7effb3efb965c0ec6dc5e3e930b5a1b9c419cd0555c8c6c38475f6067d99eee0",
+      "start": 605,
+      "end": 894,
+      "len": 289,
+      "span_sha256": "090ab6e03542e33f93a5185942ce7a41492beb6c5dc08f7f7e7ddc5c087bf1fa"
+    },
+    {
+      "id": "a:privacy-conclusion-method:2",
+      "parent_id": "privacy-conclusion-method",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 31,
+      "page_sha256": "7effb3efb965c0ec6dc5e3e930b5a1b9c419cd0555c8c6c38475f6067d99eee0",
+      "start": 894,
+      "end": 1181,
+      "len": 287,
+      "span_sha256": "e3d708d3a172195f8c127a75861440a4119da7af333ec75233338bfcfdd431d8"
+    },
+    {
+      "id": "b:privacy-conclusion-method:1",
+      "parent_id": "privacy-conclusion-method",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 31,
+      "page_sha256": "7effb3efb965c0ec6dc5e3e930b5a1b9c419cd0555c8c6c38475f6067d99eee0",
+      "start": 605,
+      "end": 991,
+      "len": 386,
+      "span_sha256": "04951368fd90af5783349f3ea309df526e1f67bd08e7d3d30078bea3f01d687e"
+    },
+    {
+      "id": "b:privacy-conclusion-method:2",
+      "parent_id": "privacy-conclusion-method",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "privacy",
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "page": 31,
+      "page_sha256": "7effb3efb965c0ec6dc5e3e930b5a1b9c419cd0555c8c6c38475f6067d99eee0",
+      "start": 991,
+      "end": 1181,
+      "len": 190,
+      "span_sha256": "adc35810fdddf047962c8c6e12ea2972f68a3b346009b58e9ce585c982cc58e9"
+    },
+    {
+      "id": "a:maintenance-goal:1",
+      "parent_id": "maintenance-goal",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 1,
+      "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+      "start": 1690,
+      "end": 1898,
+      "len": 208,
+      "span_sha256": "00efd0aefb140176d414c02211606a735164bcfc08285b3ea3c5c3d043fc4881"
+    },
+    {
+      "id": "a:maintenance-goal:2",
+      "parent_id": "maintenance-goal",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 1,
+      "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+      "start": 1898,
+      "end": 2105,
+      "len": 207,
+      "span_sha256": "273762a751a07a82de67c37b2385302826d3c72e53ecb496afd8b705c57f4129"
+    },
+    {
+      "id": "b:maintenance-goal:1",
+      "parent_id": "maintenance-goal",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 1,
+      "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+      "start": 1690,
+      "end": 1933,
+      "len": 243,
+      "span_sha256": "7e57202d5b7379f7b6846ff14238375feff421ced7a8320c14e5eee8edfbe8d2"
+    },
+    {
+      "id": "b:maintenance-goal:2",
+      "parent_id": "maintenance-goal",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 1,
+      "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+      "start": 1933,
+      "end": 2105,
+      "len": 172,
+      "span_sha256": "9a29dab92173c6da1b5e002afd0eaadedc4be00154016d28ff6420176180242d"
+    },
+    {
+      "id": "a:maintenance-ecargo-pricing:1",
+      "parent_id": "maintenance-ecargo-pricing",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 1,
+      "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+      "start": 2106,
+      "end": 2337,
+      "len": 231,
+      "span_sha256": "a63c7bdab7583bcf283711c81c1002e02d8b171c8884e88793e57936e86bf2ef"
+    },
+    {
+      "id": "a:maintenance-ecargo-pricing:2",
+      "parent_id": "maintenance-ecargo-pricing",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 1,
+      "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+      "start": 2337,
+      "end": 2571,
+      "len": 234,
+      "span_sha256": "bd8271f88893a30b47b217d8d4b5555768a34fd685e2469d9e04a68999faf128"
+    },
+    {
+      "id": "b:maintenance-ecargo-pricing:1",
+      "parent_id": "maintenance-ecargo-pricing",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 1,
+      "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+      "start": 2106,
+      "end": 2281,
+      "len": 175,
+      "span_sha256": "f85f7b5219e6d47d339d337f2815efbb1475975194a37cbd165782a8beefce04"
+    },
+    {
+      "id": "b:maintenance-ecargo-pricing:2",
+      "parent_id": "maintenance-ecargo-pricing",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 1,
+      "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+      "start": 2281,
+      "end": 2571,
+      "len": 290,
+      "span_sha256": "26ca161134b84f177f4f02aacc92596cc2444468167a34ffdf434ba62aee2fc7"
+    },
+    {
+      "id": "a:maintenance-fuzzy-genetic:1",
+      "parent_id": "maintenance-fuzzy-genetic",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 1,
+      "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+      "start": 2572,
+      "end": 2846,
+      "len": 274,
+      "span_sha256": "deb544dd1ea3658680661da45b0cbc94fa9b83d8b83c418ce7e71d8e0fb63b03"
+    },
+    {
+      "id": "a:maintenance-fuzzy-genetic:2",
+      "parent_id": "maintenance-fuzzy-genetic",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 1,
+      "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+      "start": 2846,
+      "end": 3122,
+      "len": 276,
+      "span_sha256": "de942629388d6bdd3ef994b4fe779b67c1909b5c3afc4e568feb8fa320a09508"
+    },
+    {
+      "id": "b:maintenance-fuzzy-genetic:1",
+      "parent_id": "maintenance-fuzzy-genetic",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 1,
+      "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+      "start": 2572,
+      "end": 2799,
+      "len": 227,
+      "span_sha256": "8a41a95087ec41abbc2f3da89050e435e69b7de5074e5c6300d04d7701af2c17"
+    },
+    {
+      "id": "b:maintenance-fuzzy-genetic:2",
+      "parent_id": "maintenance-fuzzy-genetic",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 1,
+      "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+      "start": 2799,
+      "end": 3122,
+      "len": 323,
+      "span_sha256": "7ca737ac20473903f99ec7ea83dd77ef6096e082d14bcfcf554e76009b0e7ae9"
+    },
+    {
+      "id": "a:maintenance-satisfaction-method:1",
+      "parent_id": "maintenance-satisfaction-method",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 3,
+      "page_sha256": "099f045c05c15b18bc19f2168eb1711f0bdcc78a7cd7cae2f5d877751d5437ce",
+      "start": 1163,
+      "end": 1319,
+      "len": 156,
+      "span_sha256": "46f098b44374f5421178252f577a973b152e753bd9c22918fc5492b27e7054df"
+    },
+    {
+      "id": "a:maintenance-satisfaction-method:2",
+      "parent_id": "maintenance-satisfaction-method",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 3,
+      "page_sha256": "099f045c05c15b18bc19f2168eb1711f0bdcc78a7cd7cae2f5d877751d5437ce",
+      "start": 1319,
+      "end": 1478,
+      "len": 159,
+      "span_sha256": "48d895144a8d27b070531a0e6e6d82553d7acde1fc0b590dfd0700ccf111dd48"
+    },
+    {
+      "id": "b:maintenance-satisfaction-method:1",
+      "parent_id": "maintenance-satisfaction-method",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 3,
+      "page_sha256": "099f045c05c15b18bc19f2168eb1711f0bdcc78a7cd7cae2f5d877751d5437ce",
+      "start": 1163,
+      "end": 1365,
+      "len": 202,
+      "span_sha256": "db5347288f7af6db1871c461438f29b693ae4669a01b59d1d83a1411bc9e3494"
+    },
+    {
+      "id": "b:maintenance-satisfaction-method:2",
+      "parent_id": "maintenance-satisfaction-method",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 3,
+      "page_sha256": "099f045c05c15b18bc19f2168eb1711f0bdcc78a7cd7cae2f5d877751d5437ce",
+      "start": 1365,
+      "end": 1478,
+      "len": 113,
+      "span_sha256": "52a43dd8274ef94d79aa96dd8cd31543443b8bacc50ee36390a2776ed4f11dd3"
+    },
+    {
+      "id": "a:maintenance-research-gap:1",
+      "parent_id": "maintenance-research-gap",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 3,
+      "page_sha256": "099f045c05c15b18bc19f2168eb1711f0bdcc78a7cd7cae2f5d877751d5437ce",
+      "start": 2732,
+      "end": 2921,
+      "len": 189,
+      "span_sha256": "625c995872ff9a225a868042b78ebb46fa4b437367f3c06aa93ac972bcb53845"
+    },
+    {
+      "id": "a:maintenance-research-gap:2",
+      "parent_id": "maintenance-research-gap",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 3,
+      "page_sha256": "099f045c05c15b18bc19f2168eb1711f0bdcc78a7cd7cae2f5d877751d5437ce",
+      "start": 2921,
+      "end": 3109,
+      "len": 188,
+      "span_sha256": "9e46ee0de55e5a94e0be87b48b1c94261ecdd61520ea97afd9d0099341aab885"
+    },
+    {
+      "id": "b:maintenance-research-gap:1",
+      "parent_id": "maintenance-research-gap",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 3,
+      "page_sha256": "099f045c05c15b18bc19f2168eb1711f0bdcc78a7cd7cae2f5d877751d5437ce",
+      "start": 2732,
+      "end": 2848,
+      "len": 116,
+      "span_sha256": "d06f73f28903942cc5f8856aaa792287edb7c19ac6f4b2f78a7e3db3d279df73"
+    },
+    {
+      "id": "b:maintenance-research-gap:2",
+      "parent_id": "maintenance-research-gap",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 3,
+      "page_sha256": "099f045c05c15b18bc19f2168eb1711f0bdcc78a7cd7cae2f5d877751d5437ce",
+      "start": 2848,
+      "end": 3109,
+      "len": 261,
+      "span_sha256": "d93d76de1b063ad4cb18e4949e418e5bd7ef9f5e12c7e18a1ba52df1c60a8b69"
+    },
+    {
+      "id": "a:maintenance-balance:1",
+      "parent_id": "maintenance-balance",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 3,
+      "page_sha256": "099f045c05c15b18bc19f2168eb1711f0bdcc78a7cd7cae2f5d877751d5437ce",
+      "start": 3110,
+      "end": 3331,
+      "len": 221,
+      "span_sha256": "8c8f8ab7ca8fd60bfdd43dcebcac8ed474e03f716974fea626fedafcc75e5f8e"
+    },
+    {
+      "id": "a:maintenance-balance:2",
+      "parent_id": "maintenance-balance",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 3,
+      "page_sha256": "099f045c05c15b18bc19f2168eb1711f0bdcc78a7cd7cae2f5d877751d5437ce",
+      "start": 3331,
+      "end": 3556,
+      "len": 225,
+      "span_sha256": "ae9e727905e22b3ca4bb7d773991d2a3326ac3e924255309c4d5c58453116193"
+    },
+    {
+      "id": "b:maintenance-balance:1",
+      "parent_id": "maintenance-balance",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 3,
+      "page_sha256": "099f045c05c15b18bc19f2168eb1711f0bdcc78a7cd7cae2f5d877751d5437ce",
+      "start": 3110,
+      "end": 3306,
+      "len": 196,
+      "span_sha256": "bc2d04aaee83e6d4c6a5deac7937f2abc3c1cb91af443128d78b2ac4eed61e03"
+    },
+    {
+      "id": "b:maintenance-balance:2",
+      "parent_id": "maintenance-balance",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 3,
+      "page_sha256": "099f045c05c15b18bc19f2168eb1711f0bdcc78a7cd7cae2f5d877751d5437ce",
+      "start": 3306,
+      "end": 3556,
+      "len": 250,
+      "span_sha256": "71718337d47ce77cfc0e54671727e2d59d236aac1d658355e75ffaedba2fc919"
+    },
+    {
+      "id": "a:maintenance-formalization:1",
+      "parent_id": "maintenance-formalization",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 4,
+      "page_sha256": "d30e40e93849c3cdbd9a9d29b3d1e8bc60015a10a883f73558f112d5313861f9",
+      "start": 2793,
+      "end": 3089,
+      "len": 296,
+      "span_sha256": "64eeea64681cea8316beff5349f203921aafe96c24671d9de4504e978c2e2f0b"
+    },
+    {
+      "id": "a:maintenance-formalization:2",
+      "parent_id": "maintenance-formalization",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 4,
+      "page_sha256": "d30e40e93849c3cdbd9a9d29b3d1e8bc60015a10a883f73558f112d5313861f9",
+      "start": 3089,
+      "end": 3378,
+      "len": 289,
+      "span_sha256": "f0c2ed915d6eb73bc0f40a85b97aa2d3e8d8dd7d648ce1f19b8ca1ac4ce1ec40"
+    },
+    {
+      "id": "b:maintenance-formalization:1",
+      "parent_id": "maintenance-formalization",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 4,
+      "page_sha256": "d30e40e93849c3cdbd9a9d29b3d1e8bc60015a10a883f73558f112d5313861f9",
+      "start": 2793,
+      "end": 3031,
+      "len": 238,
+      "span_sha256": "41f547a935d44db90f7073693e3ea0fe8d685e7b18b7b6da4d4463e1aa3225b6"
+    },
+    {
+      "id": "b:maintenance-formalization:2",
+      "parent_id": "maintenance-formalization",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 4,
+      "page_sha256": "d30e40e93849c3cdbd9a9d29b3d1e8bc60015a10a883f73558f112d5313861f9",
+      "start": 3031,
+      "end": 3378,
+      "len": 347,
+      "span_sha256": "4a484e115177f8429c8d4e88a591c75393df752f64cd26a26362f585e727c70d"
+    },
+    {
+      "id": "a:maintenance-separate-metrics:1",
+      "parent_id": "maintenance-separate-metrics",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 5,
+      "page_sha256": "86434e1c50d6552f8be88f88c6e258b43eb9446dc41b353fa33560a4e0ee3152",
+      "start": 1765,
+      "end": 1961,
+      "len": 196,
+      "span_sha256": "1274c23986fe1a5e85223288a7d0a6cdaf24d5d5dfa5b49cc29185f77ace5275"
+    },
+    {
+      "id": "a:maintenance-separate-metrics:2",
+      "parent_id": "maintenance-separate-metrics",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 5,
+      "page_sha256": "86434e1c50d6552f8be88f88c6e258b43eb9446dc41b353fa33560a4e0ee3152",
+      "start": 1961,
+      "end": 2159,
+      "len": 198,
+      "span_sha256": "e917cd53a5e3b6788dfed853433529b6c66640bb5fadfce464c546865ed1531b"
+    },
+    {
+      "id": "b:maintenance-separate-metrics:1",
+      "parent_id": "maintenance-separate-metrics",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 5,
+      "page_sha256": "86434e1c50d6552f8be88f88c6e258b43eb9446dc41b353fa33560a4e0ee3152",
+      "start": 1765,
+      "end": 1895,
+      "len": 130,
+      "span_sha256": "a265aa98e86e657404a310027d08a903f3c8ee46b638a573bcb4a9c55b853708"
+    },
+    {
+      "id": "b:maintenance-separate-metrics:2",
+      "parent_id": "maintenance-separate-metrics",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 5,
+      "page_sha256": "86434e1c50d6552f8be88f88c6e258b43eb9446dc41b353fa33560a4e0ee3152",
+      "start": 1895,
+      "end": 2159,
+      "len": 264,
+      "span_sha256": "2fe5e92aa62401c5c2c570c904dced8277abda72d8c5f54e6744cc8bb9a07577"
+    },
+    {
+      "id": "a:maintenance-speed-price:1",
+      "parent_id": "maintenance-speed-price",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 6,
+      "page_sha256": "de85330944df0911e60b6f94efc4b28e15cca26aef42cb36960826392d331b1d",
+      "start": 2742,
+      "end": 2971,
+      "len": 229,
+      "span_sha256": "be5e5ce63d35440594a4b5af6e9cea85a8368c5b17e78c542f3c7290a73ddcc4"
+    },
+    {
+      "id": "a:maintenance-speed-price:2",
+      "parent_id": "maintenance-speed-price",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 6,
+      "page_sha256": "de85330944df0911e60b6f94efc4b28e15cca26aef42cb36960826392d331b1d",
+      "start": 2971,
+      "end": 3198,
+      "len": 227,
+      "span_sha256": "7cf67fdbd6bd248cbdb269f8b363150ed1ddd230abe1d8cc5906387bb8c4b32f"
+    },
+    {
+      "id": "b:maintenance-speed-price:1",
+      "parent_id": "maintenance-speed-price",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 6,
+      "page_sha256": "de85330944df0911e60b6f94efc4b28e15cca26aef42cb36960826392d331b1d",
+      "start": 2742,
+      "end": 2906,
+      "len": 164,
+      "span_sha256": "7209eca1cedb11d3ac2497e011a0fa3c136a05e5a9d2978571782f22de0e1a95"
+    },
+    {
+      "id": "b:maintenance-speed-price:2",
+      "parent_id": "maintenance-speed-price",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 6,
+      "page_sha256": "de85330944df0911e60b6f94efc4b28e15cca26aef42cb36960826392d331b1d",
+      "start": 2906,
+      "end": 3198,
+      "len": 292,
+      "span_sha256": "21519ff81b66df7ea274ef3a4e8ffcb7db192235a429e2132f727f7a2636eeb8"
+    },
+    {
+      "id": "a:maintenance-price-information:1",
+      "parent_id": "maintenance-price-information",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 9,
+      "page_sha256": "7c559379e7df35648d901f7fe2d68b1c716ac9009833471f8d1af59b7671e423",
+      "start": 862,
+      "end": 1075,
+      "len": 213,
+      "span_sha256": "b47243b2237a004fcd97eb50d84bd2286c425c509f10b70ba30b50cd557158cb"
+    },
+    {
+      "id": "a:maintenance-price-information:2",
+      "parent_id": "maintenance-price-information",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 9,
+      "page_sha256": "7c559379e7df35648d901f7fe2d68b1c716ac9009833471f8d1af59b7671e423",
+      "start": 1075,
+      "end": 1289,
+      "len": 214,
+      "span_sha256": "4ae0891cfc26fb7c7ec64a70fda7e7b8699b8b2c0173ee4d02cba9d12d23d29f"
+    },
+    {
+      "id": "b:maintenance-price-information:1",
+      "parent_id": "maintenance-price-information",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 9,
+      "page_sha256": "7c559379e7df35648d901f7fe2d68b1c716ac9009833471f8d1af59b7671e423",
+      "start": 862,
+      "end": 1026,
+      "len": 164,
+      "span_sha256": "34a8e7814eeb64ca82d44dfaa90b59aa2edf63b813ba78877df2166dc43e0237"
+    },
+    {
+      "id": "b:maintenance-price-information:2",
+      "parent_id": "maintenance-price-information",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 9,
+      "page_sha256": "7c559379e7df35648d901f7fe2d68b1c716ac9009833471f8d1af59b7671e423",
+      "start": 1026,
+      "end": 1289,
+      "len": 263,
+      "span_sha256": "7e8bad7db0186ff327c14ee504a4bd4d4a52602ef127f31f28bf55eb54dc5ad5"
+    },
+    {
+      "id": "a:maintenance-objective-conflict:1",
+      "parent_id": "maintenance-objective-conflict",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 9,
+      "page_sha256": "7c559379e7df35648d901f7fe2d68b1c716ac9009833471f8d1af59b7671e423",
+      "start": 1290,
+      "end": 1586,
+      "len": 296,
+      "span_sha256": "980cf48765071e23cf3e0a1af60a6005689043c53e0d6e3482e384a0b3b72237"
+    },
+    {
+      "id": "a:maintenance-objective-conflict:2",
+      "parent_id": "maintenance-objective-conflict",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 9,
+      "page_sha256": "7c559379e7df35648d901f7fe2d68b1c716ac9009833471f8d1af59b7671e423",
+      "start": 1586,
+      "end": 1878,
+      "len": 292,
+      "span_sha256": "dfbdf45dba20b2ee9af5920a8c15a6079381b7ac83e4cb65210ba7c70e4b9dc1"
+    },
+    {
+      "id": "b:maintenance-objective-conflict:1",
+      "parent_id": "maintenance-objective-conflict",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 9,
+      "page_sha256": "7c559379e7df35648d901f7fe2d68b1c716ac9009833471f8d1af59b7671e423",
+      "start": 1290,
+      "end": 1493,
+      "len": 203,
+      "span_sha256": "0b52d7284cfaa7156ed97706e12a5622aa7d3f9a3227f56bd6cc292690e88524"
+    },
+    {
+      "id": "b:maintenance-objective-conflict:2",
+      "parent_id": "maintenance-objective-conflict",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 9,
+      "page_sha256": "7c559379e7df35648d901f7fe2d68b1c716ac9009833471f8d1af59b7671e423",
+      "start": 1493,
+      "end": 1878,
+      "len": 385,
+      "span_sha256": "9b68dc9bd01bbdf113a5f75a9854987fc926d57e188ee6f4a33a427435568b48"
+    },
+    {
+      "id": "a:maintenance-feasible-coding:1",
+      "parent_id": "maintenance-feasible-coding",
+      "arm": "a",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 12,
+      "page_sha256": "e90f17e67f1dad9b8d30b2605f97282e588624606104ec4475e605240aaf9870",
+      "start": 170,
+      "end": 373,
+      "len": 203,
+      "span_sha256": "8e305298d5440a34f7db5c9c0df44f6e1f6952aaf199218c10c20f48cf88e12b"
+    },
+    {
+      "id": "a:maintenance-feasible-coding:2",
+      "parent_id": "maintenance-feasible-coding",
+      "arm": "a",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 12,
+      "page_sha256": "e90f17e67f1dad9b8d30b2605f97282e588624606104ec4475e605240aaf9870",
+      "start": 373,
+      "end": 572,
+      "len": 199,
+      "span_sha256": "c4b157ba3cfda2851d4915f76c9a5b8e71aaa68a06630f32688a3b006bb0e889"
+    },
+    {
+      "id": "b:maintenance-feasible-coding:1",
+      "parent_id": "maintenance-feasible-coding",
+      "arm": "b",
+      "ordinal": 1,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 12,
+      "page_sha256": "e90f17e67f1dad9b8d30b2605f97282e588624606104ec4475e605240aaf9870",
+      "start": 170,
+      "end": 394,
+      "len": 224,
+      "span_sha256": "d287ee4f5a0b9b6712c0d23bf36d08bf473ae6eeee1e7a4c579cbdfef0a3c571"
+    },
+    {
+      "id": "b:maintenance-feasible-coding:2",
+      "parent_id": "maintenance-feasible-coding",
+      "arm": "b",
+      "ordinal": 2,
+      "paper": "maintenance",
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "page": 12,
+      "page_sha256": "e90f17e67f1dad9b8d30b2605f97282e588624606104ec4475e605240aaf9870",
+      "start": 394,
+      "end": 572,
+      "len": 178,
+      "span_sha256": "956831e4162a75219eda6c4d42ae5241dd270b74884acc8c8b0183ec804f8b72"
+    }
+  ],
+  "reviewers": {
+    "review-a": {
+      "N01": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N01:review-a:P1:A1:R1",
+                  "parent_id": "agra-main-driver",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 28,
+                  "page_sha256": "b19b2dcbd92fca716d94135665f2f86a00ad7137b755a50f8bbf0de9785f2b53",
+                  "start": 2518,
+                  "end": 2952,
+                  "char_cost": 434,
+                  "span_sha256": "6994a3435a7cb6c7662e12a658a670394db071b51c874a31f43d67ec9e85c95b"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N01:review-a:P2:A1:R1",
+                  "parent_id": "agra-early-release",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 21,
+                  "page_sha256": "3526cd542778cbe99ebafb5256a51fa4eb9ff21ba0660ce8460e66d4f92be26c",
+                  "start": 175,
+                  "end": 555,
+                  "char_cost": 380,
+                  "span_sha256": "6c27aedaf355dfa18bbbba1b9a7b795e3979a3ccfc1c62def06a230d8c7f3da9"
+                }
+              ],
+              [
+                {
+                  "id": "N01:review-a:P2:A2:R1",
+                  "parent_id": "agra-early-release",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 21,
+                  "page_sha256": "3526cd542778cbe99ebafb5256a51fa4eb9ff21ba0660ce8460e66d4f92be26c",
+                  "start": 246,
+                  "end": 430,
+                  "char_cost": 184,
+                  "span_sha256": "e3a3ed640fdce9edb58232517629ff108eac2792ae2bbdc9f6f3dec1884bce09"
+                },
+                {
+                  "id": "N01:review-a:P2:A2:R2",
+                  "parent_id": "agra-advance-clock",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 19,
+                  "page_sha256": "08a22edaf342c346ac34dcd12a1e52b25700cad868f2da24e266bcec8a02f527",
+                  "start": 262,
+                  "end": 462,
+                  "char_cost": 200,
+                  "span_sha256": "6d1fbe8c2cbf5ee6d67c98672e64f21961712af30bcb9d6d2cc7f3c34fcbfd51"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N01:review-a:P3:A1:R1",
+                  "parent_id": "agra-assignment-estimate",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 6,
+                  "page_sha256": "8f5524e827c7856778514419027ced07d2b480d7e98cd15cc08d07ee1876a10b",
+                  "start": 845,
+                  "end": 1092,
+                  "char_cost": 247,
+                  "span_sha256": "fc869fa67d04496c1ed9ec86fb35be3420165fba1fb4cacaffbdcf296d87a354"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N02": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N02:review-a:P1:A1:R1",
+                  "parent_id": "agra-advance-clock",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 19,
+                  "page_sha256": "08a22edaf342c346ac34dcd12a1e52b25700cad868f2da24e266bcec8a02f527",
+                  "start": 262,
+                  "end": 462,
+                  "char_cost": 200,
+                  "span_sha256": "6d1fbe8c2cbf5ee6d67c98672e64f21961712af30bcb9d6d2cc7f3c34fcbfd51"
+                },
+                {
+                  "id": "N02:review-a:P1:A1:R2",
+                  "parent_id": "agra-early-release",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 21,
+                  "page_sha256": "3526cd542778cbe99ebafb5256a51fa4eb9ff21ba0660ce8460e66d4f92be26c",
+                  "start": 246,
+                  "end": 430,
+                  "char_cost": 184,
+                  "span_sha256": "e3a3ed640fdce9edb58232517629ff108eac2792ae2bbdc9f6f3dec1884bce09"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N02:review-a:P2:A1:R1",
+                  "parent_id": "agra-advance-clock",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 19,
+                  "page_sha256": "08a22edaf342c346ac34dcd12a1e52b25700cad868f2da24e266bcec8a02f527",
+                  "start": 127,
+                  "end": 595,
+                  "char_cost": 468,
+                  "span_sha256": "9eb0e86aedbf09b7daf05937fefb7aebfb80aa99a249b991771dcbf134f3b7d2"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N03": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N03:review-a:P1:A1:R1",
+                  "parent_id": "agra-gap-setting",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 29,
+                  "page_sha256": "66dc375586120d4a96ee2c42948ee6e417ad8028c2d2ec5d72b40580f7124421",
+                  "start": 898,
+                  "end": 1007,
+                  "char_cost": 109,
+                  "span_sha256": "7c07758a4f6cf234bdaabbf440487edaac1798846bb862a526e219cb6763ec01"
+                },
+                {
+                  "id": "N03:review-a:P1:A1:R2",
+                  "parent_id": "agra-nonchain-results",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 28,
+                  "page_sha256": "b19b2dcbd92fca716d94135665f2f86a00ad7137b755a50f8bbf0de9785f2b53",
+                  "start": 1501,
+                  "end": 1804,
+                  "char_cost": 303,
+                  "span_sha256": "adf219a8b7cb8db9016bedfe0ddd92a3fe57618b262b883fb996ee5776699f1f"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N03:review-a:P2:A1:R1",
+                  "parent_id": "agra-main-driver",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 28,
+                  "page_sha256": "b19b2dcbd92fca716d94135665f2f86a00ad7137b755a50f8bbf0de9785f2b53",
+                  "start": 2421,
+                  "end": 2714,
+                  "char_cost": 293,
+                  "span_sha256": "1cbc732bc57ad3fce5c3213a99c325d5487fb0a3ca499b4c38a04392b57842db"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N03:review-a:P3:A1:R1",
+                  "parent_id": "agra-nonchain-results",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 28,
+                  "page_sha256": "b19b2dcbd92fca716d94135665f2f86a00ad7137b755a50f8bbf0de9785f2b53",
+                  "start": 1608,
+                  "end": 1913,
+                  "char_cost": 305,
+                  "span_sha256": "db9a39c3f1344c656d809c1e6d4f033bee18718d7dbb8069b55127b6d117b08a"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N03:review-a:P4:A1:R1",
+                  "parent_id": "agra-gap-setting",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 29,
+                  "page_sha256": "66dc375586120d4a96ee2c42948ee6e417ad8028c2d2ec5d72b40580f7124421",
+                  "start": 1008,
+                  "end": 1328,
+                  "char_cost": 320,
+                  "span_sha256": "07d6c1743f13800f5d92fb816c89e751c6a7a18372f67ed7b1e1ec0eaf9d1c9f"
+                },
+                {
+                  "id": "N03:review-a:P4:A1:R2",
+                  "parent_id": "agra-ablation-purpose",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 30,
+                  "page_sha256": "6ec3fb7563c5e2b99dfe9f7dddd75e790a75d975fee368813229ecc3424496ff",
+                  "start": 3177,
+                  "end": 3483,
+                  "char_cost": 306,
+                  "span_sha256": "20d1f5f2a3a3e6890d69290f76357211a9c7388763c618f6ad1a0f721ecbebab"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N04": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N04:review-a:P1:A1:R1",
+                  "parent_id": "agra-rr-update",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 19,
+                  "page_sha256": "08a22edaf342c346ac34dcd12a1e52b25700cad868f2da24e266bcec8a02f527",
+                  "start": 1385,
+                  "end": 1607,
+                  "char_cost": 222,
+                  "span_sha256": "4540021fd624f2db708b7296dff1c64b56e9c949896eef97b77b39c48178167a"
+                },
+                {
+                  "id": "N04:review-a:P1:A1:R2",
+                  "parent_id": "agra-parallel-states",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 14,
+                  "page_sha256": "4b59afc5b054953ef745df2607303d47330e087096c6459d5d30cd5860881b28",
+                  "start": 58,
+                  "end": 430,
+                  "char_cost": 372,
+                  "span_sha256": "74de6e5a8c14dca1a8e18037f188170a1ae6ad99b17033e461abb632b3501ae1"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N04:review-a:P2:A1:R1",
+                  "parent_id": "agra-task-complexity",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 2,
+                  "page_sha256": "0a654c0bda9b07974986e2abf9c43ab56109dd4e90cabf1036498ccc0f490337",
+                  "start": 1703,
+                  "end": 1915,
+                  "char_cost": 212,
+                  "span_sha256": "aed825ec31ccefa9111c0a5fef82c02b351aa594edca63cb49a9a10cf4515b52"
+                },
+                {
+                  "id": "N04:review-a:P2:A1:R2",
+                  "parent_id": "agra-assignment-estimate",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 6,
+                  "page_sha256": "8f5524e827c7856778514419027ced07d2b480d7e98cd15cc08d07ee1876a10b",
+                  "start": 845,
+                  "end": 1092,
+                  "char_cost": 247,
+                  "span_sha256": "fc869fa67d04496c1ed9ec86fb35be3420165fba1fb4cacaffbdcf296d87a354"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N04:review-a:P3:A1:R1",
+                  "parent_id": "agra-early-release",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 21,
+                  "page_sha256": "3526cd542778cbe99ebafb5256a51fa4eb9ff21ba0660ce8460e66d4f92be26c",
+                  "start": 246,
+                  "end": 430,
+                  "char_cost": 184,
+                  "span_sha256": "e3a3ed640fdce9edb58232517629ff108eac2792ae2bbdc9f6f3dec1884bce09"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N04:review-a:P4:A1:R1",
+                  "parent_id": "agra-exact-solver",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 26,
+                  "page_sha256": "b326a70832ad44e29d589f78ec4c66f31d4fe096476adf300c7f01b1cfe3c5c9",
+                  "start": 1332,
+                  "end": 1741,
+                  "char_cost": 409,
+                  "span_sha256": "c07ad76f93fd0442645ccdd1ea3fccae0820a837f2a4e0fa79a5cde859a7041d"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N05": {
+        "status": "partial",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N05:review-a:P1:A1:R1",
+                  "parent_id": "privacy-consumer-priorities",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 4,
+                  "page_sha256": "6db4a3d2d6fe07d84917c226d20f26fbf1dcc4a7c10e24d2221ddf6e5cf1cf3f",
+                  "start": 2618,
+                  "end": 3161,
+                  "char_cost": 543,
+                  "span_sha256": "0a6ccc18e86c9f83aa6dad2a068282a1944ea502a35b27df42d3e121fbee61c8"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N05:review-a:P2:A1:R1",
+                  "parent_id": "privacy-consumer-priorities",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 4,
+                  "page_sha256": "6db4a3d2d6fe07d84917c226d20f26fbf1dcc4a7c10e24d2221ddf6e5cf1cf3f",
+                  "start": 2776,
+                  "end": 2980,
+                  "char_cost": 204,
+                  "span_sha256": "abadd19125a7523babbfb04b4f23374e7315ff7ce3480e29327e59d090d80375"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N06": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N06:review-a:P1:A1:R1",
+                  "parent_id": "privacy-conclusion-method",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 31,
+                  "page_sha256": "7effb3efb965c0ec6dc5e3e930b5a1b9c419cd0555c8c6c38475f6067d99eee0",
+                  "start": 776,
+                  "end": 990,
+                  "char_cost": 214,
+                  "span_sha256": "86691dcac822c2cbd593f6f01dc4d6303f555bbfb3a43778297bfd39a52fcc3d"
+                }
+              ],
+              [
+                {
+                  "id": "N06:review-a:P1:A2:R1",
+                  "parent_id": "privacy-approach",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 3,
+                  "page_sha256": "f103e7fbc5382ca02df6eabc5ff81dc5da0e3b9fde9bfeac20e27f9a92027391",
+                  "start": 3609,
+                  "end": 3809,
+                  "char_cost": 200,
+                  "span_sha256": "2eb5f090292868be07e4686b4a2404fa6c0721f5a7894e4d33102b771eb5709c"
+                },
+                {
+                  "id": "N06:review-a:P1:A2:R2",
+                  "parent_id": "privacy-conclusion-method",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 31,
+                  "page_sha256": "7effb3efb965c0ec6dc5e3e930b5a1b9c419cd0555c8c6c38475f6067d99eee0",
+                  "start": 776,
+                  "end": 990,
+                  "char_cost": 214,
+                  "span_sha256": "86691dcac822c2cbd593f6f01dc4d6303f555bbfb3a43778297bfd39a52fcc3d"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N06:review-a:P2:A1:R1",
+                  "parent_id": "privacy-consumer-priorities",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 4,
+                  "page_sha256": "6db4a3d2d6fe07d84917c226d20f26fbf1dcc4a7c10e24d2221ddf6e5cf1cf3f",
+                  "start": 2618,
+                  "end": 3161,
+                  "char_cost": 543,
+                  "span_sha256": "0a6ccc18e86c9f83aa6dad2a068282a1944ea502a35b27df42d3e121fbee61c8"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N06:review-a:P3:A1:R1",
+                  "parent_id": "privacy-approach",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 3,
+                  "page_sha256": "f103e7fbc5382ca02df6eabc5ff81dc5da0e3b9fde9bfeac20e27f9a92027391",
+                  "start": 3810,
+                  "end": 4034,
+                  "char_cost": 224,
+                  "span_sha256": "e27c4c7b55655ea67461c21ef8f9df42fac63a21b95cb971edcf6715963e7028"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N06:review-a:P4:A1:R1",
+                  "parent_id": "privacy-overall-results",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 20,
+                  "page_sha256": "3e1cfa9574dd2993824b209a79eafb15525a889909f7a2eeead5cabf48578927",
+                  "start": 1153,
+                  "end": 1423,
+                  "char_cost": 270,
+                  "span_sha256": "fd03ea7a5fcc0c6ef5be5ba66731157632ab70b1dc9e3c41b077664319660e87"
+                }
+              ],
+              [
+                {
+                  "id": "N06:review-a:P4:A2:R1",
+                  "parent_id": "privacy-comparative-performance",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 27,
+                  "page_sha256": "ccba541e7575bb1434728a3d6b3f0cc9f6e503f1aae21b7fb231b0d58a376072",
+                  "start": 40,
+                  "end": 285,
+                  "char_cost": 245,
+                  "span_sha256": "0edb0f7394ffaae720cf1da2d78109ecbbe5d799f3ce152b8b3bda535182275a"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N07": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N07:review-a:P1:A1:R1",
+                  "parent_id": "privacy-conclusion-method",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 31,
+                  "page_sha256": "7effb3efb965c0ec6dc5e3e930b5a1b9c419cd0555c8c6c38475f6067d99eee0",
+                  "start": 991,
+                  "end": 1181,
+                  "char_cost": 190,
+                  "span_sha256": "adc35810fdddf047962c8c6e12ea2972f68a3b346009b58e9ce585c982cc58e9"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N07:review-a:P2:A1:R1",
+                  "parent_id": "privacy-overall-results",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 20,
+                  "page_sha256": "3e1cfa9574dd2993824b209a79eafb15525a889909f7a2eeead5cabf48578927",
+                  "start": 1153,
+                  "end": 1423,
+                  "char_cost": 270,
+                  "span_sha256": "fd03ea7a5fcc0c6ef5be5ba66731157632ab70b1dc9e3c41b077664319660e87"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N07:review-a:P3:A1:R1",
+                  "parent_id": "privacy-comparative-performance",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 27,
+                  "page_sha256": "ccba541e7575bb1434728a3d6b3f0cc9f6e503f1aae21b7fb231b0d58a376072",
+                  "start": 40,
+                  "end": 458,
+                  "char_cost": 418,
+                  "span_sha256": "081c3a28bb5b12c3cde40ca4ea61f30ce8845737f77981eb88653ec566ab2ace"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N08": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N08:review-a:P1:A1:R1",
+                  "parent_id": "privacy-conclusion-method",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 31,
+                  "page_sha256": "7effb3efb965c0ec6dc5e3e930b5a1b9c419cd0555c8c6c38475f6067d99eee0",
+                  "start": 605,
+                  "end": 775,
+                  "char_cost": 170,
+                  "span_sha256": "037b33bbf1606876be73f778091639150ae0ee75e8b4fba5a6a56a80b21b0a32"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N08:review-a:P2:A1:R1",
+                  "parent_id": "privacy-consumer-priorities",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 4,
+                  "page_sha256": "6db4a3d2d6fe07d84917c226d20f26fbf1dcc4a7c10e24d2221ddf6e5cf1cf3f",
+                  "start": 2618,
+                  "end": 3161,
+                  "char_cost": 543,
+                  "span_sha256": "0a6ccc18e86c9f83aa6dad2a068282a1944ea502a35b27df42d3e121fbee61c8"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N09": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N09:review-a:P1:A1:R1",
+                  "parent_id": "maintenance-goal",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 1,
+                  "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+                  "start": 1690,
+                  "end": 2105,
+                  "char_cost": 415,
+                  "span_sha256": "f0fc74f3887ab2ce9ed1adc211f999cc8a5f125ff3298f7c2478b51adda7b526"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N09:review-a:P2:A1:R1",
+                  "parent_id": "maintenance-separate-metrics",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 5,
+                  "page_sha256": "86434e1c50d6552f8be88f88c6e258b43eb9446dc41b353fa33560a4e0ee3152",
+                  "start": 1895,
+                  "end": 2068,
+                  "char_cost": 173,
+                  "span_sha256": "07752ac11516cc349f93217ed3d70f847dba424844f6b01dd296899715eb67ee"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N09:review-a:P3:A1:R1",
+                  "parent_id": "maintenance-formalization",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 4,
+                  "page_sha256": "d30e40e93849c3cdbd9a9d29b3d1e8bc60015a10a883f73558f112d5313861f9",
+                  "start": 3031,
+                  "end": 3261,
+                  "char_cost": 230,
+                  "span_sha256": "72d07bc93409c8403ff45fe0318c6f2a5c60a10f4c6b9888b7c277d50ecec69e"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N10": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N10:review-a:P1:A1:R1",
+                  "parent_id": "maintenance-ecargo-pricing",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 1,
+                  "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+                  "start": 2432,
+                  "end": 2571,
+                  "char_cost": 139,
+                  "span_sha256": "2a9b576e0ece35716fc255d0c42b68212f2b5c02fbe0569a254d641b01a3fcbc"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N10:review-a:P2:A1:R1",
+                  "parent_id": "maintenance-speed-price",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 6,
+                  "page_sha256": "de85330944df0911e60b6f94efc4b28e15cca26aef42cb36960826392d331b1d",
+                  "start": 2742,
+                  "end": 3087,
+                  "char_cost": 345,
+                  "span_sha256": "f6fbba2d5e524e5cdaae21b4e9090a39077a99ddf7f7a96ec1da1b3cb711fbe6"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N11": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N11:review-a:P1:A1:R1",
+                  "parent_id": "maintenance-price-information",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 9,
+                  "page_sha256": "7c559379e7df35648d901f7fe2d68b1c716ac9009833471f8d1af59b7671e423",
+                  "start": 862,
+                  "end": 1289,
+                  "char_cost": 427,
+                  "span_sha256": "8a3d92c4a633add7c3ea92c19f66288af57d68c07f011331486539ee14b5e589"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N11:review-a:P2:A1:R1",
+                  "parent_id": "maintenance-speed-price",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 6,
+                  "page_sha256": "de85330944df0911e60b6f94efc4b28e15cca26aef42cb36960826392d331b1d",
+                  "start": 2742,
+                  "end": 3198,
+                  "char_cost": 456,
+                  "span_sha256": "3f195f03c4af4ddafe35f7b5fde4bfaec73b808f854d44afb004b78a250871aa"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N11:review-a:P3:A1:R1",
+                  "parent_id": "maintenance-fuzzy-genetic",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 1,
+                  "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+                  "start": 2572,
+                  "end": 2798,
+                  "char_cost": 226,
+                  "span_sha256": "9da1526052c509119360c239ce7620cd3814fd3c5e4a478c041e4c262c983aaf"
+                },
+                {
+                  "id": "N11:review-a:P3:A1:R2",
+                  "parent_id": "maintenance-satisfaction-method",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 3,
+                  "page_sha256": "099f045c05c15b18bc19f2168eb1711f0bdcc78a7cd7cae2f5d877751d5437ce",
+                  "start": 1271,
+                  "end": 1478,
+                  "char_cost": 207,
+                  "span_sha256": "9ca657d319cee7f4e7818ca3cfe7ed373e7134c1b2de0f193d907397f37b352d"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N12": {
+        "status": "partial",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N12:review-a:P1:A1:R1",
+                  "parent_id": "maintenance-fuzzy-genetic",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 1,
+                  "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+                  "start": 2799,
+                  "end": 3122,
+                  "char_cost": 323,
+                  "span_sha256": "7ca737ac20473903f99ec7ea83dd77ef6096e082d14bcfcf554e76009b0e7ae9"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "review-b": {
+      "N01": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N01:review-b:P1:A1:R1",
+                  "parent_id": "agra-assignment-estimate",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 6,
+                  "page_sha256": "8f5524e827c7856778514419027ced07d2b480d7e98cd15cc08d07ee1876a10b",
+                  "start": 845,
+                  "end": 1092,
+                  "char_cost": 247,
+                  "span_sha256": "fc869fa67d04496c1ed9ec86fb35be3420165fba1fb4cacaffbdcf296d87a354"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N01:review-b:P2:A1:R1",
+                  "parent_id": "agra-main-driver",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 28,
+                  "page_sha256": "b19b2dcbd92fca716d94135665f2f86a00ad7137b755a50f8bbf0de9785f2b53",
+                  "start": 2518,
+                  "end": 2952,
+                  "char_cost": 434,
+                  "span_sha256": "6994a3435a7cb6c7662e12a658a670394db071b51c874a31f43d67ec9e85c95b"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N01:review-b:P3:A1:R1",
+                  "parent_id": "agra-early-release",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 21,
+                  "page_sha256": "3526cd542778cbe99ebafb5256a51fa4eb9ff21ba0660ce8460e66d4f92be26c",
+                  "start": 175,
+                  "end": 555,
+                  "char_cost": 380,
+                  "span_sha256": "6c27aedaf355dfa18bbbba1b9a7b795e3979a3ccfc1c62def06a230d8c7f3da9"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N02": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N02:review-b:P1:A1:R1",
+                  "parent_id": "agra-advance-clock",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 19,
+                  "page_sha256": "08a22edaf342c346ac34dcd12a1e52b25700cad868f2da24e266bcec8a02f527",
+                  "start": 262,
+                  "end": 462,
+                  "char_cost": 200,
+                  "span_sha256": "6d1fbe8c2cbf5ee6d67c98672e64f21961712af30bcb9d6d2cc7f3c34fcbfd51"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N02:review-b:P2:A1:R1",
+                  "parent_id": "agra-early-release",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 21,
+                  "page_sha256": "3526cd542778cbe99ebafb5256a51fa4eb9ff21ba0660ce8460e66d4f92be26c",
+                  "start": 175,
+                  "end": 555,
+                  "char_cost": 380,
+                  "span_sha256": "6c27aedaf355dfa18bbbba1b9a7b795e3979a3ccfc1c62def06a230d8c7f3da9"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N03": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N03:review-b:P1:A1:R1",
+                  "parent_id": "agra-nonchain-results",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 28,
+                  "page_sha256": "b19b2dcbd92fca716d94135665f2f86a00ad7137b755a50f8bbf0de9785f2b53",
+                  "start": 1608,
+                  "end": 2021,
+                  "char_cost": 413,
+                  "span_sha256": "d61292058aea7650699f037954c8d57a2e095d08daf1fcf7e4310bec9f5d2b20"
+                }
+              ],
+              [
+                {
+                  "id": "N03:review-b:P1:A2:R1",
+                  "parent_id": "agra-main-driver",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 28,
+                  "page_sha256": "b19b2dcbd92fca716d94135665f2f86a00ad7137b755a50f8bbf0de9785f2b53",
+                  "start": 2421,
+                  "end": 2952,
+                  "char_cost": 531,
+                  "span_sha256": "d3c9202af0f928b1e1267b0aa3ccf818a103a65d8c7e3090caa0f054d1aa890a"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N03:review-b:P2:A1:R1",
+                  "parent_id": "agra-nonchain-results",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 28,
+                  "page_sha256": "b19b2dcbd92fca716d94135665f2f86a00ad7137b755a50f8bbf0de9785f2b53",
+                  "start": 1608,
+                  "end": 1913,
+                  "char_cost": 305,
+                  "span_sha256": "db9a39c3f1344c656d809c1e6d4f033bee18718d7dbb8069b55127b6d117b08a"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N03:review-b:P3:A1:R1",
+                  "parent_id": "agra-density-trend",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 31,
+                  "page_sha256": "3f0a809ff56ffcde54d08136ae000f204ca964b45750556b347f3e01fc5397b6",
+                  "start": 2386,
+                  "end": 2924,
+                  "char_cost": 538,
+                  "span_sha256": "f46cfd827834c5f11b9ebf56a1b68e6ac71f1e449422f25064538bd879a1ef16"
+                },
+                {
+                  "id": "N03:review-b:P3:A1:R2",
+                  "parent_id": "agra-gap-setting",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 29,
+                  "page_sha256": "66dc375586120d4a96ee2c42948ee6e417ad8028c2d2ec5d72b40580f7124421",
+                  "start": 898,
+                  "end": 1328,
+                  "char_cost": 430,
+                  "span_sha256": "59e816990937671c3c96dd4663bf6c7056b64bc9b83e8587bcdc1616aa609a3b"
+                },
+                {
+                  "id": "N03:review-b:P3:A1:R3",
+                  "parent_id": "agra-ablation-purpose",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 30,
+                  "page_sha256": "6ec3fb7563c5e2b99dfe9f7dddd75e790a75d975fee368813229ecc3424496ff",
+                  "start": 3177,
+                  "end": 3483,
+                  "char_cost": 306,
+                  "span_sha256": "20d1f5f2a3a3e6890d69290f76357211a9c7388763c618f6ad1a0f721ecbebab"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N04": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N04:review-b:P1:A1:R1",
+                  "parent_id": "agra-parallel-states",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 14,
+                  "page_sha256": "4b59afc5b054953ef745df2607303d47330e087096c6459d5d30cd5860881b28",
+                  "start": 58,
+                  "end": 430,
+                  "char_cost": 372,
+                  "span_sha256": "74de6e5a8c14dca1a8e18037f188170a1ae6ad99b17033e461abb632b3501ae1"
+                },
+                {
+                  "id": "N04:review-b:P1:A1:R2",
+                  "parent_id": "agra-rr-update",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 19,
+                  "page_sha256": "08a22edaf342c346ac34dcd12a1e52b25700cad868f2da24e266bcec8a02f527",
+                  "start": 1385,
+                  "end": 1607,
+                  "char_cost": 222,
+                  "span_sha256": "4540021fd624f2db708b7296dff1c64b56e9c949896eef97b77b39c48178167a"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N04:review-b:P2:A1:R1",
+                  "parent_id": "agra-task-complexity",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 2,
+                  "page_sha256": "0a654c0bda9b07974986e2abf9c43ab56109dd4e90cabf1036498ccc0f490337",
+                  "start": 1703,
+                  "end": 2251,
+                  "char_cost": 548,
+                  "span_sha256": "0ee49fdf91aa582ca06533e996e87ea80f83429a09e1a6446bcb4af7470b325a"
+                },
+                {
+                  "id": "N04:review-b:P2:A1:R2",
+                  "parent_id": "agra-assignment-estimate",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 6,
+                  "page_sha256": "8f5524e827c7856778514419027ced07d2b480d7e98cd15cc08d07ee1876a10b",
+                  "start": 845,
+                  "end": 1092,
+                  "char_cost": 247,
+                  "span_sha256": "fc869fa67d04496c1ed9ec86fb35be3420165fba1fb4cacaffbdcf296d87a354"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N04:review-b:P3:A1:R1",
+                  "parent_id": "agra-exact-solver",
+                  "paper": "agra",
+                  "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+                  "page": 26,
+                  "page_sha256": "b326a70832ad44e29d589f78ec4c66f31d4fe096476adf300c7f01b1cfe3c5c9",
+                  "start": 1488,
+                  "end": 1741,
+                  "char_cost": 253,
+                  "span_sha256": "99d99dadf204c1ac20214416016c6e1cd1edcf0c1b48b78a84ed2687267666b6"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N05": {
+        "status": "partial",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N05:review-b:P1:A1:R1",
+                  "parent_id": "privacy-consumer-priorities",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 4,
+                  "page_sha256": "6db4a3d2d6fe07d84917c226d20f26fbf1dcc4a7c10e24d2221ddf6e5cf1cf3f",
+                  "start": 2618,
+                  "end": 2775,
+                  "char_cost": 157,
+                  "span_sha256": "6092eebc4ba2a9d49e38738057fb938a188b1b623dc177011c91d552322f6f1d"
+                },
+                {
+                  "id": "N05:review-b:P1:A1:R2",
+                  "parent_id": "privacy-consumer-priorities",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 4,
+                  "page_sha256": "6db4a3d2d6fe07d84917c226d20f26fbf1dcc4a7c10e24d2221ddf6e5cf1cf3f",
+                  "start": 2981,
+                  "end": 3161,
+                  "char_cost": 180,
+                  "span_sha256": "92b394b4756361c6e75e3bf143538eb5596edeb494f07fdcf1a95e3f6b2a87c7"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N05:review-b:P2:A1:R1",
+                  "parent_id": "privacy-consumer-priorities",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 4,
+                  "page_sha256": "6db4a3d2d6fe07d84917c226d20f26fbf1dcc4a7c10e24d2221ddf6e5cf1cf3f",
+                  "start": 2776,
+                  "end": 2980,
+                  "char_cost": 204,
+                  "span_sha256": "abadd19125a7523babbfb04b4f23374e7315ff7ce3480e29327e59d090d80375"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N06": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N06:review-b:P1:A1:R1",
+                  "parent_id": "privacy-approach",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 3,
+                  "page_sha256": "f103e7fbc5382ca02df6eabc5ff81dc5da0e3b9fde9bfeac20e27f9a92027391",
+                  "start": 3609,
+                  "end": 4034,
+                  "char_cost": 425,
+                  "span_sha256": "dcade8513b3756436b3586542cd7af5fcedcf521065062b3d30be536b1603cf8"
+                }
+              ],
+              [
+                {
+                  "id": "N06:review-b:P1:A2:R1",
+                  "parent_id": "privacy-conclusion-method",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 31,
+                  "page_sha256": "7effb3efb965c0ec6dc5e3e930b5a1b9c419cd0555c8c6c38475f6067d99eee0",
+                  "start": 776,
+                  "end": 1181,
+                  "char_cost": 405,
+                  "span_sha256": "583b7c529d6e75b8172aadae42bb56242df091b5048c96742b186f94bc41f8ac"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N06:review-b:P2:A1:R1",
+                  "parent_id": "privacy-assignment-type",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 2,
+                  "page_sha256": "334d164a4cf3c2fbe0848c03859d4499f7b10e14e17448cdad424be3abb4e872",
+                  "start": 3964,
+                  "end": 4402,
+                  "char_cost": 438,
+                  "span_sha256": "cdf367e3dc26bed70de2e4ad89bb530c62c7eac5dd8c7c61598213b3ae35dc99"
+                },
+                {
+                  "id": "N06:review-b:P2:A1:R2",
+                  "parent_id": "privacy-consumer-priorities",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 4,
+                  "page_sha256": "6db4a3d2d6fe07d84917c226d20f26fbf1dcc4a7c10e24d2221ddf6e5cf1cf3f",
+                  "start": 2981,
+                  "end": 3161,
+                  "char_cost": 180,
+                  "span_sha256": "92b394b4756361c6e75e3bf143538eb5596edeb494f07fdcf1a95e3f6b2a87c7"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N06:review-b:P3:A1:R1",
+                  "parent_id": "privacy-overall-results",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 20,
+                  "page_sha256": "3e1cfa9574dd2993824b209a79eafb15525a889909f7a2eeead5cabf48578927",
+                  "start": 1153,
+                  "end": 1423,
+                  "char_cost": 270,
+                  "span_sha256": "fd03ea7a5fcc0c6ef5be5ba66731157632ab70b1dc9e3c41b077664319660e87"
+                }
+              ],
+              [
+                {
+                  "id": "N06:review-b:P3:A2:R1",
+                  "parent_id": "privacy-comparative-performance",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 27,
+                  "page_sha256": "ccba541e7575bb1434728a3d6b3f0cc9f6e503f1aae21b7fb231b0d58a376072",
+                  "start": 40,
+                  "end": 285,
+                  "char_cost": 245,
+                  "span_sha256": "0edb0f7394ffaae720cf1da2d78109ecbbe5d799f3ce152b8b3bda535182275a"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N07": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N07:review-b:P1:A1:R1",
+                  "parent_id": "privacy-conclusion-method",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 31,
+                  "page_sha256": "7effb3efb965c0ec6dc5e3e930b5a1b9c419cd0555c8c6c38475f6067d99eee0",
+                  "start": 991,
+                  "end": 1181,
+                  "char_cost": 190,
+                  "span_sha256": "adc35810fdddf047962c8c6e12ea2972f68a3b346009b58e9ce585c982cc58e9"
+                }
+              ],
+              [
+                {
+                  "id": "N07:review-b:P1:A2:R1",
+                  "parent_id": "privacy-comparative-performance",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 27,
+                  "page_sha256": "ccba541e7575bb1434728a3d6b3f0cc9f6e503f1aae21b7fb231b0d58a376072",
+                  "start": 40,
+                  "end": 603,
+                  "char_cost": 563,
+                  "span_sha256": "87eb1996a6e1e6de6547b6eee2e39737f0d1349b2f4ea6a4c8ff4e4e8138b35a"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N07:review-b:P2:A1:R1",
+                  "parent_id": "privacy-comparative-performance",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 27,
+                  "page_sha256": "ccba541e7575bb1434728a3d6b3f0cc9f6e503f1aae21b7fb231b0d58a376072",
+                  "start": 40,
+                  "end": 458,
+                  "char_cost": 418,
+                  "span_sha256": "081c3a28bb5b12c3cde40ca4ea61f30ce8845737f77981eb88653ec566ab2ace"
+                }
+              ],
+              [
+                {
+                  "id": "N07:review-b:P2:A2:R1",
+                  "parent_id": "privacy-overall-results",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 20,
+                  "page_sha256": "3e1cfa9574dd2993824b209a79eafb15525a889909f7a2eeead5cabf48578927",
+                  "start": 1153,
+                  "end": 1423,
+                  "char_cost": 270,
+                  "span_sha256": "fd03ea7a5fcc0c6ef5be5ba66731157632ab70b1dc9e3c41b077664319660e87"
+                },
+                {
+                  "id": "N07:review-b:P2:A2:R2",
+                  "parent_id": "privacy-comparative-performance",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 27,
+                  "page_sha256": "ccba541e7575bb1434728a3d6b3f0cc9f6e503f1aae21b7fb231b0d58a376072",
+                  "start": 286,
+                  "end": 458,
+                  "char_cost": 172,
+                  "span_sha256": "74f57cbff8ad197b76124fdfa75802e25d42190bca224f55e80835a9a6ae1d98"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N07:review-b:P3:A1:R1",
+                  "parent_id": "privacy-overall-results",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 20,
+                  "page_sha256": "3e1cfa9574dd2993824b209a79eafb15525a889909f7a2eeead5cabf48578927",
+                  "start": 1236,
+                  "end": 1337,
+                  "char_cost": 101,
+                  "span_sha256": "319c5aae2d5f6133ed153234780f1c882b5f8fea02614686bd48eb1cb4f9c4eb"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N08": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N08:review-b:P1:A1:R1",
+                  "parent_id": "privacy-conclusion-method",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 31,
+                  "page_sha256": "7effb3efb965c0ec6dc5e3e930b5a1b9c419cd0555c8c6c38475f6067d99eee0",
+                  "start": 605,
+                  "end": 990,
+                  "char_cost": 385,
+                  "span_sha256": "95865c5d7ab06371d0bb8e7bbf1850ba5d2b3e3ee7ee057c59d678266a925282"
+                }
+              ],
+              [
+                {
+                  "id": "N08:review-b:P1:A2:R1",
+                  "parent_id": "privacy-consumer-priorities",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 4,
+                  "page_sha256": "6db4a3d2d6fe07d84917c226d20f26fbf1dcc4a7c10e24d2221ddf6e5cf1cf3f",
+                  "start": 2509,
+                  "end": 3161,
+                  "char_cost": 652,
+                  "span_sha256": "fae24e2bf1168d000108c836d9d342063334784fdfdb916c4ca81126bd7635df"
+                },
+                {
+                  "id": "N08:review-b:P1:A2:R2",
+                  "parent_id": "privacy-approach",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 3,
+                  "page_sha256": "f103e7fbc5382ca02df6eabc5ff81dc5da0e3b9fde9bfeac20e27f9a92027391",
+                  "start": 3609,
+                  "end": 3809,
+                  "char_cost": 200,
+                  "span_sha256": "2eb5f090292868be07e4686b4a2404fa6c0721f5a7894e4d33102b771eb5709c"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N08:review-b:P2:A1:R1",
+                  "parent_id": "privacy-consumer-priorities",
+                  "paper": "privacy",
+                  "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+                  "page": 4,
+                  "page_sha256": "6db4a3d2d6fe07d84917c226d20f26fbf1dcc4a7c10e24d2221ddf6e5cf1cf3f",
+                  "start": 2618,
+                  "end": 3161,
+                  "char_cost": 543,
+                  "span_sha256": "0a6ccc18e86c9f83aa6dad2a068282a1944ea502a35b27df42d3e121fbee61c8"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N09": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N09:review-b:P1:A1:R1",
+                  "parent_id": "maintenance-goal",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 1,
+                  "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+                  "start": 1690,
+                  "end": 2105,
+                  "char_cost": 415,
+                  "span_sha256": "f0fc74f3887ab2ce9ed1adc211f999cc8a5f125ff3298f7c2478b51adda7b526"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N09:review-b:P2:A1:R1",
+                  "parent_id": "maintenance-separate-metrics",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 5,
+                  "page_sha256": "86434e1c50d6552f8be88f88c6e258b43eb9446dc41b353fa33560a4e0ee3152",
+                  "start": 1895,
+                  "end": 2159,
+                  "char_cost": 264,
+                  "span_sha256": "2fe5e92aa62401c5c2c570c904dced8277abda72d8c5f54e6744cc8bb9a07577"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N10": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N10:review-b:P1:A1:R1",
+                  "parent_id": "maintenance-ecargo-pricing",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 1,
+                  "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+                  "start": 2432,
+                  "end": 2571,
+                  "char_cost": 139,
+                  "span_sha256": "2a9b576e0ece35716fc255d0c42b68212f2b5c02fbe0569a254d641b01a3fcbc"
+                }
+              ],
+              [
+                {
+                  "id": "N10:review-b:P1:A2:R1",
+                  "parent_id": "maintenance-price-information",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 9,
+                  "page_sha256": "7c559379e7df35648d901f7fe2d68b1c716ac9009833471f8d1af59b7671e423",
+                  "start": 862,
+                  "end": 1289,
+                  "char_cost": 427,
+                  "span_sha256": "8a3d92c4a633add7c3ea92c19f66288af57d68c07f011331486539ee14b5e589"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N10:review-b:P2:A1:R1",
+                  "parent_id": "maintenance-speed-price",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 6,
+                  "page_sha256": "de85330944df0911e60b6f94efc4b28e15cca26aef42cb36960826392d331b1d",
+                  "start": 2742,
+                  "end": 3198,
+                  "char_cost": 456,
+                  "span_sha256": "3f195f03c4af4ddafe35f7b5fde4bfaec73b808f854d44afb004b78a250871aa"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N11": {
+        "status": "complete",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N11:review-b:P1:A1:R1",
+                  "parent_id": "maintenance-speed-price",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 6,
+                  "page_sha256": "de85330944df0911e60b6f94efc4b28e15cca26aef42cb36960826392d331b1d",
+                  "start": 2742,
+                  "end": 3198,
+                  "char_cost": 456,
+                  "span_sha256": "3f195f03c4af4ddafe35f7b5fde4bfaec73b808f854d44afb004b78a250871aa"
+                }
+              ]
+            ]
+          },
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N11:review-b:P2:A1:R1",
+                  "parent_id": "maintenance-fuzzy-genetic",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 1,
+                  "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+                  "start": 2572,
+                  "end": 3122,
+                  "char_cost": 550,
+                  "span_sha256": "6fc0bc4237780b61274ae7dbbc7ca5bd59992aa6ffde2ae8c71f925180833682"
+                }
+              ],
+              [
+                {
+                  "id": "N11:review-b:P2:A2:R1",
+                  "parent_id": "maintenance-satisfaction-method",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 3,
+                  "page_sha256": "099f045c05c15b18bc19f2168eb1711f0bdcc78a7cd7cae2f5d877751d5437ce",
+                  "start": 1271,
+                  "end": 1478,
+                  "char_cost": 207,
+                  "span_sha256": "9ca657d319cee7f4e7818ca3cfe7ed373e7134c1b2de0f193d907397f37b352d"
+                },
+                {
+                  "id": "N11:review-b:P2:A2:R2",
+                  "parent_id": "maintenance-balance",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 3,
+                  "page_sha256": "099f045c05c15b18bc19f2168eb1711f0bdcc78a7cd7cae2f5d877751d5437ce",
+                  "start": 3110,
+                  "end": 3502,
+                  "char_cost": 392,
+                  "span_sha256": "9bf13dbf347bc261e7a7af3dfce8f569c68bd3596a0f5c97940840d211ab0427"
+                },
+                {
+                  "id": "N11:review-b:P2:A2:R3",
+                  "parent_id": "maintenance-fuzzy-genetic",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 1,
+                  "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+                  "start": 2799,
+                  "end": 2951,
+                  "char_cost": 152,
+                  "span_sha256": "99abc1d8ee7e1dabd9e4a2460193fa3bb774712bf7a87514be7d02b2a9f98581"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "N12": {
+        "status": "partial",
+        "points": [
+          {
+            "alternatives": [
+              [
+                {
+                  "id": "N12:review-b:P1:A1:R1",
+                  "parent_id": "maintenance-fuzzy-genetic",
+                  "paper": "maintenance",
+                  "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+                  "page": 1,
+                  "page_sha256": "c2b1e2d28a2831a7ad3b3d771432aac326da3dc2f0ad09369bc6059d1e1af136",
+                  "start": 2799,
+                  "end": 3122,
+                  "char_cost": 323,
+                  "span_sha256": "7ca737ac20473903f99ec7ea83dd77ef6096e082d14bcfcf554e76009b0e7ae9"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "scopes": {
+    "N01": [
+      "agra",
+      "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14"
+    ],
+    "N02": [
+      "agra",
+      "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14"
+    ],
+    "N03": [
+      "agra",
+      "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14"
+    ],
+    "N04": [
+      "agra",
+      "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14"
+    ],
+    "N05": [
+      "privacy",
+      "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a"
+    ],
+    "N06": [
+      "privacy",
+      "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a"
+    ],
+    "N07": [
+      "privacy",
+      "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a"
+    ],
+    "N08": [
+      "privacy",
+      "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a"
+    ],
+    "N09": [
+      "maintenance",
+      "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc"
+    ],
+    "N10": [
+      "maintenance",
+      "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc"
+    ],
+    "N11": [
+      "maintenance",
+      "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc"
+    ],
+    "N12": [
+      "maintenance",
+      "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc"
+    ]
+  },
+  "query_hashes": {
+    "N01": "8ee00398cbc5b2f690a1e8f9619f64ba6ef53672581d8e19dd6745766a19f281",
+    "N02": "427a62e35937c0144fb24c6aeeed0dffdb76cdf99e01aaa4a7ee53105bda048b",
+    "N03": "c5bb8f414c38f04067e8cfd064dfa4a78eb1b62a015569d95047d7c09d18376e",
+    "N04": "5bd90dca000cab7f2d5e0801bad72ed8e8baf8f95040bcd556fe3cd7252002db",
+    "N05": "d4c63edd6d1b1cc0b0caf244e3330104471f5edc528fb9fe3740f038ce032385",
+    "N06": "a2771a3c3813ddd7697df83a8237eba0dc303ac32c6ffa276261db696c482898",
+    "N07": "5a415fd5e51c27c3b9283cd55bc7c26b27bf29284ca5309be8ece65f699f0598",
+    "N08": "6dd6a6dfd5ae25518aa445e920c53e29caef951baecf8b83e8813362dc183106",
+    "N09": "17f83553255588ebf54674cf22a909419fb8f31f9a09e971ab0549cae6b41083",
+    "N10": "72c565f5f7ee4e3bc5148c1eceb3b24417389a5afa4b57d882625f5184b92818",
+    "N11": "f87e3ac5e6480322d02c74fdee3b4d065002ab1b74d96ac0fe266539d05d9e9c",
+    "N12": "0895af43c89e4027aa861dd4b2dbd5292176609618d68749628d7afccc078b82"
+  },
+  "ranking_read": false,
+  "source_text_emitted": false
+}

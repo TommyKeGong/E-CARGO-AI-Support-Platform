@@ -1,0 +1,15 @@
+reviewer,stratum,paired_questions,planned_questions,paired_adjudicable_complete,ranked_full_all12_B_minus_A_positive,ranked_full_all12_B_minus_A_negative,ranked_full_all12_B_minus_A_ties,ranked_full_all12_B_minus_A_net,packed_full_all12_B_minus_A_positive,packed_full_all12_B_minus_A_negative,packed_full_all12_B_minus_A_ties,packed_full_all12_B_minus_A_net,packed_known_groups_B_minus_A_positive,packed_known_groups_B_minus_A_negative,packed_known_groups_B_minus_A_ties,packed_known_groups_B_minus_A_net
+review-a,all,12,12,10,0,0,12,0,0,0,12,0,0,1,11,-1
+review-a,source:agra,4,4,4,0,0,4,0,0,0,4,0,0,1,3,-1
+review-a,source:maintenance,4,4,3,0,0,4,0,0,0,4,0,0,0,4,0
+review-a,source:privacy,4,4,3,0,0,4,0,0,0,4,0,0,0,4,0
+review-a,leave_out:agra,8,8,6,0,0,8,0,0,0,8,0,0,0,8,0
+review-a,leave_out:maintenance,8,8,7,0,0,8,0,0,0,8,0,0,1,7,-1
+review-a,leave_out:privacy,8,8,7,0,0,8,0,0,0,8,0,0,1,7,-1
+review-b,all,12,12,10,0,0,12,0,0,0,12,0,1,1,10,0
+review-b,source:agra,4,4,4,0,0,4,0,0,0,4,0,0,1,3,-1
+review-b,source:maintenance,4,4,3,0,0,4,0,0,0,4,0,0,0,4,0
+review-b,source:privacy,4,4,3,0,0,4,0,0,0,4,0,1,0,3,1
+review-b,leave_out:agra,8,8,6,0,0,8,0,0,0,8,0,1,0,7,1
+review-b,leave_out:maintenance,8,8,7,0,0,8,0,0,0,8,0,1,1,6,0
+review-b,leave_out:privacy,8,8,7,0,0,8,0,0,0,8,0,0,1,7,-1

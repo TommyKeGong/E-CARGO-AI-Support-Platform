@@ -1,0 +1,14 @@
+{
+  "calls": {
+    "anonymous_http": 4,
+    "control_fetch": 4,
+    "control_search": 12,
+    "query_fetch": 8,
+    "query_search": 8
+  },
+  "children_maxrss_kib_linux": 123616,
+  "exit": 0,
+  "private_clusters_stopped": 4,
+  "self_maxrss_kib_linux": 123616,
+  "wall_seconds": 9.336
+}

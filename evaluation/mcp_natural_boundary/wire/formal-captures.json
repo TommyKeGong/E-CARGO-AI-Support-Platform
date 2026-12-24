@@ -1,0 +1,2824 @@
+{
+  "captures": {
+    "a1": {
+      "negative_checks": {
+        "anonymous_denied": true,
+        "other_principal_empty": true,
+        "revoked_denied": true,
+        "unknown_doi_empty": true
+      },
+      "protocol": "2026-07-28",
+      "rows": [
+        {
+          "fetch_calls": 5,
+          "id": "N01",
+          "packed_chars": 679,
+          "packed_ids": [
+            "ev1_0604e84ce7d0b7087c5f400a7debb9af71e6a257ed7fbf407f1e20872293966c",
+            "ev1_4d410ac2316cceba35492defaf0aee770972b569dc9980e75e834434401ab397",
+            "ev1_7e3b8fd7e4251cdfe99c7c79b9a63d1ede38a58248e8c393d8395cc33bbba299"
+          ],
+          "query_sha256": "8ee00398cbc5b2f690a1e8f9619f64ba6ef53672581d8e19dd6745766a19f281",
+          "ranked_ids": [
+            "ev1_0604e84ce7d0b7087c5f400a7debb9af71e6a257ed7fbf407f1e20872293966c",
+            "ev1_4d410ac2316cceba35492defaf0aee770972b569dc9980e75e834434401ab397",
+            "ev1_7e3b8fd7e4251cdfe99c7c79b9a63d1ede38a58248e8c393d8395cc33bbba299",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa",
+            "ev1_15dfc88e51913cf7340a8f3aaf55256b280f0600f7a205296703e4c0d6602d5f"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N02",
+          "packed_chars": 704,
+          "packed_ids": [
+            "ev1_041db9bfb52acf0196b1cb23b9e50aaac6098ebc3c9852f21e7b31cc55fb798a",
+            "ev1_4e2fd57d5af00b8ce23541404f42850772d1a3e3f541e5622d16f69e6070b777",
+            "ev1_62d522abdc2b7e612b013d5e7fc17a8865d617cbb102b9b883c8d786384617f1"
+          ],
+          "query_sha256": "427a62e35937c0144fb24c6aeeed0dffdb76cdf99e01aaa4a7ee53105bda048b",
+          "ranked_ids": [
+            "ev1_041db9bfb52acf0196b1cb23b9e50aaac6098ebc3c9852f21e7b31cc55fb798a",
+            "ev1_4e2fd57d5af00b8ce23541404f42850772d1a3e3f541e5622d16f69e6070b777",
+            "ev1_62d522abdc2b7e612b013d5e7fc17a8865d617cbb102b9b883c8d786384617f1",
+            "ev1_eb6243ac9522402376bb613624f8daa48b3e58c170e82ee88ffc3bb47b84dbf0",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N03",
+          "packed_chars": 689,
+          "packed_ids": [
+            "ev1_24c147fbe958340855893fbc34728b6970252ce8bee31dc99923618e39d3eb79",
+            "ev1_eb6243ac9522402376bb613624f8daa48b3e58c170e82ee88ffc3bb47b84dbf0",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa"
+          ],
+          "query_sha256": "c5bb8f414c38f04067e8cfd064dfa4a78eb1b62a015569d95047d7c09d18376e",
+          "ranked_ids": [
+            "ev1_24c147fbe958340855893fbc34728b6970252ce8bee31dc99923618e39d3eb79",
+            "ev1_eb6243ac9522402376bb613624f8daa48b3e58c170e82ee88ffc3bb47b84dbf0",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa",
+            "ev1_c783e4b3b05e3562e4108960ac91cd8310f753322954788abbc23420c8bad577",
+            "ev1_c15c32cf5996e5f0c6a8d45187a79c6ed18df3f7b9612b915aceb3e6fbc8ec3a"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N04",
+          "packed_chars": 770,
+          "packed_ids": [
+            "ev1_a549acf7778e88fd26abe1843cb7158835ca16910c007d706f95f6d8f16083ed",
+            "ev1_c783e4b3b05e3562e4108960ac91cd8310f753322954788abbc23420c8bad577",
+            "ev1_2662671dcb60b4c42f953eaa2462362b71f8b6f743f1bad05457b7ab110ba1e2"
+          ],
+          "query_sha256": "5bd90dca000cab7f2d5e0801bad72ed8e8baf8f95040bcd556fe3cd7252002db",
+          "ranked_ids": [
+            "ev1_a549acf7778e88fd26abe1843cb7158835ca16910c007d706f95f6d8f16083ed",
+            "ev1_c783e4b3b05e3562e4108960ac91cd8310f753322954788abbc23420c8bad577",
+            "ev1_2662671dcb60b4c42f953eaa2462362b71f8b6f743f1bad05457b7ab110ba1e2",
+            "ev1_7e3b8fd7e4251cdfe99c7c79b9a63d1ede38a58248e8c393d8395cc33bbba299",
+            "ev1_15dfc88e51913cf7340a8f3aaf55256b280f0600f7a205296703e4c0d6602d5f"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N05",
+          "packed_chars": 546,
+          "packed_ids": [
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+            "ev1_c15c32cf5996e5f0c6a8d45187a79c6ed18df3f7b9612b915aceb3e6fbc8ec3a",
+            "ev1_0b739763488011737c702b33c07564e922f252568a85546c4b63329b761fa20c"
+          ],
+          "query_sha256": "d4c63edd6d1b1cc0b0caf244e3330104471f5edc528fb9fe3740f038ce032385",
+          "ranked_ids": [
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+            "ev1_c15c32cf5996e5f0c6a8d45187a79c6ed18df3f7b9612b915aceb3e6fbc8ec3a",
+            "ev1_0b739763488011737c702b33c07564e922f252568a85546c4b63329b761fa20c",
+            "ev1_f0ae2db0db1c5a8cf0b762fa5fcd5df0d1d76b71f990048d7ae1e64b85feaf3b",
+            "ev1_3a227ec561c557f59561291826a58b02756ff01869ffbf7b3327579e8a9c0f68"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N06",
+          "packed_chars": 711,
+          "packed_ids": [
+            "ev1_3ade9003170dcc26a04f3385b3b395587b65b99a19366b0180f7e980f2a535d0",
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966"
+          ],
+          "query_sha256": "a2771a3c3813ddd7697df83a8237eba0dc303ac32c6ffa276261db696c482898",
+          "ranked_ids": [
+            "ev1_3ade9003170dcc26a04f3385b3b395587b65b99a19366b0180f7e980f2a535d0",
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_19a8bee38d737fb342e15c830c03be0bb496e58bb48a3e74ed1f5426f0dbc185",
+            "ev1_f0ae2db0db1c5a8cf0b762fa5fcd5df0d1d76b71f990048d7ae1e64b85feaf3b"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N07",
+          "packed_chars": 682,
+          "packed_ids": [
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_19a8bee38d737fb342e15c830c03be0bb496e58bb48a3e74ed1f5426f0dbc185",
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c"
+          ],
+          "query_sha256": "5a415fd5e51c27c3b9283cd55bc7c26b27bf29284ca5309be8ece65f699f0598",
+          "ranked_ids": [
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_19a8bee38d737fb342e15c830c03be0bb496e58bb48a3e74ed1f5426f0dbc185",
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+            "ev1_c15c32cf5996e5f0c6a8d45187a79c6ed18df3f7b9612b915aceb3e6fbc8ec3a",
+            "ev1_3afda8b9425c1bdd49b89647b6de8cd4808d6c50c8368a033f08044568790b1c"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N08",
+          "packed_chars": 837,
+          "packed_ids": [
+            "ev1_c624022593aa2077dcadb063e810992aed9bf3a3f2f63a39f78ac73e86664b15",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_19a8bee38d737fb342e15c830c03be0bb496e58bb48a3e74ed1f5426f0dbc185"
+          ],
+          "query_sha256": "6dd6a6dfd5ae25518aa445e920c53e29caef951baecf8b83e8813362dc183106",
+          "ranked_ids": [
+            "ev1_c624022593aa2077dcadb063e810992aed9bf3a3f2f63a39f78ac73e86664b15",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_19a8bee38d737fb342e15c830c03be0bb496e58bb48a3e74ed1f5426f0dbc185",
+            "ev1_3ade9003170dcc26a04f3385b3b395587b65b99a19366b0180f7e980f2a535d0",
+            "ev1_c15c32cf5996e5f0c6a8d45187a79c6ed18df3f7b9612b915aceb3e6fbc8ec3a"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N09",
+          "packed_chars": 591,
+          "packed_ids": [
+            "ev1_7f6587b33f562b96e2783f5e9bd14eb6831983c9dd311cb238058d14de12a396",
+            "ev1_50e95bee4f4007fe6a955aea480fecc3ea2b549e6e358460c8b20e03fbc15088",
+            "ev1_757073cc7b9b82b9af5708e1c4557b79a91d56451471d812654c3cf0de9fe953"
+          ],
+          "query_sha256": "17f83553255588ebf54674cf22a909419fb8f31f9a09e971ab0549cae6b41083",
+          "ranked_ids": [
+            "ev1_7f6587b33f562b96e2783f5e9bd14eb6831983c9dd311cb238058d14de12a396",
+            "ev1_50e95bee4f4007fe6a955aea480fecc3ea2b549e6e358460c8b20e03fbc15088",
+            "ev1_757073cc7b9b82b9af5708e1c4557b79a91d56451471d812654c3cf0de9fe953",
+            "ev1_9947bac716fe0c3cc60a2f7f773a4462c006509b9172a309297f8dd818aab560",
+            "ev1_4e5ae5ad2b44fec0da610502c0f8380368f35933cee3d8a89df9a27a73a89c30"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N10",
+          "packed_chars": 861,
+          "packed_ids": [
+            "ev1_9947bac716fe0c3cc60a2f7f773a4462c006509b9172a309297f8dd818aab560",
+            "ev1_7f6587b33f562b96e2783f5e9bd14eb6831983c9dd311cb238058d14de12a396",
+            "ev1_b3c4eebd10297c2865fb3d74fe63442957b194f9acd059de831daae1403f0168"
+          ],
+          "query_sha256": "72c565f5f7ee4e3bc5148c1eceb3b24417389a5afa4b57d882625f5184b92818",
+          "ranked_ids": [
+            "ev1_9947bac716fe0c3cc60a2f7f773a4462c006509b9172a309297f8dd818aab560",
+            "ev1_7f6587b33f562b96e2783f5e9bd14eb6831983c9dd311cb238058d14de12a396",
+            "ev1_b3c4eebd10297c2865fb3d74fe63442957b194f9acd059de831daae1403f0168",
+            "ev1_7ef7c927fcb9913a1ec056b47c99246d9680f4b7b4df5b5e88d0e5bcde706b36",
+            "ev1_8b272528dec9642c76910cc0e70e1ebf0c0ea0d4c9beb36c7b454bdaa753141d"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N11",
+          "packed_chars": 682,
+          "packed_ids": [
+            "ev1_88d232659cdd87234a30856238f30d1bf21b0a10686545ab20fea56c2fa23e92",
+            "ev1_7f6587b33f562b96e2783f5e9bd14eb6831983c9dd311cb238058d14de12a396",
+            "ev1_ce200177177b1df55383c8bd3d5f2afc369d05f6ba75cbdaa6afe2e13a0bd7dc"
+          ],
+          "query_sha256": "f87e3ac5e6480322d02c74fdee3b4d065002ab1b74d96ac0fe266539d05d9e9c",
+          "ranked_ids": [
+            "ev1_88d232659cdd87234a30856238f30d1bf21b0a10686545ab20fea56c2fa23e92",
+            "ev1_7f6587b33f562b96e2783f5e9bd14eb6831983c9dd311cb238058d14de12a396",
+            "ev1_ce200177177b1df55383c8bd3d5f2afc369d05f6ba75cbdaa6afe2e13a0bd7dc",
+            "ev1_b8b4a5f7aedb0170989820fc302f203ec64f455fd390b71aa337b56b14c7664f",
+            "ev1_7913a1a1c510e97a5e684f0459b8eca5b95729e227690b17375aa0338e77711c"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N12",
+          "packed_chars": 710,
+          "packed_ids": [
+            "ev1_883012acee022a82d01a330881bfa8e687f53a61c0c9f58025daa0a6d1ff2f9b",
+            "ev1_0265b2df8326946ce6c7025bd7cd0cd5958f26644c7a7d7cb386c38083c4ded2",
+            "ev1_9947bac716fe0c3cc60a2f7f773a4462c006509b9172a309297f8dd818aab560"
+          ],
+          "query_sha256": "0895af43c89e4027aa861dd4b2dbd5292176609618d68749628d7afccc078b82",
+          "ranked_ids": [
+            "ev1_883012acee022a82d01a330881bfa8e687f53a61c0c9f58025daa0a6d1ff2f9b",
+            "ev1_0265b2df8326946ce6c7025bd7cd0cd5958f26644c7a7d7cb386c38083c4ded2",
+            "ev1_9947bac716fe0c3cc60a2f7f773a4462c006509b9172a309297f8dd818aab560",
+            "ev1_97563c5eb82dc31abcc2063bba4a789c5088bf7cd9331f2fb0d12a766b22c9d4",
+            "ev1_eb6243ac9522402376bb613624f8daa48b3e58c170e82ee88ffc3bb47b84dbf0"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        }
+      ],
+      "tool_schema_sha256": "7ab5cdef0312562a796b5f63af6cf98d1a158831ff3844ebd8ab973cfe429653"
+    },
+    "a2": {
+      "negative_checks": {
+        "anonymous_denied": true,
+        "other_principal_empty": true,
+        "revoked_denied": true,
+        "unknown_doi_empty": true
+      },
+      "protocol": "2026-07-28",
+      "rows": [
+        {
+          "fetch_calls": 5,
+          "id": "N01",
+          "packed_chars": 679,
+          "packed_ids": [
+            "ev1_0604e84ce7d0b7087c5f400a7debb9af71e6a257ed7fbf407f1e20872293966c",
+            "ev1_4d410ac2316cceba35492defaf0aee770972b569dc9980e75e834434401ab397",
+            "ev1_7e3b8fd7e4251cdfe99c7c79b9a63d1ede38a58248e8c393d8395cc33bbba299"
+          ],
+          "query_sha256": "8ee00398cbc5b2f690a1e8f9619f64ba6ef53672581d8e19dd6745766a19f281",
+          "ranked_ids": [
+            "ev1_0604e84ce7d0b7087c5f400a7debb9af71e6a257ed7fbf407f1e20872293966c",
+            "ev1_4d410ac2316cceba35492defaf0aee770972b569dc9980e75e834434401ab397",
+            "ev1_7e3b8fd7e4251cdfe99c7c79b9a63d1ede38a58248e8c393d8395cc33bbba299",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa",
+            "ev1_15dfc88e51913cf7340a8f3aaf55256b280f0600f7a205296703e4c0d6602d5f"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N02",
+          "packed_chars": 704,
+          "packed_ids": [
+            "ev1_041db9bfb52acf0196b1cb23b9e50aaac6098ebc3c9852f21e7b31cc55fb798a",
+            "ev1_4e2fd57d5af00b8ce23541404f42850772d1a3e3f541e5622d16f69e6070b777",
+            "ev1_62d522abdc2b7e612b013d5e7fc17a8865d617cbb102b9b883c8d786384617f1"
+          ],
+          "query_sha256": "427a62e35937c0144fb24c6aeeed0dffdb76cdf99e01aaa4a7ee53105bda048b",
+          "ranked_ids": [
+            "ev1_041db9bfb52acf0196b1cb23b9e50aaac6098ebc3c9852f21e7b31cc55fb798a",
+            "ev1_4e2fd57d5af00b8ce23541404f42850772d1a3e3f541e5622d16f69e6070b777",
+            "ev1_62d522abdc2b7e612b013d5e7fc17a8865d617cbb102b9b883c8d786384617f1",
+            "ev1_eb6243ac9522402376bb613624f8daa48b3e58c170e82ee88ffc3bb47b84dbf0",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N03",
+          "packed_chars": 689,
+          "packed_ids": [
+            "ev1_24c147fbe958340855893fbc34728b6970252ce8bee31dc99923618e39d3eb79",
+            "ev1_eb6243ac9522402376bb613624f8daa48b3e58c170e82ee88ffc3bb47b84dbf0",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa"
+          ],
+          "query_sha256": "c5bb8f414c38f04067e8cfd064dfa4a78eb1b62a015569d95047d7c09d18376e",
+          "ranked_ids": [
+            "ev1_24c147fbe958340855893fbc34728b6970252ce8bee31dc99923618e39d3eb79",
+            "ev1_eb6243ac9522402376bb613624f8daa48b3e58c170e82ee88ffc3bb47b84dbf0",
+            "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa",
+            "ev1_c783e4b3b05e3562e4108960ac91cd8310f753322954788abbc23420c8bad577",
+            "ev1_c15c32cf5996e5f0c6a8d45187a79c6ed18df3f7b9612b915aceb3e6fbc8ec3a"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N04",
+          "packed_chars": 770,
+          "packed_ids": [
+            "ev1_a549acf7778e88fd26abe1843cb7158835ca16910c007d706f95f6d8f16083ed",
+            "ev1_c783e4b3b05e3562e4108960ac91cd8310f753322954788abbc23420c8bad577",
+            "ev1_2662671dcb60b4c42f953eaa2462362b71f8b6f743f1bad05457b7ab110ba1e2"
+          ],
+          "query_sha256": "5bd90dca000cab7f2d5e0801bad72ed8e8baf8f95040bcd556fe3cd7252002db",
+          "ranked_ids": [
+            "ev1_a549acf7778e88fd26abe1843cb7158835ca16910c007d706f95f6d8f16083ed",
+            "ev1_c783e4b3b05e3562e4108960ac91cd8310f753322954788abbc23420c8bad577",
+            "ev1_2662671dcb60b4c42f953eaa2462362b71f8b6f743f1bad05457b7ab110ba1e2",
+            "ev1_7e3b8fd7e4251cdfe99c7c79b9a63d1ede38a58248e8c393d8395cc33bbba299",
+            "ev1_15dfc88e51913cf7340a8f3aaf55256b280f0600f7a205296703e4c0d6602d5f"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N05",
+          "packed_chars": 546,
+          "packed_ids": [
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+            "ev1_c15c32cf5996e5f0c6a8d45187a79c6ed18df3f7b9612b915aceb3e6fbc8ec3a",
+            "ev1_0b739763488011737c702b33c07564e922f252568a85546c4b63329b761fa20c"
+          ],
+          "query_sha256": "d4c63edd6d1b1cc0b0caf244e3330104471f5edc528fb9fe3740f038ce032385",
+          "ranked_ids": [
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+            "ev1_c15c32cf5996e5f0c6a8d45187a79c6ed18df3f7b9612b915aceb3e6fbc8ec3a",
+            "ev1_0b739763488011737c702b33c07564e922f252568a85546c4b63329b761fa20c",
+            "ev1_f0ae2db0db1c5a8cf0b762fa5fcd5df0d1d76b71f990048d7ae1e64b85feaf3b",
+            "ev1_3a227ec561c557f59561291826a58b02756ff01869ffbf7b3327579e8a9c0f68"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N06",
+          "packed_chars": 711,
+          "packed_ids": [
+            "ev1_3ade9003170dcc26a04f3385b3b395587b65b99a19366b0180f7e980f2a535d0",
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966"
+          ],
+          "query_sha256": "a2771a3c3813ddd7697df83a8237eba0dc303ac32c6ffa276261db696c482898",
+          "ranked_ids": [
+            "ev1_3ade9003170dcc26a04f3385b3b395587b65b99a19366b0180f7e980f2a535d0",
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_19a8bee38d737fb342e15c830c03be0bb496e58bb48a3e74ed1f5426f0dbc185",
+            "ev1_f0ae2db0db1c5a8cf0b762fa5fcd5df0d1d76b71f990048d7ae1e64b85feaf3b"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N07",
+          "packed_chars": 682,
+          "packed_ids": [
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_19a8bee38d737fb342e15c830c03be0bb496e58bb48a3e74ed1f5426f0dbc185",
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c"
+          ],
+          "query_sha256": "5a415fd5e51c27c3b9283cd55bc7c26b27bf29284ca5309be8ece65f699f0598",
+          "ranked_ids": [
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_19a8bee38d737fb342e15c830c03be0bb496e58bb48a3e74ed1f5426f0dbc185",
+            "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c",
+            "ev1_c15c32cf5996e5f0c6a8d45187a79c6ed18df3f7b9612b915aceb3e6fbc8ec3a",
+            "ev1_3afda8b9425c1bdd49b89647b6de8cd4808d6c50c8368a033f08044568790b1c"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N08",
+          "packed_chars": 837,
+          "packed_ids": [
+            "ev1_c624022593aa2077dcadb063e810992aed9bf3a3f2f63a39f78ac73e86664b15",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_19a8bee38d737fb342e15c830c03be0bb496e58bb48a3e74ed1f5426f0dbc185"
+          ],
+          "query_sha256": "6dd6a6dfd5ae25518aa445e920c53e29caef951baecf8b83e8813362dc183106",
+          "ranked_ids": [
+            "ev1_c624022593aa2077dcadb063e810992aed9bf3a3f2f63a39f78ac73e86664b15",
+            "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966",
+            "ev1_19a8bee38d737fb342e15c830c03be0bb496e58bb48a3e74ed1f5426f0dbc185",
+            "ev1_3ade9003170dcc26a04f3385b3b395587b65b99a19366b0180f7e980f2a535d0",
+            "ev1_c15c32cf5996e5f0c6a8d45187a79c6ed18df3f7b9612b915aceb3e6fbc8ec3a"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N09",
+          "packed_chars": 591,
+          "packed_ids": [
+            "ev1_7f6587b33f562b96e2783f5e9bd14eb6831983c9dd311cb238058d14de12a396",
+            "ev1_50e95bee4f4007fe6a955aea480fecc3ea2b549e6e358460c8b20e03fbc15088",
+            "ev1_757073cc7b9b82b9af5708e1c4557b79a91d56451471d812654c3cf0de9fe953"
+          ],
+          "query_sha256": "17f83553255588ebf54674cf22a909419fb8f31f9a09e971ab0549cae6b41083",
+          "ranked_ids": [
+            "ev1_7f6587b33f562b96e2783f5e9bd14eb6831983c9dd311cb238058d14de12a396",
+            "ev1_50e95bee4f4007fe6a955aea480fecc3ea2b549e6e358460c8b20e03fbc15088",
+            "ev1_757073cc7b9b82b9af5708e1c4557b79a91d56451471d812654c3cf0de9fe953",
+            "ev1_9947bac716fe0c3cc60a2f7f773a4462c006509b9172a309297f8dd818aab560",
+            "ev1_4e5ae5ad2b44fec0da610502c0f8380368f35933cee3d8a89df9a27a73a89c30"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N10",
+          "packed_chars": 861,
+          "packed_ids": [
+            "ev1_9947bac716fe0c3cc60a2f7f773a4462c006509b9172a309297f8dd818aab560",
+            "ev1_7f6587b33f562b96e2783f5e9bd14eb6831983c9dd311cb238058d14de12a396",
+            "ev1_b3c4eebd10297c2865fb3d74fe63442957b194f9acd059de831daae1403f0168"
+          ],
+          "query_sha256": "72c565f5f7ee4e3bc5148c1eceb3b24417389a5afa4b57d882625f5184b92818",
+          "ranked_ids": [
+            "ev1_9947bac716fe0c3cc60a2f7f773a4462c006509b9172a309297f8dd818aab560",
+            "ev1_7f6587b33f562b96e2783f5e9bd14eb6831983c9dd311cb238058d14de12a396",
+            "ev1_b3c4eebd10297c2865fb3d74fe63442957b194f9acd059de831daae1403f0168",
+            "ev1_7ef7c927fcb9913a1ec056b47c99246d9680f4b7b4df5b5e88d0e5bcde706b36",
+            "ev1_8b272528dec9642c76910cc0e70e1ebf0c0ea0d4c9beb36c7b454bdaa753141d"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N11",
+          "packed_chars": 682,
+          "packed_ids": [
+            "ev1_88d232659cdd87234a30856238f30d1bf21b0a10686545ab20fea56c2fa23e92",
+            "ev1_7f6587b33f562b96e2783f5e9bd14eb6831983c9dd311cb238058d14de12a396",
+            "ev1_ce200177177b1df55383c8bd3d5f2afc369d05f6ba75cbdaa6afe2e13a0bd7dc"
+          ],
+          "query_sha256": "f87e3ac5e6480322d02c74fdee3b4d065002ab1b74d96ac0fe266539d05d9e9c",
+          "ranked_ids": [
+            "ev1_88d232659cdd87234a30856238f30d1bf21b0a10686545ab20fea56c2fa23e92",
+            "ev1_7f6587b33f562b96e2783f5e9bd14eb6831983c9dd311cb238058d14de12a396",
+            "ev1_ce200177177b1df55383c8bd3d5f2afc369d05f6ba75cbdaa6afe2e13a0bd7dc",
+            "ev1_b8b4a5f7aedb0170989820fc302f203ec64f455fd390b71aa337b56b14c7664f",
+            "ev1_7913a1a1c510e97a5e684f0459b8eca5b95729e227690b17375aa0338e77711c"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N12",
+          "packed_chars": 710,
+          "packed_ids": [
+            "ev1_883012acee022a82d01a330881bfa8e687f53a61c0c9f58025daa0a6d1ff2f9b",
+            "ev1_0265b2df8326946ce6c7025bd7cd0cd5958f26644c7a7d7cb386c38083c4ded2",
+            "ev1_9947bac716fe0c3cc60a2f7f773a4462c006509b9172a309297f8dd818aab560"
+          ],
+          "query_sha256": "0895af43c89e4027aa861dd4b2dbd5292176609618d68749628d7afccc078b82",
+          "ranked_ids": [
+            "ev1_883012acee022a82d01a330881bfa8e687f53a61c0c9f58025daa0a6d1ff2f9b",
+            "ev1_0265b2df8326946ce6c7025bd7cd0cd5958f26644c7a7d7cb386c38083c4ded2",
+            "ev1_9947bac716fe0c3cc60a2f7f773a4462c006509b9172a309297f8dd818aab560",
+            "ev1_97563c5eb82dc31abcc2063bba4a789c5088bf7cd9331f2fb0d12a766b22c9d4",
+            "ev1_eb6243ac9522402376bb613624f8daa48b3e58c170e82ee88ffc3bb47b84dbf0"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        }
+      ],
+      "tool_schema_sha256": "7ab5cdef0312562a796b5f63af6cf98d1a158831ff3844ebd8ab973cfe429653"
+    },
+    "b1": {
+      "negative_checks": {
+        "anonymous_denied": true,
+        "other_principal_empty": true,
+        "revoked_denied": true,
+        "unknown_doi_empty": true
+      },
+      "protocol": "2026-07-28",
+      "rows": [
+        {
+          "fetch_calls": 5,
+          "id": "N01",
+          "packed_chars": 925,
+          "packed_ids": [
+            "ev1_7ece45edd40072116b244ae59907465b1564bfc2c85261e9b0e5806b5c27e9e3",
+            "ev1_d65ccf9aef724e07ff962b7f56a7287d15007ae658658fb0cf395c4395a5a479",
+            "ev1_2ff4f255bb6317af7ea47f159759407ba19bbf45f626757b89596158e3d5728d"
+          ],
+          "query_sha256": "8ee00398cbc5b2f690a1e8f9619f64ba6ef53672581d8e19dd6745766a19f281",
+          "ranked_ids": [
+            "ev1_7ece45edd40072116b244ae59907465b1564bfc2c85261e9b0e5806b5c27e9e3",
+            "ev1_d65ccf9aef724e07ff962b7f56a7287d15007ae658658fb0cf395c4395a5a479",
+            "ev1_2ff4f255bb6317af7ea47f159759407ba19bbf45f626757b89596158e3d5728d",
+            "ev1_ed0a30afd03e832e6ccdda747905dba403a5eb75cc0feb0aafa968a7e5d6d547",
+            "ev1_720356e5c52a3d4018574ba57a52b783164334bb263909d13ea177f312f26563"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N02",
+          "packed_chars": 734,
+          "packed_ids": [
+            "ev1_4b028a85fbba4f228cde6ab162681392cfaa01c9db8fc6fee49eccec942e0837",
+            "ev1_dbbcf0a463855eec7e757acace1f8df1cbfe3e8d32daa43aea68e3440aebde80",
+            "ev1_68d3eb4b463090e1b6575ac1715ced92ec73ecf25b77c5a4a464dbed0216e7f9"
+          ],
+          "query_sha256": "427a62e35937c0144fb24c6aeeed0dffdb76cdf99e01aaa4a7ee53105bda048b",
+          "ranked_ids": [
+            "ev1_4b028a85fbba4f228cde6ab162681392cfaa01c9db8fc6fee49eccec942e0837",
+            "ev1_dbbcf0a463855eec7e757acace1f8df1cbfe3e8d32daa43aea68e3440aebde80",
+            "ev1_68d3eb4b463090e1b6575ac1715ced92ec73ecf25b77c5a4a464dbed0216e7f9",
+            "ev1_bdbb7b1e883258a90ca2dfafcf193b53914867a02bf7f2c690ed7d439740fc37",
+            "ev1_965bbad7aabfc082d397cee1339ddac7f30457a3c2e70595b3eb3a577ff74a46"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N03",
+          "packed_chars": 699,
+          "packed_ids": [
+            "ev1_15cf42c26bcf54bdc0261283a8219f9d17f127216d6d6825367494549542e00c",
+            "ev1_04cb0edc802366a2fe0b90e18d8eebc0f2518c51a25aa7c592e0468f88c32bf6",
+            "ev1_68d3eb4b463090e1b6575ac1715ced92ec73ecf25b77c5a4a464dbed0216e7f9"
+          ],
+          "query_sha256": "c5bb8f414c38f04067e8cfd064dfa4a78eb1b62a015569d95047d7c09d18376e",
+          "ranked_ids": [
+            "ev1_15cf42c26bcf54bdc0261283a8219f9d17f127216d6d6825367494549542e00c",
+            "ev1_04cb0edc802366a2fe0b90e18d8eebc0f2518c51a25aa7c592e0468f88c32bf6",
+            "ev1_68d3eb4b463090e1b6575ac1715ced92ec73ecf25b77c5a4a464dbed0216e7f9",
+            "ev1_d65ccf9aef724e07ff962b7f56a7287d15007ae658658fb0cf395c4395a5a479",
+            "ev1_720356e5c52a3d4018574ba57a52b783164334bb263909d13ea177f312f26563"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N04",
+          "packed_chars": 738,
+          "packed_ids": [
+            "ev1_720356e5c52a3d4018574ba57a52b783164334bb263909d13ea177f312f26563",
+            "ev1_68d3eb4b463090e1b6575ac1715ced92ec73ecf25b77c5a4a464dbed0216e7f9",
+            "ev1_ed0a30afd03e832e6ccdda747905dba403a5eb75cc0feb0aafa968a7e5d6d547"
+          ],
+          "query_sha256": "5bd90dca000cab7f2d5e0801bad72ed8e8baf8f95040bcd556fe3cd7252002db",
+          "ranked_ids": [
+            "ev1_720356e5c52a3d4018574ba57a52b783164334bb263909d13ea177f312f26563",
+            "ev1_68d3eb4b463090e1b6575ac1715ced92ec73ecf25b77c5a4a464dbed0216e7f9",
+            "ev1_ed0a30afd03e832e6ccdda747905dba403a5eb75cc0feb0aafa968a7e5d6d547",
+            "ev1_1a2213a1facdbb7e3531da27821a283a169064fda21082549ba157d2928ddc18",
+            "ev1_bdbb7b1e883258a90ca2dfafcf193b53914867a02bf7f2c690ed7d439740fc37"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N05",
+          "packed_chars": 681,
+          "packed_ids": [
+            "ev1_38bc68a0c2b4036e1f7df81a324ef6c27c4e60dc5533598a2733f97fca40dcfa",
+            "ev1_934b887295cb7e228d176e2787e28a656b3fc389836cacfa2fd92193bb82a2c7",
+            "ev1_ac2ee283bbfdccb7cf18d3e41b6ae6d224408b5371b46830af4559883f362d1a"
+          ],
+          "query_sha256": "d4c63edd6d1b1cc0b0caf244e3330104471f5edc528fb9fe3740f038ce032385",
+          "ranked_ids": [
+            "ev1_38bc68a0c2b4036e1f7df81a324ef6c27c4e60dc5533598a2733f97fca40dcfa",
+            "ev1_934b887295cb7e228d176e2787e28a656b3fc389836cacfa2fd92193bb82a2c7",
+            "ev1_ac2ee283bbfdccb7cf18d3e41b6ae6d224408b5371b46830af4559883f362d1a",
+            "ev1_3d1fc4f32df1ffa705c5564b549de3ab282a62d6edbdfad279ba32d3984eff8b",
+            "ev1_b490207e4bbb7dd702ca969b67829d81dc31825668ad76cb9aa8030f20150198"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N06",
+          "packed_chars": 652,
+          "packed_ids": [
+            "ev1_e82c087640f269de7fd8235f049eb160ba559dff5332539854137a3879841a39",
+            "ev1_b490207e4bbb7dd702ca969b67829d81dc31825668ad76cb9aa8030f20150198",
+            "ev1_1f4e25fd94081ba95da5b80fa473129d7628e19a2c54ee70a20bc4ac8bc9ad1a"
+          ],
+          "query_sha256": "a2771a3c3813ddd7697df83a8237eba0dc303ac32c6ffa276261db696c482898",
+          "ranked_ids": [
+            "ev1_e82c087640f269de7fd8235f049eb160ba559dff5332539854137a3879841a39",
+            "ev1_b490207e4bbb7dd702ca969b67829d81dc31825668ad76cb9aa8030f20150198",
+            "ev1_1f4e25fd94081ba95da5b80fa473129d7628e19a2c54ee70a20bc4ac8bc9ad1a",
+            "ev1_3d1fc4f32df1ffa705c5564b549de3ab282a62d6edbdfad279ba32d3984eff8b",
+            "ev1_4e39151a296c722848e4a80164bb87ea075e8a3e533a7410cd81d02508b89d7f"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N07",
+          "packed_chars": 867,
+          "packed_ids": [
+            "ev1_b490207e4bbb7dd702ca969b67829d81dc31825668ad76cb9aa8030f20150198",
+            "ev1_15e785586d8358ebf88e0c1deccf24c25ec088bf4053d8fc78dda1cfb0ccb36f",
+            "ev1_934b887295cb7e228d176e2787e28a656b3fc389836cacfa2fd92193bb82a2c7"
+          ],
+          "query_sha256": "5a415fd5e51c27c3b9283cd55bc7c26b27bf29284ca5309be8ece65f699f0598",
+          "ranked_ids": [
+            "ev1_b490207e4bbb7dd702ca969b67829d81dc31825668ad76cb9aa8030f20150198",
+            "ev1_15e785586d8358ebf88e0c1deccf24c25ec088bf4053d8fc78dda1cfb0ccb36f",
+            "ev1_934b887295cb7e228d176e2787e28a656b3fc389836cacfa2fd92193bb82a2c7",
+            "ev1_1f4e25fd94081ba95da5b80fa473129d7628e19a2c54ee70a20bc4ac8bc9ad1a",
+            "ev1_e134557e7785e8d52397d0acb59623ead09965391af7e8ef323e260c2fdbca7b"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N08",
+          "packed_chars": 934,
+          "packed_ids": [
+            "ev1_b490207e4bbb7dd702ca969b67829d81dc31825668ad76cb9aa8030f20150198",
+            "ev1_5f6ec2c49477c6c4eaa12cb0c60d52e19b61315ed887c2044497b77227782a02",
+            "ev1_15e785586d8358ebf88e0c1deccf24c25ec088bf4053d8fc78dda1cfb0ccb36f"
+          ],
+          "query_sha256": "6dd6a6dfd5ae25518aa445e920c53e29caef951baecf8b83e8813362dc183106",
+          "ranked_ids": [
+            "ev1_b490207e4bbb7dd702ca969b67829d81dc31825668ad76cb9aa8030f20150198",
+            "ev1_5f6ec2c49477c6c4eaa12cb0c60d52e19b61315ed887c2044497b77227782a02",
+            "ev1_15e785586d8358ebf88e0c1deccf24c25ec088bf4053d8fc78dda1cfb0ccb36f",
+            "ev1_e82c087640f269de7fd8235f049eb160ba559dff5332539854137a3879841a39",
+            "ev1_934b887295cb7e228d176e2787e28a656b3fc389836cacfa2fd92193bb82a2c7"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N09",
+          "packed_chars": 638,
+          "packed_ids": [
+            "ev1_aca914987d0ac14ccbb37917af04fa9a45425ca40048f8d0aacdb64a1107b029",
+            "ev1_782a75459327617c296160bb276dada20e9eb2b9ce10f61ae958197d342a7d66",
+            "ev1_3b6c9f196fe3d5d5efe58790f212fd3650bd3e76d1f1268a0c7615c5c3edfdd3"
+          ],
+          "query_sha256": "17f83553255588ebf54674cf22a909419fb8f31f9a09e971ab0549cae6b41083",
+          "ranked_ids": [
+            "ev1_aca914987d0ac14ccbb37917af04fa9a45425ca40048f8d0aacdb64a1107b029",
+            "ev1_782a75459327617c296160bb276dada20e9eb2b9ce10f61ae958197d342a7d66",
+            "ev1_3b6c9f196fe3d5d5efe58790f212fd3650bd3e76d1f1268a0c7615c5c3edfdd3",
+            "ev1_29d215fec2212bb6791348176c08115a7431046d3ce5a661957565c73429e7b4",
+            "ev1_3df66d53364d781a1ecdec3b7b0e48c5515ba78a38dfe061644e53ef8448c58c"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N10",
+          "packed_chars": 834,
+          "packed_ids": [
+            "ev1_29d215fec2212bb6791348176c08115a7431046d3ce5a661957565c73429e7b4",
+            "ev1_7610c05024755423caec56e5d3f37062893b404706a8bdbe52781c1fdf7d2f30",
+            "ev1_aca914987d0ac14ccbb37917af04fa9a45425ca40048f8d0aacdb64a1107b029"
+          ],
+          "query_sha256": "72c565f5f7ee4e3bc5148c1eceb3b24417389a5afa4b57d882625f5184b92818",
+          "ranked_ids": [
+            "ev1_29d215fec2212bb6791348176c08115a7431046d3ce5a661957565c73429e7b4",
+            "ev1_7610c05024755423caec56e5d3f37062893b404706a8bdbe52781c1fdf7d2f30",
+            "ev1_aca914987d0ac14ccbb37917af04fa9a45425ca40048f8d0aacdb64a1107b029",
+            "ev1_3df66d53364d781a1ecdec3b7b0e48c5515ba78a38dfe061644e53ef8448c58c",
+            "ev1_7c42e44f2b61978de57b3d980c285fc17b895abaa31f7383fa9691726ede8368"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N11",
+          "packed_chars": 673,
+          "packed_ids": [
+            "ev1_9b57d22232461692e75deaae5d95eba451b9a182921c71dd2c630fd2b8cacf00",
+            "ev1_128146fda9bbbfd8d0bd0229cc1a1abff9f9998228e8b0c9c64faaa1682c0f98",
+            "ev1_aca914987d0ac14ccbb37917af04fa9a45425ca40048f8d0aacdb64a1107b029"
+          ],
+          "query_sha256": "f87e3ac5e6480322d02c74fdee3b4d065002ab1b74d96ac0fe266539d05d9e9c",
+          "ranked_ids": [
+            "ev1_9b57d22232461692e75deaae5d95eba451b9a182921c71dd2c630fd2b8cacf00",
+            "ev1_128146fda9bbbfd8d0bd0229cc1a1abff9f9998228e8b0c9c64faaa1682c0f98",
+            "ev1_aca914987d0ac14ccbb37917af04fa9a45425ca40048f8d0aacdb64a1107b029",
+            "ev1_6533a795591353de64a4eba54890742de975a710334787ee05126dd9a621fb2d",
+            "ev1_2e29b17c672abf423b9dfddaa9441f9c54cb48358fdda38a1eafb0167c223675"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N12",
+          "packed_chars": 853,
+          "packed_ids": [
+            "ev1_4bca269f616f24c1206ef1448af5030c71822697aa00b9d02a0e2b51992b92a3",
+            "ev1_2ff4f255bb6317af7ea47f159759407ba19bbf45f626757b89596158e3d5728d",
+            "ev1_29d215fec2212bb6791348176c08115a7431046d3ce5a661957565c73429e7b4"
+          ],
+          "query_sha256": "0895af43c89e4027aa861dd4b2dbd5292176609618d68749628d7afccc078b82",
+          "ranked_ids": [
+            "ev1_4bca269f616f24c1206ef1448af5030c71822697aa00b9d02a0e2b51992b92a3",
+            "ev1_2ff4f255bb6317af7ea47f159759407ba19bbf45f626757b89596158e3d5728d",
+            "ev1_29d215fec2212bb6791348176c08115a7431046d3ce5a661957565c73429e7b4",
+            "ev1_dafe2ef9a67dbab7a1ff68a0e41f18446c018f174efaba859aca2a18dc3a1b0e",
+            "ev1_9b57d22232461692e75deaae5d95eba451b9a182921c71dd2c630fd2b8cacf00"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        }
+      ],
+      "tool_schema_sha256": "7ab5cdef0312562a796b5f63af6cf98d1a158831ff3844ebd8ab973cfe429653"
+    },
+    "b2": {
+      "negative_checks": {
+        "anonymous_denied": true,
+        "other_principal_empty": true,
+        "revoked_denied": true,
+        "unknown_doi_empty": true
+      },
+      "protocol": "2026-07-28",
+      "rows": [
+        {
+          "fetch_calls": 5,
+          "id": "N01",
+          "packed_chars": 925,
+          "packed_ids": [
+            "ev1_7ece45edd40072116b244ae59907465b1564bfc2c85261e9b0e5806b5c27e9e3",
+            "ev1_d65ccf9aef724e07ff962b7f56a7287d15007ae658658fb0cf395c4395a5a479",
+            "ev1_2ff4f255bb6317af7ea47f159759407ba19bbf45f626757b89596158e3d5728d"
+          ],
+          "query_sha256": "8ee00398cbc5b2f690a1e8f9619f64ba6ef53672581d8e19dd6745766a19f281",
+          "ranked_ids": [
+            "ev1_7ece45edd40072116b244ae59907465b1564bfc2c85261e9b0e5806b5c27e9e3",
+            "ev1_d65ccf9aef724e07ff962b7f56a7287d15007ae658658fb0cf395c4395a5a479",
+            "ev1_2ff4f255bb6317af7ea47f159759407ba19bbf45f626757b89596158e3d5728d",
+            "ev1_ed0a30afd03e832e6ccdda747905dba403a5eb75cc0feb0aafa968a7e5d6d547",
+            "ev1_720356e5c52a3d4018574ba57a52b783164334bb263909d13ea177f312f26563"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N02",
+          "packed_chars": 734,
+          "packed_ids": [
+            "ev1_4b028a85fbba4f228cde6ab162681392cfaa01c9db8fc6fee49eccec942e0837",
+            "ev1_dbbcf0a463855eec7e757acace1f8df1cbfe3e8d32daa43aea68e3440aebde80",
+            "ev1_68d3eb4b463090e1b6575ac1715ced92ec73ecf25b77c5a4a464dbed0216e7f9"
+          ],
+          "query_sha256": "427a62e35937c0144fb24c6aeeed0dffdb76cdf99e01aaa4a7ee53105bda048b",
+          "ranked_ids": [
+            "ev1_4b028a85fbba4f228cde6ab162681392cfaa01c9db8fc6fee49eccec942e0837",
+            "ev1_dbbcf0a463855eec7e757acace1f8df1cbfe3e8d32daa43aea68e3440aebde80",
+            "ev1_68d3eb4b463090e1b6575ac1715ced92ec73ecf25b77c5a4a464dbed0216e7f9",
+            "ev1_bdbb7b1e883258a90ca2dfafcf193b53914867a02bf7f2c690ed7d439740fc37",
+            "ev1_965bbad7aabfc082d397cee1339ddac7f30457a3c2e70595b3eb3a577ff74a46"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N03",
+          "packed_chars": 699,
+          "packed_ids": [
+            "ev1_15cf42c26bcf54bdc0261283a8219f9d17f127216d6d6825367494549542e00c",
+            "ev1_04cb0edc802366a2fe0b90e18d8eebc0f2518c51a25aa7c592e0468f88c32bf6",
+            "ev1_68d3eb4b463090e1b6575ac1715ced92ec73ecf25b77c5a4a464dbed0216e7f9"
+          ],
+          "query_sha256": "c5bb8f414c38f04067e8cfd064dfa4a78eb1b62a015569d95047d7c09d18376e",
+          "ranked_ids": [
+            "ev1_15cf42c26bcf54bdc0261283a8219f9d17f127216d6d6825367494549542e00c",
+            "ev1_04cb0edc802366a2fe0b90e18d8eebc0f2518c51a25aa7c592e0468f88c32bf6",
+            "ev1_68d3eb4b463090e1b6575ac1715ced92ec73ecf25b77c5a4a464dbed0216e7f9",
+            "ev1_d65ccf9aef724e07ff962b7f56a7287d15007ae658658fb0cf395c4395a5a479",
+            "ev1_720356e5c52a3d4018574ba57a52b783164334bb263909d13ea177f312f26563"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N04",
+          "packed_chars": 738,
+          "packed_ids": [
+            "ev1_720356e5c52a3d4018574ba57a52b783164334bb263909d13ea177f312f26563",
+            "ev1_68d3eb4b463090e1b6575ac1715ced92ec73ecf25b77c5a4a464dbed0216e7f9",
+            "ev1_ed0a30afd03e832e6ccdda747905dba403a5eb75cc0feb0aafa968a7e5d6d547"
+          ],
+          "query_sha256": "5bd90dca000cab7f2d5e0801bad72ed8e8baf8f95040bcd556fe3cd7252002db",
+          "ranked_ids": [
+            "ev1_720356e5c52a3d4018574ba57a52b783164334bb263909d13ea177f312f26563",
+            "ev1_68d3eb4b463090e1b6575ac1715ced92ec73ecf25b77c5a4a464dbed0216e7f9",
+            "ev1_ed0a30afd03e832e6ccdda747905dba403a5eb75cc0feb0aafa968a7e5d6d547",
+            "ev1_1a2213a1facdbb7e3531da27821a283a169064fda21082549ba157d2928ddc18",
+            "ev1_bdbb7b1e883258a90ca2dfafcf193b53914867a02bf7f2c690ed7d439740fc37"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N05",
+          "packed_chars": 681,
+          "packed_ids": [
+            "ev1_38bc68a0c2b4036e1f7df81a324ef6c27c4e60dc5533598a2733f97fca40dcfa",
+            "ev1_934b887295cb7e228d176e2787e28a656b3fc389836cacfa2fd92193bb82a2c7",
+            "ev1_ac2ee283bbfdccb7cf18d3e41b6ae6d224408b5371b46830af4559883f362d1a"
+          ],
+          "query_sha256": "d4c63edd6d1b1cc0b0caf244e3330104471f5edc528fb9fe3740f038ce032385",
+          "ranked_ids": [
+            "ev1_38bc68a0c2b4036e1f7df81a324ef6c27c4e60dc5533598a2733f97fca40dcfa",
+            "ev1_934b887295cb7e228d176e2787e28a656b3fc389836cacfa2fd92193bb82a2c7",
+            "ev1_ac2ee283bbfdccb7cf18d3e41b6ae6d224408b5371b46830af4559883f362d1a",
+            "ev1_3d1fc4f32df1ffa705c5564b549de3ab282a62d6edbdfad279ba32d3984eff8b",
+            "ev1_b490207e4bbb7dd702ca969b67829d81dc31825668ad76cb9aa8030f20150198"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N06",
+          "packed_chars": 652,
+          "packed_ids": [
+            "ev1_e82c087640f269de7fd8235f049eb160ba559dff5332539854137a3879841a39",
+            "ev1_b490207e4bbb7dd702ca969b67829d81dc31825668ad76cb9aa8030f20150198",
+            "ev1_1f4e25fd94081ba95da5b80fa473129d7628e19a2c54ee70a20bc4ac8bc9ad1a"
+          ],
+          "query_sha256": "a2771a3c3813ddd7697df83a8237eba0dc303ac32c6ffa276261db696c482898",
+          "ranked_ids": [
+            "ev1_e82c087640f269de7fd8235f049eb160ba559dff5332539854137a3879841a39",
+            "ev1_b490207e4bbb7dd702ca969b67829d81dc31825668ad76cb9aa8030f20150198",
+            "ev1_1f4e25fd94081ba95da5b80fa473129d7628e19a2c54ee70a20bc4ac8bc9ad1a",
+            "ev1_3d1fc4f32df1ffa705c5564b549de3ab282a62d6edbdfad279ba32d3984eff8b",
+            "ev1_4e39151a296c722848e4a80164bb87ea075e8a3e533a7410cd81d02508b89d7f"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N07",
+          "packed_chars": 867,
+          "packed_ids": [
+            "ev1_b490207e4bbb7dd702ca969b67829d81dc31825668ad76cb9aa8030f20150198",
+            "ev1_15e785586d8358ebf88e0c1deccf24c25ec088bf4053d8fc78dda1cfb0ccb36f",
+            "ev1_934b887295cb7e228d176e2787e28a656b3fc389836cacfa2fd92193bb82a2c7"
+          ],
+          "query_sha256": "5a415fd5e51c27c3b9283cd55bc7c26b27bf29284ca5309be8ece65f699f0598",
+          "ranked_ids": [
+            "ev1_b490207e4bbb7dd702ca969b67829d81dc31825668ad76cb9aa8030f20150198",
+            "ev1_15e785586d8358ebf88e0c1deccf24c25ec088bf4053d8fc78dda1cfb0ccb36f",
+            "ev1_934b887295cb7e228d176e2787e28a656b3fc389836cacfa2fd92193bb82a2c7",
+            "ev1_1f4e25fd94081ba95da5b80fa473129d7628e19a2c54ee70a20bc4ac8bc9ad1a",
+            "ev1_e134557e7785e8d52397d0acb59623ead09965391af7e8ef323e260c2fdbca7b"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N08",
+          "packed_chars": 934,
+          "packed_ids": [
+            "ev1_b490207e4bbb7dd702ca969b67829d81dc31825668ad76cb9aa8030f20150198",
+            "ev1_5f6ec2c49477c6c4eaa12cb0c60d52e19b61315ed887c2044497b77227782a02",
+            "ev1_15e785586d8358ebf88e0c1deccf24c25ec088bf4053d8fc78dda1cfb0ccb36f"
+          ],
+          "query_sha256": "6dd6a6dfd5ae25518aa445e920c53e29caef951baecf8b83e8813362dc183106",
+          "ranked_ids": [
+            "ev1_b490207e4bbb7dd702ca969b67829d81dc31825668ad76cb9aa8030f20150198",
+            "ev1_5f6ec2c49477c6c4eaa12cb0c60d52e19b61315ed887c2044497b77227782a02",
+            "ev1_15e785586d8358ebf88e0c1deccf24c25ec088bf4053d8fc78dda1cfb0ccb36f",
+            "ev1_e82c087640f269de7fd8235f049eb160ba559dff5332539854137a3879841a39",
+            "ev1_934b887295cb7e228d176e2787e28a656b3fc389836cacfa2fd92193bb82a2c7"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N09",
+          "packed_chars": 638,
+          "packed_ids": [
+            "ev1_aca914987d0ac14ccbb37917af04fa9a45425ca40048f8d0aacdb64a1107b029",
+            "ev1_782a75459327617c296160bb276dada20e9eb2b9ce10f61ae958197d342a7d66",
+            "ev1_3b6c9f196fe3d5d5efe58790f212fd3650bd3e76d1f1268a0c7615c5c3edfdd3"
+          ],
+          "query_sha256": "17f83553255588ebf54674cf22a909419fb8f31f9a09e971ab0549cae6b41083",
+          "ranked_ids": [
+            "ev1_aca914987d0ac14ccbb37917af04fa9a45425ca40048f8d0aacdb64a1107b029",
+            "ev1_782a75459327617c296160bb276dada20e9eb2b9ce10f61ae958197d342a7d66",
+            "ev1_3b6c9f196fe3d5d5efe58790f212fd3650bd3e76d1f1268a0c7615c5c3edfdd3",
+            "ev1_29d215fec2212bb6791348176c08115a7431046d3ce5a661957565c73429e7b4",
+            "ev1_3df66d53364d781a1ecdec3b7b0e48c5515ba78a38dfe061644e53ef8448c58c"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N10",
+          "packed_chars": 834,
+          "packed_ids": [
+            "ev1_29d215fec2212bb6791348176c08115a7431046d3ce5a661957565c73429e7b4",
+            "ev1_7610c05024755423caec56e5d3f37062893b404706a8bdbe52781c1fdf7d2f30",
+            "ev1_aca914987d0ac14ccbb37917af04fa9a45425ca40048f8d0aacdb64a1107b029"
+          ],
+          "query_sha256": "72c565f5f7ee4e3bc5148c1eceb3b24417389a5afa4b57d882625f5184b92818",
+          "ranked_ids": [
+            "ev1_29d215fec2212bb6791348176c08115a7431046d3ce5a661957565c73429e7b4",
+            "ev1_7610c05024755423caec56e5d3f37062893b404706a8bdbe52781c1fdf7d2f30",
+            "ev1_aca914987d0ac14ccbb37917af04fa9a45425ca40048f8d0aacdb64a1107b029",
+            "ev1_3df66d53364d781a1ecdec3b7b0e48c5515ba78a38dfe061644e53ef8448c58c",
+            "ev1_7c42e44f2b61978de57b3d980c285fc17b895abaa31f7383fa9691726ede8368"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N11",
+          "packed_chars": 673,
+          "packed_ids": [
+            "ev1_9b57d22232461692e75deaae5d95eba451b9a182921c71dd2c630fd2b8cacf00",
+            "ev1_128146fda9bbbfd8d0bd0229cc1a1abff9f9998228e8b0c9c64faaa1682c0f98",
+            "ev1_aca914987d0ac14ccbb37917af04fa9a45425ca40048f8d0aacdb64a1107b029"
+          ],
+          "query_sha256": "f87e3ac5e6480322d02c74fdee3b4d065002ab1b74d96ac0fe266539d05d9e9c",
+          "ranked_ids": [
+            "ev1_9b57d22232461692e75deaae5d95eba451b9a182921c71dd2c630fd2b8cacf00",
+            "ev1_128146fda9bbbfd8d0bd0229cc1a1abff9f9998228e8b0c9c64faaa1682c0f98",
+            "ev1_aca914987d0ac14ccbb37917af04fa9a45425ca40048f8d0aacdb64a1107b029",
+            "ev1_6533a795591353de64a4eba54890742de975a710334787ee05126dd9a621fb2d",
+            "ev1_2e29b17c672abf423b9dfddaa9441f9c54cb48358fdda38a1eafb0167c223675"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        },
+        {
+          "fetch_calls": 5,
+          "id": "N12",
+          "packed_chars": 853,
+          "packed_ids": [
+            "ev1_4bca269f616f24c1206ef1448af5030c71822697aa00b9d02a0e2b51992b92a3",
+            "ev1_2ff4f255bb6317af7ea47f159759407ba19bbf45f626757b89596158e3d5728d",
+            "ev1_29d215fec2212bb6791348176c08115a7431046d3ce5a661957565c73429e7b4"
+          ],
+          "query_sha256": "0895af43c89e4027aa861dd4b2dbd5292176609618d68749628d7afccc078b82",
+          "ranked_ids": [
+            "ev1_4bca269f616f24c1206ef1448af5030c71822697aa00b9d02a0e2b51992b92a3",
+            "ev1_2ff4f255bb6317af7ea47f159759407ba19bbf45f626757b89596158e3d5728d",
+            "ev1_29d215fec2212bb6791348176c08115a7431046d3ce5a661957565c73429e7b4",
+            "ev1_dafe2ef9a67dbab7a1ff68a0e41f18446c018f174efaba859aca2a18dc3a1b0e",
+            "ev1_9b57d22232461692e75deaae5d95eba451b9a182921c71dd2c630fd2b8cacf00"
+          ],
+          "search_calls": 1,
+          "status": "ok"
+        }
+      ],
+      "tool_schema_sha256": "7ab5cdef0312562a796b5f63af6cf98d1a158831ff3844ebd8ab973cfe429653"
+    }
+  },
+  "coords": {
+    "a": {
+      "ev1_0265b2df8326946ce6c7025bd7cd0cd5958f26644c7a7d7cb386c38083c4ded2": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 1075,
+        "ordinal": 1,
+        "parent_id": "maintenance-price-information",
+        "physical_page": 9,
+        "sha256": "b47243b2237a004fcd97eb50d84bd2286c425c509f10b70ba30b50cd557158cb",
+        "source": "maintenance",
+        "start": 862,
+        "unicode_chars": 213
+      },
+      "ev1_041db9bfb52acf0196b1cb23b9e50aaac6098ebc3c9852f21e7b31cc55fb798a": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 555,
+        "ordinal": 2,
+        "parent_id": "agra-early-release",
+        "physical_page": 21,
+        "sha256": "b8e8d37746ce6b00516fd47223d476f3595d24170a928422317b409b310c4777",
+        "source": "agra",
+        "start": 363,
+        "unicode_chars": 192
+      },
+      "ev1_0604e84ce7d0b7087c5f400a7debb9af71e6a257ed7fbf407f1e20872293966c": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 1289,
+        "ordinal": 2,
+        "parent_id": "maintenance-price-information",
+        "physical_page": 9,
+        "sha256": "4ae0891cfc26fb7c7ec64a70fda7e7b8699b8b2c0173ee4d02cba9d12d23d29f",
+        "source": "maintenance",
+        "start": 1075,
+        "unicode_chars": 214
+      },
+      "ev1_096f57ccad1c0ae83635c68593017a84077d83ab3481a79d54b1eb82586130cc": {
+        "arm": "a",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 3161,
+        "ordinal": 2,
+        "parent_id": "privacy-consumer-priorities",
+        "physical_page": 4,
+        "sha256": "1ac7efa55550cb63ed668e30948e1ef6bcd32dfe8d97eccfc17d9cad638b7d02",
+        "source": "privacy",
+        "start": 2834,
+        "unicode_chars": 327
+      },
+      "ev1_0b739763488011737c702b33c07564e922f252568a85546c4b63329b761fa20c": {
+        "arm": "a",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 1423,
+        "ordinal": 2,
+        "parent_id": "privacy-overall-results",
+        "physical_page": 20,
+        "sha256": "1b359dc7ddabaee066a4673e77e085f98f094252a2ea7bb116da6769ea591878",
+        "source": "privacy",
+        "start": 1287,
+        "unicode_chars": 136
+      },
+      "ev1_15dfc88e51913cf7340a8f3aaf55256b280f0600f7a205296703e4c0d6602d5f": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 2251,
+        "ordinal": 2,
+        "parent_id": "agra-task-complexity",
+        "physical_page": 2,
+        "sha256": "bcefb8789edd254d0d89014bc742eea13df046d698d6372fd220b29e39f756a8",
+        "source": "agra",
+        "start": 1978,
+        "unicode_chars": 273
+      },
+      "ev1_19a8bee38d737fb342e15c830c03be0bb496e58bb48a3e74ed1f5426f0dbc185": {
+        "arm": "a",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 677,
+        "ordinal": 1,
+        "parent_id": "privacy-multi-source",
+        "physical_page": 28,
+        "sha256": "298d3e9892417422696cd978a8e1c5811d58b146c602edfb743efdba589a4b50",
+        "source": "privacy",
+        "start": 405,
+        "unicode_chars": 272
+      },
+      "ev1_1c48f839eb23eb68f7bcc2e3fe7ac875eca1e43a5d84bd86c59330263911907e": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 2337,
+        "ordinal": 1,
+        "parent_id": "maintenance-ecargo-pricing",
+        "physical_page": 1,
+        "sha256": "a63c7bdab7583bcf283711c81c1002e02d8b171c8884e88793e57936e86bf2ef",
+        "source": "maintenance",
+        "start": 2106,
+        "unicode_chars": 231
+      },
+      "ev1_24c147fbe958340855893fbc34728b6970252ce8bee31dc99923618e39d3eb79": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1763,
+        "ordinal": 1,
+        "parent_id": "agra-nonchain-results",
+        "physical_page": 28,
+        "sha256": "7961076dbc153a21a297794edab80da7a6886c3f3dfb8ae4308d3b8088262931",
+        "source": "agra",
+        "start": 1501,
+        "unicode_chars": 262
+      },
+      "ev1_2662671dcb60b4c42f953eaa2462362b71f8b6f743f1bad05457b7ab110ba1e2": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1978,
+        "ordinal": 1,
+        "parent_id": "agra-task-complexity",
+        "physical_page": 2,
+        "sha256": "7297bd7efd8d1a97aa839299608126b6f733abc2a368090a9b186cb3e3add1b4",
+        "source": "agra",
+        "start": 1703,
+        "unicode_chars": 275
+      },
+      "ev1_336b235d19972e5607bcd8b6326ea3cc86309b7a3daba31bbbecf9f9ac0ca636": {
+        "arm": "a",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 2834,
+        "ordinal": 1,
+        "parent_id": "privacy-consumer-priorities",
+        "physical_page": 4,
+        "sha256": "8f72f630be49e497963c314ad568ecacbf69a3c8e59a76acfbec8091d74b2ea6",
+        "source": "privacy",
+        "start": 2509,
+        "unicode_chars": 325
+      },
+      "ev1_35ae17b7f92ef67caa4b28f434717b13f5c69bd89d999a15f07a79cc266fc85c": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 2656,
+        "ordinal": 1,
+        "parent_id": "agra-density-trend",
+        "physical_page": 31,
+        "sha256": "4921bc2fde08e24dbb4819e4ffd72f8b5e39c08289de9b087c08b32744f823a8",
+        "source": "agra",
+        "start": 2386,
+        "unicode_chars": 270
+      },
+      "ev1_3a227ec561c557f59561291826a58b02756ff01869ffbf7b3327579e8a9c0f68": {
+        "arm": "a",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 4402,
+        "ordinal": 2,
+        "parent_id": "privacy-assignment-type",
+        "physical_page": 2,
+        "sha256": "59b01ada7795ff94a59360b312bd0195eec56d770a69c235d9e5b88bf40aabf5",
+        "source": "privacy",
+        "start": 4185,
+        "unicode_chars": 217
+      },
+      "ev1_3ade9003170dcc26a04f3385b3b395587b65b99a19366b0180f7e980f2a535d0": {
+        "arm": "a",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 1888,
+        "ordinal": 2,
+        "parent_id": "privacy-benefit-gap",
+        "physical_page": 3,
+        "sha256": "5b650bde5ad08f380dba2333c2245490d17395c60a437de2516d791012d92565",
+        "source": "privacy",
+        "start": 1587,
+        "unicode_chars": 301
+      },
+      "ev1_3afda8b9425c1bdd49b89647b6de8cd4808d6c50c8368a033f08044568790b1c": {
+        "arm": "a",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 603,
+        "ordinal": 2,
+        "parent_id": "privacy-comparative-performance",
+        "physical_page": 27,
+        "sha256": "9348fd6c2f40088431777703d1a4018879c826c16d04241c0114e6ec278ba4cb",
+        "source": "privacy",
+        "start": 323,
+        "unicode_chars": 280
+      },
+      "ev1_3effcba318c5026cf038dc721029c830ac8f4813bc7f0af287bbee4d29c7f411": {
+        "arm": "a",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 1181,
+        "ordinal": 2,
+        "parent_id": "privacy-conclusion-method",
+        "physical_page": 31,
+        "sha256": "e3d708d3a172195f8c127a75861440a4119da7af333ec75233338bfcfdd431d8",
+        "source": "privacy",
+        "start": 894,
+        "unicode_chars": 287
+      },
+      "ev1_3f513ac9d618b501533f77bcdcf094e17e5c44266043e01a736056c6c0b8e2fd": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1502,
+        "ordinal": 1,
+        "parent_id": "agra-aggregate-motive",
+        "physical_page": 2,
+        "sha256": "91d9fa79f73b9e6b109c2f01b693a781f6cad5e5b81a1a7685714df01d160914",
+        "source": "agra",
+        "start": 1295,
+        "unicode_chars": 207
+      },
+      "ev1_4715ccf6d38cf0045635b038ef30597eff291f858e0730c8e5b5a79483b0b9e3": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 2199,
+        "ordinal": 1,
+        "parent_id": "agra-exact-gap",
+        "physical_page": 26,
+        "sha256": "dbf8c904c919da5d369c32446355f4a6537a67b7631418d0f7646188565d5548",
+        "source": "agra",
+        "start": 1994,
+        "unicode_chars": 205
+      },
+      "ev1_48a66f3f1478d6c35b243180ebd37399bdedf9dcdd53390f0b3af4bda6270a2c": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 595,
+        "ordinal": 2,
+        "parent_id": "agra-advance-clock",
+        "physical_page": 19,
+        "sha256": "2a5e8a2e7d7a34e03e78209849b8099c7033f0c919dae9e2cd54b7f3bbacb3bb",
+        "source": "agra",
+        "start": 363,
+        "unicode_chars": 232
+      },
+      "ev1_492146e56c6274a2e568599dbbc122e279d147d60522981224ab7d890197f9de": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 3287,
+        "ordinal": 1,
+        "parent_id": "agra-ablation-purpose",
+        "physical_page": 30,
+        "sha256": "937aade4fb54d053caec1fdf192f47524053bab120b2c56722ffa8fe7124232e",
+        "source": "agra",
+        "start": 3089,
+        "unicode_chars": 198
+      },
+      "ev1_4d410ac2316cceba35492defaf0aee770972b569dc9980e75e834434401ab397": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 363,
+        "ordinal": 1,
+        "parent_id": "agra-advance-clock",
+        "physical_page": 19,
+        "sha256": "e2eddad9ec5e803d4b73328d40f819f1e4444474bb265d75a183ce9c26d0358e",
+        "source": "agra",
+        "start": 127,
+        "unicode_chars": 236
+      },
+      "ev1_4e045b95b63e6b87ebc9e2af99fd8cde3dd96655b65d568ecb02c9c40f6a9baa": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 890,
+        "ordinal": 2,
+        "parent_id": "agra-bottleneck",
+        "physical_page": 9,
+        "sha256": "f12144af5f2a3a1ead6c3d46842dde15cc5828e4cf1a223729953c7de9d58704",
+        "source": "agra",
+        "start": 661,
+        "unicode_chars": 229
+      },
+      "ev1_4e2fd57d5af00b8ce23541404f42850772d1a3e3f541e5622d16f69e6070b777": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1342,
+        "ordinal": 1,
+        "parent_id": "agra-rr-update",
+        "physical_page": 19,
+        "sha256": "5133ef3f913ed3e35a20fed32169c7bef50cb70762d770f60f7fad9a4a625b35",
+        "source": "agra",
+        "start": 1018,
+        "unicode_chars": 324
+      },
+      "ev1_4e5ae5ad2b44fec0da610502c0f8380368f35933cee3d8a89df9a27a73a89c30": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 3109,
+        "ordinal": 2,
+        "parent_id": "maintenance-research-gap",
+        "physical_page": 3,
+        "sha256": "9e46ee0de55e5a94e0be87b48b1c94261ecdd61520ea97afd9d0099341aab885",
+        "source": "maintenance",
+        "start": 2921,
+        "unicode_chars": 188
+      },
+      "ev1_50e95bee4f4007fe6a955aea480fecc3ea2b549e6e358460c8b20e03fbc15088": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 1319,
+        "ordinal": 1,
+        "parent_id": "maintenance-satisfaction-method",
+        "physical_page": 3,
+        "sha256": "46f098b44374f5421178252f577a973b152e753bd9c22918fc5492b27e7054df",
+        "source": "maintenance",
+        "start": 1163,
+        "unicode_chars": 156
+      },
+      "ev1_5200bae445ffebdca3f98b40c9ba1c6cf1589e9c0125b2a04aea0e2373a0303a": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1702,
+        "ordinal": 2,
+        "parent_id": "agra-aggregate-motive",
+        "physical_page": 2,
+        "sha256": "6f88c2df54512a961f80b80b58fe0dfdf161ca69904b5f850311af846a551c23",
+        "source": "agra",
+        "start": 1502,
+        "unicode_chars": 200
+      },
+      "ev1_564da85a2a3a57a269e9fd199c6dc285fa03531e1314bfad8e0b44b294882d2a": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 430,
+        "ordinal": 2,
+        "parent_id": "agra-parallel-states",
+        "physical_page": 14,
+        "sha256": "1539380883ce927f008c64c836b453c9908bdeb7dfc1ce08fdc321fe783271ee",
+        "source": "agra",
+        "start": 246,
+        "unicode_chars": 184
+      },
+      "ev1_58600e76e8e3d5515113e571c9922eb64cc5986436a79654fb31f79680eb32dd": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 2952,
+        "ordinal": 2,
+        "parent_id": "agra-main-driver",
+        "physical_page": 28,
+        "sha256": "13170a7aabcde117db4bce98eb4769722e6093ce67b3fb9a976f7a49d0668099",
+        "source": "agra",
+        "start": 2690,
+        "unicode_chars": 262
+      },
+      "ev1_5bbb38fbe43e13acd26439637c4447f9bf233517256631ec65bec71952e93209": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 3198,
+        "ordinal": 2,
+        "parent_id": "maintenance-speed-price",
+        "physical_page": 6,
+        "sha256": "7cf67fdbd6bd248cbdb269f8b363150ed1ddd230abe1d8cc5906387bb8c4b32f",
+        "source": "maintenance",
+        "start": 2971,
+        "unicode_chars": 227
+      },
+      "ev1_603462832cc22eed3687a119894f41f8c34afed76329fdd11739f2e01e53e2f7": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 2924,
+        "ordinal": 2,
+        "parent_id": "agra-density-trend",
+        "physical_page": 31,
+        "sha256": "b69cdc6a12bd7ca247dd69d3fe49533a708e466543d39a54c542436c18c76b18",
+        "source": "agra",
+        "start": 2656,
+        "unicode_chars": 268
+      },
+      "ev1_62d522abdc2b7e612b013d5e7fc17a8865d617cbb102b9b883c8d786384617f1": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 363,
+        "ordinal": 1,
+        "parent_id": "agra-early-release",
+        "physical_page": 21,
+        "sha256": "039c53190d6ddefb0d22ab9f0763695630477260662b37f63aab00f997238a46",
+        "source": "agra",
+        "start": 175,
+        "unicode_chars": 188
+      },
+      "ev1_653731e7d7a77b52aba9ccd78a4ea9dd7bcd14ffe41e0de8df46e4879d2b58d6": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 246,
+        "ordinal": 1,
+        "parent_id": "agra-parallel-states",
+        "physical_page": 14,
+        "sha256": "725352876ef1f1b08aeb4c12fbd51bc427eb567cc4f739e9dff154d987b763a6",
+        "source": "agra",
+        "start": 58,
+        "unicode_chars": 188
+      },
+      "ev1_67d1a31efcf846107e726020b9387ffe14ea703530714662aeeb4d71a779dce1": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1670,
+        "ordinal": 2,
+        "parent_id": "agra-rr-update",
+        "physical_page": 19,
+        "sha256": "64af0164fc02b9d21114e89d227a1b7571f9c85e60e73605592f121d7287234f",
+        "source": "agra",
+        "start": 1342,
+        "unicode_chars": 328
+      },
+      "ev1_6c117b3d4f2144af66ff48c6e7e622ba634af3be24f851e88947317de1f25d3f": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 2021,
+        "ordinal": 2,
+        "parent_id": "agra-nonchain-results",
+        "physical_page": 28,
+        "sha256": "87058abaf5f76a560a59c52bd521d6b41b8bf72027d1fb1b3c58c5789016c9b5",
+        "source": "agra",
+        "start": 1763,
+        "unicode_chars": 258
+      },
+      "ev1_757073cc7b9b82b9af5708e1c4557b79a91d56451471d812654c3cf0de9fe953": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 1478,
+        "ordinal": 2,
+        "parent_id": "maintenance-satisfaction-method",
+        "physical_page": 3,
+        "sha256": "48d895144a8d27b070531a0e6e6d82553d7acde1fc0b590dfd0700ccf111dd48",
+        "source": "maintenance",
+        "start": 1319,
+        "unicode_chars": 159
+      },
+      "ev1_7913a1a1c510e97a5e684f0459b8eca5b95729e227690b17375aa0338e77711c": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 373,
+        "ordinal": 1,
+        "parent_id": "maintenance-feasible-coding",
+        "physical_page": 12,
+        "sha256": "8e305298d5440a34f7db5c9c0df44f6e1f6952aaf199218c10c20f48cf88e12b",
+        "source": "maintenance",
+        "start": 170,
+        "unicode_chars": 203
+      },
+      "ev1_7c8847560c18dd0adddd13363b375798b53c88a598aa490df5a61000fc56e2dc": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 2159,
+        "ordinal": 2,
+        "parent_id": "maintenance-separate-metrics",
+        "physical_page": 5,
+        "sha256": "e917cd53a5e3b6788dfed853433529b6c66640bb5fadfce464c546865ed1531b",
+        "source": "maintenance",
+        "start": 1961,
+        "unicode_chars": 198
+      },
+      "ev1_7d5cedf0368e07907c667b628785e66ff2dbee012ea7187052ac98ff12ce9922": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 2690,
+        "ordinal": 1,
+        "parent_id": "agra-main-driver",
+        "physical_page": 28,
+        "sha256": "952209872bc4670717a871401eed1d4ccf1a3090bc176a04324c4cb115696bfc",
+        "source": "agra",
+        "start": 2421,
+        "unicode_chars": 269
+      },
+      "ev1_7e3b8fd7e4251cdfe99c7c79b9a63d1ede38a58248e8c393d8395cc33bbba299": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 661,
+        "ordinal": 1,
+        "parent_id": "agra-bottleneck",
+        "physical_page": 9,
+        "sha256": "a36504a425dbb8f1744b76f36667bb63830544269d4928b54c8b2c314c3336ab",
+        "source": "agra",
+        "start": 432,
+        "unicode_chars": 229
+      },
+      "ev1_7ef7c927fcb9913a1ec056b47c99246d9680f4b7b4df5b5e88d0e5bcde706b36": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 2971,
+        "ordinal": 1,
+        "parent_id": "maintenance-speed-price",
+        "physical_page": 6,
+        "sha256": "be5e5ce63d35440594a4b5af6e9cea85a8368c5b17e78c542f3c7290a73ddcc4",
+        "source": "maintenance",
+        "start": 2742,
+        "unicode_chars": 229
+      },
+      "ev1_7f6587b33f562b96e2783f5e9bd14eb6831983c9dd311cb238058d14de12a396": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 3122,
+        "ordinal": 2,
+        "parent_id": "maintenance-fuzzy-genetic",
+        "physical_page": 1,
+        "sha256": "de942629388d6bdd3ef994b4fe779b67c1909b5c3afc4e568feb8fa320a09508",
+        "source": "maintenance",
+        "start": 2846,
+        "unicode_chars": 276
+      },
+      "ev1_883012acee022a82d01a330881bfa8e687f53a61c0c9f58025daa0a6d1ff2f9b": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 1898,
+        "ordinal": 1,
+        "parent_id": "maintenance-goal",
+        "physical_page": 1,
+        "sha256": "00efd0aefb140176d414c02211606a735164bcfc08285b3ea3c5c3d043fc4881",
+        "source": "maintenance",
+        "start": 1690,
+        "unicode_chars": 208
+      },
+      "ev1_88d232659cdd87234a30856238f30d1bf21b0a10686545ab20fea56c2fa23e92": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 572,
+        "ordinal": 2,
+        "parent_id": "maintenance-feasible-coding",
+        "physical_page": 12,
+        "sha256": "c4b157ba3cfda2851d4915f76c9a5b8e71aaa68a06630f32688a3b006bb0e889",
+        "source": "maintenance",
+        "start": 373,
+        "unicode_chars": 199
+      },
+      "ev1_8b272528dec9642c76910cc0e70e1ebf0c0ea0d4c9beb36c7b454bdaa753141d": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 1878,
+        "ordinal": 2,
+        "parent_id": "maintenance-objective-conflict",
+        "physical_page": 9,
+        "sha256": "dfbdf45dba20b2ee9af5920a8c15a6079381b7ac83e4cb65210ba7c70e4b9dc1",
+        "source": "maintenance",
+        "start": 1586,
+        "unicode_chars": 292
+      },
+      "ev1_8d21a3aff9f91f877c5b1c2ddaefa3f567a375b573e92118579a6c5e9f195736": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 2846,
+        "ordinal": 1,
+        "parent_id": "maintenance-fuzzy-genetic",
+        "physical_page": 1,
+        "sha256": "deb544dd1ea3658680661da45b0cbc94fa9b83d8b83c418ce7e71d8e0fb63b03",
+        "source": "maintenance",
+        "start": 2572,
+        "unicode_chars": 274
+      },
+      "ev1_91d12a9fb37a6589513ca2aed59ceafbda39478b97c483d99f11982cf19cf88c": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1591,
+        "ordinal": 1,
+        "parent_id": "agra-exact-solver",
+        "physical_page": 26,
+        "sha256": "05d0c8d870286f96ba9c1c6fc3dfad42eb9cc895ec0fd09d64cf6b77f3d50e5d",
+        "source": "agra",
+        "start": 1332,
+        "unicode_chars": 259
+      },
+      "ev1_97563c5eb82dc31abcc2063bba4a789c5088bf7cd9331f2fb0d12a766b22c9d4": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 1961,
+        "ordinal": 1,
+        "parent_id": "maintenance-separate-metrics",
+        "physical_page": 5,
+        "sha256": "1274c23986fe1a5e85223288a7d0a6cdaf24d5d5dfa5b49cc29185f77ace5275",
+        "source": "maintenance",
+        "start": 1765,
+        "unicode_chars": 196
+      },
+      "ev1_9947bac716fe0c3cc60a2f7f773a4462c006509b9172a309297f8dd818aab560": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 3378,
+        "ordinal": 2,
+        "parent_id": "maintenance-formalization",
+        "physical_page": 4,
+        "sha256": "f0c2ed915d6eb73bc0f40a85b97aa2d3e8d8dd7d648ce1f19b8ca1ac4ce1ec40",
+        "source": "maintenance",
+        "start": 3089,
+        "unicode_chars": 289
+      },
+      "ev1_9a7202cc021f062e05a6ebfb38abb0186b7d6fcc1db8c6f2c6c55685c45d4508": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 3483,
+        "ordinal": 2,
+        "parent_id": "agra-ablation-purpose",
+        "physical_page": 30,
+        "sha256": "1d36b0bbea82d5c97903da78d40e35202a80127a2eb7fe3cb5e32fab8d83eb26",
+        "source": "agra",
+        "start": 3287,
+        "unicode_chars": 196
+      },
+      "ev1_9e9ec0077decf22d8df545d3f7abd06cd2aeee8ec3d67be3bd86268fd311a950": {
+        "arm": "a",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 323,
+        "ordinal": 1,
+        "parent_id": "privacy-comparative-performance",
+        "physical_page": 27,
+        "sha256": "5b08e2e6d0643cbc78764d41d96887fa6106bbc3faf44ac3a74a2905253ab963",
+        "source": "privacy",
+        "start": 40,
+        "unicode_chars": 283
+      },
+      "ev1_a549acf7778e88fd26abe1843cb7158835ca16910c007d706f95f6d8f16083ed": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 3164,
+        "ordinal": 1,
+        "parent_id": "agra-rbc-process",
+        "physical_page": 2,
+        "sha256": "33dc5fbbad63d26fbb7fdf4c3e8a46badd5aec398533f31b56409a99ff262da2",
+        "source": "agra",
+        "start": 2967,
+        "unicode_chars": 197
+      },
+      "ev1_a6326d590ed179fec9ed718bb8d34a8083e7e1c7ed786f6032ef7cfe5ac17c1c": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 1586,
+        "ordinal": 1,
+        "parent_id": "maintenance-objective-conflict",
+        "physical_page": 9,
+        "sha256": "980cf48765071e23cf3e0a1af60a6005689043c53e0d6e3482e384a0b3b72237",
+        "source": "maintenance",
+        "start": 1290,
+        "unicode_chars": 296
+      },
+      "ev1_a78fd53e5ff6ce0cb03c9ef6ff728a634ac4d73d46d2430e677804595f35dafe": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1111,
+        "ordinal": 1,
+        "parent_id": "agra-gap-setting",
+        "physical_page": 29,
+        "sha256": "dca29ad144d50f8c24d9cfa4f93a8146d9710a7b048709aec4c9b77e2eb28c3b",
+        "source": "agra",
+        "start": 898,
+        "unicode_chars": 213
+      },
+      "ev1_b3c4eebd10297c2865fb3d74fe63442957b194f9acd059de831daae1403f0168": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 3089,
+        "ordinal": 1,
+        "parent_id": "maintenance-formalization",
+        "physical_page": 4,
+        "sha256": "64eeea64681cea8316beff5349f203921aafe96c24671d9de4504e978c2e2f0b",
+        "source": "maintenance",
+        "start": 2793,
+        "unicode_chars": 296
+      },
+      "ev1_b8394ea3cec6e75115e16ad6313ede39ad3fa93bd9a93843d481cfa9397828d9": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 497,
+        "ordinal": 2,
+        "parent_id": "agra-cpm-estimate",
+        "physical_page": 6,
+        "sha256": "3e99bc709b52cee2f3d71315727ee655ebbb0ead24f062b280287b225a153203",
+        "source": "agra",
+        "start": 264,
+        "unicode_chars": 233
+      },
+      "ev1_b8b4a5f7aedb0170989820fc302f203ec64f455fd390b71aa337b56b14c7664f": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 3556,
+        "ordinal": 2,
+        "parent_id": "maintenance-balance",
+        "physical_page": 3,
+        "sha256": "ae9e727905e22b3ca4bb7d773991d2a3326ac3e924255309c4d5c58453116193",
+        "source": "maintenance",
+        "start": 3331,
+        "unicode_chars": 225
+      },
+      "ev1_b8ecd8d3c12b25c9efea059a01500c7e7d60ede71970333ebb1e3867999538dc": {
+        "arm": "a",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 4034,
+        "ordinal": 2,
+        "parent_id": "privacy-approach",
+        "physical_page": 3,
+        "sha256": "2b26b3133d7f86e28aff1836531cda6f728e7c514fa1736b2cfb064f084a4cbe",
+        "source": "privacy",
+        "start": 3767,
+        "unicode_chars": 267
+      },
+      "ev1_c0dd4c45d30b0547bcb37d06bf8bc772c8c2f1532a2e250e587ca3cae12be966": {
+        "arm": "a",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 953,
+        "ordinal": 2,
+        "parent_id": "privacy-multi-source",
+        "physical_page": 28,
+        "sha256": "81062aa0447b771d57f30c834c5395a73d5e425543b14db78b7145c69a148b23",
+        "source": "privacy",
+        "start": 677,
+        "unicode_chars": 276
+      },
+      "ev1_c1389e19cb797025e1d88465f7dced4344e8ac0e77ef9083298acac268ec3c47": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1847,
+        "ordinal": 2,
+        "parent_id": "agra-exact-solver",
+        "physical_page": 26,
+        "sha256": "fa1d8137a212d2ca898ee35a5b33b7541c3eaeb77c4b721eebf0ba92333fd579",
+        "source": "agra",
+        "start": 1591,
+        "unicode_chars": 256
+      },
+      "ev1_c15c32cf5996e5f0c6a8d45187a79c6ed18df3f7b9612b915aceb3e6fbc8ec3a": {
+        "arm": "a",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 3767,
+        "ordinal": 1,
+        "parent_id": "privacy-approach",
+        "physical_page": 3,
+        "sha256": "51ef615753d94cf38180d03c78291e39850f91b757078026a2fad1bc33e3c2b4",
+        "source": "privacy",
+        "start": 3491,
+        "unicode_chars": 276
+      },
+      "ev1_c1927925caa0adf6cf3a6420e043da92a4e9822de9213dbcc0ec7cc755132d34": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 2401,
+        "ordinal": 2,
+        "parent_id": "agra-exact-gap",
+        "physical_page": 26,
+        "sha256": "65104f6562b683bb5840dc2ecfd076fae2455cd3aa15db31f603082cbd4aec7d",
+        "source": "agra",
+        "start": 2199,
+        "unicode_chars": 202
+      },
+      "ev1_c3eecc7c13789647ffc3f4dd0c26d757a523b368bc587bda54d40b9b243195a6": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 2921,
+        "ordinal": 1,
+        "parent_id": "maintenance-research-gap",
+        "physical_page": 3,
+        "sha256": "625c995872ff9a225a868042b78ebb46fa4b437367f3c06aa93ac972bcb53845",
+        "source": "maintenance",
+        "start": 2732,
+        "unicode_chars": 189
+      },
+      "ev1_c624022593aa2077dcadb063e810992aed9bf3a3f2f63a39f78ac73e86664b15": {
+        "arm": "a",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 894,
+        "ordinal": 1,
+        "parent_id": "privacy-conclusion-method",
+        "physical_page": 31,
+        "sha256": "090ab6e03542e33f93a5185942ce7a41492beb6c5dc08f7f7e7ddc5c087bf1fa",
+        "source": "privacy",
+        "start": 605,
+        "unicode_chars": 289
+      },
+      "ev1_c62cdeea33c3a69b2f45e1e40fa4137dbf1bf174e250bc4d6ae9962dfd774327": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 3331,
+        "ordinal": 1,
+        "parent_id": "maintenance-balance",
+        "physical_page": 3,
+        "sha256": "8c8f8ab7ca8fd60bfdd43dcebcac8ed474e03f716974fea626fedafcc75e5f8e",
+        "source": "maintenance",
+        "start": 3110,
+        "unicode_chars": 221
+      },
+      "ev1_c783e4b3b05e3562e4108960ac91cd8310f753322954788abbc23420c8bad577": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1092,
+        "ordinal": 2,
+        "parent_id": "agra-assignment-estimate",
+        "physical_page": 6,
+        "sha256": "47f3763233868e59358bde21108bd03e470731fc7068702b74bd5255fb020d0f",
+        "source": "agra",
+        "start": 794,
+        "unicode_chars": 298
+      },
+      "ev1_c95f5fc5636459c4a9f80bc4891e1db30123740a590ac6f72ba9099119bf32c3": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 794,
+        "ordinal": 1,
+        "parent_id": "agra-assignment-estimate",
+        "physical_page": 6,
+        "sha256": "c0eca10c5b8078cb87a0dfa60fbdf4a69f67af589b4abdc4a093e7b44d8d78df",
+        "source": "agra",
+        "start": 498,
+        "unicode_chars": 296
+      },
+      "ev1_ca7ed7b4ea0b63ef631c18b8e3a0fde6e107d856ccd8673bfb64a95785d8c9da": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 2571,
+        "ordinal": 2,
+        "parent_id": "maintenance-ecargo-pricing",
+        "physical_page": 1,
+        "sha256": "bd8271f88893a30b47b217d8d4b5555768a34fd685e2469d9e04a68999faf128",
+        "source": "maintenance",
+        "start": 2337,
+        "unicode_chars": 234
+      },
+      "ev1_ce200177177b1df55383c8bd3d5f2afc369d05f6ba75cbdaa6afe2e13a0bd7dc": {
+        "arm": "a",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 2105,
+        "ordinal": 2,
+        "parent_id": "maintenance-goal",
+        "physical_page": 1,
+        "sha256": "273762a751a07a82de67c37b2385302826d3c72e53ecb496afd8b705c57f4129",
+        "source": "maintenance",
+        "start": 1898,
+        "unicode_chars": 207
+      },
+      "ev1_d718e7a1764c947ec571098131772f2640c66b067046dbd7d3a4757a17c080c5": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 264,
+        "ordinal": 1,
+        "parent_id": "agra-cpm-estimate",
+        "physical_page": 6,
+        "sha256": "2f0fcb7c1c1b21579747b2834f32f3bcf4fcdecb00181b2c0cd10b3ee151ef84",
+        "source": "agra",
+        "start": 33,
+        "unicode_chars": 231
+      },
+      "ev1_eb6243ac9522402376bb613624f8daa48b3e58c170e82ee88ffc3bb47b84dbf0": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 3362,
+        "ordinal": 2,
+        "parent_id": "agra-rbc-process",
+        "physical_page": 2,
+        "sha256": "6b427115fb0a14adbddac9ed5feb6d3d759e47ea79be2390dedd70123ec9a356",
+        "source": "agra",
+        "start": 3164,
+        "unicode_chars": 198
+      },
+      "ev1_ed4a6556bee840774f06c2ed74bf19882be44d5a49ec0b00a208e019fbf7109c": {
+        "arm": "a",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 1287,
+        "ordinal": 1,
+        "parent_id": "privacy-overall-results",
+        "physical_page": 20,
+        "sha256": "1eebd133d96fc8d7619e0b7d6d000d8030dba4ec0e37b9dd45d0f79fc1dc9dc5",
+        "source": "privacy",
+        "start": 1153,
+        "unicode_chars": 134
+      },
+      "ev1_f0ae2db0db1c5a8cf0b762fa5fcd5df0d1d76b71f990048d7ae1e64b85feaf3b": {
+        "arm": "a",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 1587,
+        "ordinal": 1,
+        "parent_id": "privacy-benefit-gap",
+        "physical_page": 3,
+        "sha256": "565bde19afd9ad521cee1b9d30801fac1bf57eac00f3a75d7daf3b921e0e1a90",
+        "source": "privacy",
+        "start": 1276,
+        "unicode_chars": 311
+      },
+      "ev1_f841c72cebac972412065e6c40e94b076ec9b7c4599de40047783d2d8528501b": {
+        "arm": "a",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 4185,
+        "ordinal": 1,
+        "parent_id": "privacy-assignment-type",
+        "physical_page": 2,
+        "sha256": "aef76995c6162a18e25f50586f2289bf67aa386a4249807e4e494000ba4b7d30",
+        "source": "privacy",
+        "start": 3964,
+        "unicode_chars": 221
+      },
+      "ev1_f8d19656ffc8b86df75e85f40eb8c6b0c985d7ec641c7b7f146888fa42d36786": {
+        "arm": "a",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1328,
+        "ordinal": 2,
+        "parent_id": "agra-gap-setting",
+        "physical_page": 29,
+        "sha256": "34ef34f96dc0fa9c6e806d0d8763c5fdbe3d4ccfa9f2afb384045fdcd217bbb6",
+        "source": "agra",
+        "start": 1111,
+        "unicode_chars": 217
+      }
+    },
+    "b": {
+      "ev1_04cb0edc802366a2fe0b90e18d8eebc0f2518c51a25aa7c592e0468f88c32bf6": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 3362,
+        "ordinal": 2,
+        "parent_id": "agra-rbc-process",
+        "physical_page": 2,
+        "sha256": "7352037894ad3f41c4e64f161b1995d918c2e0bf71f86a2c0da6fae97a42fcca",
+        "source": "agra",
+        "start": 3210,
+        "unicode_chars": 152
+      },
+      "ev1_0753f5ce22701d17ac745169a3bdc2c1c85b6217e76bd15a8f127379092f453f": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1152,
+        "ordinal": 1,
+        "parent_id": "agra-gap-setting",
+        "physical_page": 29,
+        "sha256": "384c52e609a1e1327d643c9495ee18a4be89a238b5dde1125e7410f7fcd0a815",
+        "source": "agra",
+        "start": 898,
+        "unicode_chars": 254
+      },
+      "ev1_0d3f171b0091b85e7a21a26cb0b369655fef5386877c3984d2f4c3e39834a2c9": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1546,
+        "ordinal": 1,
+        "parent_id": "agra-aggregate-motive",
+        "physical_page": 2,
+        "sha256": "2439d9b2515e741a4fcba596010e8826d55d66fc6bd68eb310e813e8fd361e79",
+        "source": "agra",
+        "start": 1295,
+        "unicode_chars": 251
+      },
+      "ev1_128146fda9bbbfd8d0bd0229cc1a1abff9f9998228e8b0c9c64faaa1682c0f98": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 2105,
+        "ordinal": 2,
+        "parent_id": "maintenance-goal",
+        "physical_page": 1,
+        "sha256": "9a29dab92173c6da1b5e002afd0eaadedc4be00154016d28ff6420176180242d",
+        "source": "maintenance",
+        "start": 1933,
+        "unicode_chars": 172
+      },
+      "ev1_15cf42c26bcf54bdc0261283a8219f9d17f127216d6d6825367494549542e00c": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1805,
+        "ordinal": 1,
+        "parent_id": "agra-nonchain-results",
+        "physical_page": 28,
+        "sha256": "c31cba41406317e0591f72a9bcd65d375fda549109c32cbba01a1e77bfbfb679",
+        "source": "agra",
+        "start": 1501,
+        "unicode_chars": 304
+      },
+      "ev1_15e785586d8358ebf88e0c1deccf24c25ec088bf4053d8fc78dda1cfb0ccb36f": {
+        "arm": "b",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 731,
+        "ordinal": 1,
+        "parent_id": "privacy-multi-source",
+        "physical_page": 28,
+        "sha256": "0d4005d5c90ea0926c2473849e0d778c4ff4366f7cf64668f747a7e8849b55e3",
+        "source": "privacy",
+        "start": 405,
+        "unicode_chars": 326
+      },
+      "ev1_1a14b020f8a3fe1e5da9f84d8b2464509b3f703080a1b1a0a084bdfb12560fbe": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1847,
+        "ordinal": 2,
+        "parent_id": "agra-exact-solver",
+        "physical_page": 26,
+        "sha256": "294aaf6579826be9f4e88702d1bdb73fbec5dd053314c70e8d4f9bdfa716e9bf",
+        "source": "agra",
+        "start": 1488,
+        "unicode_chars": 359
+      },
+      "ev1_1a2213a1facdbb7e3531da27821a283a169064fda21082549ba157d2928ddc18": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 2003,
+        "ordinal": 1,
+        "parent_id": "agra-task-complexity",
+        "physical_page": 2,
+        "sha256": "53b2fcf37e5b9c1d0849e9b0fadc8bef348a39d475ba116908dc87bc78659645",
+        "source": "agra",
+        "start": 1703,
+        "unicode_chars": 300
+      },
+      "ev1_1b15856dbcbc5f259d996cd7dd6089c04e877672c82f714245cac9b578c0d535": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 845,
+        "ordinal": 1,
+        "parent_id": "agra-assignment-estimate",
+        "physical_page": 6,
+        "sha256": "c14445a79b7af7af04306fbb83318fa14d8de0ab098fa2c854690ed48a847553",
+        "source": "agra",
+        "start": 498,
+        "unicode_chars": 347
+      },
+      "ev1_1b7c3e1b6fc5eae65265fc874fc6a6e378552af27686b22d81353e06fae0a534": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 2595,
+        "ordinal": 1,
+        "parent_id": "agra-density-trend",
+        "physical_page": 31,
+        "sha256": "96af417feaa5cc5f7f7471133b6d14aeb3c2ead6b77f6e82efa2854726018cf5",
+        "source": "agra",
+        "start": 2386,
+        "unicode_chars": 209
+      },
+      "ev1_1d815e127784ecbdadd92f4d025e2ea81e021743eefbd93ab68ed973a9e27df3": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1670,
+        "ordinal": 2,
+        "parent_id": "agra-rr-update",
+        "physical_page": 19,
+        "sha256": "89d961993b0e7488a85e3e8d5ce1dd0d9cf28538f72170d8331fb06433b2a31d",
+        "source": "agra",
+        "start": 1385,
+        "unicode_chars": 285
+      },
+      "ev1_1e53805bd58dbcfbe645f9d92659d9bb2fb520485a656d3ff738d3e8711ea1d8": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 3198,
+        "ordinal": 2,
+        "parent_id": "maintenance-speed-price",
+        "physical_page": 6,
+        "sha256": "21519ff81b66df7ea274ef3a4e8ffcb7db192235a429e2132f727f7a2636eeb8",
+        "source": "maintenance",
+        "start": 2906,
+        "unicode_chars": 292
+      },
+      "ev1_1f4e25fd94081ba95da5b80fa473129d7628e19a2c54ee70a20bc4ac8bc9ad1a": {
+        "arm": "b",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 1338,
+        "ordinal": 1,
+        "parent_id": "privacy-overall-results",
+        "physical_page": 20,
+        "sha256": "efb1e840bfd1c36bd5f0a7a8f8b7a3d28f991eb1e7f56129a0a1fec2846c83f8",
+        "source": "privacy",
+        "start": 1153,
+        "unicode_chars": 185
+      },
+      "ev1_2470b91355d4a0c6cadc9386583c91ebf43ab87485a4be398305c76d62d69beb": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 2924,
+        "ordinal": 2,
+        "parent_id": "agra-density-trend",
+        "physical_page": 31,
+        "sha256": "5888044ca590b29eb5f4925dc1b69936ed1e77de5565c703dbc14355cc993a04",
+        "source": "agra",
+        "start": 2595,
+        "unicode_chars": 329
+      },
+      "ev1_29d215fec2212bb6791348176c08115a7431046d3ce5a661957565c73429e7b4": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 3378,
+        "ordinal": 2,
+        "parent_id": "maintenance-formalization",
+        "physical_page": 4,
+        "sha256": "4a484e115177f8429c8d4e88a591c75393df752f64cd26a26362f585e727c70d",
+        "source": "maintenance",
+        "start": 3031,
+        "unicode_chars": 347
+      },
+      "ev1_2e29b17c672abf423b9dfddaa9441f9c54cb48358fdda38a1eafb0167c223675": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 394,
+        "ordinal": 1,
+        "parent_id": "maintenance-feasible-coding",
+        "physical_page": 12,
+        "sha256": "d287ee4f5a0b9b6712c0d23bf36d08bf473ae6eeee1e7a4c579cbdfef0a3c571",
+        "source": "maintenance",
+        "start": 170,
+        "unicode_chars": 224
+      },
+      "ev1_2ff4f255bb6317af7ea47f159759407ba19bbf45f626757b89596158e3d5728d": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 1289,
+        "ordinal": 2,
+        "parent_id": "maintenance-price-information",
+        "physical_page": 9,
+        "sha256": "7e8bad7db0186ff327c14ee504a4bd4d4a52602ef127f31f28bf55eb54dc5ad5",
+        "source": "maintenance",
+        "start": 1026,
+        "unicode_chars": 263
+      },
+      "ev1_38bc68a0c2b4036e1f7df81a324ef6c27c4e60dc5533598a2733f97fca40dcfa": {
+        "arm": "b",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 1423,
+        "ordinal": 2,
+        "parent_id": "privacy-overall-results",
+        "physical_page": 20,
+        "sha256": "6aeebce58b8b13af949a791507895d33bfb8798d1b4fd4bff7e65d9fc9c1d6fe",
+        "source": "privacy",
+        "start": 1338,
+        "unicode_chars": 85
+      },
+      "ev1_3b6c9f196fe3d5d5efe58790f212fd3650bd3e76d1f1268a0c7615c5c3edfdd3": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 1478,
+        "ordinal": 2,
+        "parent_id": "maintenance-satisfaction-method",
+        "physical_page": 3,
+        "sha256": "52a43dd8274ef94d79aa96dd8cd31543443b8bacc50ee36390a2776ed4f11dd3",
+        "source": "maintenance",
+        "start": 1365,
+        "unicode_chars": 113
+      },
+      "ev1_3d1fc4f32df1ffa705c5564b549de3ab282a62d6edbdfad279ba32d3984eff8b": {
+        "arm": "b",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 1643,
+        "ordinal": 1,
+        "parent_id": "privacy-benefit-gap",
+        "physical_page": 3,
+        "sha256": "e47021f867b86c7639333e850b556e777194c47e768a1e43ea924902509bf924",
+        "source": "privacy",
+        "start": 1276,
+        "unicode_chars": 367
+      },
+      "ev1_3df66d53364d781a1ecdec3b7b0e48c5515ba78a38dfe061644e53ef8448c58c": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 3031,
+        "ordinal": 1,
+        "parent_id": "maintenance-formalization",
+        "physical_page": 4,
+        "sha256": "41f547a935d44db90f7073693e3ea0fe8d685e7b18b7b6da4d4463e1aa3225b6",
+        "source": "maintenance",
+        "start": 2793,
+        "unicode_chars": 238
+      },
+      "ev1_4b028a85fbba4f228cde6ab162681392cfaa01c9db8fc6fee49eccec942e0837": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1385,
+        "ordinal": 1,
+        "parent_id": "agra-rr-update",
+        "physical_page": 19,
+        "sha256": "aa8e7cd5c26963f43201adaecff6437a5fd226fdeccc49e0d2593a9a034c0df3",
+        "source": "agra",
+        "start": 1018,
+        "unicode_chars": 367
+      },
+      "ev1_4bca269f616f24c1206ef1448af5030c71822697aa00b9d02a0e2b51992b92a3": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 1933,
+        "ordinal": 1,
+        "parent_id": "maintenance-goal",
+        "physical_page": 1,
+        "sha256": "7e57202d5b7379f7b6846ff14238375feff421ced7a8320c14e5eee8edfbe8d2",
+        "source": "maintenance",
+        "start": 1690,
+        "unicode_chars": 243
+      },
+      "ev1_4e39151a296c722848e4a80164bb87ea075e8a3e533a7410cd81d02508b89d7f": {
+        "arm": "b",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 286,
+        "ordinal": 1,
+        "parent_id": "privacy-comparative-performance",
+        "physical_page": 27,
+        "sha256": "a42447dac3184dec3b8ffbc7a71d02d07d25ddef15b72271ca493d819cbda9e0",
+        "source": "privacy",
+        "start": 40,
+        "unicode_chars": 246
+      },
+      "ev1_507b4590f59916c35b5eb920a7a9e3be98527dc85fb00cb3449198bdb1c62b85": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 2281,
+        "ordinal": 1,
+        "parent_id": "maintenance-ecargo-pricing",
+        "physical_page": 1,
+        "sha256": "f85f7b5219e6d47d339d337f2815efbb1475975194a37cbd165782a8beefce04",
+        "source": "maintenance",
+        "start": 2106,
+        "unicode_chars": 175
+      },
+      "ev1_50a83d320cf0ebec399c8241e6a9d6b170247e509a3d9ef334dc069d118cb7e5": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 2021,
+        "ordinal": 2,
+        "parent_id": "agra-nonchain-results",
+        "physical_page": 28,
+        "sha256": "d374407c3570fe946bb4656bc5d1c6399492e2392574da057d444caa2cad6380",
+        "source": "agra",
+        "start": 1805,
+        "unicode_chars": 216
+      },
+      "ev1_54d98c4f784678b1b596adb2b270be41d7912d433eb09dfffdcb45c0063e19b0": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 2247,
+        "ordinal": 1,
+        "parent_id": "agra-exact-gap",
+        "physical_page": 26,
+        "sha256": "c4ce87ce5ea19c30b4584d47b8d757822bf35fec11396fbca8c3109b9377b9d2",
+        "source": "agra",
+        "start": 1994,
+        "unicode_chars": 253
+      },
+      "ev1_5e81f0ac753f89a8bcd2e67208b3e1c115990435dc0f798bde5a0b7674f1684e": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 3109,
+        "ordinal": 2,
+        "parent_id": "maintenance-research-gap",
+        "physical_page": 3,
+        "sha256": "d93d76de1b063ad4cb18e4949e418e5bd7ef9f5e12c7e18a1ba52df1c60a8b69",
+        "source": "maintenance",
+        "start": 2848,
+        "unicode_chars": 261
+      },
+      "ev1_5f6ec2c49477c6c4eaa12cb0c60d52e19b61315ed887c2044497b77227782a02": {
+        "arm": "b",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 991,
+        "ordinal": 1,
+        "parent_id": "privacy-conclusion-method",
+        "physical_page": 31,
+        "sha256": "04951368fd90af5783349f3ea309df526e1f67bd08e7d3d30078bea3f01d687e",
+        "source": "privacy",
+        "start": 605,
+        "unicode_chars": 386
+      },
+      "ev1_6533a795591353de64a4eba54890742de975a710334787ee05126dd9a621fb2d": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 3556,
+        "ordinal": 2,
+        "parent_id": "maintenance-balance",
+        "physical_page": 3,
+        "sha256": "71718337d47ce77cfc0e54671727e2d59d236aac1d658355e75ffaedba2fc919",
+        "source": "maintenance",
+        "start": 3306,
+        "unicode_chars": 250
+      },
+      "ev1_68d3eb4b463090e1b6575ac1715ced92ec73ecf25b77c5a4a464dbed0216e7f9": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 3210,
+        "ordinal": 1,
+        "parent_id": "agra-rbc-process",
+        "physical_page": 2,
+        "sha256": "4d7d00aa4837f5ac5a71423845591606e47405312124237652a864afdff473f5",
+        "source": "agra",
+        "start": 2967,
+        "unicode_chars": 243
+      },
+      "ev1_694fed98fe947541c44e039e31ef5786e91c502ba0ed76ae99c242cd71e2f8ea": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 2401,
+        "ordinal": 2,
+        "parent_id": "agra-exact-gap",
+        "physical_page": 26,
+        "sha256": "fb53edb3f78b0ca14d6a978496121220c8c7a5a30e95e2121217d7cfa4135516",
+        "source": "agra",
+        "start": 2247,
+        "unicode_chars": 154
+      },
+      "ev1_6dbc0a1d97dce0a93b36a4bfdc328c9f24b689b428c98b882ebd56ed6b873524": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 1026,
+        "ordinal": 1,
+        "parent_id": "maintenance-price-information",
+        "physical_page": 9,
+        "sha256": "34a8e7814eeb64ca82d44dfaa90b59aa2edf63b813ba78877df2166dc43e0237",
+        "source": "maintenance",
+        "start": 862,
+        "unicode_chars": 164
+      },
+      "ev1_6dd3f9014a059bc4b9140664b983736cba1e15b49726ecac49650ae01fcb9438": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 2715,
+        "ordinal": 1,
+        "parent_id": "agra-main-driver",
+        "physical_page": 28,
+        "sha256": "5fca5c373aa358d6779095f6fc7b465593b61711aedab2753121b80b9f9280d0",
+        "source": "agra",
+        "start": 2421,
+        "unicode_chars": 294
+      },
+      "ev1_720356e5c52a3d4018574ba57a52b783164334bb263909d13ea177f312f26563": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1092,
+        "ordinal": 2,
+        "parent_id": "agra-assignment-estimate",
+        "physical_page": 6,
+        "sha256": "fc869fa67d04496c1ed9ec86fb35be3420165fba1fb4cacaffbdcf296d87a354",
+        "source": "agra",
+        "start": 845,
+        "unicode_chars": 247
+      },
+      "ev1_7610c05024755423caec56e5d3f37062893b404706a8bdbe52781c1fdf7d2f30": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 2906,
+        "ordinal": 1,
+        "parent_id": "maintenance-speed-price",
+        "physical_page": 6,
+        "sha256": "7209eca1cedb11d3ac2497e011a0fa3c136a05e5a9d2978571782f22de0e1a95",
+        "source": "maintenance",
+        "start": 2742,
+        "unicode_chars": 164
+      },
+      "ev1_782a75459327617c296160bb276dada20e9eb2b9ce10f61ae958197d342a7d66": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 1365,
+        "ordinal": 1,
+        "parent_id": "maintenance-satisfaction-method",
+        "physical_page": 3,
+        "sha256": "db5347288f7af6db1871c461438f29b693ae4669a01b59d1d83a1411bc9e3494",
+        "source": "maintenance",
+        "start": 1163,
+        "unicode_chars": 202
+      },
+      "ev1_7a96f31a4342e9ba451ec84a25719f024a7ba0fe5cbaeeca01835e23942d9192": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 2159,
+        "ordinal": 2,
+        "parent_id": "maintenance-separate-metrics",
+        "physical_page": 5,
+        "sha256": "2fe5e92aa62401c5c2c570c904dced8277abda72d8c5f54e6744cc8bb9a07577",
+        "source": "maintenance",
+        "start": 1895,
+        "unicode_chars": 264
+      },
+      "ev1_7c42e44f2b61978de57b3d980c285fc17b895abaa31f7383fa9691726ede8368": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 1878,
+        "ordinal": 2,
+        "parent_id": "maintenance-objective-conflict",
+        "physical_page": 9,
+        "sha256": "9b68dc9bd01bbdf113a5f75a9854987fc926d57e188ee6f4a33a427435568b48",
+        "source": "maintenance",
+        "start": 1493,
+        "unicode_chars": 385
+      },
+      "ev1_7ece45edd40072116b244ae59907465b1564bfc2c85261e9b0e5806b5c27e9e3": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 595,
+        "ordinal": 2,
+        "parent_id": "agra-advance-clock",
+        "physical_page": 19,
+        "sha256": "d680a1dcfe33f9c0eaf18cf68aa64862330da932226dec33514cff87ac579f41",
+        "source": "agra",
+        "start": 262,
+        "unicode_chars": 333
+      },
+      "ev1_893db7f597e47b47bfbdebc220ff645107e4d169ad4a4fc190654b414da0c70b": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 211,
+        "ordinal": 1,
+        "parent_id": "agra-cpm-estimate",
+        "physical_page": 6,
+        "sha256": "343b4f846ecc6c973a54a28a1d28811635cdda86b4643fea05ea6049f6e924be",
+        "source": "agra",
+        "start": 33,
+        "unicode_chars": 178
+      },
+      "ev1_8a78128ec3df61df9e084ad12f473da3839a3260a96fb77d2112805617a2d020": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1488,
+        "ordinal": 1,
+        "parent_id": "agra-exact-solver",
+        "physical_page": 26,
+        "sha256": "9e90f6b59a0899612e88f4b64157cc3a19dc2990c0e55ac8a2d2bfbd5200e75b",
+        "source": "agra",
+        "start": 1332,
+        "unicode_chars": 156
+      },
+      "ev1_8c84ed019cbce6c6c407e796b8aed74ee1991c8b52563673ee54bfde68cbdefd": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 2848,
+        "ordinal": 1,
+        "parent_id": "maintenance-research-gap",
+        "physical_page": 3,
+        "sha256": "d06f73f28903942cc5f8856aaa792287edb7c19ac6f4b2f78a7e3db3d279df73",
+        "source": "maintenance",
+        "start": 2732,
+        "unicode_chars": 116
+      },
+      "ev1_934b887295cb7e228d176e2787e28a656b3fc389836cacfa2fd92193bb82a2c7": {
+        "arm": "b",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 3810,
+        "ordinal": 1,
+        "parent_id": "privacy-approach",
+        "physical_page": 3,
+        "sha256": "c427c6dbff4a890d31da5668a2731711ebcbe84d6bba6b583ccbd274cd869f50",
+        "source": "privacy",
+        "start": 3491,
+        "unicode_chars": 319
+      },
+      "ev1_965bbad7aabfc082d397cee1339ddac7f30457a3c2e70595b3eb3a577ff74a46": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 890,
+        "ordinal": 2,
+        "parent_id": "agra-bottleneck",
+        "physical_page": 9,
+        "sha256": "13c49423efef63e6e01f156d85c6ce9522014261b8f26bfcb874a82760e8ac27",
+        "source": "agra",
+        "start": 761,
+        "unicode_chars": 129
+      },
+      "ev1_96ea739be923b2b196973185bc3d4fe841e67fe31e0c74a54f2f2021cff4fce5": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 430,
+        "ordinal": 2,
+        "parent_id": "agra-parallel-states",
+        "physical_page": 14,
+        "sha256": "35cd29622a2b3a66b457c1b1325cfb4eef398eb3acd9dd9ac7847ed69a16cba7",
+        "source": "agra",
+        "start": 193,
+        "unicode_chars": 237
+      },
+      "ev1_9b57d22232461692e75deaae5d95eba451b9a182921c71dd2c630fd2b8cacf00": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 572,
+        "ordinal": 2,
+        "parent_id": "maintenance-feasible-coding",
+        "physical_page": 12,
+        "sha256": "956831e4162a75219eda6c4d42ae5241dd270b74884acc8c8b0183ec804f8b72",
+        "source": "maintenance",
+        "start": 394,
+        "unicode_chars": 178
+      },
+      "ev1_9b7060e04a1ed5c158cfe4bb4d32b141d2f814be52cfe3ebfff694e031bb54a0": {
+        "arm": "b",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 1181,
+        "ordinal": 2,
+        "parent_id": "privacy-conclusion-method",
+        "physical_page": 31,
+        "sha256": "adc35810fdddf047962c8c6e12ea2972f68a3b346009b58e9ce585c982cc58e9",
+        "source": "privacy",
+        "start": 991,
+        "unicode_chars": 190
+      },
+      "ev1_9cf5f7b4dadbb3db4a753f1467e96024a83c5d10b0c9bccc80af93cb6e9a0c62": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 2952,
+        "ordinal": 2,
+        "parent_id": "agra-main-driver",
+        "physical_page": 28,
+        "sha256": "e3a6724038182193770451cbe082fbe7f25777dc84310e3c0983c089b27761bb",
+        "source": "agra",
+        "start": 2715,
+        "unicode_chars": 237
+      },
+      "ev1_9da09408912beed60060dc17f29dfcad950bd02d9b2dd979d292d3e043df4589": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 3322,
+        "ordinal": 1,
+        "parent_id": "agra-ablation-purpose",
+        "physical_page": 30,
+        "sha256": "e0aab2df02d64c003bcb6b8ce5fcad6e1afaf2a8563070bccb79900138752705",
+        "source": "agra",
+        "start": 3089,
+        "unicode_chars": 233
+      },
+      "ev1_a614f2f9cbfcc070e994be2f59b1cbf7e35b920055ef82e3269ffe266ec2791f": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 3306,
+        "ordinal": 1,
+        "parent_id": "maintenance-balance",
+        "physical_page": 3,
+        "sha256": "bc2d04aaee83e6d4c6a5deac7937f2abc3c1cb91af443128d78b2ac4eed61e03",
+        "source": "maintenance",
+        "start": 3110,
+        "unicode_chars": 196
+      },
+      "ev1_ac2ee283bbfdccb7cf18d3e41b6ae6d224408b5371b46830af4559883f362d1a": {
+        "arm": "b",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 4402,
+        "ordinal": 2,
+        "parent_id": "privacy-assignment-type",
+        "physical_page": 2,
+        "sha256": "6fcff9c81970a556c0610e3e64d94d19eb4c574f61baa7a11aef210bb30bb7e7",
+        "source": "privacy",
+        "start": 4125,
+        "unicode_chars": 277
+      },
+      "ev1_aca914987d0ac14ccbb37917af04fa9a45425ca40048f8d0aacdb64a1107b029": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 3122,
+        "ordinal": 2,
+        "parent_id": "maintenance-fuzzy-genetic",
+        "physical_page": 1,
+        "sha256": "7ca737ac20473903f99ec7ea83dd77ef6096e082d14bcfcf554e76009b0e7ae9",
+        "source": "maintenance",
+        "start": 2799,
+        "unicode_chars": 323
+      },
+      "ev1_b490207e4bbb7dd702ca969b67829d81dc31825668ad76cb9aa8030f20150198": {
+        "arm": "b",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 953,
+        "ordinal": 2,
+        "parent_id": "privacy-multi-source",
+        "physical_page": 28,
+        "sha256": "80fb7f179ce712de1483ec04758d63dace317e438ee98b65dc25b7bff56cd011",
+        "source": "privacy",
+        "start": 731,
+        "unicode_chars": 222
+      },
+      "ev1_b955a1017b36de4bc3d059a03fe2ed228585db2c4b00b04767e57965358149af": {
+        "arm": "b",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 3161,
+        "ordinal": 2,
+        "parent_id": "privacy-consumer-priorities",
+        "physical_page": 4,
+        "sha256": "b7a2a0d5093109dbfc4dc651f4d26201e4d4b7773e151e18d6db00d54e7916a8",
+        "source": "privacy",
+        "start": 2776,
+        "unicode_chars": 385
+      },
+      "ev1_bdbb7b1e883258a90ca2dfafcf193b53914867a02bf7f2c690ed7d439740fc37": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 431,
+        "ordinal": 1,
+        "parent_id": "agra-early-release",
+        "physical_page": 21,
+        "sha256": "50afc32371943c324ad619cd674d8e1a0e936980e01a4e20e62eb1b0b6e97955",
+        "source": "agra",
+        "start": 175,
+        "unicode_chars": 256
+      },
+      "ev1_c0e5a0496451b7c0042c368628ba35480533a7fecdacb2f55215d422f80fa3c9": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 262,
+        "ordinal": 1,
+        "parent_id": "agra-advance-clock",
+        "physical_page": 19,
+        "sha256": "3d5d7b55e1dbdb7cec02312830d2dcd9710a5faa9322e380e514ffd7d7c7cb57",
+        "source": "agra",
+        "start": 127,
+        "unicode_chars": 135
+      },
+      "ev1_c900439d73d8696a74528aeced8573f6fe583f955c7ab1bdd2484bddf797ca65": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 2799,
+        "ordinal": 1,
+        "parent_id": "maintenance-fuzzy-genetic",
+        "physical_page": 1,
+        "sha256": "8a41a95087ec41abbc2f3da89050e435e69b7de5074e5c6300d04d7701af2c17",
+        "source": "maintenance",
+        "start": 2572,
+        "unicode_chars": 227
+      },
+      "ev1_cd3dbfc0b2c0d075d95b9ad4a7554b7fe959b52bbdd6080131a2493b2e27a54d": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 1493,
+        "ordinal": 1,
+        "parent_id": "maintenance-objective-conflict",
+        "physical_page": 9,
+        "sha256": "0b52d7284cfaa7156ed97706e12a5622aa7d3f9a3227f56bd6cc292690e88524",
+        "source": "maintenance",
+        "start": 1290,
+        "unicode_chars": 203
+      },
+      "ev1_d65ccf9aef724e07ff962b7f56a7287d15007ae658658fb0cf395c4395a5a479": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 761,
+        "ordinal": 1,
+        "parent_id": "agra-bottleneck",
+        "physical_page": 9,
+        "sha256": "101ca0ab33eb4c9414d8bf216cdf866ac8725a745f19e84a57a529d1cb4374f7",
+        "source": "agra",
+        "start": 432,
+        "unicode_chars": 329
+      },
+      "ev1_d7ab204ae84c40f81e37983ee30fc740f286c64ab90f925f497fa38979f37f49": {
+        "arm": "b",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 2776,
+        "ordinal": 1,
+        "parent_id": "privacy-consumer-priorities",
+        "physical_page": 4,
+        "sha256": "e6768e38e5cf39ff28bb3346d250d4785c738782845d273d73084c97ee7f30d3",
+        "source": "privacy",
+        "start": 2509,
+        "unicode_chars": 267
+      },
+      "ev1_dafe2ef9a67dbab7a1ff68a0e41f18446c018f174efaba859aca2a18dc3a1b0e": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 1895,
+        "ordinal": 1,
+        "parent_id": "maintenance-separate-metrics",
+        "physical_page": 5,
+        "sha256": "a265aa98e86e657404a310027d08a903f3c8ee46b638a573bcb4a9c55b853708",
+        "source": "maintenance",
+        "start": 1765,
+        "unicode_chars": 130
+      },
+      "ev1_dbbcf0a463855eec7e757acace1f8df1cbfe3e8d32daa43aea68e3440aebde80": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 555,
+        "ordinal": 2,
+        "parent_id": "agra-early-release",
+        "physical_page": 21,
+        "sha256": "0aae899ece50632e2a56440a7f66280c42bb55d29cec702d2dfa870fd93fda43",
+        "source": "agra",
+        "start": 431,
+        "unicode_chars": 124
+      },
+      "ev1_dd09f26137796db00408e91725e50ad50e2f83b52d27af1a871fa8ce91f182a7": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 497,
+        "ordinal": 2,
+        "parent_id": "agra-cpm-estimate",
+        "physical_page": 6,
+        "sha256": "32c55e04e6e3727f305aab687a397b2822a0f86f4b654515bd6e276340417ea2",
+        "source": "agra",
+        "start": 211,
+        "unicode_chars": 286
+      },
+      "ev1_dd88bd2ef0d2dfcf45fb2d80101f0c31322339db1caf2c78afe870d2eb3af1aa": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 193,
+        "ordinal": 1,
+        "parent_id": "agra-parallel-states",
+        "physical_page": 14,
+        "sha256": "e96b565032382455990a9756988896ebcf16ef0749e42834c4569c3ecf60c14a",
+        "source": "agra",
+        "start": 58,
+        "unicode_chars": 135
+      },
+      "ev1_e134557e7785e8d52397d0acb59623ead09965391af7e8ef323e260c2fdbca7b": {
+        "arm": "b",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 603,
+        "ordinal": 2,
+        "parent_id": "privacy-comparative-performance",
+        "physical_page": 27,
+        "sha256": "fecb2b8c98555e40a5fb30694c65daa98e0272b5467ee1c546e66e596bacfdc6",
+        "source": "privacy",
+        "start": 286,
+        "unicode_chars": 317
+      },
+      "ev1_e64ccbbdff5e119023f6ce4eb78ffb72110177f9108fc687c7ad4947353a2a56": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1328,
+        "ordinal": 2,
+        "parent_id": "agra-gap-setting",
+        "physical_page": 29,
+        "sha256": "4441f29a6a311cb17031b310e25db6344eca02df448803ce9cd151556fe299bb",
+        "source": "agra",
+        "start": 1152,
+        "unicode_chars": 176
+      },
+      "ev1_e82c087640f269de7fd8235f049eb160ba559dff5332539854137a3879841a39": {
+        "arm": "b",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 1888,
+        "ordinal": 2,
+        "parent_id": "privacy-benefit-gap",
+        "physical_page": 3,
+        "sha256": "0eefa1d38175e55f7ef2328f495597c30494ffec897a57f1c9bd185f1eeabd41",
+        "source": "privacy",
+        "start": 1643,
+        "unicode_chars": 245
+      },
+      "ev1_e984cce3bf4def9512b5b4d54ecc5728aa2163497652adcebdeebd9978102760": {
+        "arm": "b",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 4034,
+        "ordinal": 2,
+        "parent_id": "privacy-approach",
+        "physical_page": 3,
+        "sha256": "e27c4c7b55655ea67461c21ef8f9df42fac63a21b95cb971edcf6715963e7028",
+        "source": "privacy",
+        "start": 3810,
+        "unicode_chars": 224
+      },
+      "ev1_ed0a30afd03e832e6ccdda747905dba403a5eb75cc0feb0aafa968a7e5d6d547": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 2251,
+        "ordinal": 2,
+        "parent_id": "agra-task-complexity",
+        "physical_page": 2,
+        "sha256": "c5c05a0b77c0eeef039aeef728e838a200bcaa3d145bd30b080d855156eb5dcb",
+        "source": "agra",
+        "start": 2003,
+        "unicode_chars": 248
+      },
+      "ev1_f12cdbbeeedfad4d56e0a20ea7445533cfd517de8cc24a8021d08998e5b11c38": {
+        "arm": "b",
+        "edition_sha256": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+        "end": 2571,
+        "ordinal": 2,
+        "parent_id": "maintenance-ecargo-pricing",
+        "physical_page": 1,
+        "sha256": "26ca161134b84f177f4f02aacc92596cc2444468167a34ffdf434ba62aee2fc7",
+        "source": "maintenance",
+        "start": 2281,
+        "unicode_chars": 290
+      },
+      "ev1_f54cdfcb7a4a771e7296ed1c1d4d8c459d4ab67754290c88c60dae6af70f3a4c": {
+        "arm": "b",
+        "edition_sha256": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+        "end": 4125,
+        "ordinal": 1,
+        "parent_id": "privacy-assignment-type",
+        "physical_page": 2,
+        "sha256": "8e969a204917a95016084e4495e876e28efef6db41734e1d7cf8262b79fbafd4",
+        "source": "privacy",
+        "start": 3964,
+        "unicode_chars": 161
+      },
+      "ev1_f76d9052f4c958a578f56303d96a0aab7a78d410eaf299ca3ba2768fb78c108b": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 3483,
+        "ordinal": 2,
+        "parent_id": "agra-ablation-purpose",
+        "physical_page": 30,
+        "sha256": "313eaadca0cefe2cd081249c481352ab626ac3d108c9669c7c616c0df4f028a9",
+        "source": "agra",
+        "start": 3322,
+        "unicode_chars": 161
+      },
+      "ev1_ff13e55c36dea39bd26f1329d231a914607eb6ce77d587756a9734c3c3acc212": {
+        "arm": "b",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "end": 1702,
+        "ordinal": 2,
+        "parent_id": "agra-aggregate-motive",
+        "physical_page": 2,
+        "sha256": "a8d8e15098931572060f721c5be4cde9a1ab461bd4f6c6b6b813c833ef40afc9",
+        "source": "agra",
+        "start": 1546,
+        "unicode_chars": 156
+      }
+    }
+  },
+  "external_calls": 0,
+  "model_calls": 0,
+  "private_clusters_stopped": 4,
+  "protocol_sha256": "66efc42b213b0d6cf0fc150008f852debbfd7ecb6a551304a724c82ee80e8dda",
+  "query_sha256": "39484dfa77eee50e2038f14ee4384a45366fc4c8a2b5f4e9b9cba835f5d68777",
+  "release": "8a5345e2b2b78b3d663a3a2154fd61a199b014d9",
+  "replicate_exact": true,
+  "reviewer_opaque_sha256": [
+    "90f5f932d5ed376f08b2cc8fcf16cdfb7d0e1e8a1909b23559e678158dbf2058",
+    "20a881c02ff06981e6dce2488423b1c094d8d09c0ba85860cf284f47a264b0e4"
+  ],
+  "same_schema": true,
+  "scope": "private synthetic or explicitly authorized local V3N study only",
+  "source_pins": {
+    "joint-children-metadata.json": "c37a3e6570cfa4b247ce4052d9bc5eccccfe5ce57c5906cb7d808e1da3782ce6",
+    "joint-parents-blind.json": "5b02bef9b8aa57e0d270d11e715156ee152f58da63bebc474d737e9f6cb63442",
+    "joint-report.json": "fb658bff19437f6d2b50aaa6fd8520bcca808ef94614b5e52b9cc6ad3e25b60e"
+  },
+  "synthetic": false,
+  "v2_code_pins": {
+    "backend/app/evidence/candidate_runtime.py": "bda3c346d77f8301e916d41d7f90f4e0e39700ced556fc1bbe6098f24517c918",
+    "backend/app/evidence/mcp_adapter.py": "6fd9a207f483e1793c003ae793aaffed96090969503946273612a0f2acc25fef",
+    "backend/app/evidence/protected.py": "4657dc367c1efdf1455741c9fd39419cbec9048f2417dc0a2fb63d5c15a38046",
+    "backend/app/evidence/service.py": "c8e5338643a33e4ca2896fbe150f1616ddaefdcabd72034a4a000779c174973c",
+    "backend/app/evidence/sql_repository.py": "3901998358bd44b82b95db17daffe46978881a2e31573296045053e03a289632",
+    "evaluation/mcp_candidate_depth/bank.py": "42305ae79d0dd6d60205bfced104f56b18d1244f48524b37baa60589a0df5fa8",
+    "evaluation/mcp_candidate_depth/run.py": "b290336b37d9380c1d30860657f302067ac3fb719adc77fcce677f436b48ce99",
+    "evaluation/mcp_partition_wire/run.py": "34eb6d504bf239fb144e4200f4734395e6d5cdab2a53fd1b965820e5c7617435"
+  },
+  "wrapper_sha256": "baa040f7dadfc855a41a32578d38aaa996e694c516eed3bf124c080814e9b468"
+}

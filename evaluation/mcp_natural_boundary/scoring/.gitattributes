@@ -1,0 +1,3 @@
+formal-results/*.csv -text whitespace=cr-at-eol
+*.json text eol=lf
+formal-results/*.json text eol=lf
