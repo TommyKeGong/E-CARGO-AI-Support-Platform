@@ -1,0 +1,7 @@
+# Clean local first-use artifact (December 24)
+
+See [the short Windows instructions](START-HERE.zh.md). The portable source kit and wheel are independently built, twice, from the pinned catalog-era commit. This is a **local** release candidate with fictional data; the optional *protected HTTP* bibliography resource is not enabled or exported in this single-principal stdio package. The external-host integration and a real literature corpus are separate decisions.
+
+The wheel was installed into a new CPython 3.12.16 virtual environment from an offline cache of pinned official distribution binaries, then exercised outside the repository with no source PYTHONPATH: 14 actual wheel SDK calls, 2 raw JSON-RPC messages, and 7 matched source-kit calls. In another fresh temporary environment, the documented kit runner completed 13 actual SDK calls and two raw JSON-RPC messages. Both check unknown and withdrawn IDs. No model, network service, PDF, real user or host account was used in those smoke runs. Source-kit setup uses `python -B ci_smoke.py` (not isolated `-I`, as the script imports its adjacent verified helper). The documented CLI creates only a temporary environment for this test; Windows receipt is recorded separately when exercised there.
+
+This folder stores aggregate source/build and Linux smoke receipts, not dependency archives. The official dependency cache is platform-specific. Compare any distributed package against the hash for this exact commit; it is not the historical v2 package hash.
