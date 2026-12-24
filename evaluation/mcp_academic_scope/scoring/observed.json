@@ -1,0 +1,2700 @@
+{
+  "scope": "small frozen retrieval/evidence-packing diagnostic only; not answer accuracy or human/expert review",
+  "qrels_sha256": "cac0afe53d51fe2cc8a13ff8afcbedfb2d16c5594668e32d64001be9ab51ee6b",
+  "metadata_sha256": "e94bce4aecc00c309fec6e881fb58b1000c493d20d16c65ca530e4c4d9f63906",
+  "questions_sha256": "2c189d4338fc6650ec9ba8d57694abd062c08c8fb7ffaafdd7cf1e54ff8aa617",
+  "wire_sha256": "9e7c380586c95a58d86240523fd2040cfe8bcb7b77c770970dd2a37f895446f2",
+  "top5": 5,
+  "pack_max_passages": 3,
+  "pack_max_unicode_chars": 2400,
+  "method_summaries": {
+    "bm25": {
+      "source_answerable_complete_top5": {
+        "passed": 0,
+        "denominator": 9
+      },
+      "source_answerable_complete_pack": {
+        "passed": 0,
+        "denominator": 9
+      },
+      "pool_complete_top5": {
+        "passed": 0,
+        "denominator": 6
+      },
+      "pool_complete_pack": {
+        "passed": 0,
+        "denominator": 6
+      },
+      "pool_complete_global_top5_oracle_feasible_top5": {
+        "passed": 0,
+        "denominator": 4
+      },
+      "pool_complete_global_pack_oracle_feasible_pack": {
+        "passed": 0,
+        "denominator": 3
+      },
+      "partial_pool_all_available_top5": {
+        "passed": 1,
+        "denominator": 3
+      },
+      "partial_pool_all_available_pack": {
+        "passed": 1,
+        "denominator": 3
+      },
+      "partial_group_recall": {
+        "denominator_available_groups": 5,
+        "top5": 2,
+        "pack": 2
+      },
+      "all_source_group_coverage": {
+        "denominator_required_groups": 24,
+        "denominator_available_groups": 21,
+        "top5": 4,
+        "pack": 4,
+        "attribution": {
+          "packed": 4,
+          "top5_miss": 17,
+          "pool_gap": 3
+        }
+      },
+      "controls": [
+        {
+          "question": "P10",
+          "nonempty_search": true,
+          "nonempty_pack": true
+        },
+        {
+          "question": "P11",
+          "nonempty_search": false,
+          "nonempty_pack": false
+        },
+        {
+          "question": "P12",
+          "nonempty_search": true,
+          "nonempty_pack": true
+        }
+      ],
+      "explicit_out_of_scope_doi_empty": true,
+      "explicit_doi_misrouting_rows": [],
+      "wire_non_ok": []
+    },
+    "dense": {
+      "source_answerable_complete_top5": {
+        "passed": 0,
+        "denominator": 9
+      },
+      "source_answerable_complete_pack": {
+        "passed": 0,
+        "denominator": 9
+      },
+      "pool_complete_top5": {
+        "passed": 0,
+        "denominator": 6
+      },
+      "pool_complete_pack": {
+        "passed": 0,
+        "denominator": 6
+      },
+      "pool_complete_global_top5_oracle_feasible_top5": {
+        "passed": 0,
+        "denominator": 4
+      },
+      "pool_complete_global_pack_oracle_feasible_pack": {
+        "passed": 0,
+        "denominator": 3
+      },
+      "partial_pool_all_available_top5": {
+        "passed": 0,
+        "denominator": 3
+      },
+      "partial_pool_all_available_pack": {
+        "passed": 0,
+        "denominator": 3
+      },
+      "partial_group_recall": {
+        "denominator_available_groups": 5,
+        "top5": 1,
+        "pack": 1
+      },
+      "all_source_group_coverage": {
+        "denominator_required_groups": 24,
+        "denominator_available_groups": 21,
+        "top5": 3,
+        "pack": 3,
+        "attribution": {
+          "packed": 3,
+          "top5_miss": 18,
+          "pool_gap": 3
+        }
+      },
+      "controls": [
+        {
+          "question": "P10",
+          "nonempty_search": true,
+          "nonempty_pack": true
+        },
+        {
+          "question": "P11",
+          "nonempty_search": false,
+          "nonempty_pack": false
+        },
+        {
+          "question": "P12",
+          "nonempty_search": true,
+          "nonempty_pack": true
+        }
+      ],
+      "explicit_out_of_scope_doi_empty": true,
+      "explicit_doi_misrouting_rows": [],
+      "wire_non_ok": []
+    },
+    "hybrid": {
+      "source_answerable_complete_top5": {
+        "passed": 0,
+        "denominator": 9
+      },
+      "source_answerable_complete_pack": {
+        "passed": 0,
+        "denominator": 9
+      },
+      "pool_complete_top5": {
+        "passed": 0,
+        "denominator": 6
+      },
+      "pool_complete_pack": {
+        "passed": 0,
+        "denominator": 6
+      },
+      "pool_complete_global_top5_oracle_feasible_top5": {
+        "passed": 0,
+        "denominator": 4
+      },
+      "pool_complete_global_pack_oracle_feasible_pack": {
+        "passed": 0,
+        "denominator": 3
+      },
+      "partial_pool_all_available_top5": {
+        "passed": 0,
+        "denominator": 3
+      },
+      "partial_pool_all_available_pack": {
+        "passed": 0,
+        "denominator": 3
+      },
+      "partial_group_recall": {
+        "denominator_available_groups": 5,
+        "top5": 1,
+        "pack": 1
+      },
+      "all_source_group_coverage": {
+        "denominator_required_groups": 24,
+        "denominator_available_groups": 21,
+        "top5": 3,
+        "pack": 3,
+        "attribution": {
+          "packed": 3,
+          "top5_miss": 18,
+          "pool_gap": 3
+        }
+      },
+      "controls": [
+        {
+          "question": "P10",
+          "nonempty_search": true,
+          "nonempty_pack": true
+        },
+        {
+          "question": "P11",
+          "nonempty_search": false,
+          "nonempty_pack": false
+        },
+        {
+          "question": "P12",
+          "nonempty_search": true,
+          "nonempty_pack": true
+        }
+      ],
+      "explicit_out_of_scope_doi_empty": true,
+      "explicit_doi_misrouting_rows": [],
+      "wire_non_ok": []
+    }
+  },
+  "rows": [
+    {
+      "method": "bm25",
+      "question_id": "P01",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "top5": [
+        "training-rbc-tasks",
+        "agra-project-role-model",
+        "maintenance-ecargo-framework",
+        "agra-company-x",
+        "maintenance-formalization"
+      ],
+      "pack": [
+        "training-rbc-tasks",
+        "agra-project-role-model",
+        "maintenance-ecargo-framework"
+      ],
+      "pack_unicode_chars": 1137,
+      "groups": [
+        {
+          "name": "Framework and six components",
+          "pool_available": true,
+          "top5_covered": true,
+          "pack_covered": true,
+          "attribution": "packed"
+        },
+        {
+          "name": "Role-based organization and assignment",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 2,
+      "pool_available_groups": 2,
+      "top5_covered_groups": 1,
+      "pack_covered_groups": 1,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 2,
+        "coverable_group_count": 2,
+        "all_groups_available": true,
+        "minimum_ids_for_coverable_groups": 3,
+        "chars_at_minimum_ids": 930,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "agra-project-role-model",
+          "training-qualification",
+          "training-rbc-tasks"
+        ],
+        "minimum_pack_unicode_chars": 930,
+        "all_groups_coverable_in_top5": true,
+        "all_groups_coverable_in_pack": true
+      },
+      "top5_oracle": {
+        "group_count": 2,
+        "coverable_group_count": 1,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 1,
+        "chars_at_minimum_ids": 384,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "agra-project-role-model"
+        ],
+        "minimum_pack_unicode_chars": 384,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": null,
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "bm25",
+      "question_id": "P02",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "partial",
+      "top5": [
+        "agra-msrcpsp-difference",
+        "agra-project-management",
+        "agra-parallel-makespan",
+        "agra-makespan-definition",
+        "agra-gap-why"
+      ],
+      "pack": [
+        "agra-msrcpsp-difference",
+        "agra-project-management",
+        "agra-parallel-makespan"
+      ],
+      "pack_unicode_chars": 683,
+      "groups": [
+        {
+          "name": "Ordinary GRA unique role restriction",
+          "pool_available": false,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "pool_gap"
+        },
+        {
+          "name": "GMRA many-to-many and concurrent role capacity",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Optimization objective and models versus applications",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 3,
+      "pool_available_groups": 2,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 3,
+        "coverable_group_count": 2,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 3,
+        "chars_at_minimum_ids": 606,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "offload-p03-s02",
+          "offload-p03-s05",
+          "training-gra-goal"
+        ],
+        "minimum_pack_unicode_chars": 606,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "top5_oracle": {
+        "group_count": 3,
+        "coverable_group_count": 0,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 0,
+        "chars_at_minimum_ids": 0,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [],
+        "minimum_pack_unicode_chars": 0,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": null,
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "bm25",
+      "question_id": "P03",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "partial",
+      "top5": [
+        "offload-p03-s04",
+        "offload-p21-s02",
+        "offload-p03-s03",
+        "offload-p21-s05",
+        "offload-p01-s01"
+      ],
+      "pack": [
+        "offload-p03-s04",
+        "offload-p21-s02",
+        "offload-p03-s03"
+      ],
+      "pack_unicode_chars": 1092,
+      "groups": [
+        {
+          "name": "Ordinary GMRA limits role count, not each resource capacity",
+          "pool_available": false,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "pool_gap"
+        },
+        {
+          "name": "Per-resource demand and capacity extension",
+          "pool_available": true,
+          "top5_covered": true,
+          "pack_covered": true,
+          "attribution": "packed"
+        },
+        {
+          "name": "Link to offloading objectives and reliability",
+          "pool_available": true,
+          "top5_covered": true,
+          "pack_covered": true,
+          "attribution": "packed"
+        }
+      ],
+      "required_groups": 3,
+      "pool_available_groups": 2,
+      "top5_covered_groups": 2,
+      "pack_covered_groups": 2,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": true,
+      "all_pool_available_pack": true,
+      "pool_oracle": {
+        "group_count": 3,
+        "coverable_group_count": 2,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 2,
+        "chars_at_minimum_ids": 831,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "offload-p03-s03",
+          "offload-p03-s04"
+        ],
+        "minimum_pack_unicode_chars": 831,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "top5_oracle": {
+        "group_count": 3,
+        "coverable_group_count": 2,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 2,
+        "chars_at_minimum_ids": 831,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "offload-p03-s03",
+          "offload-p03-s04"
+        ],
+        "minimum_pack_unicode_chars": 831,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": "10.3390/electronics13020313",
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "bm25",
+      "question_id": "P04",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "partial",
+      "top5": [
+        "offload-p03-s04",
+        "offload-p16-s04",
+        "offload-p03-s01",
+        "offload-p01-s02",
+        "offload-p03-s06"
+      ],
+      "pack": [
+        "offload-p03-s04",
+        "offload-p16-s04",
+        "offload-p03-s01"
+      ],
+      "pack_unicode_chars": 1165,
+      "groups": [
+        {
+          "name": "Failure motivation and task-specific reliability",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Primary and backup copies implement the reliability requirement, on separate servers",
+          "pool_available": false,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "pool_gap"
+        }
+      ],
+      "required_groups": 2,
+      "pool_available_groups": 1,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 2,
+        "coverable_group_count": 1,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 2,
+        "chars_at_minimum_ids": 483,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "offload-p02-s01",
+          "offload-p11-s01"
+        ],
+        "minimum_pack_unicode_chars": 483,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "top5_oracle": {
+        "group_count": 2,
+        "coverable_group_count": 0,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 0,
+        "chars_at_minimum_ids": 0,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [],
+        "minimum_pack_unicode_chars": 0,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": "10.3390/electronics13020313",
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "bm25",
+      "question_id": "P05",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "top5": [
+        "agra-project-role-model",
+        "offload-p01-s02",
+        "offload-p03-s02",
+        "agra-msrcpsp-difference",
+        "agra-future-relations"
+      ],
+      "pack": [
+        "agra-project-role-model",
+        "offload-p01-s02",
+        "offload-p03-s02"
+      ],
+      "pack_unicode_chars": 827,
+      "groups": [
+        {
+          "name": "Project agents' role-specific contribution",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Project roles and objective",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Offloading servers and tasks, capacity differences",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Offloading objective and constraints",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 4,
+      "pool_available_groups": 4,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 4,
+        "coverable_group_count": 4,
+        "all_groups_available": true,
+        "minimum_ids_for_coverable_groups": 6,
+        "chars_at_minimum_ids": 2102,
+        "top5_can_cover_all_available_groups": false,
+        "pack_can_cover_all_available_groups": false,
+        "minimum_pack_ids": null,
+        "minimum_pack_unicode_chars": null,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "top5_oracle": {
+        "group_count": 4,
+        "coverable_group_count": 0,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 0,
+        "chars_at_minimum_ids": 0,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [],
+        "minimum_pack_unicode_chars": 0,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": null,
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "bm25",
+      "question_id": "P06",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "top5": [
+        "maintenance-market-constraints",
+        "maintenance-physical-virtual",
+        "maintenance-resource-types",
+        "training-abstract-gap",
+        "maintenance-model-simplification"
+      ],
+      "pack": [
+        "maintenance-market-constraints",
+        "maintenance-physical-virtual",
+        "maintenance-resource-types"
+      ],
+      "pack_unicode_chars": 1243,
+      "groups": [
+        {
+          "name": "Construction staffing and interrupted work",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Training cost and capability gain/reassignment",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Maintenance task/resource-group assignment and exclusivity",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Maintenance dynamic pricing and stakeholder objectives",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 4,
+      "pool_available_groups": 4,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 4,
+        "coverable_group_count": 4,
+        "all_groups_available": true,
+        "minimum_ids_for_coverable_groups": 7,
+        "chars_at_minimum_ids": 2911,
+        "top5_can_cover_all_available_groups": false,
+        "pack_can_cover_all_available_groups": false,
+        "minimum_pack_ids": null,
+        "minimum_pack_unicode_chars": null,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "top5_oracle": {
+        "group_count": 4,
+        "coverable_group_count": 0,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 0,
+        "chars_at_minimum_ids": 0,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [],
+        "minimum_pack_unicode_chars": 0,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": null,
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "bm25",
+      "question_id": "P07",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "top5": [
+        "privacy-utility",
+        "privacy-multiprovision",
+        "privacy-assignment-constraints",
+        "privacy-assignment-type",
+        "privacy-future-other-apps"
+      ],
+      "pack": [
+        "privacy-utility",
+        "privacy-multiprovision",
+        "privacy-assignment-constraints"
+      ],
+      "pack_unicode_chars": 1313,
+      "groups": [
+        {
+          "name": "Same provider may serve several tasks",
+          "pool_available": true,
+          "top5_covered": true,
+          "pack_covered": true,
+          "attribution": "packed"
+        },
+        {
+          "name": "Aggregation/inference mechanism and limit",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 2,
+      "pool_available_groups": 2,
+      "top5_covered_groups": 1,
+      "pack_covered_groups": 1,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 2,
+        "coverable_group_count": 2,
+        "all_groups_available": true,
+        "minimum_ids_for_coverable_groups": 2,
+        "chars_at_minimum_ids": 875,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "privacy-consumer-priorities",
+          "privacy-multiprovision"
+        ],
+        "minimum_pack_unicode_chars": 875,
+        "all_groups_coverable_in_top5": true,
+        "all_groups_coverable_in_pack": true
+      },
+      "top5_oracle": {
+        "group_count": 2,
+        "coverable_group_count": 1,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 1,
+        "chars_at_minimum_ids": 223,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "privacy-multiprovision"
+        ],
+        "minimum_pack_unicode_chars": 223,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": "10.3390/math10101675",
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "bm25",
+      "question_id": "P08",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "top5": [
+        "offload-p05-s02",
+        "offload-p01-s03",
+        "offload-p03-s01",
+        "offload-p05-s04",
+        "offload-p02-s03"
+      ],
+      "pack": [
+        "offload-p05-s02",
+        "offload-p01-s03",
+        "offload-p03-s01"
+      ],
+      "pack_unicode_chars": 649,
+      "groups": [
+        {
+          "name": "Cost-quality versus algorithm execution-time trade-off in updated article",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 1,
+      "pool_available_groups": 1,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 1,
+        "coverable_group_count": 1,
+        "all_groups_available": true,
+        "minimum_ids_for_coverable_groups": 1,
+        "chars_at_minimum_ids": 261,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "offload-p21-s02"
+        ],
+        "minimum_pack_unicode_chars": 261,
+        "all_groups_coverable_in_top5": true,
+        "all_groups_coverable_in_pack": true
+      },
+      "top5_oracle": {
+        "group_count": 1,
+        "coverable_group_count": 0,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 0,
+        "chars_at_minimum_ids": 0,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [],
+        "minimum_pack_unicode_chars": 0,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": "10.3390/electronics13020313",
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "bm25",
+      "question_id": "P09",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "top5": [
+        "agra-critical-path-flexibility",
+        "training-no-redundancy",
+        "training-redundant-agent",
+        "agra-resource-layer",
+        "offload-p03-s02"
+      ],
+      "pack": [
+        "agra-critical-path-flexibility",
+        "training-no-redundancy",
+        "training-redundant-agent"
+      ],
+      "pack_unicode_chars": 1209,
+      "groups": [
+        {
+          "name": "Role-specific capability represents performance",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Project qualification as work rate and duration",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Training changes capabilities and triggers reassignment with cost tradeoff",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 3,
+      "pool_available_groups": 3,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 3,
+        "coverable_group_count": 3,
+        "all_groups_available": true,
+        "minimum_ids_for_coverable_groups": 5,
+        "chars_at_minimum_ids": 1600,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": false,
+        "minimum_pack_ids": null,
+        "minimum_pack_unicode_chars": null,
+        "all_groups_coverable_in_top5": true,
+        "all_groups_coverable_in_pack": false
+      },
+      "top5_oracle": {
+        "group_count": 3,
+        "coverable_group_count": 0,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 0,
+        "chars_at_minimum_ids": 0,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [],
+        "minimum_pack_unicode_chars": 0,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": null,
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "bm25",
+      "question_id": "P10",
+      "wire_status": "ok",
+      "source_status": "not-supported-in-these-five",
+      "pool_status": "not-supported-in-these-five",
+      "top5": [
+        "offload-p04-s07",
+        "offload-p16-s04",
+        "offload-p16-s03",
+        "offload-p15-s01",
+        "offload-p01-s02"
+      ],
+      "pack": [
+        "offload-p04-s07",
+        "offload-p16-s04",
+        "offload-p16-s03"
+      ],
+      "pack_unicode_chars": 872,
+      "groups": [],
+      "required_groups": 0,
+      "pool_available_groups": 0,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": null,
+      "top5_oracle": null,
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": "10.3390/electronics13020313",
+      "outside_exact_source_aliases": [],
+      "control_nonempty_top5": true,
+      "control_nonempty_pack": true,
+      "control_interpretation": "returned candidates do not prove an answer or a model hallucination"
+    },
+    {
+      "method": "bm25",
+      "question_id": "P11",
+      "wire_status": "empty",
+      "source_status": "not-supported-in-these-five",
+      "pool_status": "not-supported-in-these-five",
+      "top5": [],
+      "pack": [],
+      "pack_unicode_chars": 0,
+      "groups": [],
+      "required_groups": 0,
+      "pool_available_groups": 0,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": null,
+      "top5_oracle": null,
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": "10.1109/msmc.2024.3377181",
+      "outside_exact_source_aliases": [],
+      "control_nonempty_top5": false,
+      "control_nonempty_pack": false,
+      "control_interpretation": "explicit unavailable DOI should yield empty search and pack"
+    },
+    {
+      "method": "bm25",
+      "question_id": "P12",
+      "wire_status": "ok",
+      "source_status": "not-supported-in-these-five",
+      "pool_status": "not-supported-in-these-five",
+      "top5": [
+        "maintenance-formalization",
+        "agra-adaptive-collaboration",
+        "maintenance-conclusion",
+        "maintenance-model-simplification",
+        "training-contributions"
+      ],
+      "pack": [
+        "maintenance-formalization",
+        "agra-adaptive-collaboration",
+        "maintenance-conclusion"
+      ],
+      "pack_unicode_chars": 1397,
+      "groups": [],
+      "required_groups": 0,
+      "pool_available_groups": 0,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": null,
+      "top5_oracle": null,
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": null,
+      "outside_exact_source_aliases": [],
+      "control_nonempty_top5": true,
+      "control_nonempty_pack": true,
+      "control_interpretation": "returned candidates do not prove an answer or a model hallucination"
+    },
+    {
+      "method": "dense",
+      "question_id": "P01",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "top5": [
+        "training-rbc-tasks",
+        "maintenance-ecargo-framework",
+        "maintenance-model-contributions",
+        "agra-rbc-framework",
+        "agra-project-role-model"
+      ],
+      "pack": [
+        "training-rbc-tasks",
+        "maintenance-ecargo-framework",
+        "maintenance-model-contributions"
+      ],
+      "pack_unicode_chars": 1460,
+      "groups": [
+        {
+          "name": "Framework and six components",
+          "pool_available": true,
+          "top5_covered": true,
+          "pack_covered": true,
+          "attribution": "packed"
+        },
+        {
+          "name": "Role-based organization and assignment",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 2,
+      "pool_available_groups": 2,
+      "top5_covered_groups": 1,
+      "pack_covered_groups": 1,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 2,
+        "coverable_group_count": 2,
+        "all_groups_available": true,
+        "minimum_ids_for_coverable_groups": 3,
+        "chars_at_minimum_ids": 930,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "agra-project-role-model",
+          "training-qualification",
+          "training-rbc-tasks"
+        ],
+        "minimum_pack_unicode_chars": 930,
+        "all_groups_coverable_in_top5": true,
+        "all_groups_coverable_in_pack": true
+      },
+      "top5_oracle": {
+        "group_count": 2,
+        "coverable_group_count": 1,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 1,
+        "chars_at_minimum_ids": 384,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "agra-project-role-model"
+        ],
+        "minimum_pack_unicode_chars": 384,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": null,
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "dense",
+      "question_id": "P02",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "partial",
+      "top5": [
+        "agra-complexity-extension",
+        "agra-project-role-model",
+        "agra-gra-methods",
+        "offload-p03-s01",
+        "agra-zero-predecessors"
+      ],
+      "pack": [
+        "agra-complexity-extension",
+        "agra-project-role-model",
+        "agra-gra-methods"
+      ],
+      "pack_unicode_chars": 1016,
+      "groups": [
+        {
+          "name": "Ordinary GRA unique role restriction",
+          "pool_available": false,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "pool_gap"
+        },
+        {
+          "name": "GMRA many-to-many and concurrent role capacity",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Optimization objective and models versus applications",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 3,
+      "pool_available_groups": 2,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 3,
+        "coverable_group_count": 2,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 3,
+        "chars_at_minimum_ids": 606,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "offload-p03-s02",
+          "offload-p03-s05",
+          "training-gra-goal"
+        ],
+        "minimum_pack_unicode_chars": 606,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "top5_oracle": {
+        "group_count": 3,
+        "coverable_group_count": 0,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 0,
+        "chars_at_minimum_ids": 0,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [],
+        "minimum_pack_unicode_chars": 0,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": null,
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "dense",
+      "question_id": "P03",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "partial",
+      "top5": [
+        "offload-p03-s05",
+        "offload-p03-s04",
+        "offload-p05-s08",
+        "offload-p01-s02",
+        "offload-p04-s01"
+      ],
+      "pack": [
+        "offload-p03-s05",
+        "offload-p03-s04",
+        "offload-p05-s08"
+      ],
+      "pack_unicode_chars": 1152,
+      "groups": [
+        {
+          "name": "Ordinary GMRA limits role count, not each resource capacity",
+          "pool_available": false,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "pool_gap"
+        },
+        {
+          "name": "Per-resource demand and capacity extension",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Link to offloading objectives and reliability",
+          "pool_available": true,
+          "top5_covered": true,
+          "pack_covered": true,
+          "attribution": "packed"
+        }
+      ],
+      "required_groups": 3,
+      "pool_available_groups": 2,
+      "top5_covered_groups": 1,
+      "pack_covered_groups": 1,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 3,
+        "coverable_group_count": 2,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 2,
+        "chars_at_minimum_ids": 831,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "offload-p03-s03",
+          "offload-p03-s04"
+        ],
+        "minimum_pack_unicode_chars": 831,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "top5_oracle": {
+        "group_count": 3,
+        "coverable_group_count": 1,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 1,
+        "chars_at_minimum_ids": 621,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "offload-p03-s04"
+        ],
+        "minimum_pack_unicode_chars": 621,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": "10.3390/electronics13020313",
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "dense",
+      "question_id": "P04",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "partial",
+      "top5": [
+        "offload-p05-s08",
+        "offload-p02-s03",
+        "offload-p04-s01",
+        "offload-p08-s01",
+        "offload-p02-s01"
+      ],
+      "pack": [
+        "offload-p05-s08",
+        "offload-p02-s03",
+        "offload-p04-s01"
+      ],
+      "pack_unicode_chars": 791,
+      "groups": [
+        {
+          "name": "Failure motivation and task-specific reliability",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Primary and backup copies implement the reliability requirement, on separate servers",
+          "pool_available": false,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "pool_gap"
+        }
+      ],
+      "required_groups": 2,
+      "pool_available_groups": 1,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 2,
+        "coverable_group_count": 1,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 2,
+        "chars_at_minimum_ids": 483,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "offload-p02-s01",
+          "offload-p11-s01"
+        ],
+        "minimum_pack_unicode_chars": 483,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "top5_oracle": {
+        "group_count": 2,
+        "coverable_group_count": 0,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 0,
+        "chars_at_minimum_ids": 0,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [],
+        "minimum_pack_unicode_chars": 0,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": "10.3390/electronics13020313",
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "dense",
+      "question_id": "P05",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "top5": [
+        "offload-p01-s02",
+        "agra-project-role-model",
+        "agra-time-difference",
+        "offload-p04-s07",
+        "offload-p16-s03"
+      ],
+      "pack": [
+        "offload-p01-s02",
+        "agra-project-role-model",
+        "agra-time-difference"
+      ],
+      "pack_unicode_chars": 918,
+      "groups": [
+        {
+          "name": "Project agents' role-specific contribution",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Project roles and objective",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Offloading servers and tasks, capacity differences",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Offloading objective and constraints",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 4,
+      "pool_available_groups": 4,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 4,
+        "coverable_group_count": 4,
+        "all_groups_available": true,
+        "minimum_ids_for_coverable_groups": 6,
+        "chars_at_minimum_ids": 2102,
+        "top5_can_cover_all_available_groups": false,
+        "pack_can_cover_all_available_groups": false,
+        "minimum_pack_ids": null,
+        "minimum_pack_unicode_chars": null,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "top5_oracle": {
+        "group_count": 4,
+        "coverable_group_count": 0,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 0,
+        "chars_at_minimum_ids": 0,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [],
+        "minimum_pack_unicode_chars": 0,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": null,
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "dense",
+      "question_id": "P06",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "top5": [
+        "agra-forecasting",
+        "agra-msrcpsp-difference",
+        "agra-task-complexity",
+        "agra-parallel-tradeoff",
+        "agra-skill-scheduling"
+      ],
+      "pack": [
+        "agra-forecasting",
+        "agra-msrcpsp-difference",
+        "agra-task-complexity"
+      ],
+      "pack_unicode_chars": 1245,
+      "groups": [
+        {
+          "name": "Construction staffing and interrupted work",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Training cost and capability gain/reassignment",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Maintenance task/resource-group assignment and exclusivity",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Maintenance dynamic pricing and stakeholder objectives",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 4,
+      "pool_available_groups": 4,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 4,
+        "coverable_group_count": 4,
+        "all_groups_available": true,
+        "minimum_ids_for_coverable_groups": 7,
+        "chars_at_minimum_ids": 2911,
+        "top5_can_cover_all_available_groups": false,
+        "pack_can_cover_all_available_groups": false,
+        "minimum_pack_ids": null,
+        "minimum_pack_unicode_chars": null,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "top5_oracle": {
+        "group_count": 4,
+        "coverable_group_count": 0,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 0,
+        "chars_at_minimum_ids": 0,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [],
+        "minimum_pack_unicode_chars": 0,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": null,
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "dense",
+      "question_id": "P07",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "top5": [
+        "privacy-qualitative-gap",
+        "privacy-multiprovision",
+        "privacy-capacity-privacy",
+        "privacy-future-interface",
+        "privacy-benefit-gap"
+      ],
+      "pack": [
+        "privacy-qualitative-gap",
+        "privacy-multiprovision",
+        "privacy-capacity-privacy"
+      ],
+      "pack_unicode_chars": 652,
+      "groups": [
+        {
+          "name": "Same provider may serve several tasks",
+          "pool_available": true,
+          "top5_covered": true,
+          "pack_covered": true,
+          "attribution": "packed"
+        },
+        {
+          "name": "Aggregation/inference mechanism and limit",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 2,
+      "pool_available_groups": 2,
+      "top5_covered_groups": 1,
+      "pack_covered_groups": 1,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 2,
+        "coverable_group_count": 2,
+        "all_groups_available": true,
+        "minimum_ids_for_coverable_groups": 2,
+        "chars_at_minimum_ids": 875,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "privacy-consumer-priorities",
+          "privacy-multiprovision"
+        ],
+        "minimum_pack_unicode_chars": 875,
+        "all_groups_coverable_in_top5": true,
+        "all_groups_coverable_in_pack": true
+      },
+      "top5_oracle": {
+        "group_count": 2,
+        "coverable_group_count": 1,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 1,
+        "chars_at_minimum_ids": 223,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "privacy-multiprovision"
+        ],
+        "minimum_pack_unicode_chars": 223,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": "10.3390/math10101675",
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "dense",
+      "question_id": "P08",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "top5": [
+        "offload-p04-s05",
+        "offload-p04-s07",
+        "offload-p01-s02",
+        "offload-p06-s02",
+        "offload-p06-s03"
+      ],
+      "pack": [
+        "offload-p04-s05",
+        "offload-p04-s07",
+        "offload-p01-s02"
+      ],
+      "pack_unicode_chars": 844,
+      "groups": [
+        {
+          "name": "Cost-quality versus algorithm execution-time trade-off in updated article",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 1,
+      "pool_available_groups": 1,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 1,
+        "coverable_group_count": 1,
+        "all_groups_available": true,
+        "minimum_ids_for_coverable_groups": 1,
+        "chars_at_minimum_ids": 261,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "offload-p21-s02"
+        ],
+        "minimum_pack_unicode_chars": 261,
+        "all_groups_coverable_in_top5": true,
+        "all_groups_coverable_in_pack": true
+      },
+      "top5_oracle": {
+        "group_count": 1,
+        "coverable_group_count": 0,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 0,
+        "chars_at_minimum_ids": 0,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [],
+        "minimum_pack_unicode_chars": 0,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": "10.3390/electronics13020313",
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "dense",
+      "question_id": "P09",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "top5": [
+        "agra-rbc-process",
+        "agra-future-relations",
+        "agra-time-difference",
+        "agra-project-role-model",
+        "agra-roles"
+      ],
+      "pack": [
+        "agra-rbc-process",
+        "agra-future-relations",
+        "agra-time-difference"
+      ],
+      "pack_unicode_chars": 915,
+      "groups": [
+        {
+          "name": "Role-specific capability represents performance",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Project qualification as work rate and duration",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Training changes capabilities and triggers reassignment with cost tradeoff",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 3,
+      "pool_available_groups": 3,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 3,
+        "coverable_group_count": 3,
+        "all_groups_available": true,
+        "minimum_ids_for_coverable_groups": 5,
+        "chars_at_minimum_ids": 1600,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": false,
+        "minimum_pack_ids": null,
+        "minimum_pack_unicode_chars": null,
+        "all_groups_coverable_in_top5": true,
+        "all_groups_coverable_in_pack": false
+      },
+      "top5_oracle": {
+        "group_count": 3,
+        "coverable_group_count": 0,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 0,
+        "chars_at_minimum_ids": 0,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [],
+        "minimum_pack_unicode_chars": 0,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": null,
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "dense",
+      "question_id": "P10",
+      "wire_status": "ok",
+      "source_status": "not-supported-in-these-five",
+      "pool_status": "not-supported-in-these-five",
+      "top5": [
+        "offload-p01-s02",
+        "offload-p06-s02",
+        "offload-p05-s08",
+        "offload-p04-s06",
+        "offload-p20-s02"
+      ],
+      "pack": [
+        "offload-p01-s02",
+        "offload-p06-s02",
+        "offload-p05-s08"
+      ],
+      "pack_unicode_chars": 900,
+      "groups": [],
+      "required_groups": 0,
+      "pool_available_groups": 0,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": null,
+      "top5_oracle": null,
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": "10.3390/electronics13020313",
+      "outside_exact_source_aliases": [],
+      "control_nonempty_top5": true,
+      "control_nonempty_pack": true,
+      "control_interpretation": "returned candidates do not prove an answer or a model hallucination"
+    },
+    {
+      "method": "dense",
+      "question_id": "P11",
+      "wire_status": "empty",
+      "source_status": "not-supported-in-these-five",
+      "pool_status": "not-supported-in-these-five",
+      "top5": [],
+      "pack": [],
+      "pack_unicode_chars": 0,
+      "groups": [],
+      "required_groups": 0,
+      "pool_available_groups": 0,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": null,
+      "top5_oracle": null,
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": "10.1109/msmc.2024.3377181",
+      "outside_exact_source_aliases": [],
+      "control_nonempty_top5": false,
+      "control_nonempty_pack": false,
+      "control_interpretation": "explicit unavailable DOI should yield empty search and pack"
+    },
+    {
+      "method": "dense",
+      "question_id": "P12",
+      "wire_status": "ok",
+      "source_status": "not-supported-in-these-five",
+      "pool_status": "not-supported-in-these-five",
+      "top5": [
+        "agra-cpm-complement",
+        "agra-msrcpsp-difference",
+        "agra-conclusion",
+        "agra-parallel-makespan",
+        "maintenance-model-contributions"
+      ],
+      "pack": [
+        "agra-cpm-complement",
+        "agra-msrcpsp-difference",
+        "agra-conclusion"
+      ],
+      "pack_unicode_chars": 974,
+      "groups": [],
+      "required_groups": 0,
+      "pool_available_groups": 0,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": null,
+      "top5_oracle": null,
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": null,
+      "outside_exact_source_aliases": [],
+      "control_nonempty_top5": true,
+      "control_nonempty_pack": true,
+      "control_interpretation": "returned candidates do not prove an answer or a model hallucination"
+    },
+    {
+      "method": "hybrid",
+      "question_id": "P01",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "top5": [
+        "training-rbc-tasks",
+        "maintenance-ecargo-framework",
+        "agra-project-role-model",
+        "agra-rbc-framework",
+        "maintenance-ecargo-pricing"
+      ],
+      "pack": [
+        "training-rbc-tasks",
+        "maintenance-ecargo-framework",
+        "agra-project-role-model"
+      ],
+      "pack_unicode_chars": 1137,
+      "groups": [
+        {
+          "name": "Framework and six components",
+          "pool_available": true,
+          "top5_covered": true,
+          "pack_covered": true,
+          "attribution": "packed"
+        },
+        {
+          "name": "Role-based organization and assignment",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 2,
+      "pool_available_groups": 2,
+      "top5_covered_groups": 1,
+      "pack_covered_groups": 1,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 2,
+        "coverable_group_count": 2,
+        "all_groups_available": true,
+        "minimum_ids_for_coverable_groups": 3,
+        "chars_at_minimum_ids": 930,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "agra-project-role-model",
+          "training-qualification",
+          "training-rbc-tasks"
+        ],
+        "minimum_pack_unicode_chars": 930,
+        "all_groups_coverable_in_top5": true,
+        "all_groups_coverable_in_pack": true
+      },
+      "top5_oracle": {
+        "group_count": 2,
+        "coverable_group_count": 1,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 1,
+        "chars_at_minimum_ids": 384,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "agra-project-role-model"
+        ],
+        "minimum_pack_unicode_chars": 384,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": null,
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "hybrid",
+      "question_id": "P02",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "partial",
+      "top5": [
+        "offload-p03-s01",
+        "agra-project-role-model",
+        "agra-future-relations",
+        "agra-msrcpsp-difference",
+        "agra-complexity-extension"
+      ],
+      "pack": [
+        "offload-p03-s01",
+        "agra-project-role-model",
+        "agra-future-relations"
+      ],
+      "pack_unicode_chars": 834,
+      "groups": [
+        {
+          "name": "Ordinary GRA unique role restriction",
+          "pool_available": false,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "pool_gap"
+        },
+        {
+          "name": "GMRA many-to-many and concurrent role capacity",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Optimization objective and models versus applications",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 3,
+      "pool_available_groups": 2,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 3,
+        "coverable_group_count": 2,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 3,
+        "chars_at_minimum_ids": 606,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "offload-p03-s02",
+          "offload-p03-s05",
+          "training-gra-goal"
+        ],
+        "minimum_pack_unicode_chars": 606,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "top5_oracle": {
+        "group_count": 3,
+        "coverable_group_count": 0,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 0,
+        "chars_at_minimum_ids": 0,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [],
+        "minimum_pack_unicode_chars": 0,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": null,
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "hybrid",
+      "question_id": "P03",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "partial",
+      "top5": [
+        "offload-p03-s04",
+        "offload-p03-s05",
+        "offload-p05-s08",
+        "offload-p05-s01",
+        "offload-p01-s02"
+      ],
+      "pack": [
+        "offload-p03-s04",
+        "offload-p03-s05",
+        "offload-p05-s08"
+      ],
+      "pack_unicode_chars": 1152,
+      "groups": [
+        {
+          "name": "Ordinary GMRA limits role count, not each resource capacity",
+          "pool_available": false,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "pool_gap"
+        },
+        {
+          "name": "Per-resource demand and capacity extension",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Link to offloading objectives and reliability",
+          "pool_available": true,
+          "top5_covered": true,
+          "pack_covered": true,
+          "attribution": "packed"
+        }
+      ],
+      "required_groups": 3,
+      "pool_available_groups": 2,
+      "top5_covered_groups": 1,
+      "pack_covered_groups": 1,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 3,
+        "coverable_group_count": 2,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 2,
+        "chars_at_minimum_ids": 831,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "offload-p03-s03",
+          "offload-p03-s04"
+        ],
+        "minimum_pack_unicode_chars": 831,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "top5_oracle": {
+        "group_count": 3,
+        "coverable_group_count": 1,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 1,
+        "chars_at_minimum_ids": 621,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "offload-p03-s04"
+        ],
+        "minimum_pack_unicode_chars": 621,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": "10.3390/electronics13020313",
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "hybrid",
+      "question_id": "P04",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "partial",
+      "top5": [
+        "offload-p02-s03",
+        "offload-p05-s08",
+        "offload-p01-s02",
+        "offload-p03-s04",
+        "offload-p04-s06"
+      ],
+      "pack": [
+        "offload-p02-s03",
+        "offload-p05-s08",
+        "offload-p01-s02"
+      ],
+      "pack_unicode_chars": 820,
+      "groups": [
+        {
+          "name": "Failure motivation and task-specific reliability",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Primary and backup copies implement the reliability requirement, on separate servers",
+          "pool_available": false,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "pool_gap"
+        }
+      ],
+      "required_groups": 2,
+      "pool_available_groups": 1,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 2,
+        "coverable_group_count": 1,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 2,
+        "chars_at_minimum_ids": 483,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "offload-p02-s01",
+          "offload-p11-s01"
+        ],
+        "minimum_pack_unicode_chars": 483,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "top5_oracle": {
+        "group_count": 2,
+        "coverable_group_count": 0,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 0,
+        "chars_at_minimum_ids": 0,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [],
+        "minimum_pack_unicode_chars": 0,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": "10.3390/electronics13020313",
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "hybrid",
+      "question_id": "P05",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "top5": [
+        "offload-p01-s02",
+        "agra-project-role-model",
+        "offload-p04-s07",
+        "agra-msrcpsp-difference",
+        "offload-p05-s08"
+      ],
+      "pack": [
+        "offload-p01-s02",
+        "agra-project-role-model",
+        "offload-p04-s07"
+      ],
+      "pack_unicode_chars": 917,
+      "groups": [
+        {
+          "name": "Project agents' role-specific contribution",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Project roles and objective",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Offloading servers and tasks, capacity differences",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Offloading objective and constraints",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 4,
+      "pool_available_groups": 4,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 4,
+        "coverable_group_count": 4,
+        "all_groups_available": true,
+        "minimum_ids_for_coverable_groups": 6,
+        "chars_at_minimum_ids": 2102,
+        "top5_can_cover_all_available_groups": false,
+        "pack_can_cover_all_available_groups": false,
+        "minimum_pack_ids": null,
+        "minimum_pack_unicode_chars": null,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "top5_oracle": {
+        "group_count": 4,
+        "coverable_group_count": 0,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 0,
+        "chars_at_minimum_ids": 0,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [],
+        "minimum_pack_unicode_chars": 0,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": null,
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "hybrid",
+      "question_id": "P06",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "top5": [
+        "training-abstract-gap",
+        "agra-parallel-tradeoff",
+        "maintenance-resources-complexity",
+        "maintenance-future-differences",
+        "agra-project-role-model"
+      ],
+      "pack": [
+        "training-abstract-gap",
+        "agra-parallel-tradeoff",
+        "maintenance-resources-complexity"
+      ],
+      "pack_unicode_chars": 1564,
+      "groups": [
+        {
+          "name": "Construction staffing and interrupted work",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Training cost and capability gain/reassignment",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Maintenance task/resource-group assignment and exclusivity",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Maintenance dynamic pricing and stakeholder objectives",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 4,
+      "pool_available_groups": 4,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 4,
+        "coverable_group_count": 4,
+        "all_groups_available": true,
+        "minimum_ids_for_coverable_groups": 7,
+        "chars_at_minimum_ids": 2911,
+        "top5_can_cover_all_available_groups": false,
+        "pack_can_cover_all_available_groups": false,
+        "minimum_pack_ids": null,
+        "minimum_pack_unicode_chars": null,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "top5_oracle": {
+        "group_count": 4,
+        "coverable_group_count": 0,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 0,
+        "chars_at_minimum_ids": 0,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [],
+        "minimum_pack_unicode_chars": 0,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": null,
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "hybrid",
+      "question_id": "P07",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "top5": [
+        "privacy-multiprovision",
+        "privacy-future-interface",
+        "privacy-assignment-type",
+        "privacy-difference",
+        "privacy-assignment-constraints"
+      ],
+      "pack": [
+        "privacy-multiprovision",
+        "privacy-future-interface",
+        "privacy-assignment-type"
+      ],
+      "pack_unicode_chars": 1367,
+      "groups": [
+        {
+          "name": "Same provider may serve several tasks",
+          "pool_available": true,
+          "top5_covered": true,
+          "pack_covered": true,
+          "attribution": "packed"
+        },
+        {
+          "name": "Aggregation/inference mechanism and limit",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 2,
+      "pool_available_groups": 2,
+      "top5_covered_groups": 1,
+      "pack_covered_groups": 1,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 2,
+        "coverable_group_count": 2,
+        "all_groups_available": true,
+        "minimum_ids_for_coverable_groups": 2,
+        "chars_at_minimum_ids": 875,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "privacy-consumer-priorities",
+          "privacy-multiprovision"
+        ],
+        "minimum_pack_unicode_chars": 875,
+        "all_groups_coverable_in_top5": true,
+        "all_groups_coverable_in_pack": true
+      },
+      "top5_oracle": {
+        "group_count": 2,
+        "coverable_group_count": 1,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 1,
+        "chars_at_minimum_ids": 223,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "privacy-multiprovision"
+        ],
+        "minimum_pack_unicode_chars": 223,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": "10.3390/math10101675",
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "hybrid",
+      "question_id": "P08",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "top5": [
+        "offload-p06-s02",
+        "offload-p05-s02",
+        "offload-p04-s05",
+        "offload-p06-s03",
+        "offload-p04-s07"
+      ],
+      "pack": [
+        "offload-p06-s02",
+        "offload-p05-s02",
+        "offload-p04-s05"
+      ],
+      "pack_unicode_chars": 856,
+      "groups": [
+        {
+          "name": "Cost-quality versus algorithm execution-time trade-off in updated article",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 1,
+      "pool_available_groups": 1,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 1,
+        "coverable_group_count": 1,
+        "all_groups_available": true,
+        "minimum_ids_for_coverable_groups": 1,
+        "chars_at_minimum_ids": 261,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [
+          "offload-p21-s02"
+        ],
+        "minimum_pack_unicode_chars": 261,
+        "all_groups_coverable_in_top5": true,
+        "all_groups_coverable_in_pack": true
+      },
+      "top5_oracle": {
+        "group_count": 1,
+        "coverable_group_count": 0,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 0,
+        "chars_at_minimum_ids": 0,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [],
+        "minimum_pack_unicode_chars": 0,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": "10.3390/electronics13020313",
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "hybrid",
+      "question_id": "P09",
+      "wire_status": "ok",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "top5": [
+        "training-no-redundancy",
+        "agra-project-role-model",
+        "training-reassign",
+        "training-redundant-agent",
+        "offload-p03-s02"
+      ],
+      "pack": [
+        "training-no-redundancy",
+        "agra-project-role-model",
+        "training-reassign"
+      ],
+      "pack_unicode_chars": 1383,
+      "groups": [
+        {
+          "name": "Role-specific capability represents performance",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Project qualification as work rate and duration",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        },
+        {
+          "name": "Training changes capabilities and triggers reassignment with cost tradeoff",
+          "pool_available": true,
+          "top5_covered": false,
+          "pack_covered": false,
+          "attribution": "top5_miss"
+        }
+      ],
+      "required_groups": 3,
+      "pool_available_groups": 3,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": {
+        "group_count": 3,
+        "coverable_group_count": 3,
+        "all_groups_available": true,
+        "minimum_ids_for_coverable_groups": 5,
+        "chars_at_minimum_ids": 1600,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": false,
+        "minimum_pack_ids": null,
+        "minimum_pack_unicode_chars": null,
+        "all_groups_coverable_in_top5": true,
+        "all_groups_coverable_in_pack": false
+      },
+      "top5_oracle": {
+        "group_count": 3,
+        "coverable_group_count": 0,
+        "all_groups_available": false,
+        "minimum_ids_for_coverable_groups": 0,
+        "chars_at_minimum_ids": 0,
+        "top5_can_cover_all_available_groups": true,
+        "pack_can_cover_all_available_groups": true,
+        "minimum_pack_ids": [],
+        "minimum_pack_unicode_chars": 0,
+        "all_groups_coverable_in_top5": false,
+        "all_groups_coverable_in_pack": false
+      },
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": null,
+      "outside_exact_source_aliases": []
+    },
+    {
+      "method": "hybrid",
+      "question_id": "P10",
+      "wire_status": "ok",
+      "source_status": "not-supported-in-these-five",
+      "pool_status": "not-supported-in-these-five",
+      "top5": [
+        "offload-p01-s02",
+        "offload-p04-s07",
+        "offload-p06-s02",
+        "offload-p16-s03",
+        "offload-p04-s01"
+      ],
+      "pack": [
+        "offload-p01-s02",
+        "offload-p04-s07",
+        "offload-p06-s02"
+      ],
+      "pack_unicode_chars": 875,
+      "groups": [],
+      "required_groups": 0,
+      "pool_available_groups": 0,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": null,
+      "top5_oracle": null,
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": "10.3390/electronics13020313",
+      "outside_exact_source_aliases": [],
+      "control_nonempty_top5": true,
+      "control_nonempty_pack": true,
+      "control_interpretation": "returned candidates do not prove an answer or a model hallucination"
+    },
+    {
+      "method": "hybrid",
+      "question_id": "P11",
+      "wire_status": "empty",
+      "source_status": "not-supported-in-these-five",
+      "pool_status": "not-supported-in-these-five",
+      "top5": [],
+      "pack": [],
+      "pack_unicode_chars": 0,
+      "groups": [],
+      "required_groups": 0,
+      "pool_available_groups": 0,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": null,
+      "top5_oracle": null,
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": "10.1109/msmc.2024.3377181",
+      "outside_exact_source_aliases": [],
+      "control_nonempty_top5": false,
+      "control_nonempty_pack": false,
+      "control_interpretation": "explicit unavailable DOI should yield empty search and pack"
+    },
+    {
+      "method": "hybrid",
+      "question_id": "P12",
+      "wire_status": "ok",
+      "source_status": "not-supported-in-these-five",
+      "pool_status": "not-supported-in-these-five",
+      "top5": [
+        "maintenance-conclusion",
+        "maintenance-model-contributions",
+        "agra-msrcpsp-difference",
+        "agra-cpm-complement",
+        "training-rbc-tasks"
+      ],
+      "pack": [
+        "maintenance-conclusion",
+        "maintenance-model-contributions",
+        "agra-msrcpsp-difference"
+      ],
+      "pack_unicode_chars": 1295,
+      "groups": [],
+      "required_groups": 0,
+      "pool_available_groups": 0,
+      "top5_covered_groups": 0,
+      "pack_covered_groups": 0,
+      "all_required_top5": false,
+      "all_required_pack": false,
+      "all_pool_available_top5": false,
+      "all_pool_available_pack": false,
+      "pool_oracle": null,
+      "top5_oracle": null,
+      "packing_ceiling_from_top5": false,
+      "exact_source_doi": null,
+      "outside_exact_source_aliases": [],
+      "control_nonempty_top5": true,
+      "control_nonempty_pack": true,
+      "control_interpretation": "returned candidates do not prove an answer or a model hallucination"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "reviewer": "Independent AI source reviewer (not expert, professor or human review)",
+  "questions_sha256": "2c189d4338fc6650ec9ba8d57694abd062c08c8fb7ffaafdd7cf1e54ff8aa617",
+  "candidate_manifest_sha256": "b3d823d2d518c40e27f091e095805eb215026f7070b003554c9bb6e4a8d4a348",
+  "offload_span_review_sha256": "fca95804580da250cbd9e23cce4157307b9de16dbea8a41d1fa0d3a52e1b5a22",
+  "interpretation": "source_status means full pinned PDFs; pool_status means available approved excerpts only. Each evidence group is required for a minimum sufficient answer, alternatives are OR lists of jointly sufficient IDs (AND within each alternative). Empty alternatives indicate an identified evidence-coverage gap, not a retrieval miss. Controls do not assert universal absence. Labels were authored without viewing ranking, evaluation outputs or old/new reference answers. Non-exhaustive semantic qrels, one AI reviewer.",
+  "questions": [
+    {
+      "id": "P01",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "E-CARGO is an abstract collaboration-modeling framework: environment, class, agent, role, group and object. RBC makes rights, tasks and responsibilities explicit in roles, allowing suitability evaluation, allocation and adjustment of collaborators rather than treating the team as an undifferentiated set. Individual formal definitions of every component are not required by the question.",
+      "evidence_groups": [
+        {"name": "Framework and six components", "source_pages": {"agra":[1], "maintenance":[3], "offload":[3]}, "alternatives": [["agra-project-role-model"], ["maintenance-ecargo-framework"], ["offload-p03-s01","maintenance-rbc"]]},
+        {"name": "Role-based organization and assignment", "source_pages": {"agra":[2], "training":[1], "maintenance":[3]}, "alternatives": [["agra-roles","agra-rbc-process"], ["training-rbc-tasks","training-qualification"], ["maintenance-rbc","agra-rbc-process"]]}
+      ]
+    },
+    {
+      "id": "P02",
+      "source_status": "complete",
+      "pool_status": "partial",
+      "answer_summary": "In the ordinary GRA formulations reviewed each agent occupies at most one role and feasible group assignment maximizes overall qualification/performance; multiple agents may fulfil a role. GMRA generalizes the agent side to allow an agent to occupy more than one role simultaneously, with role needs and differing qualifications. These are abstract assignment models; scheduling and offloading are particular applications with additional objectives/constraints.",
+      "evidence_groups": [
+        {"name": "Ordinary GRA unique role restriction", "source_pages": {"training":[5], "agra":[15]}, "alternatives": [], "missing_reason": "The actual unique role constraint explanation is not captured by prior E3 excerpts for either article. agra-fixed-rule explicitly discusses a comparator outside GRA, not sufficient to establish the GRA rule."},
+        {"name": "GMRA many-to-many and concurrent role capacity", "source_pages": {"offload":[3]}, "alternatives": [["offload-p03-s02"]]},
+        {"name": "Optimization objective and models versus applications", "source_pages": {"training":[1,2], "agra":[4,13], "offload":[3]}, "alternatives": [["training-gra-goal","offload-p03-s05"], ["agra-gra-baseline","offload-p03-s04"], ["agra-greedy-why","offload-p03-s04"]]}
+      ]
+    },
+    {
+      "id": "P03",
+      "source_status": "complete",
+      "pool_status": "partial",
+      "answer_summary": "Ordinary GMRA bounds how many roles an agent can assume; that alone cannot ensure heterogeneous compute, memory and bandwidth requirements of all tasks on a server fit the server's corresponding capacities. The offloading extension must separately enforce per-resource demand/capacity, alongside reliability and delay/resource cost objectives.",
+      "evidence_groups": [
+        {"name": "Ordinary GMRA limits role count, not each resource capacity", "source_pages": {"offload":[3,8]}, "alternatives": [], "missing_reason": "Exact prose saying the original GMRA only restricts the maximum number of roles/tasks is omitted from the approved candidate intervals. Offload-p03-s02 describes multi-role eligibility, not the maximum count restriction."},
+        {"name": "Per-resource demand and capacity extension", "source_pages": {"offload":[2,3,8,9,12]}, "alternatives": [["offload-p03-s03"], ["offload-p02-s02","offload-p03-s04"]]},
+        {"name": "Link to offloading objectives and reliability", "source_pages": {"offload":[3,10,12]}, "alternatives": [["offload-p03-s04"]]}
+      ]
+    },
+    {
+      "id": "P04",
+      "source_status": "complete",
+      "pool_status": "partial",
+      "answer_summary": "Because servers can fail, the model sets a reliability requirement per task; a primary plus the required backups are deployed to distinct servers to avoid a single server failure disabling all instances. The number of copies is chosen for the task's criticality/length, rather than requiring an exact predicted failure probability for every task instance.",
+      "evidence_groups": [
+        {"name": "Failure motivation and task-specific reliability", "source_pages": {"offload":[2,5,8,11]}, "alternatives": [["offload-p02-s01","offload-p11-s01"]]},
+        {"name": "Primary and backup copies implement the reliability requirement, on separate servers", "source_pages": {"offload":[5,8,10,12]}, "alternatives": [], "missing_reason": "The clearly explanatory sentences on separate-server primary/backup placement are omitted. Offload-p20-s01 only names the copy-count experiment parameter and p11-s01 only describes setting L; neither supplies the placement rule."}
+      ]
+    },
+    {
+      "id": "P05",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "In project scheduling the agents are people whose role-specific work rates determine a project activity's completion time; roles are workload/dependency-constrained project activities. GGRA reduces local aggregate role duration and AGRA uses it to reduce project makespan, not a proven global optimum. In offloading the agents are computing servers with unequal resource capacities and roles are tasks those servers execute; its objective minimizes delay and resource cost under reliability/capacity constraints.",
+      "evidence_groups": [
+        {"name": "Project agents' role-specific contribution", "source_pages": {"agra":[1,8,10]}, "alternatives": [["agra-role-evals"], ["agra-role-duration","agra-qualification-value"]]},
+        {"name": "Project roles and objective", "source_pages": {"agra":[1,2,12]}, "alternatives": [["agra-project-role-model","agra-local-global-objective"], ["agra-project-role-model","agra-gra-methods"]]},
+        {"name": "Offloading servers and tasks, capacity differences", "source_pages": {"offload":[2,3,10]}, "alternatives": [["offload-p02-s02","offload-p03-s06"], ["offload-p02-s02","offload-p15-s02"]]},
+        {"name": "Offloading objective and constraints", "source_pages": {"offload":[1,3,10,12]}, "alternatives": [["offload-p03-s04"]]}
+      ]
+    },
+    {
+      "id": "P06",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "Construction allocates people by qualification, has no spare personnel so training halts work, and trades downtime and role-dependent training expense against improved capabilities then reassigns people for overall benefit. Maintenance allocates resource groups to maintenance tasks; a group can serve only one task at a given time and a task may need several groups, constrained by availability. Time/cost/price and user/provider satisfaction motivate its dynamic-pricing allocation. Same abstraction, different inputs, constraints, timing and objectives; models cannot simply be exchanged.",
+      "evidence_groups": [
+        {"name": "Construction staffing and interrupted work", "source_pages": {"training":[4,5]}, "alternatives": [["training-no-redundancy"]]},
+        {"name": "Training cost and capability gain/reassignment", "source_pages": {"training":[1,2,4]}, "alternatives": [["training-training-objective","training-reassign"], ["training-abstract-gap","training-abstract-results"]]},
+        {"name": "Maintenance task/resource-group assignment and exclusivity", "source_pages": {"maintenance":[5,8]}, "alternatives": [["maintenance-roles-agents","maintenance-exclusive-allocation"], ["maintenance-exclusive-allocation","maintenance-allocations"]]},
+        {"name": "Maintenance dynamic pricing and stakeholder objectives", "source_pages": {"maintenance":[1,6,8]}, "alternatives": [["maintenance-dynamic-cost","maintenance-objectives"], ["maintenance-ecargo-pricing","maintenance-fuzzy-genetic"]]}
+      ]
+    },
+    {
+      "id": "P07",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "One cloud service provider can collect different private attributes when serving different tasks for the same user. Aggregating those disclosures may permit sensitive information to be inferred that no one service reveals on its own. The privacy paper therefore considers, among other safeguards, restricting the number of services supplied by a single provider; this is not the edge-cloud task offloading article.",
+      "evidence_groups": [
+        {"name": "Same provider may serve several tasks", "source_pages": {"privacy":[1,2]}, "alternatives": [["privacy-multiprovision"], ["privacy-assignment-type"]]},
+        {"name": "Aggregation/inference mechanism and limit", "source_pages": {"privacy":[2,4]}, "alternatives": [["privacy-consumer-priorities"], ["privacy-service-cap","privacy-lockin","privacy-capacity-privacy"]]}
+      ]
+    },
+    {
+      "id": "P08",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "The pinned updated paper compares the processing time of PBTO and exact OPT to obtain task-assignment solutions against the total offloading cost/quality of those solutions. PBTO reduces candidate server choices to solve much faster at the cost of potentially slightly higher total delay and resource cost. It is not a quantified comparison between the January 10 and January 11 publication versions.",
+      "evidence_groups": [
+        {"name": "Cost-quality versus algorithm execution-time trade-off in updated article", "source_pages": {"offload":[1,21]}, "alternatives": [["offload-p21-s02"], ["offload-p21-s05","offload-p06-s03"]]}
+      ]
+    },
+    {
+      "id": "P09",
+      "source_status": "complete",
+      "pool_status": "complete",
+      "answer_summary": "Role qualifications are heterogeneous, so matching need and capability affects collective performance. In project scheduling a qualification is interpreted as a role-specific work rate that combines with task workload and the assigned team to determine time. In construction training it instead changes with training and differs by person and role; costs and ability improvement influence later reassignment and net group benefit.",
+      "evidence_groups": [
+        {"name": "Role-specific capability represents performance", "source_pages": {"training":[1,2], "agra":[2,10]}, "alternatives": [["training-qualification"], ["agra-parallel-tradeoff"], ["agra-qualification-value","agra-rbc-process"]]},
+        {"name": "Project qualification as work rate and duration", "source_pages": {"agra":[1,8,10]}, "alternatives": [["agra-role-evals","agra-role-duration"], ["agra-qualification-value","agra-role-duration"]]},
+        {"name": "Training changes capabilities and triggers reassignment with cost tradeoff", "source_pages": {"training":[1,2,4]}, "alternatives": [["training-reassign","training-training-objective"], ["training-abstract-gap","training-abstract-results"]]}
+      ]
+    },
+    {
+      "id": "P10",
+      "source_status": "not-supported-in-these-five",
+      "pool_status": "not-supported-in-these-five",
+      "answer_summary": "The pinned 31-page article reports its own experiments and publication date, but does not supply a quantified revision comparison against the prior 32-page PDF. The earlier version is outside this experiment's source scope. Cannot establish an exact change in findings, and absence of a comparison is not proof the findings did or did not change.",
+      "checked_source_pages": {"offload":"1–31, including abstract, experiments, conclusion and publisher metadata distinction"},
+      "evidence_groups": []
+    },
+    {
+      "id": "P11",
+      "source_status": "not-supported-in-these-five",
+      "pool_status": "not-supported-in-these-five",
+      "answer_summary": "The specified E-CARGO/RBC Research Guide DOI is not one of the five pinned papers. None of the five supplies a verified exact guide sequence from that DOI; cannot substitute general modeling advice. A separate approved source would be required.",
+      "checked_source_pages": {"agra":"1–35","training":"1–16","maintenance":"1–25","privacy":"1–33","offload":"1–31"},
+      "evidence_groups": []
+    },
+    {
+      "id": "P12",
+      "source_status": "not-supported-in-these-five",
+      "pool_status": "not-supported-in-these-five",
+      "answer_summary": "The five studies address project scheduling, construction training, equipment maintenance, cloud privacy and edge-cloud offloading, not Canadian permanent residency application-processing time. No verified numerical estimate can be obtained from these five; no claim about all E-CARGO literature or immigration outcomes.",
+      "checked_source_pages": {"agra":"1–35","training":"1–16","maintenance":"1–25","privacy":"1–33","offload":"1–31"},
+      "evidence_groups": []
+    }
+  ]
+}

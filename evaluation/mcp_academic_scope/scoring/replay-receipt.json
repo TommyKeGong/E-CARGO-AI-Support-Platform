@@ -1,0 +1,11 @@
+{
+  "first_wire_sha256": "9e7c380586c95a58d86240523fd2040cfe8bcb7b77c770970dd2a37f895446f2",
+  "replay_wire_sha256": "9e7c380586c95a58d86240523fd2040cfe8bcb7b77c770970dd2a37f895446f2",
+  "first_scored_sha256": "d28e6c7ae5d3650623e3b0dc9828e9b8fde6dcc22f314a0cacc4b80edee19fdf",
+  "replay_scored_sha256": "d28e6c7ae5d3650623e3b0dc9828e9b8fde6dcc22f314a0cacc4b80edee19fdf",
+  "wire_bytes_equal": true,
+  "score_bytes_equal": true,
+  "qrels_frozen_before_rank": true,
+  "scoring_frozen_before_rank": true,
+  "original_or_external_text_included": false
+}
