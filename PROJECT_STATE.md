@@ -1,5 +1,9 @@
 # Project State ΓÇö Update After Every Session
 
+## Single-principal local MCP trial (J1, December 24)
+
+The [stdio launcher](docs/mcp-local-stdio.md) uses only the evidence contract and a locally authorized pack, not a socket, database, model or user-provided API key. Two independent Linux official SDK runs each made 20 synthetic + five separately authorized real-excerpt calls. The clean model-free interpreter replay matched the first receipt byte-for-byte. Six pack guard tests also passed. The distributed example is fictional, and local users can retain copies of previously delivered material. No new website or hosted connector. Next: package an installable synthetic trial, check OS compatibility, and fix explicit-source selection in the protected service.
+
 Last updated: 2026-12-24
 
 ## MCP branch handoff: protected local clients, evidence quality and capacity (December 24)

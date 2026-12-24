@@ -1,0 +1,48 @@
+{
+  "synthetic": {
+    "tool_calls": 20,
+    "empty_default": true,
+    "only_search_fetch_args": true,
+    "same_session_revoke_and_reauthorize_new_id": true,
+    "old_id_mismatch_denied": true,
+    "invalid_missing_wrong_principal_empty": true,
+    "other_authorized_item_retained": true,
+    "normal_and_no_hit": true,
+    "modern_protocol": "2026-07-28",
+    "legacy_protocol": "2025-11-25",
+    "old_id": "ev1_9b3b63f8256b5bfc3961538d03fce69b6df73b1da25ed6795d37be7910c5011f",
+    "reapproved_id": "ev1_d20272adf88dc0babf3397ffc9be829ddeedfe6e12c89b84f6a60fda2717c79e"
+  },
+  "clean_empty_eof": true,
+  "known_database_env_refused_without_output": true,
+  "licensed": {
+    "tool_calls": 5,
+    "frozen_e2_corpus_sha256": "cacf45f2c9d2446391256ed60949fc89b076bc6879c6c61df1c61684cdd7ed6d",
+    "two_exact_e2_ids": [
+      {
+        "doi": "10.3390/app162010298",
+        "evidence_id": "ev1_c4c94c847dcee50e9af085ded02d00dcd06d2b090712a86dcfa9ca53e6ca926f",
+        "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+        "excerpt_sha256": "9f26eacd274217868f5d1260487a9b3719f3d668d66196f59fca6d670e008c98",
+        "pdf_page": 1,
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "doi": "10.3390/buildings13020482",
+        "evidence_id": "ev1_4e2f9b17c1f2dba32b3332edbfd996ed1f3cb0df0e9bf43c6f666134cae64f6d",
+        "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+        "excerpt_sha256": "8b042ce513a92b8f8077f2bfeafa52611145d48b55eb7ed8cdc9628077f670a9",
+        "pdf_page": 1,
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "temporary_excerpt_pack_deleted": true
+  },
+  "mcp_sdk": "2.4.1",
+  "transport": "official spawned STDIO",
+  "network_listener": false,
+  "model_provider_calls": 0,
+  "database_config_used": false,
+  "temporary_packs_removed": true,
+  "platform": "linux"
+}

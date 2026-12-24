@@ -1,0 +1,50 @@
+{
+  "schema": "ecargo-stdio-pack-v1",
+  "principal": "local-demo",
+  "sources": [
+    {
+      "source": "alder",
+      "edition": "24a3c5a76258772ce388e42d91f15663ce4b85ef695ea8bdc7f41b97f3c3073f",
+      "title": "Fictional Alder (not a paper)",
+      "url_base": "https://example.invalid/alder",
+      "doi": "10.5555/fictional-alder",
+      "isbn": null,
+      "attribution": "Wholly invented example; not scholarly material.",
+      "license_url": "https://example.invalid/synthetic-fixture-license",
+      "external_transfer": true
+    },
+    {
+      "source": "birch",
+      "edition": "d7549e2798dc3a9ddb2ebf0d9b73872308b8ada49b3cd758675abca662236e68",
+      "title": "Fictional Birch (not a paper)",
+      "url_base": "https://example.invalid/birch",
+      "doi": "10.5555/fictional-birch",
+      "isbn": null,
+      "attribution": "Wholly invented example; not scholarly material.",
+      "license_url": "https://example.invalid/synthetic-fixture-license",
+      "external_transfer": true
+    }
+  ],
+  "items": [
+    {
+      "id": "ev1_87194db740e00fa4168600890b67dc1a963b1f805918066e7006cd35f7e63b24",
+      "source": "alder",
+      "edition": "24a3c5a76258772ce388e42d91f15663ce4b85ef695ea8bdc7f41b97f3c3073f",
+      "locator": "fictional p1",
+      "page": 1,
+      "text": "The imaginary Alder project uses amber index cards.",
+      "text_sha256": "b4cd270d06075ba116639586ba50d6665309824cbda5f4d86b87a2bc09a73633",
+      "external_transfer": true
+    },
+    {
+      "id": "ev1_9b3b63f8256b5bfc3961538d03fce69b6df73b1da25ed6795d37be7910c5011f",
+      "source": "birch",
+      "edition": "d7549e2798dc3a9ddb2ebf0d9b73872308b8ada49b3cd758675abca662236e68",
+      "locator": "fictional p1",
+      "page": 1,
+      "text": "The imaginary Birch project uses green dividers.",
+      "text_sha256": "8980e6ead3c059725e47c02313a53ce1b31b95d0b4d1717d385c51675dced538",
+      "external_transfer": true
+    }
+  ]
+}

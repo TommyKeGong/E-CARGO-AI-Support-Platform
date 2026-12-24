@@ -4,6 +4,8 @@ The service provides **evidence, not finished answers**. Your AI host searches a
 
 ## Test locally now
 
+**Shortest route for a desktop tool client:** launch the [local stdio server](mcp-local-stdio.md) and use the invented pack. The next numbered steps below are for the *separate HTTP/SQL service*. No remote hostname or login is involved in the stdio test; launching a command does not connect a commercial AI host.
+
 1. **For a protocol-only check:** run the [fictional-data preview](mcp-local-preview.md) or [three-client compatibility fixture](mcp-host-compatibility.md). Neither is the live scholarly index.
 2. **For real passages:** use the [closed-loop candidate acceptance test](../evaluation/mcp_candidate_smoke/README.md) on the explicitly permitted fixed-edition papers. For a small machine use the opt-in BM25 profile; no Qwen, ONNX weights or tokenizer is needed in its serving worker. The tested CLI listens on this computer only.
 3. Use an authorized client to list the two tools, search an English question and fetch a returned ID. Verify the exact text, attribution, edition and page before citing. A publisher link may point to a newer file. The optional [receipt](mcp-evidence-receipt.md) is an authenticated record of what the tool actually returned. A normal browser tab without its own authenticated session gets 401.

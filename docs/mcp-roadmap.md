@@ -6,6 +6,8 @@
 
 The separate [local operator workflow](mcp-operator.md) can grant a new explicitly approved excerpt, revoke or retire it, and replace a version transactionally on the isolated candidate database. It is not a normal MCP tool or a production intake pipeline. For up to 2,000 eligible rows an operator may explicitly select the [bounded BM25 profile](mcp-bounded-capacity.md); the default remains 500. A [matched-budget comparison](../evaluation/mcp_decomposed_search/RESULTS.md) found no complete multi-document evidence gain from splitting queries on its small test batch.
 
+The optional [local stdio profile](mcp-local-stdio.md) reuses the same two tools and evidence contract with a single-principal, operator-approved excerpt pack. Two Linux SDK runs each exercised 20 fictional and five permitted scholarly calls; no model, database or listener was used. It is not a web-host connector or an alternative to remote authentication.
+
 **Development branch:** `feature/mcp-server`. Retain the existing website and benchmark history; defer Solution Advisor development.
 
 ## 1. Product objective

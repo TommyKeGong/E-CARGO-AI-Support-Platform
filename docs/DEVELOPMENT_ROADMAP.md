@@ -12,6 +12,8 @@ This roadmap records what exists, what was verified, and what remains planned. A
 
 The [protected private candidate](mcp-candidate-runtime.md) serves versioned, explicitly export-approved evidence from a separate PostgreSQL/pgvector corpus. It implements read-only search/fetch; the user's AI host supplies the model. The ordinary reader cannot import or release documents. The [standalone synthetic preview](mcp-local-preview.md) remains available but is **not** the real-passage acceptance test.
 
+For a local desktop client that can launch its own process, [stdio with a single approved pack](mcp-local-stdio.md) uses the same two tools without running a database, HTTP server, issuer or model. Its included sample is fictional.
+
 **Verified:** pinned scholarly excerpts, real local Streamable HTTP/SDK clients, live access withdrawal, citation receipts, a loopback OAuth test-issuer flow and a separate local TLS proxy fixture. **Not verified or deployed:** the production paper index, a commercial AI host, actual IdP consent, public HTTPS, superior academic answers or a better default ranking policy. [First connection and owner decisions](mcp-first-connection.md) · [Four-paper retrieval results](../evaluation/mcp_multisource_retrieval/README.md) · [Scoped capacity limits](mcp-capacity.md). The original December 23 plan is retained below as history, not the current implementation status.
 
 ## Development direction - 2026-12-23: E-CARGO MCP Server
