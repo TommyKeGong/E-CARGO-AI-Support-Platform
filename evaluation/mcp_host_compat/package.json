@@ -1,0 +1,12 @@
+{
+  "name": "ecargo-mcp-private-sdk-smoke",
+  "version": "0.0.1",
+  "description": "Independent official TypeScript client for a disposable loopback fixture",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "mcp-sdk-legacy": "npm:@modelcontextprotocol/sdk@1.17.4"
+  }
+}

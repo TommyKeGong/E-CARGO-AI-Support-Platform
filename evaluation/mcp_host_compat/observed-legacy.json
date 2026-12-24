@@ -1,0 +1,60 @@
+{
+  "transport": "StreamableHTTPClientTransport",
+  "language": "TypeScript SDK / Node.js",
+  "sdkVersion": "1.17.4",
+  "sdkFlavor": "legacy",
+  "probeErrorCodes": [],
+  "nodeVersion": "v24.24.0",
+  "offeredProtocol": [
+    "2025-06-18"
+  ],
+  "negotiatedProtocol": [
+    "2025-06-18"
+  ],
+  "protocolVersionHeaders": [
+    "2025-06-18"
+  ],
+  "perRequestMetaVersions": [],
+  "serverInfo": {
+    "name": "E-CARGO Evidence",
+    "version": ""
+  },
+  "methods": [
+    "initialize",
+    "notifications/initialized",
+    "tools/list",
+    "tools/call"
+  ],
+  "tools": {
+    "search": {
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "outputSchema": true,
+      "argument": "query"
+    },
+    "fetch": {
+      "readOnly": true,
+      "destructive": false,
+      "openWorld": false,
+      "outputSchema": true,
+      "argument": "id"
+    }
+  },
+  "authenticatedToolCalls": 5,
+  "structuredAndTextJson": [
+    "search",
+    "fetch",
+    "no-hit"
+  ],
+  "returnedExcerptSha256": "9c6adb175d20c480a94132fab6bf40f947ec2c279f9855a14906eb0f616c9e85",
+  "canonicalCitationMetadata": true,
+  "deniedAndUnknownIdentical": true,
+  "noHit": 0,
+  "externalHostRequests": 0,
+  "generativeCalls": 0,
+  "python_mcp_version": "2.4.1",
+  "anonymous_http": 401,
+  "metadata_http": 200,
+  "fixture": "2 invented passages, no real documents"
+}
