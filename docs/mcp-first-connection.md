@@ -28,3 +28,6 @@ There is **no public MCP URL to paste yet**. A remote AI host cannot connect to 
 No model-provider key is needed for the evidence server's two tools. A hosted pilot **does** need a real login/consent route, proper network and data rights. Those are separate from LLM billing and separate from the current website.
 
 For a minimal professor-facing source package and three non-formula pilot questions, see the [faculty source and approval worksheet](mcp-founder-source-pilot.md). No contact or release is implied.
+
+
+A separately approved [private bibliography capability](../evaluation/mcp_available_sources/README.md) is optional on the protected server. Existing `search` and `fetch` remain the default. A bibliography card grants no permission to read or send a paper. For a first real pilot, select one approved host and one bounded recipient scope; a globally registered OAuth client is not itself a per-excerpt transfer grant.

@@ -1,0 +1,15 @@
+{
+  "score_script_sha256": "cc5ca4b00273628eab211b8da15b45bc584db15c0ab7b090a99407dd5228536f",
+  "qrels_sha256": "31d4b8f5e20add4e517e8e93d915b646b4c94879ccf1536a28a25bb82cc32b68",
+  "wire_first_sha256": "2cd8ab4cd160cb834a94bfbabf8b60dd47354a60437ec9a7bb6f735a4c33cf59",
+  "wire_replay_sha256": "2cd8ab4cd160cb834a94bfbabf8b60dd47354a60437ec9a7bb6f735a4c33cf59",
+  "score_first_sha256": "72bafc800bafeb13b121eaaaf0e56a754392364d99c7cedca117622824960d27",
+  "score_replay_sha256": "72bafc800bafeb13b121eaaaf0e56a754392364d99c7cedca117622824960d27",
+  "wire_bytes_equal": true,
+  "score_bytes_equal": true,
+  "row_summary_sha256": "0d9d1c8a1318f3c56761000e65e68c5277bb645b6e91ecd3a8e28c41a3ffb9eb",
+  "quality_wire_rows": 72,
+  "source_answerable_positive_families": 5,
+  "operator_external_transfer_authorization": false,
+  "provider_calls": 0
+}

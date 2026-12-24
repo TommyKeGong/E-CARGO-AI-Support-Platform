@@ -1,0 +1,2 @@
+# Preserve exact bytes of the frozen RFC 4180 export.
+row-summary.csv -text whitespace=cr-at-eol

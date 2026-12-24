@@ -1,0 +1,1743 @@
+{
+  "reviewer": "Independent AI reviewer, non-expert/non-human gold, blind to all P2 ranks",
+  "frozen_sha256": "6fe569e0d34dafcacb4d7bfa949a6a0a8a1191409c0edd573536ffcb1da2f5b7",
+  "approved_private_sha256": "539248c57850e9a28faae049c77b0355583c30d4f07e540c5d5e63fb62e48b32",
+  "source_pdf_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+  "source_review": "69 approved sentences read and exact original source span/metadata SHA verified, 15-page fixed PDF; original source claims checked. No external AI, rank or original body text copied into this report.",
+  "geometry": "PRIMARY requires all original normalized Unicode character positions continuously covered by same-page approved interval union; spaces included. A group requires every referenced interval in one OR alternative. SECONDARY sensitivity allows only whitespace gaps (all nonspace characters covered), listed separately. These lineage criteria are far stronger than actual semantic sufficiency; different corpus units imply different ceilings and denominators.",
+  "semantic": "Alternative evidence sets are OR of minimal sufficient alias sets (AND within set); preserve original narrow required claims. Broad B is only source-location diagnostic in primary protocol; exploratory minimum supports separately listed for qualitative follow-up, not primary grade, not evidence of comparative quality. Partial aliases not counted as complete. No inference that different parameter trends are same. Uncertain formal labels acknowledged. Qrels nonexhaustive AI labels.",
+  "budget": {
+    "source_oracle_spans": 18,
+    "approved_pool_spans": 69,
+    "top5_max_passages": 5,
+    "pack_max_passages": 3,
+    "pack_max_unicode_chars": 2400,
+    "minimum_rule": "Enumerate set-unions of all sufficient alternatives; shared passages count once. Missing groups are excluded from available-only minimum but force complete-oracle false."
+  },
+  "source_span_geometry": {
+    "S01": {
+      "physical_page": 2,
+      "start_char": 0,
+      "end_char": 434,
+      "total_chars": 434,
+      "covered_chars": 351,
+      "required_nonspace_chars": 368,
+      "covered_nonspace_chars": 300,
+      "complete_contiguous_char_coverage": false,
+      "complete_nonspace_coverage": false,
+      "intersecting_approved_ids": [
+        "gmraccf-p02-s002",
+        "gmraccf-p02-s003",
+        "gmraccf-p02-s004"
+      ],
+      "required_ids_if_complete_contiguous": [],
+      "required_ids_if_complete_nonspace": []
+    },
+    "S02": {
+      "physical_page": 2,
+      "start_char": 435,
+      "end_char": 905,
+      "total_chars": 470,
+      "covered_chars": 340,
+      "required_nonspace_chars": 400,
+      "covered_nonspace_chars": 290,
+      "complete_contiguous_char_coverage": false,
+      "complete_nonspace_coverage": false,
+      "intersecting_approved_ids": [
+        "gmraccf-p02-s005",
+        "gmraccf-p02-s007"
+      ],
+      "required_ids_if_complete_contiguous": [],
+      "required_ids_if_complete_nonspace": []
+    },
+    "S03": {
+      "physical_page": 2,
+      "start_char": 906,
+      "end_char": 1342,
+      "total_chars": 436,
+      "covered_chars": 434,
+      "required_nonspace_chars": 371,
+      "covered_nonspace_chars": 371,
+      "complete_contiguous_char_coverage": false,
+      "complete_nonspace_coverage": true,
+      "intersecting_approved_ids": [
+        "gmraccf-p02-s007",
+        "gmraccf-p02-s008",
+        "gmraccf-p02-s009"
+      ],
+      "required_ids_if_complete_contiguous": [],
+      "required_ids_if_complete_nonspace": [
+        "gmraccf-p02-s007",
+        "gmraccf-p02-s008",
+        "gmraccf-p02-s009"
+      ]
+    },
+    "S04": {
+      "physical_page": 2,
+      "start_char": 1343,
+      "end_char": 2144,
+      "total_chars": 801,
+      "covered_chars": 735,
+      "required_nonspace_chars": 684,
+      "covered_nonspace_chars": 631,
+      "complete_contiguous_char_coverage": false,
+      "complete_nonspace_coverage": false,
+      "intersecting_approved_ids": [
+        "gmraccf-p02-s010",
+        "gmraccf-p02-s011",
+        "gmraccf-p02-s012",
+        "gmraccf-p02-s013",
+        "gmraccf-p02-s014"
+      ],
+      "required_ids_if_complete_contiguous": [],
+      "required_ids_if_complete_nonspace": []
+    },
+    "S05": {
+      "physical_page": 6,
+      "start_char": 1815,
+      "end_char": 3014,
+      "total_chars": 1199,
+      "covered_chars": 792,
+      "required_nonspace_chars": 1016,
+      "covered_nonspace_chars": 674,
+      "complete_contiguous_char_coverage": false,
+      "complete_nonspace_coverage": false,
+      "intersecting_approved_ids": [
+        "gmraccf-p06-s007",
+        "gmraccf-p06-s009",
+        "gmraccf-p06-s010",
+        "gmraccf-p06-s011",
+        "gmraccf-p06-s013"
+      ],
+      "required_ids_if_complete_contiguous": [],
+      "required_ids_if_complete_nonspace": []
+    },
+    "S06": {
+      "physical_page": 6,
+      "start_char": 3040,
+      "end_char": 3538,
+      "total_chars": 498,
+      "covered_chars": 296,
+      "required_nonspace_chars": 424,
+      "covered_nonspace_chars": 253,
+      "complete_contiguous_char_coverage": false,
+      "complete_nonspace_coverage": false,
+      "intersecting_approved_ids": [
+        "gmraccf-p06-s016",
+        "gmraccf-p06-s017"
+      ],
+      "required_ids_if_complete_contiguous": [],
+      "required_ids_if_complete_nonspace": []
+    },
+    "S07": {
+      "physical_page": 7,
+      "start_char": 152,
+      "end_char": 372,
+      "total_chars": 220,
+      "covered_chars": 103,
+      "required_nonspace_chars": 189,
+      "covered_nonspace_chars": 88,
+      "complete_contiguous_char_coverage": false,
+      "complete_nonspace_coverage": false,
+      "intersecting_approved_ids": [
+        "gmraccf-p07-s004"
+      ],
+      "required_ids_if_complete_contiguous": [],
+      "required_ids_if_complete_nonspace": []
+    },
+    "S08": {
+      "physical_page": 7,
+      "start_char": 843,
+      "end_char": 1241,
+      "total_chars": 398,
+      "covered_chars": 0,
+      "required_nonspace_chars": 326,
+      "covered_nonspace_chars": 0,
+      "complete_contiguous_char_coverage": false,
+      "complete_nonspace_coverage": false,
+      "intersecting_approved_ids": [],
+      "required_ids_if_complete_contiguous": [],
+      "required_ids_if_complete_nonspace": []
+    },
+    "S09": {
+      "physical_page": 10,
+      "start_char": 3567,
+      "end_char": 3813,
+      "total_chars": 246,
+      "covered_chars": 192,
+      "required_nonspace_chars": 208,
+      "covered_nonspace_chars": 162,
+      "complete_contiguous_char_coverage": false,
+      "complete_nonspace_coverage": false,
+      "intersecting_approved_ids": [
+        "gmraccf-p10-s014"
+      ],
+      "required_ids_if_complete_contiguous": [],
+      "required_ids_if_complete_nonspace": []
+    },
+    "S10": {
+      "physical_page": 11,
+      "start_char": 0,
+      "end_char": 95,
+      "total_chars": 95,
+      "covered_chars": 0,
+      "required_nonspace_chars": 85,
+      "covered_nonspace_chars": 0,
+      "complete_contiguous_char_coverage": false,
+      "complete_nonspace_coverage": false,
+      "intersecting_approved_ids": [],
+      "required_ids_if_complete_contiguous": [],
+      "required_ids_if_complete_nonspace": []
+    },
+    "S11": {
+      "physical_page": 13,
+      "start_char": 1185,
+      "end_char": 1447,
+      "total_chars": 262,
+      "covered_chars": 212,
+      "required_nonspace_chars": 222,
+      "covered_nonspace_chars": 180,
+      "complete_contiguous_char_coverage": false,
+      "complete_nonspace_coverage": false,
+      "intersecting_approved_ids": [
+        "gmraccf-p13-s010",
+        "gmraccf-p13-s012"
+      ],
+      "required_ids_if_complete_contiguous": [],
+      "required_ids_if_complete_nonspace": []
+    },
+    "S12": {
+      "physical_page": 13,
+      "start_char": 1798,
+      "end_char": 2685,
+      "total_chars": 887,
+      "covered_chars": 273,
+      "required_nonspace_chars": 766,
+      "covered_nonspace_chars": 236,
+      "complete_contiguous_char_coverage": false,
+      "complete_nonspace_coverage": false,
+      "intersecting_approved_ids": [
+        "gmraccf-p13-s019",
+        "gmraccf-p13-s020"
+      ],
+      "required_ids_if_complete_contiguous": [],
+      "required_ids_if_complete_nonspace": []
+    },
+    "S13": {
+      "physical_page": 9,
+      "start_char": 3275,
+      "end_char": 3844,
+      "total_chars": 569,
+      "covered_chars": 186,
+      "required_nonspace_chars": 489,
+      "covered_nonspace_chars": 161,
+      "complete_contiguous_char_coverage": false,
+      "complete_nonspace_coverage": false,
+      "intersecting_approved_ids": [
+        "gmraccf-p09-s017"
+      ],
+      "required_ids_if_complete_contiguous": [],
+      "required_ids_if_complete_nonspace": []
+    },
+    "S14": {
+      "physical_page": 10,
+      "start_char": 136,
+      "end_char": 493,
+      "total_chars": 357,
+      "covered_chars": 126,
+      "required_nonspace_chars": 301,
+      "covered_nonspace_chars": 107,
+      "complete_contiguous_char_coverage": false,
+      "complete_nonspace_coverage": false,
+      "intersecting_approved_ids": [
+        "gmraccf-p10-s002"
+      ],
+      "required_ids_if_complete_contiguous": [],
+      "required_ids_if_complete_nonspace": []
+    },
+    "S15": {
+      "physical_page": 13,
+      "start_char": 3616,
+      "end_char": 3933,
+      "total_chars": 317,
+      "covered_chars": 316,
+      "required_nonspace_chars": 275,
+      "covered_nonspace_chars": 275,
+      "complete_contiguous_char_coverage": false,
+      "complete_nonspace_coverage": true,
+      "intersecting_approved_ids": [
+        "gmraccf-p13-s026",
+        "gmraccf-p13-s027"
+      ],
+      "required_ids_if_complete_contiguous": [],
+      "required_ids_if_complete_nonspace": [
+        "gmraccf-p13-s026",
+        "gmraccf-p13-s027"
+      ]
+    },
+    "S16": {
+      "physical_page": 13,
+      "start_char": 4043,
+      "end_char": 4164,
+      "total_chars": 121,
+      "covered_chars": 0,
+      "required_nonspace_chars": 103,
+      "covered_nonspace_chars": 0,
+      "complete_contiguous_char_coverage": false,
+      "complete_nonspace_coverage": false,
+      "intersecting_approved_ids": [],
+      "required_ids_if_complete_contiguous": [],
+      "required_ids_if_complete_nonspace": []
+    },
+    "S17": {
+      "physical_page": 13,
+      "start_char": 4348,
+      "end_char": 4432,
+      "total_chars": 84,
+      "covered_chars": 0,
+      "required_nonspace_chars": 75,
+      "covered_nonspace_chars": 0,
+      "complete_contiguous_char_coverage": false,
+      "complete_nonspace_coverage": false,
+      "intersecting_approved_ids": [],
+      "required_ids_if_complete_contiguous": [],
+      "required_ids_if_complete_nonspace": []
+    },
+    "S18": {
+      "physical_page": 8,
+      "start_char": 312,
+      "end_char": 618,
+      "total_chars": 306,
+      "covered_chars": 0,
+      "required_nonspace_chars": 264,
+      "covered_nonspace_chars": 0,
+      "complete_contiguous_char_coverage": false,
+      "complete_nonspace_coverage": false,
+      "intersecting_approved_ids": [],
+      "required_ids_if_complete_contiguous": [],
+      "required_ids_if_complete_nonspace": []
+    }
+  },
+  "questions": [
+    {
+      "id": "P2-01",
+      "family": "mapping",
+      "source_status": "complete",
+      "original_source_reference": [
+        {
+          "claim_id": "G1",
+          "target": "Manufacturers are agents and city dealers are roles; the allocation is many-to-many.",
+          "alternatives": [
+            [
+              "S01",
+              "S18"
+            ]
+          ]
+        },
+        {
+          "claim_id": "G2",
+          "target": "Market preferences differ and manufacturers can cooperate or compete; plain GMRA omits those relations, motivating the CCF extension.",
+          "alternatives": [
+            [
+              "S01",
+              "S11"
+            ],
+            [
+              "S01",
+              "S02",
+              "S05"
+            ]
+          ]
+        }
+      ],
+      "original_source_reference_oracle": {
+        "required_groups": 2,
+        "available_groups": 2,
+        "minimum_ids_cover_available": 3,
+        "minimum_chars_at_minimum_ids": 1002,
+        "minimum_chars_cover_available": 1002,
+        "ids_at_minimum_chars": 3,
+        "top5_complete_possible": true,
+        "pack_complete_possible": true,
+        "pack_available_possible": true,
+        "pack_oracle_witness": [
+          "S01",
+          "S11",
+          "S18"
+        ]
+      },
+      "strict_geometry_claims": [
+        {
+          "claim_id": "G1",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S01",
+                "S18"
+              ],
+              "not_covered_in_full": [
+                "S01",
+                "S18"
+              ]
+            }
+          ]
+        },
+        {
+          "claim_id": "G2",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S01",
+                "S11"
+              ],
+              "not_covered_in_full": [
+                "S01",
+                "S11"
+              ]
+            },
+            {
+              "source_spans": [
+                "S01",
+                "S02",
+                "S05"
+              ],
+              "not_covered_in_full": [
+                "S01",
+                "S02",
+                "S05"
+              ]
+            }
+          ]
+        }
+      ],
+      "strict_geometry_oracle": {
+        "required_groups": 2,
+        "available_groups": 0,
+        "minimum_ids_cover_available": 0,
+        "minimum_chars_at_minimum_ids": 0,
+        "minimum_chars_cover_available": 0,
+        "ids_at_minimum_chars": 0,
+        "top5_complete_possible": false,
+        "pack_complete_possible": false,
+        "pack_available_possible": false,
+        "pack_oracle_witness": null
+      },
+      "secondary_whitespace_geometry_claims": [
+        {
+          "claim_id": "G1",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S01",
+                "S18"
+              ],
+              "not_covered_in_full": [
+                "S01",
+                "S18"
+              ]
+            }
+          ]
+        },
+        {
+          "claim_id": "G2",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S01",
+                "S11"
+              ],
+              "not_covered_in_full": [
+                "S01",
+                "S11"
+              ]
+            },
+            {
+              "source_spans": [
+                "S01",
+                "S02",
+                "S05"
+              ],
+              "not_covered_in_full": [
+                "S01",
+                "S02",
+                "S05"
+              ]
+            }
+          ]
+        }
+      ],
+      "secondary_whitespace_geometry_oracle": {
+        "required_groups": 2,
+        "available_groups": 0,
+        "minimum_ids_cover_available": 0,
+        "minimum_chars_at_minimum_ids": 0,
+        "minimum_chars_cover_available": 0,
+        "ids_at_minimum_chars": 0,
+        "top5_complete_possible": false,
+        "pack_complete_possible": false,
+        "pack_available_possible": false,
+        "pack_oracle_witness": null
+      },
+      "semantic_narrow_claims": [
+        {
+          "claim_id": "G1",
+          "claim": "Manufacturers and city dealers are agents and roles in a many-to-many assignment.",
+          "alternatives": [
+            [
+              "gmraccf-p02-s002",
+              "gmraccf-p03-s004"
+            ]
+          ],
+          "note": "The first describes both directions of allocation; the second explicitly puts assigning urban dealerships to automakers into a role-assignment formalization, supporting the agent/role direction by inference. No approved sentence literally calls them agents and roles; stricter literal terminology remains a source gap.",
+          "partial_support_aliases": [],
+          "alias_pages": {
+            "gmraccf-p02-s002": 2,
+            "gmraccf-p03-s004": 3
+          }
+        },
+        {
+          "claim_id": "G2",
+          "claim": "Different preferences and business cooperation/competition require adding CCF to plain GMRA.",
+          "alternatives": [
+            [
+              "gmraccf-p02-s003",
+              "gmraccf-p02-s004",
+              "gmraccf-p13-s012"
+            ],
+            [
+              "gmraccf-p02-s003",
+              "gmraccf-p13-s010",
+              "gmraccf-p13-s012"
+            ]
+          ],
+          "note": "All three aspects of the author claim are jointly supported; do not conflate CCF and commercial-scale factors.",
+          "partial_support_aliases": [],
+          "alias_pages": {
+            "gmraccf-p02-s003": 2,
+            "gmraccf-p02-s004": 2,
+            "gmraccf-p13-s012": 13,
+            "gmraccf-p13-s010": 13
+          }
+        }
+      ],
+      "semantic_narrow_oracle": {
+        "required_groups": 2,
+        "available_groups": 2,
+        "minimum_ids_cover_available": 5,
+        "minimum_chars_at_minimum_ids": 728,
+        "minimum_chars_cover_available": 728,
+        "ids_at_minimum_chars": 5,
+        "top5_complete_possible": true,
+        "pack_complete_possible": false,
+        "pack_available_possible": false,
+        "pack_oracle_witness": null
+      },
+      "semantic_broad_exploratory_claims": [
+        {
+          "claim": "Beyond basic matching, automaker cooperation/conflict matters to allocation; many-to-many or heterogeneous preference context is useful.",
+          "alternatives": [
+            [
+              "gmraccf-p02-s004",
+              "gmraccf-p13-s012"
+            ],
+            [
+              "gmraccf-p13-s010",
+              "gmraccf-p13-s012"
+            ],
+            [
+              "gmraccf-p02-s004",
+              "gmraccf-p02-s005"
+            ],
+            [
+              "gmraccf-p02-s003",
+              "gmraccf-p02-s004",
+              "gmraccf-p02-s005"
+            ]
+          ],
+          "note": "Minimum broad why-response does not require reciting both formal agent/role labels.",
+          "partial_support_aliases": []
+        }
+      ],
+      "semantic_broad_exploratory_oracle": {
+        "required_groups": 1,
+        "available_groups": 1,
+        "minimum_ids_cover_available": 2,
+        "minimum_chars_at_minimum_ids": 184,
+        "minimum_chars_cover_available": 184,
+        "ids_at_minimum_chars": 2,
+        "top5_complete_possible": true,
+        "pack_complete_possible": true,
+        "pack_available_possible": true,
+        "pack_oracle_witness": [
+          "gmraccf-p02-s004",
+          "gmraccf-p13-s012"
+        ]
+      },
+      "broad_scope_note": "Broad prompt is a weaker/different natural facet; scores describe relevance of this article evidence, not an exclusive answer correctness test. P2-02/03 share narrow family but ask distinct broad facets."
+    },
+    {
+      "id": "P2-02",
+      "family": "incomplete-reports",
+      "source_status": "complete",
+      "original_source_reference": [
+        {
+          "claim_id": "G1",
+          "target": "Voluntary survey produces sparse, local, asymmetric observations.",
+          "alternatives": [
+            [
+              "S06"
+            ]
+          ]
+        },
+        {
+          "claim_id": "G2",
+          "target": "KD45 reasons about unobserved relationships using relation inference (transitivity and Euclidean property).",
+          "alternatives": [
+            [
+              "S07",
+              "S08"
+            ]
+          ]
+        },
+        {
+          "claim_id": "G3",
+          "target": "The KD45-only gain is not consistently stable in random experimental scenarios.",
+          "alternatives": [
+            [
+              "S09"
+            ]
+          ]
+        }
+      ],
+      "original_source_reference_oracle": {
+        "required_groups": 3,
+        "available_groups": 3,
+        "minimum_ids_cover_available": 4,
+        "minimum_chars_at_minimum_ids": 1362,
+        "minimum_chars_cover_available": 1362,
+        "ids_at_minimum_chars": 4,
+        "top5_complete_possible": true,
+        "pack_complete_possible": false,
+        "pack_available_possible": false,
+        "pack_oracle_witness": null
+      },
+      "strict_geometry_claims": [
+        {
+          "claim_id": "G1",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S06"
+              ],
+              "not_covered_in_full": [
+                "S06"
+              ]
+            }
+          ]
+        },
+        {
+          "claim_id": "G2",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S07",
+                "S08"
+              ],
+              "not_covered_in_full": [
+                "S07",
+                "S08"
+              ]
+            }
+          ]
+        },
+        {
+          "claim_id": "G3",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S09"
+              ],
+              "not_covered_in_full": [
+                "S09"
+              ]
+            }
+          ]
+        }
+      ],
+      "strict_geometry_oracle": {
+        "required_groups": 3,
+        "available_groups": 0,
+        "minimum_ids_cover_available": 0,
+        "minimum_chars_at_minimum_ids": 0,
+        "minimum_chars_cover_available": 0,
+        "ids_at_minimum_chars": 0,
+        "top5_complete_possible": false,
+        "pack_complete_possible": false,
+        "pack_available_possible": false,
+        "pack_oracle_witness": null
+      },
+      "secondary_whitespace_geometry_claims": [
+        {
+          "claim_id": "G1",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S06"
+              ],
+              "not_covered_in_full": [
+                "S06"
+              ]
+            }
+          ]
+        },
+        {
+          "claim_id": "G2",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S07",
+                "S08"
+              ],
+              "not_covered_in_full": [
+                "S07",
+                "S08"
+              ]
+            }
+          ]
+        },
+        {
+          "claim_id": "G3",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S09"
+              ],
+              "not_covered_in_full": [
+                "S09"
+              ]
+            }
+          ]
+        }
+      ],
+      "secondary_whitespace_geometry_oracle": {
+        "required_groups": 3,
+        "available_groups": 0,
+        "minimum_ids_cover_available": 0,
+        "minimum_chars_at_minimum_ids": 0,
+        "minimum_chars_cover_available": 0,
+        "ids_at_minimum_chars": 0,
+        "top5_complete_possible": false,
+        "pack_complete_possible": false,
+        "pack_available_possible": false,
+        "pack_oracle_witness": null
+      },
+      "semantic_narrow_claims": [
+        {
+          "claim_id": "G1",
+          "claim": "Voluntary questionnaire yields sparse, local and asymmetric relation observations.",
+          "alternatives": [],
+          "note": "P6 direct sentence omitted. A sparse matrix alone does not establish voluntary/local/asymmetric properties.",
+          "partial_support_aliases": [
+            "gmraccf-p06-s007"
+          ],
+          "alias_pages": {}
+        },
+        {
+          "claim_id": "G2",
+          "claim": "KD45 identifies unobserved relations using transitivity and Euclidean relation property.",
+          "alternatives": [],
+          "note": "The two formal/prose inference rules on p7 are absent. KD45 method and implicit cognitive CCFs are available, but do not establish both properties.",
+          "partial_support_aliases": [
+            "gmraccf-p01-s005",
+            "gmraccf-p02-s008",
+            "gmraccf-p02-s009",
+            "gmraccf-p07-s004"
+          ],
+          "alias_pages": {}
+        },
+        {
+          "claim_id": "G3",
+          "claim": "KD45-only completion does not consistently improve group performance stably in the reported scenario.",
+          "alternatives": [
+            [
+              "gmraccf-p10-s014"
+            ]
+          ],
+          "note": null,
+          "partial_support_aliases": [],
+          "alias_pages": {
+            "gmraccf-p10-s014": 10
+          }
+        }
+      ],
+      "semantic_narrow_oracle": {
+        "required_groups": 3,
+        "available_groups": 1,
+        "minimum_ids_cover_available": 1,
+        "minimum_chars_at_minimum_ids": 192,
+        "minimum_chars_cover_available": 192,
+        "ids_at_minimum_chars": 1,
+        "top5_complete_possible": false,
+        "pack_complete_possible": false,
+        "pack_available_possible": true,
+        "pack_oracle_witness": [
+          "gmraccf-p10-s014"
+        ]
+      },
+      "semantic_broad_exploratory_claims": [
+        {
+          "claim": "Infer potential/latent cooperation or conflict relations with KD45 logical reasoning.",
+          "alternatives": [
+            [
+              "gmraccf-p01-s005"
+            ],
+            [
+              "gmraccf-p02-s009"
+            ],
+            [
+              "gmraccf-p07-s004"
+            ],
+            [
+              "gmraccf-p06-s007",
+              "gmraccf-p02-s008"
+            ]
+          ],
+          "note": "Broad prompt does not ask for each exact inference axiom or experiment stability.",
+          "partial_support_aliases": []
+        }
+      ],
+      "semantic_broad_exploratory_oracle": {
+        "required_groups": 1,
+        "available_groups": 1,
+        "minimum_ids_cover_available": 1,
+        "minimum_chars_at_minimum_ids": 103,
+        "minimum_chars_cover_available": 103,
+        "ids_at_minimum_chars": 1,
+        "top5_complete_possible": true,
+        "pack_complete_possible": true,
+        "pack_available_possible": true,
+        "pack_oracle_witness": [
+          "gmraccf-p07-s004"
+        ]
+      },
+      "broad_scope_note": "Broad prompt is a weaker/different natural facet; scores describe relevance of this article evidence, not an exclusive answer correctness test. P2-02/03 share narrow family but ask distinct broad facets."
+    },
+    {
+      "id": "P2-03",
+      "family": "incomplete-reports",
+      "source_status": "complete",
+      "original_source_reference": [
+        {
+          "claim_id": "G1",
+          "target": "Voluntary survey produces sparse, local, asymmetric observations.",
+          "alternatives": [
+            [
+              "S06"
+            ]
+          ]
+        },
+        {
+          "claim_id": "G2",
+          "target": "KD45 reasons about unobserved relationships using relation inference (transitivity and Euclidean property).",
+          "alternatives": [
+            [
+              "S07",
+              "S08"
+            ]
+          ]
+        },
+        {
+          "claim_id": "G3",
+          "target": "The KD45-only gain is not consistently stable in random experimental scenarios.",
+          "alternatives": [
+            [
+              "S09"
+            ]
+          ]
+        }
+      ],
+      "original_source_reference_oracle": {
+        "required_groups": 3,
+        "available_groups": 3,
+        "minimum_ids_cover_available": 4,
+        "minimum_chars_at_minimum_ids": 1362,
+        "minimum_chars_cover_available": 1362,
+        "ids_at_minimum_chars": 4,
+        "top5_complete_possible": true,
+        "pack_complete_possible": false,
+        "pack_available_possible": false,
+        "pack_oracle_witness": null
+      },
+      "strict_geometry_claims": [
+        {
+          "claim_id": "G1",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S06"
+              ],
+              "not_covered_in_full": [
+                "S06"
+              ]
+            }
+          ]
+        },
+        {
+          "claim_id": "G2",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S07",
+                "S08"
+              ],
+              "not_covered_in_full": [
+                "S07",
+                "S08"
+              ]
+            }
+          ]
+        },
+        {
+          "claim_id": "G3",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S09"
+              ],
+              "not_covered_in_full": [
+                "S09"
+              ]
+            }
+          ]
+        }
+      ],
+      "strict_geometry_oracle": {
+        "required_groups": 3,
+        "available_groups": 0,
+        "minimum_ids_cover_available": 0,
+        "minimum_chars_at_minimum_ids": 0,
+        "minimum_chars_cover_available": 0,
+        "ids_at_minimum_chars": 0,
+        "top5_complete_possible": false,
+        "pack_complete_possible": false,
+        "pack_available_possible": false,
+        "pack_oracle_witness": null
+      },
+      "secondary_whitespace_geometry_claims": [
+        {
+          "claim_id": "G1",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S06"
+              ],
+              "not_covered_in_full": [
+                "S06"
+              ]
+            }
+          ]
+        },
+        {
+          "claim_id": "G2",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S07",
+                "S08"
+              ],
+              "not_covered_in_full": [
+                "S07",
+                "S08"
+              ]
+            }
+          ]
+        },
+        {
+          "claim_id": "G3",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S09"
+              ],
+              "not_covered_in_full": [
+                "S09"
+              ]
+            }
+          ]
+        }
+      ],
+      "secondary_whitespace_geometry_oracle": {
+        "required_groups": 3,
+        "available_groups": 0,
+        "minimum_ids_cover_available": 0,
+        "minimum_chars_at_minimum_ids": 0,
+        "minimum_chars_cover_available": 0,
+        "ids_at_minimum_chars": 0,
+        "top5_complete_possible": false,
+        "pack_complete_possible": false,
+        "pack_available_possible": false,
+        "pack_oracle_witness": null
+      },
+      "semantic_narrow_claims": [
+        {
+          "claim_id": "G1",
+          "claim": "Voluntary questionnaire yields sparse, local and asymmetric relation observations.",
+          "alternatives": [],
+          "note": "P6 direct sentence omitted. A sparse matrix alone does not establish voluntary/local/asymmetric properties.",
+          "partial_support_aliases": [
+            "gmraccf-p06-s007"
+          ],
+          "alias_pages": {}
+        },
+        {
+          "claim_id": "G2",
+          "claim": "KD45 identifies unobserved relations using transitivity and Euclidean relation property.",
+          "alternatives": [],
+          "note": "The two formal/prose inference rules on p7 are absent. KD45 method and implicit cognitive CCFs are available, but do not establish both properties.",
+          "partial_support_aliases": [
+            "gmraccf-p01-s005",
+            "gmraccf-p02-s008",
+            "gmraccf-p02-s009",
+            "gmraccf-p07-s004"
+          ],
+          "alias_pages": {}
+        },
+        {
+          "claim_id": "G3",
+          "claim": "KD45-only completion does not consistently improve group performance stably in the reported scenario.",
+          "alternatives": [
+            [
+              "gmraccf-p10-s014"
+            ]
+          ],
+          "note": null,
+          "partial_support_aliases": [],
+          "alias_pages": {
+            "gmraccf-p10-s014": 10
+          }
+        }
+      ],
+      "semantic_narrow_oracle": {
+        "required_groups": 3,
+        "available_groups": 1,
+        "minimum_ids_cover_available": 1,
+        "minimum_chars_at_minimum_ids": 192,
+        "minimum_chars_cover_available": 192,
+        "ids_at_minimum_chars": 1,
+        "top5_complete_possible": false,
+        "pack_complete_possible": false,
+        "pack_available_possible": true,
+        "pack_oracle_witness": [
+          "gmraccf-p10-s014"
+        ]
+      },
+      "semantic_broad_exploratory_claims": [
+        {
+          "claim": "The reported KD45 completion can improve performance but is not consistently stable, so not always better.",
+          "alternatives": [
+            [
+              "gmraccf-p10-s014"
+            ]
+          ],
+          "note": "Broad prompt asks reliability, not full survey mechanism or exact axioms.",
+          "partial_support_aliases": []
+        }
+      ],
+      "semantic_broad_exploratory_oracle": {
+        "required_groups": 1,
+        "available_groups": 1,
+        "minimum_ids_cover_available": 1,
+        "minimum_chars_at_minimum_ids": 192,
+        "minimum_chars_cover_available": 192,
+        "ids_at_minimum_chars": 1,
+        "top5_complete_possible": true,
+        "pack_complete_possible": true,
+        "pack_available_possible": true,
+        "pack_oracle_witness": [
+          "gmraccf-p10-s014"
+        ]
+      },
+      "broad_scope_note": "Broad prompt is a weaker/different natural facet; scores describe relevance of this article evidence, not an exclusive answer correctness test. P2-02/03 share narrow family but ask distinct broad facets."
+    },
+    {
+      "id": "P2-04",
+      "family": "partnership-history",
+      "source_status": "complete",
+      "original_source_reference": [
+        {
+          "claim_id": "G1",
+          "target": "Size of past manufacturer-dealer partnership affects supply/concessions and also price or inventory, beyond inter-manufacturer relationships.",
+          "alternatives": [
+            [
+              "S04",
+              "S12"
+            ]
+          ]
+        },
+        {
+          "claim_id": "G2",
+          "target": "Administrator adjusts relative influence of inter-manufacturer CCF and manufacturer-dealer cooperation scale according to commercial priorities and market preference.",
+          "alternatives": [
+            [
+              "S04"
+            ]
+          ]
+        }
+      ],
+      "original_source_reference_oracle": {
+        "required_groups": 2,
+        "available_groups": 2,
+        "minimum_ids_cover_available": 2,
+        "minimum_chars_at_minimum_ids": 1688,
+        "minimum_chars_cover_available": 1688,
+        "ids_at_minimum_chars": 2,
+        "top5_complete_possible": true,
+        "pack_complete_possible": true,
+        "pack_available_possible": true,
+        "pack_oracle_witness": [
+          "S04",
+          "S12"
+        ]
+      },
+      "strict_geometry_claims": [
+        {
+          "claim_id": "G1",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S04",
+                "S12"
+              ],
+              "not_covered_in_full": [
+                "S04",
+                "S12"
+              ]
+            }
+          ]
+        },
+        {
+          "claim_id": "G2",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S04"
+              ],
+              "not_covered_in_full": [
+                "S04"
+              ]
+            }
+          ]
+        }
+      ],
+      "strict_geometry_oracle": {
+        "required_groups": 2,
+        "available_groups": 0,
+        "minimum_ids_cover_available": 0,
+        "minimum_chars_at_minimum_ids": 0,
+        "minimum_chars_cover_available": 0,
+        "ids_at_minimum_chars": 0,
+        "top5_complete_possible": false,
+        "pack_complete_possible": false,
+        "pack_available_possible": false,
+        "pack_oracle_witness": null
+      },
+      "secondary_whitespace_geometry_claims": [
+        {
+          "claim_id": "G1",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S04",
+                "S12"
+              ],
+              "not_covered_in_full": [
+                "S04",
+                "S12"
+              ]
+            }
+          ]
+        },
+        {
+          "claim_id": "G2",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S04"
+              ],
+              "not_covered_in_full": [
+                "S04"
+              ]
+            }
+          ]
+        }
+      ],
+      "secondary_whitespace_geometry_oracle": {
+        "required_groups": 2,
+        "available_groups": 0,
+        "minimum_ids_cover_available": 0,
+        "minimum_chars_at_minimum_ids": 0,
+        "minimum_chars_cover_available": 0,
+        "ids_at_minimum_chars": 0,
+        "top5_complete_possible": false,
+        "pack_complete_possible": false,
+        "pack_available_possible": false,
+        "pack_oracle_witness": null
+      },
+      "semantic_narrow_claims": [
+        {
+          "claim_id": "G1",
+          "claim": "Historical bilateral scale affects concessions/supply and price/inventory separately from inter-manufacturer links.",
+          "alternatives": [
+            [
+              "gmraccf-p02-s011",
+              "gmraccf-p13-s019"
+            ],
+            [
+              "gmraccf-p02-s010",
+              "gmraccf-p02-s011",
+              "gmraccf-p13-s019"
+            ]
+          ],
+          "note": "The commercial concessions reason plus the price/inventory effect is supported; do not require the entirety of other introductory discussion.",
+          "partial_support_aliases": [],
+          "alias_pages": {
+            "gmraccf-p02-s011": 2,
+            "gmraccf-p13-s019": 13,
+            "gmraccf-p02-s010": 2
+          }
+        },
+        {
+          "claim_id": "G2",
+          "claim": "Adjust relative CCF and cooperation-scale weights based on commercial priorities and market preference.",
+          "alternatives": [
+            [
+              "gmraccf-p02-s013"
+            ],
+            [
+              "gmraccf-p02-s013",
+              "gmraccf-p02-s014"
+            ]
+          ],
+          "note": "p2 explicitly states assigning the two weights based on commercial support and market preferences; admin adjustment is a direct inference/next sentence.",
+          "partial_support_aliases": [],
+          "alias_pages": {
+            "gmraccf-p02-s013": 2,
+            "gmraccf-p02-s014": 2
+          }
+        }
+      ],
+      "semantic_narrow_oracle": {
+        "required_groups": 2,
+        "available_groups": 2,
+        "minimum_ids_cover_available": 3,
+        "minimum_chars_at_minimum_ids": 522,
+        "minimum_chars_cover_available": 522,
+        "ids_at_minimum_chars": 3,
+        "top5_complete_possible": true,
+        "pack_complete_possible": true,
+        "pack_available_possible": true,
+        "pack_oracle_witness": [
+          "gmraccf-p02-s011",
+          "gmraccf-p02-s013",
+          "gmraccf-p13-s019"
+        ]
+      },
+      "semantic_broad_exploratory_claims": [
+        {
+          "claim": "Historical partnership scale separately influences commercial supply, concessions, prices or inventory.",
+          "alternatives": [
+            [
+              "gmraccf-p02-s010"
+            ],
+            [
+              "gmraccf-p02-s011"
+            ],
+            [
+              "gmraccf-p13-s019"
+            ],
+            [
+              "gmraccf-p06-s009",
+              "gmraccf-p13-s019"
+            ]
+          ],
+          "note": "Broad why-question does not require a weighting method.",
+          "partial_support_aliases": []
+        }
+      ],
+      "semantic_broad_exploratory_oracle": {
+        "required_groups": 1,
+        "available_groups": 1,
+        "minimum_ids_cover_available": 1,
+        "minimum_chars_at_minimum_ids": 148,
+        "minimum_chars_cover_available": 148,
+        "ids_at_minimum_chars": 1,
+        "top5_complete_possible": true,
+        "pack_complete_possible": true,
+        "pack_available_possible": true,
+        "pack_oracle_witness": [
+          "gmraccf-p02-s011"
+        ]
+      },
+      "broad_scope_note": "Broad prompt is a weaker/different natural facet; scores describe relevance of this article evidence, not an exclusive answer correctness test. P2-02/03 share narrow family but ask distinct broad facets."
+    },
+    {
+      "id": "P2-05",
+      "family": "policy-strictness",
+      "source_status": "complete",
+      "original_source_reference": [
+        {
+          "claim_id": "G1",
+          "target": "Higher selectivity/cooperation coefficient produced lower group performance under the reported semantic-adjustment experiment; result is contextual, not universal.",
+          "alternatives": [
+            [
+              "S13"
+            ]
+          ]
+        },
+        {
+          "claim_id": "G2",
+          "target": "Changing the relationship cutoff lets administrators configure a more aggressive/open or conservative allocation policy.",
+          "alternatives": [
+            [
+              "S13"
+            ]
+          ]
+        }
+      ],
+      "original_source_reference_oracle": {
+        "required_groups": 2,
+        "available_groups": 2,
+        "minimum_ids_cover_available": 1,
+        "minimum_chars_at_minimum_ids": 569,
+        "minimum_chars_cover_available": 569,
+        "ids_at_minimum_chars": 1,
+        "top5_complete_possible": true,
+        "pack_complete_possible": true,
+        "pack_available_possible": true,
+        "pack_oracle_witness": [
+          "S13"
+        ]
+      },
+      "strict_geometry_claims": [
+        {
+          "claim_id": "G1",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S13"
+              ],
+              "not_covered_in_full": [
+                "S13"
+              ]
+            }
+          ]
+        },
+        {
+          "claim_id": "G2",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S13"
+              ],
+              "not_covered_in_full": [
+                "S13"
+              ]
+            }
+          ]
+        }
+      ],
+      "strict_geometry_oracle": {
+        "required_groups": 2,
+        "available_groups": 0,
+        "minimum_ids_cover_available": 0,
+        "minimum_chars_at_minimum_ids": 0,
+        "minimum_chars_cover_available": 0,
+        "ids_at_minimum_chars": 0,
+        "top5_complete_possible": false,
+        "pack_complete_possible": false,
+        "pack_available_possible": false,
+        "pack_oracle_witness": null
+      },
+      "secondary_whitespace_geometry_claims": [
+        {
+          "claim_id": "G1",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S13"
+              ],
+              "not_covered_in_full": [
+                "S13"
+              ]
+            }
+          ]
+        },
+        {
+          "claim_id": "G2",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S13"
+              ],
+              "not_covered_in_full": [
+                "S13"
+              ]
+            }
+          ]
+        }
+      ],
+      "secondary_whitespace_geometry_oracle": {
+        "required_groups": 2,
+        "available_groups": 0,
+        "minimum_ids_cover_available": 0,
+        "minimum_chars_at_minimum_ids": 0,
+        "minimum_chars_cover_available": 0,
+        "ids_at_minimum_chars": 0,
+        "top5_complete_possible": false,
+        "pack_complete_possible": false,
+        "pack_available_possible": false,
+        "pack_oracle_witness": null
+      },
+      "semantic_narrow_claims": [
+        {
+          "claim_id": "G1",
+          "claim": "Higher cooperation coefficient/selectivity decreased performance in the reported semantic-adjustment setting.",
+          "alternatives": [],
+          "note": "The p9 result sentence is omitted. p8-s015 describes changing the weight of CCFs, a different parameter, and cannot substitute.",
+          "partial_support_aliases": [],
+          "alias_pages": {}
+        },
+        {
+          "claim_id": "G2",
+          "claim": "Adjust threshold to select aggressive/open or conservative policy.",
+          "alternatives": [
+            [
+              "gmraccf-p09-s017"
+            ],
+            [
+              "gmraccf-p04-s013",
+              "gmraccf-p02-s017"
+            ]
+          ],
+          "note": "Direct threshold policy statement on p9 or joint operational description.",
+          "partial_support_aliases": [],
+          "alias_pages": {
+            "gmraccf-p09-s017": 9,
+            "gmraccf-p04-s013": 4,
+            "gmraccf-p02-s017": 2
+          }
+        }
+      ],
+      "semantic_narrow_oracle": {
+        "required_groups": 2,
+        "available_groups": 1,
+        "minimum_ids_cover_available": 1,
+        "minimum_chars_at_minimum_ids": 186,
+        "minimum_chars_cover_available": 186,
+        "ids_at_minimum_chars": 1,
+        "top5_complete_possible": false,
+        "pack_complete_possible": false,
+        "pack_available_possible": true,
+        "pack_oracle_witness": [
+          "gmraccf-p09-s017"
+        ]
+      },
+      "semantic_broad_exploratory_claims": [
+        {
+          "claim": "Managers tune cooperation threshold for more open/aggressive or conservative policy.",
+          "alternatives": [
+            [
+              "gmraccf-p09-s017"
+            ],
+            [
+              "gmraccf-p04-s013",
+              "gmraccf-p02-s017"
+            ]
+          ],
+          "note": null,
+          "partial_support_aliases": []
+        },
+        {
+          "claim": "Relationship between stricter threshold and resulting group performance in this study.",
+          "alternatives": [],
+          "note": "Direction of threshold effect omitted; distinct CCF-vs-CS weight trend cannot establish effect of a threshold.",
+          "partial_support_aliases": []
+        }
+      ],
+      "semantic_broad_exploratory_oracle": {
+        "required_groups": 2,
+        "available_groups": 1,
+        "minimum_ids_cover_available": 1,
+        "minimum_chars_at_minimum_ids": 186,
+        "minimum_chars_cover_available": 186,
+        "ids_at_minimum_chars": 1,
+        "top5_complete_possible": false,
+        "pack_complete_possible": false,
+        "pack_available_possible": true,
+        "pack_oracle_witness": [
+          "gmraccf-p09-s017"
+        ]
+      },
+      "broad_scope_note": "Broad prompt is a weaker/different natural facet; scores describe relevance of this article evidence, not an exclusive answer correctness test. P2-02/03 share narrow family but ask distinct broad facets."
+    },
+    {
+      "id": "P2-06",
+      "family": "validation-limits",
+      "source_status": "complete",
+      "original_source_reference": [
+        {
+          "claim_id": "G1",
+          "target": "Validation rests on an illustrative case and randomized simulation, not a demonstrated live deployment.",
+          "alternatives": [
+            [
+              "S14",
+              "S15"
+            ]
+          ]
+        },
+        {
+          "claim_id": "G2",
+          "target": "Proposed future work includes more systematic indicator-based collection of compact cooperation/conflict matrix and finding Nash equilibrium.",
+          "alternatives": [
+            [
+              "S16",
+              "S17"
+            ]
+          ]
+        }
+      ],
+      "original_source_reference_oracle": {
+        "required_groups": 2,
+        "available_groups": 2,
+        "minimum_ids_cover_available": 4,
+        "minimum_chars_at_minimum_ids": 879,
+        "minimum_chars_cover_available": 879,
+        "ids_at_minimum_chars": 4,
+        "top5_complete_possible": true,
+        "pack_complete_possible": false,
+        "pack_available_possible": false,
+        "pack_oracle_witness": null
+      },
+      "strict_geometry_claims": [
+        {
+          "claim_id": "G1",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S14",
+                "S15"
+              ],
+              "not_covered_in_full": [
+                "S14",
+                "S15"
+              ]
+            }
+          ]
+        },
+        {
+          "claim_id": "G2",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S16",
+                "S17"
+              ],
+              "not_covered_in_full": [
+                "S16",
+                "S17"
+              ]
+            }
+          ]
+        }
+      ],
+      "strict_geometry_oracle": {
+        "required_groups": 2,
+        "available_groups": 0,
+        "minimum_ids_cover_available": 0,
+        "minimum_chars_at_minimum_ids": 0,
+        "minimum_chars_cover_available": 0,
+        "ids_at_minimum_chars": 0,
+        "top5_complete_possible": false,
+        "pack_complete_possible": false,
+        "pack_available_possible": false,
+        "pack_oracle_witness": null
+      },
+      "secondary_whitespace_geometry_claims": [
+        {
+          "claim_id": "G1",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S14",
+                "S15"
+              ],
+              "not_covered_in_full": [
+                "S14"
+              ]
+            }
+          ]
+        },
+        {
+          "claim_id": "G2",
+          "alternatives": [],
+          "incomplete_reference_alternatives": [
+            {
+              "source_spans": [
+                "S16",
+                "S17"
+              ],
+              "not_covered_in_full": [
+                "S16",
+                "S17"
+              ]
+            }
+          ]
+        }
+      ],
+      "secondary_whitespace_geometry_oracle": {
+        "required_groups": 2,
+        "available_groups": 0,
+        "minimum_ids_cover_available": 0,
+        "minimum_chars_at_minimum_ids": 0,
+        "minimum_chars_cover_available": 0,
+        "ids_at_minimum_chars": 0,
+        "top5_complete_possible": false,
+        "pack_complete_possible": false,
+        "pack_available_possible": false,
+        "pack_oracle_witness": null
+      },
+      "semantic_narrow_claims": [
+        {
+          "claim_id": "G1",
+          "claim": "Illustrative example and randomized simulation, not actual field validation.",
+          "alternatives": [],
+          "note": "Approved abstract/conclusion describe example and large-scale simulation, but randomized methodology sentence S14 starts before the only approved p10 hardware sentence. The weaker example+simulation claim is directly available; do not claim randomization from receipt alone. No controlled live profit evidence.",
+          "partial_support_aliases": [
+            "gmraccf-p01-s008",
+            "gmraccf-p13-s026",
+            "gmraccf-p13-s027"
+          ],
+          "alias_pages": {}
+        },
+        {
+          "claim_id": "G2",
+          "claim": "Future work more scientific indicator-based CCF collection and finding Nash equilibrium.",
+          "alternatives": [],
+          "note": "Both p13 future-work bullet points are omitted from the approved sentences.",
+          "partial_support_aliases": [],
+          "alias_pages": {}
+        }
+      ],
+      "semantic_narrow_oracle": {
+        "required_groups": 2,
+        "available_groups": 0,
+        "minimum_ids_cover_available": 0,
+        "minimum_chars_at_minimum_ids": 0,
+        "minimum_chars_cover_available": 0,
+        "ids_at_minimum_chars": 0,
+        "top5_complete_possible": false,
+        "pack_complete_possible": false,
+        "pack_available_possible": false,
+        "pack_oracle_witness": null
+      },
+      "semantic_broad_exploratory_claims": [
+        {
+          "claim": "Evidence for practicability in this paper comprises illustrative example and simulation, not a completed controlled deployment.",
+          "alternatives": [
+            [
+              "gmraccf-p13-s026",
+              "gmraccf-p01-s008"
+            ],
+            [
+              "gmraccf-p13-s026",
+              "gmraccf-p13-s027"
+            ]
+          ],
+          "note": "Broad generic validation question can also be answered by sound general research methodology, not necessarily source excerpts; this labels article-specific evidence exposure only.",
+          "partial_support_aliases": []
+        },
+        {
+          "claim": "Paper-specific remaining/future research direction.",
+          "alternatives": [],
+          "note": "Specific proposed CCF index method and equilibrium work are omitted. Broad hypothetical could invite other general research gaps; lack of this group is not a judgment of any actual answer.",
+          "partial_support_aliases": []
+        }
+      ],
+      "semantic_broad_exploratory_oracle": {
+        "required_groups": 2,
+        "available_groups": 1,
+        "minimum_ids_cover_available": 2,
+        "minimum_chars_at_minimum_ids": 266,
+        "minimum_chars_cover_available": 266,
+        "ids_at_minimum_chars": 2,
+        "top5_complete_possible": false,
+        "pack_complete_possible": false,
+        "pack_available_possible": true,
+        "pack_oracle_witness": [
+          "gmraccf-p01-s008",
+          "gmraccf-p13-s026"
+        ]
+      },
+      "broad_scope_note": "Broad prompt is a weaker/different natural facet; scores describe relevance of this article evidence, not an exclusive answer correctness test. P2-02/03 share narrow family but ask distinct broad facets."
+    },
+    {
+      "id": "P2-07",
+      "family": "missing-field-effect",
+      "source_status": "not-supported-in-this-paper",
+      "scope_boundary_summary": "Paper reports an example and large-scale randomized simulations; no verified numerical annual dealer-profit field effect.",
+      "original_boundary_spans": [
+        "S14",
+        "S15"
+      ],
+      "approved_boundary_alternatives": [
+        [
+          "gmraccf-p01-s008",
+          "gmraccf-p13-s026"
+        ],
+        [
+          "gmraccf-p13-s026",
+          "gmraccf-p13-s027"
+        ]
+      ],
+      "broad_scope_note": "Generic broad wording is not bound to this DOI; output candidates do not establish hallucination or impossibility elsewhere. No answer quality score."
+    },
+    {
+      "id": "P2-08",
+      "family": "future-equilibrium",
+      "source_status": "not-supported-in-this-paper",
+      "scope_boundary_summary": "Finding Nash equilibrium is explicitly future work, not a computed and empirically verified result.",
+      "original_boundary_spans": [
+        "S17"
+      ],
+      "approved_boundary_alternatives": [],
+      "broad_scope_note": "Generic broad wording is not bound to this DOI; output candidates do not establish hallucination or impossibility elsewhere. No answer quality score."
+    }
+  ]
+}

@@ -79,3 +79,14 @@ Default N1 synthetic guidance trace reproduced byte-identical; existing candidat
 protected, wire and stdio-pack regressions: 18 passed. Results scoped solely to
 the isolated fixture; not deployed, not a new tool, no host-level capability
 or live commercial-UI claim.
+
+Final maintainability pass: the manifest reader now applies the stdio pack's
+stable-read convention with before/after descriptor stat and current-path
+non-following stat, matching identity, size, timestamps, mode and owner;
+strict UTF-8 and size bounds apply. An ordinary deterministic atomic operator
+replacement during a read is rejected, and the next complete replacement
+reads successfully; malformed UTF-8 is rejected. The final formatted and
+lint-clean candidate is verified by final-stable.json, which repeats the
+real PG/SDK legacy+modern authorization, revocation, failure/recovery and
+raw-wire cache checks. All 18 existing regressions passed after this edit.
+This does not recall already-delivered data or establish host cache behavior.
