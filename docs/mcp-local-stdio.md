@@ -168,3 +168,5 @@ References: [Codex/ChatGPT MCP setup](https://learn.chatgpt.com/docs/extend/mcp?
 
 See [repeatable runner](../evaluation/mcp_stdio_pack/README.md) and
 [observed results](../evaluation/mcp_stdio_pack/observed.json).
+
+To try two actual E-CARGO paper excerpts without a network call, follow the [offline licensed-paper preparation workflow](../evaluation/mcp_local_paper_trial/README.md). It reconstructs two specific approved excerpts from separately obtained files and never includes article text in the portable distribution.

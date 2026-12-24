@@ -1,0 +1,33 @@
+{
+  "mode": "pack-written",
+  "external_transfer_reviewed": true,
+  "metadata_sha256": "322fef5a108270bb4612baa393a35a458284fe7613eac6ec15bea1b079f214bb",
+  "extractor": "pypdf 6.21.4",
+  "passages": [
+    {
+      "doi": "10.3390/app162010298",
+      "edition_sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "evidence_id": "ev1_c4c94c847dcee50e9af085ded02d00dcd06d2b090712a86dcfa9ca53e6ca926f",
+      "excerpt_sha256": "9f26eacd274217868f5d1260487a9b3719f3d668d66196f59fca6d670e008c98",
+      "pdf_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "doi": "10.3390/buildings13020482",
+      "edition_sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "evidence_id": "ev1_4e2f9b17c1f2dba32b3332edbfd996ed1f3cb0df0e9bf43c6f666134cae64f6d",
+      "excerpt_sha256": "8b042ce513a92b8f8077f2bfeafa52611145d48b55eb7ed8cdc9628077f670a9",
+      "pdf_page": 1,
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "model_provider_calls": 0,
+  "sdk_tool_calls": 5,
+  "dry_run_no_write_no_body": true,
+  "missing_review_denied": true,
+  "wrong_edition_denied": true,
+  "existing_output_unchanged": true,
+  "temporary_pack_deleted": true,
+  "network": false,
+  "platform": "linux"
+}
