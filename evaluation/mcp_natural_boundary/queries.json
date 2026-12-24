@@ -1,0 +1,50 @@
+[
+  {
+    "id": "N01",
+    "question": "Why might adaptive group role assignment help reduce project completion time?"
+  },
+  {
+    "id": "N02",
+    "question": "How does the adaptive group role assignment method determine when roles should be reassigned?"
+  },
+  {
+    "id": "N03",
+    "question": "How do the authors evaluate whether their assignment method reduces project makespan?"
+  },
+  {
+    "id": "N04",
+    "question": "What assumptions about project tasks and team members does the proposed assignment method make?"
+  },
+  {
+    "id": "N05",
+    "question": "How do the authors define privacy risk and benefit in multiprovision cloud service composition?"
+  },
+  {
+    "id": "N06",
+    "question": "How does the proposed service selection method handle trade-offs between privacy risk and benefit?"
+  },
+  {
+    "id": "N07",
+    "question": "How was the proposed cloud service selection approach evaluated?"
+  },
+  {
+    "id": "N08",
+    "question": "Does the proposed service selection approach account for differences in users' privacy preferences?"
+  },
+  {
+    "id": "N09",
+    "question": "What equipment maintenance scheduling problem are the authors trying to solve in cloud manufacturing?"
+  },
+  {
+    "id": "N10",
+    "question": "What factors determine resource prices in the proposed dynamic pricing model?"
+  },
+  {
+    "id": "N11",
+    "question": "How does dynamic pricing influence equipment maintenance resource allocation?"
+  },
+  {
+    "id": "N12",
+    "question": "What evidence do the authors provide to evaluate the effectiveness of their maintenance scheduling method?"
+  }
+]

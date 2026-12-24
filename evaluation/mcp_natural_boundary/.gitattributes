@@ -1,0 +1,3 @@
+# Frozen protocol and query identity must not vary with checkout platform.
+*.json text eol=lf
+PROTOCOL.md text eol=lf
