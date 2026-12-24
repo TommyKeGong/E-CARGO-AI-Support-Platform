@@ -1,0 +1,264 @@
+{
+  "build_python": "3.12.16",
+  "first": {
+    "manifest": {
+      "files": {
+        "__init__.py": {
+          "git_blob_sha256": "0f19433bced473222e467d312f9f3012e21a67e01c4c3ac4f8f75047ea665a56",
+          "packaged_sha256": "0f19433bced473222e467d312f9f3012e21a67e01c4c3ac4f8f75047ea665a56"
+        },
+        "available_sources.py": {
+          "git_blob_sha256": "70521c0c57f1e478cfb0a71e293915a976740542664600f32eb039a2e53d00f5",
+          "packaged_sha256": "70521c0c57f1e478cfb0a71e293915a976740542664600f32eb039a2e53d00f5"
+        },
+        "candidate_runtime.py": {
+          "git_blob_sha256": "bda3c346d77f8301e916d41d7f90f4e0e39700ced556fc1bbe6098f24517c918",
+          "packaged_sha256": "bda3c346d77f8301e916d41d7f90f4e0e39700ced556fc1bbe6098f24517c918"
+        },
+        "excerpt_embeddings.py": {
+          "git_blob_sha256": "de627e0f2bc3278d79b459416b298336500b9b34c0943f1bcd9667286f8d59d7",
+          "packaged_sha256": "de627e0f2bc3278d79b459416b298336500b9b34c0943f1bcd9667286f8d59d7"
+        },
+        "identifiers.py": {
+          "git_blob_sha256": "a23c90071596351046fac2372956cfea3446af5646fd74f5ca07b24db448cc1e",
+          "packaged_sha256": "a23c90071596351046fac2372956cfea3446af5646fd74f5ca07b24db448cc1e"
+        },
+        "issuer_introspection.py": {
+          "git_blob_sha256": "95b38f7334086773c55a89629d489c621747a88165abb96b4ebd658bb0383455",
+          "packaged_sha256": "95b38f7334086773c55a89629d489c621747a88165abb96b4ebd658bb0383455"
+        },
+        "listing_locations.py": {
+          "git_blob_sha256": "a01e22b3c8921b3d64b46175bbae1db078c87b5fded18ea07a37be8d60134a0d",
+          "packaged_sha256": "a01e22b3c8921b3d64b46175bbae1db078c87b5fded18ea07a37be8d60134a0d"
+        },
+        "managed_runtime.py": {
+          "git_blob_sha256": "7c8c9b690714ec570150fa52ac8138b5e7404bf68dcf6c5c03deba0799dee228",
+          "packaged_sha256": "7c8c9b690714ec570150fa52ac8138b5e7404bf68dcf6c5c03deba0799dee228"
+        },
+        "mcp_adapter.py": {
+          "git_blob_sha256": "a726511ad07dcbd9a92e961fbe4f3952eb653886683169896e4ae67698115021",
+          "packaged_sha256": "a726511ad07dcbd9a92e961fbe4f3952eb653886683169896e4ae67698115021"
+        },
+        "models.py": {
+          "git_blob_sha256": "40df913f83fedc8561c9404334bb26c240fd470db821a1a08f60768376555e09",
+          "packaged_sha256": "2521a00b87b9a05cbec475860e79f3fb9c248b7aefefafc8dfe472af8f700040"
+        },
+        "onnx_encoder.py": {
+          "git_blob_sha256": "74458c763de0ef842760bb8279e716d68bb7a4bbf60d6b34fae8abe6861e43cc",
+          "packaged_sha256": "74458c763de0ef842760bb8279e716d68bb7a4bbf60d6b34fae8abe6861e43cc"
+        },
+        "operator_input.py": {
+          "git_blob_sha256": "6a390d1a956d1dc99ccfee0ca5163e5d48b5782cc7689f37f77d8b5a9c12ca07",
+          "packaged_sha256": "6a390d1a956d1dc99ccfee0ca5163e5d48b5782cc7689f37f77d8b5a9c12ca07"
+        },
+        "protected.py": {
+          "git_blob_sha256": "4657dc367c1efdf1455741c9fd39419cbec9048f2417dc0a2fb63d5c15a38046",
+          "packaged_sha256": "4657dc367c1efdf1455741c9fd39419cbec9048f2417dc0a2fb63d5c15a38046"
+        },
+        "receipts.py": {
+          "git_blob_sha256": "1a78d6527091ff52a3bdf640138e033c7ce766b4bc9517633681cfa7e478d3f7",
+          "packaged_sha256": "1a78d6527091ff52a3bdf640138e033c7ce766b4bc9517633681cfa7e478d3f7"
+        },
+        "recipient_access.py": {
+          "git_blob_sha256": "e3166a8715fb8ee78bcf1b6c240eef34d44fe59e2b2b752f74a65a2d63891bc8",
+          "packaged_sha256": "e3166a8715fb8ee78bcf1b6c240eef34d44fe59e2b2b752f74a65a2d63891bc8"
+        },
+        "sections.py": {
+          "git_blob_sha256": "c1b00f514af911761d85039570c8969dc40527bcfd8a47368c0a499d3762b434",
+          "packaged_sha256": "f268bc07202b158e20f696282a673023d28034310591a547c7ce0dc7536bc91a"
+        },
+        "service.py": {
+          "git_blob_sha256": "c8e5338643a33e4ca2896fbe150f1616ddaefdcabd72034a4a000779c174973c",
+          "packaged_sha256": "c8e5338643a33e4ca2896fbe150f1616ddaefdcabd72034a4a000779c174973c"
+        },
+        "sql_repository.py": {
+          "git_blob_sha256": "3901998358bd44b82b95db17daffe46978881a2e31573296045053e03a289632",
+          "packaged_sha256": "b863bd88022c2dbbc04993f1c3bd13ec02351bd8524ffe4e98df0327d7eb675f"
+        }
+      },
+      "source_commit": "09e46d787781fd713616ff5308bc1e2f6920fdb5",
+      "template_sha256": "d633af91e2ac5df9b838dcfbaba9f10b9a4977a7bfcc3eb9d7547be8ac588885"
+    },
+    "name": "ecargo_evidence_server-1.0.0+git.09e46d787781-py3-none-any.whl",
+    "sha256": "1b5492c197ac860b687cab496a591ffd25b0f977e10aa0375d35e5cc82990457",
+    "size_bytes": 62929,
+    "source_manifest_sha256": "8f66231dc3ac5dd133537336df2d8d4fd54408952c591e198e1cfb88c22d368f"
+  },
+  "historical_template_same": true,
+  "independent_replay": {
+    "manifest": {
+      "files": {
+        "__init__.py": {
+          "git_blob_sha256": "0f19433bced473222e467d312f9f3012e21a67e01c4c3ac4f8f75047ea665a56",
+          "packaged_sha256": "0f19433bced473222e467d312f9f3012e21a67e01c4c3ac4f8f75047ea665a56"
+        },
+        "available_sources.py": {
+          "git_blob_sha256": "70521c0c57f1e478cfb0a71e293915a976740542664600f32eb039a2e53d00f5",
+          "packaged_sha256": "70521c0c57f1e478cfb0a71e293915a976740542664600f32eb039a2e53d00f5"
+        },
+        "candidate_runtime.py": {
+          "git_blob_sha256": "bda3c346d77f8301e916d41d7f90f4e0e39700ced556fc1bbe6098f24517c918",
+          "packaged_sha256": "bda3c346d77f8301e916d41d7f90f4e0e39700ced556fc1bbe6098f24517c918"
+        },
+        "excerpt_embeddings.py": {
+          "git_blob_sha256": "de627e0f2bc3278d79b459416b298336500b9b34c0943f1bcd9667286f8d59d7",
+          "packaged_sha256": "de627e0f2bc3278d79b459416b298336500b9b34c0943f1bcd9667286f8d59d7"
+        },
+        "identifiers.py": {
+          "git_blob_sha256": "a23c90071596351046fac2372956cfea3446af5646fd74f5ca07b24db448cc1e",
+          "packaged_sha256": "a23c90071596351046fac2372956cfea3446af5646fd74f5ca07b24db448cc1e"
+        },
+        "issuer_introspection.py": {
+          "git_blob_sha256": "95b38f7334086773c55a89629d489c621747a88165abb96b4ebd658bb0383455",
+          "packaged_sha256": "95b38f7334086773c55a89629d489c621747a88165abb96b4ebd658bb0383455"
+        },
+        "listing_locations.py": {
+          "git_blob_sha256": "a01e22b3c8921b3d64b46175bbae1db078c87b5fded18ea07a37be8d60134a0d",
+          "packaged_sha256": "a01e22b3c8921b3d64b46175bbae1db078c87b5fded18ea07a37be8d60134a0d"
+        },
+        "managed_runtime.py": {
+          "git_blob_sha256": "7c8c9b690714ec570150fa52ac8138b5e7404bf68dcf6c5c03deba0799dee228",
+          "packaged_sha256": "7c8c9b690714ec570150fa52ac8138b5e7404bf68dcf6c5c03deba0799dee228"
+        },
+        "mcp_adapter.py": {
+          "git_blob_sha256": "a726511ad07dcbd9a92e961fbe4f3952eb653886683169896e4ae67698115021",
+          "packaged_sha256": "a726511ad07dcbd9a92e961fbe4f3952eb653886683169896e4ae67698115021"
+        },
+        "models.py": {
+          "git_blob_sha256": "40df913f83fedc8561c9404334bb26c240fd470db821a1a08f60768376555e09",
+          "packaged_sha256": "2521a00b87b9a05cbec475860e79f3fb9c248b7aefefafc8dfe472af8f700040"
+        },
+        "onnx_encoder.py": {
+          "git_blob_sha256": "74458c763de0ef842760bb8279e716d68bb7a4bbf60d6b34fae8abe6861e43cc",
+          "packaged_sha256": "74458c763de0ef842760bb8279e716d68bb7a4bbf60d6b34fae8abe6861e43cc"
+        },
+        "operator_input.py": {
+          "git_blob_sha256": "6a390d1a956d1dc99ccfee0ca5163e5d48b5782cc7689f37f77d8b5a9c12ca07",
+          "packaged_sha256": "6a390d1a956d1dc99ccfee0ca5163e5d48b5782cc7689f37f77d8b5a9c12ca07"
+        },
+        "protected.py": {
+          "git_blob_sha256": "4657dc367c1efdf1455741c9fd39419cbec9048f2417dc0a2fb63d5c15a38046",
+          "packaged_sha256": "4657dc367c1efdf1455741c9fd39419cbec9048f2417dc0a2fb63d5c15a38046"
+        },
+        "receipts.py": {
+          "git_blob_sha256": "1a78d6527091ff52a3bdf640138e033c7ce766b4bc9517633681cfa7e478d3f7",
+          "packaged_sha256": "1a78d6527091ff52a3bdf640138e033c7ce766b4bc9517633681cfa7e478d3f7"
+        },
+        "recipient_access.py": {
+          "git_blob_sha256": "e3166a8715fb8ee78bcf1b6c240eef34d44fe59e2b2b752f74a65a2d63891bc8",
+          "packaged_sha256": "e3166a8715fb8ee78bcf1b6c240eef34d44fe59e2b2b752f74a65a2d63891bc8"
+        },
+        "sections.py": {
+          "git_blob_sha256": "c1b00f514af911761d85039570c8969dc40527bcfd8a47368c0a499d3762b434",
+          "packaged_sha256": "f268bc07202b158e20f696282a673023d28034310591a547c7ce0dc7536bc91a"
+        },
+        "service.py": {
+          "git_blob_sha256": "c8e5338643a33e4ca2896fbe150f1616ddaefdcabd72034a4a000779c174973c",
+          "packaged_sha256": "c8e5338643a33e4ca2896fbe150f1616ddaefdcabd72034a4a000779c174973c"
+        },
+        "sql_repository.py": {
+          "git_blob_sha256": "3901998358bd44b82b95db17daffe46978881a2e31573296045053e03a289632",
+          "packaged_sha256": "b863bd88022c2dbbc04993f1c3bd13ec02351bd8524ffe4e98df0327d7eb675f"
+        }
+      },
+      "source_commit": "09e46d787781fd713616ff5308bc1e2f6920fdb5",
+      "template_sha256": "d633af91e2ac5df9b838dcfbaba9f10b9a4977a7bfcc3eb9d7547be8ac588885"
+    },
+    "name": "ecargo_evidence_server-1.0.0+git.09e46d787781-py3-none-any.whl",
+    "sha256": "1b5492c197ac860b687cab496a591ffd25b0f977e10aa0375d35e5cc82990457",
+    "size_bytes": 62929,
+    "source_manifest_sha256": "8f66231dc3ac5dd133537336df2d8d4fd54408952c591e198e1cfb88c22d368f"
+  },
+  "no_wheel_uploaded_to_registry": true,
+  "old_files_overwritten": false,
+  "old_mr_runtime1_rebuild_exact": {
+    "manifest": {
+      "files": {
+        "__init__.py": {
+          "git_blob_sha256": "0f19433bced473222e467d312f9f3012e21a67e01c4c3ac4f8f75047ea665a56",
+          "packaged_sha256": "0f19433bced473222e467d312f9f3012e21a67e01c4c3ac4f8f75047ea665a56"
+        },
+        "available_sources.py": {
+          "git_blob_sha256": "70521c0c57f1e478cfb0a71e293915a976740542664600f32eb039a2e53d00f5",
+          "packaged_sha256": "70521c0c57f1e478cfb0a71e293915a976740542664600f32eb039a2e53d00f5"
+        },
+        "candidate_runtime.py": {
+          "git_blob_sha256": "bda3c346d77f8301e916d41d7f90f4e0e39700ced556fc1bbe6098f24517c918",
+          "packaged_sha256": "bda3c346d77f8301e916d41d7f90f4e0e39700ced556fc1bbe6098f24517c918"
+        },
+        "excerpt_embeddings.py": {
+          "git_blob_sha256": "de627e0f2bc3278d79b459416b298336500b9b34c0943f1bcd9667286f8d59d7",
+          "packaged_sha256": "de627e0f2bc3278d79b459416b298336500b9b34c0943f1bcd9667286f8d59d7"
+        },
+        "identifiers.py": {
+          "git_blob_sha256": "a23c90071596351046fac2372956cfea3446af5646fd74f5ca07b24db448cc1e",
+          "packaged_sha256": "a23c90071596351046fac2372956cfea3446af5646fd74f5ca07b24db448cc1e"
+        },
+        "issuer_introspection.py": {
+          "git_blob_sha256": "95b38f7334086773c55a89629d489c621747a88165abb96b4ebd658bb0383455",
+          "packaged_sha256": "95b38f7334086773c55a89629d489c621747a88165abb96b4ebd658bb0383455"
+        },
+        "listing_locations.py": {
+          "git_blob_sha256": "a01e22b3c8921b3d64b46175bbae1db078c87b5fded18ea07a37be8d60134a0d",
+          "packaged_sha256": "a01e22b3c8921b3d64b46175bbae1db078c87b5fded18ea07a37be8d60134a0d"
+        },
+        "managed_runtime.py": {
+          "git_blob_sha256": "0d4c01e9692265ab91f033997b1b35e036ae2305d5a45ec9d26c88806afdca53",
+          "packaged_sha256": "0d4c01e9692265ab91f033997b1b35e036ae2305d5a45ec9d26c88806afdca53"
+        },
+        "mcp_adapter.py": {
+          "git_blob_sha256": "a726511ad07dcbd9a92e961fbe4f3952eb653886683169896e4ae67698115021",
+          "packaged_sha256": "a726511ad07dcbd9a92e961fbe4f3952eb653886683169896e4ae67698115021"
+        },
+        "models.py": {
+          "git_blob_sha256": "40df913f83fedc8561c9404334bb26c240fd470db821a1a08f60768376555e09",
+          "packaged_sha256": "2521a00b87b9a05cbec475860e79f3fb9c248b7aefefafc8dfe472af8f700040"
+        },
+        "onnx_encoder.py": {
+          "git_blob_sha256": "74458c763de0ef842760bb8279e716d68bb7a4bbf60d6b34fae8abe6861e43cc",
+          "packaged_sha256": "74458c763de0ef842760bb8279e716d68bb7a4bbf60d6b34fae8abe6861e43cc"
+        },
+        "operator_input.py": {
+          "git_blob_sha256": "6a390d1a956d1dc99ccfee0ca5163e5d48b5782cc7689f37f77d8b5a9c12ca07",
+          "packaged_sha256": "6a390d1a956d1dc99ccfee0ca5163e5d48b5782cc7689f37f77d8b5a9c12ca07"
+        },
+        "protected.py": {
+          "git_blob_sha256": "4657dc367c1efdf1455741c9fd39419cbec9048f2417dc0a2fb63d5c15a38046",
+          "packaged_sha256": "4657dc367c1efdf1455741c9fd39419cbec9048f2417dc0a2fb63d5c15a38046"
+        },
+        "receipts.py": {
+          "git_blob_sha256": "1a78d6527091ff52a3bdf640138e033c7ce766b4bc9517633681cfa7e478d3f7",
+          "packaged_sha256": "1a78d6527091ff52a3bdf640138e033c7ce766b4bc9517633681cfa7e478d3f7"
+        },
+        "recipient_access.py": {
+          "git_blob_sha256": "e3166a8715fb8ee78bcf1b6c240eef34d44fe59e2b2b752f74a65a2d63891bc8",
+          "packaged_sha256": "e3166a8715fb8ee78bcf1b6c240eef34d44fe59e2b2b752f74a65a2d63891bc8"
+        },
+        "sections.py": {
+          "git_blob_sha256": "c1b00f514af911761d85039570c8969dc40527bcfd8a47368c0a499d3762b434",
+          "packaged_sha256": "f268bc07202b158e20f696282a673023d28034310591a547c7ce0dc7536bc91a"
+        },
+        "service.py": {
+          "git_blob_sha256": "c8e5338643a33e4ca2896fbe150f1616ddaefdcabd72034a4a000779c174973c",
+          "packaged_sha256": "c8e5338643a33e4ca2896fbe150f1616ddaefdcabd72034a4a000779c174973c"
+        },
+        "sql_repository.py": {
+          "git_blob_sha256": "3901998358bd44b82b95db17daffe46978881a2e31573296045053e03a289632",
+          "packaged_sha256": "b863bd88022c2dbbc04993f1c3bd13ec02351bd8524ffe4e98df0327d7eb675f"
+        }
+      },
+      "source_commit": "e407699ef3db483ab311fa16e3da1ebb7819562d",
+      "template_sha256": "d633af91e2ac5df9b838dcfbaba9f10b9a4977a7bfcc3eb9d7547be8ac588885"
+    },
+    "name": "ecargo_evidence_server-1.0.0+git.e407699ef3db-py3-none-any.whl",
+    "sha256": "81bc2b2013c65e3a91a589cc938666d692ac25be73d666b665022ab3ae095dd2",
+    "size_bytes": 62276,
+    "source_manifest_sha256": "da81e71fa3be19329db04129440c0f8e238c918b08f6b9e1033cf1909a9dc0c7"
+  },
+  "profile": "--mr-admission1",
+  "setuptools": "80.9.0",
+  "source_closure_changed_files": [
+    "managed_runtime.py"
+  ],
+  "wheel": "0.45.1"
+}

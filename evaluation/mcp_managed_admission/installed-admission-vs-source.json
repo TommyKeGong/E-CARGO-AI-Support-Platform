@@ -1,0 +1,50 @@
+{
+  "actual_installed_candidate": true,
+  "gate_passed": true,
+  "historical_source_baseline_sha256": "7fa675615645c0ab5b10a770f34202b9a0f1e450a7f32de3ef58b562e3ebd41d",
+  "real_provider_host_or_production_claim": false,
+  "retry_count": 12,
+  "rows": [
+    {
+      "all_eventual_outcomes_equal": true,
+      "baseline_initial_burst_wall_ms": 564.405,
+      "baseline_ordinary_statuses": {
+        "200": 12,
+        "401": 0,
+        "503": 0
+      },
+      "baseline_peak": 12,
+      "installed_initial_burst_wall_ms": 684.371,
+      "installed_initial_statuses": {
+        "200": 8,
+        "401": 0,
+        "503": 4
+      },
+      "installed_peak": 8,
+      "label": "B12_all_valid",
+      "requests": 12,
+      "temporary_serial_retries": 4
+    },
+    {
+      "all_eventual_outcomes_equal": true,
+      "baseline_initial_burst_wall_ms": 524.535,
+      "baseline_ordinary_statuses": {
+        "200": 8,
+        "401": 8,
+        "503": 0
+      },
+      "baseline_peak": 16,
+      "installed_initial_burst_wall_ms": 500.359,
+      "installed_initial_statuses": {
+        "200": 4,
+        "401": 4,
+        "503": 8
+      },
+      "installed_peak": 8,
+      "label": "B16_alternating",
+      "requests": 16,
+      "temporary_serial_retries": 8
+    }
+  ],
+  "timing_limit": "Initial burst only; retries have real additional cost not timed here."
+}

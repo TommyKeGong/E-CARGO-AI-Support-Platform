@@ -49,7 +49,7 @@ $Py = '.\.trial\Scripts\python.exe'
 3. **确认资料版本与许可**：先用虚构材料完成真实宿主登录，再批准向该宿主提供两段经过审查的真实摘录；本机研究允许阅读不自动等于可外传给某个外部平台。当前 26 文献库、受限理论书不自动提供。相同读者如切换宿主，重新审批接收方。
 4. **真实私测并验证撤权**：获准账户登录后用实际宿主 search、fetch、核对作者/版次/页码/原文；一个未获准账号应不能获取；撤销具体接收方/读者许可后同一及新会话均不能重新 fetch。已传出的文字不能通过服务器撤权追回。只有实际成功后再考虑扩大开放范围。
 
-详细准备：仓库分支 `feature/mcp-server` 中 [远端验收清单](mcp-remote-pilot-audit.zh.md)、[身份方选择](mcp-issuer-choice.zh.md)、[独立本机管理入口](mcp-managed-local-runtime.md) 和 [三条件对照](../evaluation/mcp_host_pilot_recorder/README.md)。Windows 使用的是独立本机 wheel；管理入口的运行验收在 POSIX/Linux，Windows 没有用它部署。
+详细准备：仓库分支 `feature/mcp-server` 中 [远端验收清单](mcp-remote-pilot-audit.zh.md)、[身份方选择](mcp-issuer-choice.zh.md)、[独立本机管理入口](mcp-managed-local-runtime.md) 和 [三条件对照](../evaluation/mcp_host_pilot_recorder/README.md)。Windows 使用的是独立 73cf201 本机 wheel；[最新 09e46d7 管理轮包](../packaging/mcp_server/MRAdmissionWheel1.md) 运行验收在 POSIX/Linux，包含固定准入上限，Windows 没有用它部署。它也仍不是远端地址。
 
 ## 要不要替换原站？现在不建议
 

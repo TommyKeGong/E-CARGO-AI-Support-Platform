@@ -17,6 +17,7 @@ COMMIT = "07a4d71bce096bdbacd92e439f0ae219bb5ee0aa"
 M1_COMMIT = "9bf5f803c9b5c86e9c5014e9ac72f06369f23e4e"
 VSTAMP1_COMMIT = "73cf201762f61ac0df4193b637dc128cb47ecd4e"
 MR_RUNTIME1_COMMIT = "e407699ef3db483ab311fa16e3da1ebb7819562d"
+MR_ADMISSION1_COMMIT = "09e46d787781fd713616ff5308bc1e2f6920fdb5"
 PACKAGE = "ecargo_evidence_server"
 FILES = {
     **{
@@ -52,19 +53,22 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def build(repo, out, python, *, m1=False, vstamp1=False, mr_runtime1=False):
-    if sum((m1, vstamp1, mr_runtime1)) > 1:
+def build(repo, out, python, *, m1=False, vstamp1=False, mr_runtime1=False,
+          mr_admission1=False):
+    if sum((m1, vstamp1, mr_runtime1, mr_admission1)) > 1:
         raise ValueError("Select exactly one snapshot profile")
+    managed = mr_runtime1 or mr_admission1
     commit = (
-        MR_RUNTIME1_COMMIT if mr_runtime1 else VSTAMP1_COMMIT if vstamp1
+        MR_ADMISSION1_COMMIT if mr_admission1 else MR_RUNTIME1_COMMIT if mr_runtime1
+        else VSTAMP1_COMMIT if vstamp1
         else M1_COMMIT if m1 else COMMIT
     )
-    if (vstamp1 or mr_runtime1) and out.exists() and any(out.iterdir()):
+    if (vstamp1 or managed) and out.exists() and any(out.iterdir()):
         raise ValueError("Versioned profile requires an empty output directory")
     files = dict(FILES)
-    if m1 or vstamp1 or mr_runtime1:
+    if m1 or vstamp1 or managed:
         files["backend/app/evidence/listing_locations.py"] = "listing_locations.py"
-    if mr_runtime1:
+    if managed:
         files["backend/app/evidence/issuer_introspection.py"] = "issuer_introspection.py"
         files["backend/app/evidence/managed_runtime.py"] = "managed_runtime.py"
 
@@ -94,7 +98,7 @@ def build(repo, out, python, *, m1=False, vstamp1=False, mr_runtime1=False):
         pkg.mkdir()
         entries = {}
         template = Path(__file__).with_name(
-            "pyproject-managed-local.toml" if mr_runtime1 else "pyproject.toml"
+            "pyproject-managed-local.toml" if managed else "pyproject.toml"
         ).read_bytes()
         (root / "pyproject.toml").write_bytes(template)
         for source, dest in files.items():
@@ -156,7 +160,7 @@ def build(repo, out, python, *, m1=False, vstamp1=False, mr_runtime1=False):
             expected_entrypoints = (
                 "[console_scripts]\n"
                 + ("ecargo-evidence-managed-local = ecargo_evidence_server.managed_runtime:main\n"
-                   if mr_runtime1 else "")
+                   if managed else "")
                 + "ecargo-evidence-server = ecargo_evidence_server.candidate_runtime:main"
             )
             assert z.read(dist + "/entry_points.txt").decode().strip() == expected_entrypoints
@@ -193,6 +197,7 @@ if __name__ == "__main__":
     mode.add_argument("--m1", action="store_true")
     mode.add_argument("--vstamp1", action="store_true")
     mode.add_argument("--mr-runtime1", action="store_true")
+    mode.add_argument("--mr-admission1", action="store_true")
     a = p.parse_args()
     build(
         a.repo.resolve(),
@@ -201,4 +206,5 @@ if __name__ == "__main__":
         m1=a.m1,
         vstamp1=a.vstamp1,
         mr_runtime1=a.mr_runtime1,
+        mr_admission1=a.mr_admission1,
     )

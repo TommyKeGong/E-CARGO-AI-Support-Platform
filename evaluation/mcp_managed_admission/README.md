@@ -5,6 +5,8 @@ This is not a production speed/SLA claim or an authentication shortcut. Both
 previously installed wheels (including e407699) and existing JWT/stdio paths
 remain unchanged; no new public endpoint/real issuer or model is contacted.
 
+**Later installed qualification:** a separately built [09e46d7 operator wheel](../../packaging/mcp_server/MRAdmissionWheel1.md) now includes this exact source guard and passed both the full local 17-boundary qualification and the original slow-authority test in a fresh Linux environment. Historical source results below, e407699/73cf201 wheels and prior deployment decisions are immutable. This adds no real host or public deployment.
+
 [Protocol](PROTOCOL.md) and [runner](run.py) were committed before the baseline
 at f44404deff131d16bd41646bd9d0805574343a32, SHA
 `552a8b31423e65d4c13d95201a686891bda5bfccb62082d9f2dc7c8dd5086d8d`

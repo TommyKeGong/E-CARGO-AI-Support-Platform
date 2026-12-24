@@ -1,0 +1,11 @@
+{
+  "actual_test_methods": 1,
+  "empty_cwd_unchanged": true,
+  "exit_code": 0,
+  "installed_version": "1.0.0+git.09e46d787781",
+  "no_new_network_or_model": true,
+  "original_unit_sha256": "5d57d4839b3112f6f5a27eeb4b166af928202355dfc9b0421e5164ddf3aaaf16",
+  "passed": true,
+  "relocated_unit_sha256": "3db40635e68e98a8917f5af26e7a048d8c142a7a91838a97e199195b300985f9",
+  "single_import_relocation": true
+}

@@ -1,0 +1,10 @@
+{
+  "original_installed_freeze_sha256": "2a4348a72ff6eedb4b8399caa209ca80ebdb9c1aa05a54310783f7e2cc67683f",
+  "public_sanitized_freeze_sha256": "1bb749e1044afe12c7ff46ffbe54b07cb4487cde7a4cd5d200e38c9904f66352",
+  "verified_artifact_sha256": "1b5492c197ac860b687cab496a591ffd25b0f977e10aa0375d35e5cc82990457",
+  "installed_version": "1.0.0+git.09e46d787781",
+  "redaction": "Only one environment-local file-reference row was replaced by its verified installed distribution version; three explanatory comment lines were prepended. All other distribution/version rows are unchanged.",
+  "original_preserved_privately": true,
+  "retest_performed_for_redaction": false,
+  "runtime_receipts_and_wheel_unchanged": true
+}

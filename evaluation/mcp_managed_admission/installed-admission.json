@@ -1,0 +1,321 @@
+{
+  "actual_bursts": [
+    {
+      "authority_posts_during_burst": 8,
+      "batch_wall_ms": 684.371,
+      "health_200": true,
+      "inflight_peak": 8,
+      "label": "B12_all_valid",
+      "metadata_200": true,
+      "request_max_ms": 641.374,
+      "request_p50_ms": 484.544,
+      "requests": 12,
+      "responses": [
+        {
+          "duration_ms": 641.374,
+          "index": 0,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 637.624,
+          "index": 1,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 637.736,
+          "index": 2,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 465.276,
+          "index": 3,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 506.411,
+          "index": 4,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 505.544,
+          "index": 5,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 503.812,
+          "index": 6,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 463.016,
+          "index": 7,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 28.897,
+          "index": 8,
+          "result_sha256": null,
+          "status": 503,
+          "valid": true
+        },
+        {
+          "duration_ms": 30.161,
+          "index": 9,
+          "result_sha256": null,
+          "status": 503,
+          "valid": true
+        },
+        {
+          "duration_ms": 33.669,
+          "index": 10,
+          "result_sha256": null,
+          "status": 503,
+          "valid": true
+        },
+        {
+          "duration_ms": 34.287,
+          "index": 11,
+          "result_sha256": null,
+          "status": 503,
+          "valid": true
+        }
+      ],
+      "serial_temporary_retries": [
+        {
+          "index": 8,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200
+        },
+        {
+          "index": 9,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200
+        },
+        {
+          "index": 10,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200
+        },
+        {
+          "index": 11,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200
+        }
+      ],
+      "statuses": {
+        "200": 8,
+        "401": 0,
+        "503": 4
+      }
+    },
+    {
+      "authority_posts_during_burst": 8,
+      "batch_wall_ms": 500.359,
+      "health_200": true,
+      "inflight_peak": 8,
+      "label": "B16_alternating",
+      "metadata_200": true,
+      "request_max_ms": 497.601,
+      "request_p50_ms": 244.549,
+      "requests": 16,
+      "responses": [
+        {
+          "duration_ms": 463.874,
+          "index": 0,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 456.876,
+          "index": 1,
+          "result_sha256": null,
+          "status": 401,
+          "valid": false
+        },
+        {
+          "duration_ms": 463.17,
+          "index": 2,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 457.775,
+          "index": 3,
+          "result_sha256": null,
+          "status": 401,
+          "valid": false
+        },
+        {
+          "duration_ms": 463.042,
+          "index": 4,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 497.601,
+          "index": 5,
+          "result_sha256": null,
+          "status": 401,
+          "valid": false
+        },
+        {
+          "duration_ms": 462.847,
+          "index": 6,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 458.867,
+          "index": 7,
+          "result_sha256": null,
+          "status": 401,
+          "valid": false
+        },
+        {
+          "duration_ms": 11.337,
+          "index": 8,
+          "result_sha256": null,
+          "status": 503,
+          "valid": true
+        },
+        {
+          "duration_ms": 13.471,
+          "index": 9,
+          "result_sha256": null,
+          "status": 503,
+          "valid": false
+        },
+        {
+          "duration_ms": 13.718,
+          "index": 10,
+          "result_sha256": null,
+          "status": 503,
+          "valid": true
+        },
+        {
+          "duration_ms": 13.498,
+          "index": 11,
+          "result_sha256": null,
+          "status": 503,
+          "valid": false
+        },
+        {
+          "duration_ms": 13.102,
+          "index": 12,
+          "result_sha256": null,
+          "status": 503,
+          "valid": true
+        },
+        {
+          "duration_ms": 27.606,
+          "index": 13,
+          "result_sha256": null,
+          "status": 503,
+          "valid": false
+        },
+        {
+          "duration_ms": 29.402,
+          "index": 14,
+          "result_sha256": null,
+          "status": 503,
+          "valid": true
+        },
+        {
+          "duration_ms": 32.223,
+          "index": 15,
+          "result_sha256": null,
+          "status": 503,
+          "valid": false
+        }
+      ],
+      "serial_temporary_retries": [
+        {
+          "index": 8,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200
+        },
+        {
+          "index": 9,
+          "result_sha256": null,
+          "status": 401
+        },
+        {
+          "index": 10,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200
+        },
+        {
+          "index": 11,
+          "result_sha256": null,
+          "status": 401
+        },
+        {
+          "index": 12,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200
+        },
+        {
+          "index": 13,
+          "result_sha256": null,
+          "status": 401
+        },
+        {
+          "index": 14,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200
+        },
+        {
+          "index": 15,
+          "result_sha256": null,
+          "status": 401
+        }
+      ],
+      "statuses": {
+        "200": 4,
+        "401": 4,
+        "503": 8
+      }
+    }
+  ],
+  "actual_console_entrypoint": true,
+  "actual_serial_search_fetch_exact": true,
+  "arm": "candidate",
+  "authority_delay_s": 0.4,
+  "descriptor_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+  "empty_cwd_before_after_unchanged": true,
+  "external_host_calls": 0,
+  "generation_calls": 0,
+  "installed_version": "1.0.0+git.09e46d787781",
+  "other_reader_200": true,
+  "private_cli_and_authority_stopped": true,
+  "private_cluster_stopped": true,
+  "private_fixture_removed": true,
+  "public_listeners": 0,
+  "runtime": "installed managed-local wheel console",
+  "scope": "fictional local authority and corpus; scripted raw HTTP SDK protocol",
+  "sdk_server": "2.4.1",
+  "source_manifest_sha256": "8f66231dc3ac5dd133537336df2d8d4fd54408952c591e198e1cfb88c22d368f",
+  "source_pythonpath": false,
+  "wheel_sha256": "1b5492c197ac860b687cab496a591ffd25b0f977e10aa0375d35e5cc82990457",
+  "withdrawn_reader_next_401": true
+}
