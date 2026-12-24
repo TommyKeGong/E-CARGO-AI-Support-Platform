@@ -1,0 +1,412 @@
+{
+  "reviewer": "A",
+  "packet_sha256": "be83ce3365dd65e97ba058e27aa42a61146839678e5daf55765794e21faee9e9",
+  "task_sha256": "0b478d1ae24dc86738823b8ce38626d1fa4d3c02193f263d42b00f20d926ca4e",
+  "reviewed_passage_count": 442,
+  "all_sources_reviewed": true,
+  "coverage_note": "All 442 mixed passage aliases from the six titles were semantically reviewed in title/page batches. Limited to supplied excerpts, not full papers. Strict support for explicit quantitative and mathematical qualifiers is required; missing excerpts do not establish absent source claims. AI reviewer, not expert gold.",
+  "questions": [
+    {
+      "id": "CX01",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial_aliases": [
+            "M0206"
+          ],
+          "note": "Assumption ties staffing to project operation but does not specify exact per-role requirement."
+        },
+        {
+          "id": "G2",
+          "alternatives": [],
+          "partial_aliases": [
+            "M0206"
+          ],
+          "note": "No surplus staff is assumed, but this does not establish the initial one-role maximum."
+        }
+      ],
+      "control": null
+    },
+    {
+      "id": "CX02",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [
+            [
+              "M0049"
+            ]
+          ],
+          "partial_aliases": [],
+          "note": "Direct optimality statement equating the assignments."
+        },
+        {
+          "id": "G2",
+          "alternatives": [
+            [
+              "M0049"
+            ]
+          ],
+          "partial_aliases": [],
+          "note": "Direct explanation of wasted instruction and suboptimal outcome."
+        }
+      ],
+      "control": null
+    },
+    {
+      "id": "CX03",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial_aliases": [
+            "M0413",
+            "M0403",
+            "M0196"
+          ],
+          "note": "Daily training charges and different training plans are described; assignment-based duration calculation is not directly specified."
+        },
+        {
+          "id": "G2",
+          "alternatives": [],
+          "partial_aliases": [
+            "M0196",
+            "M0206",
+            "M0403",
+            "M0006",
+            "M0415"
+          ],
+          "note": "Project downtime and both expense categories are stated but explicit subtraction from gross benefit is not shown."
+        }
+      ],
+      "control": null
+    },
+    {
+      "id": "CX04",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial_aliases": [
+            "M0328",
+            "M0335",
+            "M0257",
+            "M0312"
+          ],
+          "note": "GMRA extension and computing task scenario are described, but explicit agent/role correspondence is not stated."
+        },
+        {
+          "id": "G2",
+          "alternatives": [
+            [
+              "M0222",
+              "M0244",
+              "M0059"
+            ]
+          ],
+          "partial_aliases": [
+            "M0107",
+            "M0106",
+            "M0184"
+          ],
+          "note": "Primary plus backups and reliability-dependent range value, jointly with the range definition."
+        },
+        {
+          "id": "G3",
+          "alternatives": [
+            [
+              "M0398"
+            ]
+          ],
+          "partial_aliases": [],
+          "note": "Direct separate-server placement condition."
+        }
+      ],
+      "control": null
+    },
+    {
+      "id": "CX05",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial_aliases": [
+            "M0161",
+            "M0274"
+          ],
+          "note": "Larger Q can be understood as greater cost from ranking, but normalization is not stated."
+        },
+        {
+          "id": "G2",
+          "alternatives": [],
+          "partial_aliases": [
+            "M0161",
+            "M0237",
+            "M0285"
+          ],
+          "note": "Both cost dimensions are stated; normalization and coefficient threshold are not."
+        }
+      ],
+      "control": null
+    },
+    {
+      "id": "CX06",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial_aliases": [
+            "M0059",
+            "M0222",
+            "M0244",
+            "M0398"
+          ],
+          "note": "Required instances and separate placement are described but exact equality is not explicit."
+        },
+        {
+          "id": "G2",
+          "alternatives": [
+            [
+              "M0250",
+              "M0368"
+            ]
+          ],
+          "partial_aliases": [
+            "M0387",
+            "M0379"
+          ],
+          "note": "Together specify type-specific aggregate resource limits and server capacity."
+        },
+        {
+          "id": "G3",
+          "alternatives": [],
+          "partial_aliases": [
+            "M0387",
+            "M0237",
+            "M0250"
+          ],
+          "note": "Resource heterogeneity and dimensions are mentioned without the required three named categories."
+        }
+      ],
+      "control": null
+    },
+    {
+      "id": "CX07",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [
+            [
+              "M0207"
+            ],
+            [
+              "M0200",
+              "M0265"
+            ],
+            [
+              "M0202",
+              "M0265"
+            ],
+            [
+              "M0145",
+              "M0265"
+            ]
+          ],
+          "partial_aliases": [
+            "M0004",
+            "M0176",
+            "M0349"
+          ],
+          "note": "Event advance by shortest duration, with explicit simultaneous minimum-duration completion."
+        },
+        {
+          "id": "G2",
+          "alternatives": [
+            [
+              "M0145"
+            ],
+            [
+              "M0018"
+            ],
+            [
+              "M0023",
+              "M0109",
+              "M0350"
+            ]
+          ],
+          "partial_aliases": [
+            "M0126",
+            "M0004",
+            "M0200",
+            "M0009",
+            "M0195",
+            "M0011"
+          ],
+          "note": "Updates remaining work, removes completed dependency relations and releases successor roles."
+        }
+      ],
+      "control": null
+    },
+    {
+      "id": "CX08",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [
+            [
+              "M0096"
+            ]
+          ],
+          "partial_aliases": [
+            "M0177",
+            "M0343",
+            "M0367",
+            "M0417",
+            "M0115",
+            "M0186",
+            "M0300",
+            "M0332"
+          ],
+          "note": "Study explicitly links same-provider multiple-service exposure to aggregation and inference of private data."
+        }
+      ],
+      "control": null
+    },
+    {
+      "id": "CX09",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [
+            [
+              "M0234"
+            ],
+            [
+              "M0395"
+            ],
+            [
+              "M0165",
+              "M0272",
+              "M0111"
+            ]
+          ],
+          "partial_aliases": [
+            "M0015",
+            "M0073",
+            "M0112",
+            "M0254",
+            "M0226",
+            "M0039",
+            "M0388"
+          ],
+          "note": "Distinct customer price/time and platform cost/time concerns are stated."
+        },
+        {
+          "id": "G2",
+          "alternatives": [
+            [
+              "M0234"
+            ],
+            [
+              "M0165",
+              "M0272",
+              "M0111"
+            ]
+          ],
+          "partial_aliases": [
+            "M0039",
+            "M0254",
+            "M0320"
+          ],
+          "note": "Three named matrices are directly identified or jointly defined."
+        }
+      ],
+      "control": null
+    },
+    {
+      "id": "CX10",
+      "groups": [
+        {
+          "id": "G1",
+          "alternatives": [],
+          "partial_aliases": [
+            "M0309",
+            "M0041",
+            "M0085",
+            "M0172",
+            "M0392",
+            "M0080",
+            "M0233"
+          ],
+          "note": "Historical collaboration affects performance, supply and commercial outcomes, but its explicit relation to original Q versus actual outcome is not supplied."
+        },
+        {
+          "id": "G2",
+          "alternatives": [],
+          "partial_aliases": [
+            "M0282",
+            "M0275",
+            "M0321",
+            "M0170",
+            "M0034",
+            "M0414",
+            "M0310",
+            "M0172"
+          ],
+          "note": "Administrator can vary relationship and scale weights; their mathematical complementarity is not directly stated."
+        }
+      ],
+      "control": null
+    },
+    {
+      "id": "CX11",
+      "groups": [],
+      "control": {
+        "direct_measurement_alternatives": [],
+        "scope_alternatives": [
+          [
+            "M0253"
+          ],
+          [
+            "M0319"
+          ],
+          [
+            "M0079"
+          ]
+        ],
+        "note": "The control seeks measured completion-time change in a real project. The study explicitly reports simulations with no actual industry implementation; other passages confirm simulations. No direct measurement in packet."
+      }
+    },
+    {
+      "id": "CX12",
+      "groups": [],
+      "control": {
+        "direct_measurement_alternatives": [],
+        "scope_alternatives": [
+          [
+            "M0247",
+            "M0382"
+          ],
+          [
+            "M0379",
+            "M0382"
+          ],
+          [
+            "M0263",
+            "M0382"
+          ],
+          [
+            "M0369",
+            "M0382"
+          ],
+          [
+            "M0247",
+            "M0280"
+          ]
+        ],
+        "note": "The target study compares assignment performance in simulations in terms of delay, resource and total costs and runtime. Energy-focused passages refer to other works. No direct energy comparison here; these passages establish reported scope, not an explicit universal absence statement."
+      }
+    }
+  ]
+}
