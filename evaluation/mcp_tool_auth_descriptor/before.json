@@ -1,0 +1,131 @@
+{
+  "actual_legacy_and_current_protocol": true,
+  "actual_local_stdio_subprocess_runs": 2,
+  "actual_protected_sdk_asgi_sessions": 4,
+  "actual_public_listeners": 0,
+  "external_network_requests": 0,
+  "fictional_sample_sha256": "e0ab9a5cb3d80620b3097e929574a3a9b3f7d7215d57d24ae0aa9d5293b08973",
+  "host_login": false,
+  "model_calls": 0,
+  "optional_location_service": "no-op synthetic stub only",
+  "sdk": "2.4.1",
+  "sessions": {
+    "optional-protected-auto": {
+      "advertised_oauth_scopes": {
+        "fetch": null,
+        "search": null
+      },
+      "anonymous": 401,
+      "canonical_descriptor_sha256": "a07bc4f352fbdce3dcf97257381415054352ddff2d31bb476b3129ea55e6de56",
+      "discovery_sha256": "940f8e437a73661589ac836ef3b61e773ba2b59aea64b49a9d162c82f675d57c",
+      "handshake": "discover",
+      "missing_scope": 403,
+      "names": [
+        "fetch",
+        "search"
+      ],
+      "protocol": "2026-07-28",
+      "resource_discovery": 200,
+      "response_sha256": "6b3549ae647876f9877f6f7775095331726acca1d96c7b36860b0f54fbb2019b",
+      "software_version": "0.1.0",
+      "tool_calls": 4,
+      "withdrawn": 401
+    },
+    "optional-protected-legacy": {
+      "advertised_oauth_scopes": {
+        "fetch": null,
+        "search": null
+      },
+      "anonymous": 401,
+      "canonical_descriptor_sha256": "a07bc4f352fbdce3dcf97257381415054352ddff2d31bb476b3129ea55e6de56",
+      "discovery_sha256": "940f8e437a73661589ac836ef3b61e773ba2b59aea64b49a9d162c82f675d57c",
+      "handshake": "initialize",
+      "missing_scope": 403,
+      "names": [
+        "fetch",
+        "search"
+      ],
+      "protocol": "2025-11-25",
+      "resource_discovery": 200,
+      "response_sha256": "e8dc060a23fb3389386897be5a4df2d01020c048b8a15d1b12c74a4050effcc5",
+      "software_version": "0.1.0",
+      "tool_calls": 4,
+      "withdrawn": 401
+    },
+    "protected-auto": {
+      "advertised_oauth_scopes": {
+        "fetch": null,
+        "search": null
+      },
+      "anonymous": 401,
+      "canonical_descriptor_sha256": "a07bc4f352fbdce3dcf97257381415054352ddff2d31bb476b3129ea55e6de56",
+      "discovery_sha256": "940f8e437a73661589ac836ef3b61e773ba2b59aea64b49a9d162c82f675d57c",
+      "handshake": "discover",
+      "missing_scope": 403,
+      "names": [
+        "fetch",
+        "search"
+      ],
+      "protocol": "2026-07-28",
+      "resource_discovery": 200,
+      "response_sha256": "6b3549ae647876f9877f6f7775095331726acca1d96c7b36860b0f54fbb2019b",
+      "software_version": "0.1.0",
+      "tool_calls": 4,
+      "withdrawn": 401
+    },
+    "protected-legacy": {
+      "advertised_oauth_scopes": {
+        "fetch": null,
+        "search": null
+      },
+      "anonymous": 401,
+      "canonical_descriptor_sha256": "a07bc4f352fbdce3dcf97257381415054352ddff2d31bb476b3129ea55e6de56",
+      "discovery_sha256": "940f8e437a73661589ac836ef3b61e773ba2b59aea64b49a9d162c82f675d57c",
+      "handshake": "initialize",
+      "missing_scope": 403,
+      "names": [
+        "fetch",
+        "search"
+      ],
+      "protocol": "2025-11-25",
+      "resource_discovery": 200,
+      "response_sha256": "e8dc060a23fb3389386897be5a4df2d01020c048b8a15d1b12c74a4050effcc5",
+      "software_version": "0.1.0",
+      "tool_calls": 4,
+      "withdrawn": 401
+    },
+    "stdio-auto": {
+      "advertised_oauth_scopes": {
+        "fetch": null,
+        "search": null
+      },
+      "canonical_descriptor_sha256": "a07bc4f352fbdce3dcf97257381415054352ddff2d31bb476b3129ea55e6de56",
+      "handshake": "discover",
+      "names": [
+        "fetch",
+        "search"
+      ],
+      "protocol": "2026-07-28",
+      "response_sha256": "6b3549ae647876f9877f6f7775095331726acca1d96c7b36860b0f54fbb2019b",
+      "software_version": "0.1.0",
+      "tool_calls": 4
+    },
+    "stdio-legacy": {
+      "advertised_oauth_scopes": {
+        "fetch": null,
+        "search": null
+      },
+      "canonical_descriptor_sha256": "a07bc4f352fbdce3dcf97257381415054352ddff2d31bb476b3129ea55e6de56",
+      "handshake": "initialize",
+      "names": [
+        "fetch",
+        "search"
+      ],
+      "protocol": "2025-11-25",
+      "response_sha256": "e8dc060a23fb3389386897be5a4df2d01020c048b8a15d1b12c74a4050effcc5",
+      "software_version": "0.1.0",
+      "tool_calls": 4
+    }
+  },
+  "tool_calls": 24
+}

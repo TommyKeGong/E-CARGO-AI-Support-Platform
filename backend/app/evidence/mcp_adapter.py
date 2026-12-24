@@ -158,6 +158,18 @@ def make_server(
         readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False
     )
 
+    def tool_auth_metadata():
+        # This descriptor communicates the already-enforced HTTP OAuth policy
+        # to hosts. It never authorizes requests or changes the local stdio
+        # contract. Every protected tool uses the SDK's actual required scopes.
+        if auth is None:
+            return None
+        return {
+            "securitySchemes": [
+                {"type": "oauth2", "scopes": list(auth.required_scopes or ())}
+            ]
+        }
+
     async def run(fn, value, *, after=None):
         # Reject rather than build an unbounded worker queue. Resolve identity on
         # the request task and always let running work finish before freeing a slot.
@@ -181,7 +193,7 @@ def make_server(
 
     if read_listing_locations is None:
 
-        @server.tool(annotations=annotations)
+        @server.tool(annotations=annotations, meta=tool_auth_metadata())
         async def search(query: Annotated[str, Field(min_length=1, max_length=512)]) -> Results:
             """Discover authorized candidate excerpts; fetch relevant IDs before citing.
 
@@ -196,7 +208,7 @@ def make_server(
         # default/stdio, including the source-only portable wheel.
         from .listing_locations import META_KEY
 
-        @server.tool(annotations=annotations)
+        @server.tool(annotations=annotations, meta=tool_auth_metadata())
         async def search(
             query: Annotated[str, Field(min_length=1, max_length=512)],
         ) -> Annotated[CallToolResult, Results]:
@@ -230,7 +242,7 @@ def make_server(
                 else None,
             )
 
-    @server.tool(annotations=annotations)
+    @server.tool(annotations=annotations, meta=tool_auth_metadata())
     async def fetch(id: Annotated[str, Field(min_length=1, max_length=96)]) -> Document:
         """Read one eligible excerpt by passing the exact ID returned by search.
 

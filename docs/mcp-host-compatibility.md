@@ -88,6 +88,17 @@ Official source links for the matrix:
 - [VS Code MCP configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration).
 - [OpenAI Responses API MCP tools](https://developers.openai.com/api/docs/guides/tools-connectors-mcp) (own-model application example; still billed by model provider).
 
+## Per-tool OAuth descriptor correction (source candidate)
+
+The [MRDescriptor1 comparison](../evaluation/mcp_tool_auth_descriptor/README.md)
+found and corrected a missing per-tool OAuth declaration in protected tool
+descriptors, consistent with current OpenAI official guidance. Both search and
+fetch now advertise the SDK's actually enforced read scope when OAuth is enabled;
+stdio retains its existing descriptor. Actual SDK sessions in both protocol
+generations verified the only descriptor delta and equal tool-result hashes,
+while 401/403 and discovery remained unchanged. No real OAuth linking UI or
+host was tested, and the older 73cf201 installed wheels are unchanged.
+
 ## Recommended next gate
 
 Keep the protected resource, versioned evidence IDs and scoped retrieval exactly
