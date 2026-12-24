@@ -1,0 +1,46 @@
+{
+  "backend_verified_proxy_requests": 8,
+  "frontend_forwarded_requests": 8,
+  "system_ca_rejects_ephemeral_leaf": true,
+  "tls_negotiated_version": "TLSv1.3",
+  "ordinary_forwarding_headers_discarded": true,
+  "tls_peer_hostname_valid": true,
+  "metadata_resource_https_exact": true,
+  "metadata_scope_exact": true,
+  "anonymous_http": 401,
+  "challenge_points_https_metadata": true,
+  "no_browser_redirect": true,
+  "direct_backend_without_proxy_identity": 403,
+  "wrong_internal_audience": 401,
+  "official_sdk": {
+    "sdk": "2.6.0",
+    "protocol": "2026-07-28",
+    "modernMeta": [
+      "2026-07-28"
+    ],
+    "methods": [
+      "server/discover",
+      "tools/list",
+      "tools/call"
+    ],
+    "toolCalls": 3,
+    "dualJson": true,
+    "excerptSha256": "3f2466a2cde39f3f2da53001270f1dbe205d9bf18c93241fafb0cc8069bdb4e5",
+    "tls": "Node default certificate verification + per-process temporary CA",
+    "localOnly": true
+  },
+  "python_mcp": "2.4.1",
+  "uvicorn": "0.58.0",
+  "httpx2": "2.18.2",
+  "starlette": "1.11.2",
+  "proxy_test_only": true,
+  "backend_http_loopback": true,
+  "frontend_tls_loopback": true,
+  "external_host_calls": 0,
+  "generative_calls": 0,
+  "temporary_tls_private_key_file": true,
+  "client_forwarding_headers_not_used": true,
+  "temporary_listeners_stopped": true,
+  "temporary_ca_and_leaf_deleted": true,
+  "secrets_retained_after_cleanup": false
+}
