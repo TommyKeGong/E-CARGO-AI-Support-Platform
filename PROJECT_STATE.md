@@ -37,6 +37,11 @@ checked. The second-round versions of `docs/mcp-remote-pilot-runtime.zh.md`,
 `evaluation/mcp_remote_runtime/native-observed.json` are unavailable.
 The baseline copy of `fixtures.py` exists. Work is on
 `work/mcp-remote-pilot-baseline-recheck-20261224`, based on `b01991b`.
+The configured Git HTTPS transport accepted a new-branch push of
+`f16f68d946826b747fbb5252ca0cbd6d36c5a353`. GitHub reported the repository's
+new canonical name, `TommyKeGong/E-CARGO-AI-Support-Platform`. A post-push
+`git ls-remote --heads` confirmed the branch and the prior heads of both
+`main` and `feature/mcp-server`.
 
 **New checks on the available source.** Test containers used Python 3.12.16,
 MCP SDK 2.4.1, read-only checkout mounts, `--network none` and temporary fixture
@@ -47,6 +52,8 @@ pin the PostgreSQL binaries and check live SQL versions.
   passed and 27 subtests passed. Initial collection failed because Windows
   converted the frozen identifier JSON to CRLF. The fixture now has a scoped
   LF Git attribute, preserving the committed fixture bytes and digest.
+  In a fresh Windows checkout with `core.autocrlf=true`, the digest matched
+  and `backend/tests_mcp/test_identifiers.py` returned 80 passed.
 - `python -B evaluation/mcp_managed_runtime/test_config.py` returned seven
   passed. `ruff check --no-cache --config backend/pyproject.toml evaluation/mcp_managed_runtime/run.py`
   passed.
