@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-24
 
+## MCP: protected resource candidate (December 24)
+
+The official MCP SDK's resource-server authentication now guards both tools via verified issuer, subject, audience and read scope. Local TCP + ephemeral signed access tokens passed anonymous/malformed-policy/expired/scope/reader-isolation and revoke-on-next-call tests; anonymous users receive a machine-readable 401, not a browser login redirect. The SDK's RFC 9728 metadata was checked. No signing credentials are shipped or read from users; real IdP login, key rotation service, production OAuth, remote hosts and deployment have not been tested. See the [trust contract and checks](docs/mcp-protected-resource.md).
+
 ## MCP: licensed scholarly smoke test (December 24)
 
 Two publisher PDFs, independently version-hashed and licensed CC BY 4.0, were used locally (no corpus files in Git). Eight short reviewed text intervals were indexed with attribution through the isolated SQL adapter; no figures or tables were selected. An official client over TCP HTTP made 21 calls with no generation. On three prewritten, DOI-scoped queries, the designated supporting passage ranked first for all three; an unknown DOI returned nothing. A training cost/currency question returned topically related passages without an exchange rate, not an answer. This is a small functionality smoke with known sources, not an independent retrieval benchmark, AI-host test or deployment. [Reproduction and limitations](evaluation/mcp_licensed_smoke/README.md).

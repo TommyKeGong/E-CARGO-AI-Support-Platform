@@ -32,9 +32,19 @@ class Document(Listing):
     metadata: dict[str, str | int]
 
 
-def make_server(service: EvidenceService, resolve_principal: Callable[[], str | None]):
+def make_server(
+    service: EvidenceService,
+    resolve_principal: Callable[[], str | None],
+    *,
+    auth=None,
+    token_verifier=None,
+):
     """Caller identity must come from trusted ASGI context, never tool arguments."""
-    server = MCPServer("E-CARGO Evidence", log_level="WARNING")
+    if (auth is None) != (token_verifier is None):
+        raise ValueError("Verifier and authorization settings must be supplied together")
+    server = MCPServer(
+        "E-CARGO Evidence", log_level="WARNING", auth=auth, token_verifier=token_verifier
+    )
     slots = BoundedSemaphore(4)
     annotations = ToolAnnotations(
         readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False
