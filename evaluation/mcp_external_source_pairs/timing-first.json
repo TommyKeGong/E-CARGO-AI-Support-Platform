@@ -1,0 +1,99 @@
+{
+  "purpose": "separate runtime/cost telemetry, not part of raw replay equality or quality scoring",
+  "runner_sha256": "7c2d08cfd2878c6be7a7584042f4dca32c02548caec570e1352da12351022b3f",
+  "timing_wrapper_sha256": "0ef893b501e71772fb67580ac7075236b25c669134f199922c24b9ab9492c477",
+  "status": "completed",
+  "wall_seconds_including_verification_indexing_and_teardown": 75.615763,
+  "arm_rows": [
+    {
+      "method": "bm25",
+      "arm": "B",
+      "condition": "raw",
+      "elapsed_seconds": 4.138118,
+      "query_count": 8,
+      "search_calls": 8,
+      "fetch_calls": 40,
+      "query_encoder_calls": 0
+    },
+    {
+      "method": "bm25",
+      "arm": "N0",
+      "condition": "raw",
+      "elapsed_seconds": 3.211481,
+      "query_count": 8,
+      "search_calls": 8,
+      "fetch_calls": 40,
+      "query_encoder_calls": 0
+    },
+    {
+      "method": "bm25",
+      "arm": "N1",
+      "condition": "stripped",
+      "elapsed_seconds": 3.284513,
+      "query_count": 8,
+      "search_calls": 8,
+      "fetch_calls": 40,
+      "query_encoder_calls": 0
+    },
+    {
+      "method": "dense",
+      "arm": "B",
+      "condition": "raw",
+      "elapsed_seconds": 5.151759,
+      "query_count": 8,
+      "search_calls": 8,
+      "fetch_calls": 40,
+      "query_encoder_calls": 8
+    },
+    {
+      "method": "dense",
+      "arm": "N0",
+      "condition": "raw",
+      "elapsed_seconds": 5.506643,
+      "query_count": 8,
+      "search_calls": 8,
+      "fetch_calls": 40,
+      "query_encoder_calls": 8
+    },
+    {
+      "method": "dense",
+      "arm": "N1",
+      "condition": "stripped",
+      "elapsed_seconds": 4.880639,
+      "query_count": 8,
+      "search_calls": 8,
+      "fetch_calls": 40,
+      "query_encoder_calls": 8
+    },
+    {
+      "method": "hybrid",
+      "arm": "B",
+      "condition": "raw",
+      "elapsed_seconds": 4.859824,
+      "query_count": 8,
+      "search_calls": 8,
+      "fetch_calls": 40,
+      "query_encoder_calls": 8
+    },
+    {
+      "method": "hybrid",
+      "arm": "N0",
+      "condition": "raw",
+      "elapsed_seconds": 5.478499,
+      "query_count": 8,
+      "search_calls": 8,
+      "fetch_calls": 40,
+      "query_encoder_calls": 8
+    },
+    {
+      "method": "hybrid",
+      "arm": "N1",
+      "condition": "stripped",
+      "elapsed_seconds": 4.94817,
+      "query_count": 8,
+      "search_calls": 8,
+      "fetch_calls": 40,
+      "query_encoder_calls": 8
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "purpose": "separate runtime/cost telemetry, not part of raw replay equality or quality scoring",
+  "runner_sha256": "7a808db5212ef997f1a3228a7624a05db58dc463e45963708aa6df42ef233683",
+  "timing_wrapper_sha256": "ba206e8f5103f8b74cc153da756cb0617cd7a58bb6d6057ba93438bd7c22f305",
+  "status": "failed",
+  "wall_seconds_including_verification_indexing_and_teardown": 10.596332,
+  "arm_rows": []
+}

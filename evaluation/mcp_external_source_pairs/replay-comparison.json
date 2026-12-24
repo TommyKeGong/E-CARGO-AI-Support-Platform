@@ -1,0 +1,38 @@
+{
+  "purpose": "independent raw P2 receipt reproducibility, no quality scores or labels",
+  "first_sha256": "2cd8ab4cd160cb834a94bfbabf8b60dd47354a60437ec9a7bb6f735a4c33cf59",
+  "replay_sha256": "2cd8ab4cd160cb834a94bfbabf8b60dd47354a60437ec9a7bb6f735a4c33cf59",
+  "raw_receipt_byte_identical": true,
+  "rows": 72,
+  "field_equal_rows": {
+    "search_results": 72,
+    "fetch_results": 72,
+    "packed_evidence_ids": 72,
+    "packed_excerpt_ids": 72,
+    "packed_unicode_chars": 72,
+    "scope_trace": 72,
+    "status": 72,
+    "error": 72,
+    "search_calls": 72,
+    "fetch_calls": 72,
+    "query_encoder_calls": 72
+  },
+  "scope_pairs_equal": true,
+  "search_calls_total": 144,
+  "fetch_calls_total": 720,
+  "local_index_calls_total": 768,
+  "local_query_calls_total": 96,
+  "both_clusters_stopped": true,
+  "generation_calls": 0,
+  "external_ai_hosts": 0,
+  "timing_first_sha256": "53b7250fc3c37121800dba016d8e60869d8565c9148315da2e142301fddcf4bb",
+  "timing_replay_sha256": "c88e306b727720ca01912c6125304af00cd86e94c18edc33d0bc120a4ab94cd3",
+  "wall_seconds": [
+    75.615763,
+    81.843636
+  ],
+  "timing_rows_per_run": [
+    9,
+    9
+  ]
+}
