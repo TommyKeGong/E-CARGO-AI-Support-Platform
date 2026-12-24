@@ -8,6 +8,14 @@
 
 This roadmap records what exists, what was verified, and what remains planned. A source file or an earlier status report is not, by itself, proof that a feature works. Current-session checks and historical evidence are distinguished below.
 
+## Current development direction - 2026-12-23: E-CARGO MCP Server
+
+**PLANNED - ARCHITECTURE ONLY.** The next priority extends the Research Copilot knowledge base to compatible external AI clients through MCP. This is a retrieval-service interface, not a new generation engine. Retain the existing website and local-model option; defer Solution Advisor development.
+
+See the [MCP Server roadmap](mcp-roadmap.md): protocol-neutral EvidenceService, authorization-aware hybrid retrieval, read-only search/fetch over Streamable HTTP, host-owned conversation and generation, private licensed-first tests, and same-host comparisons against no corpus and direct document provision. The current v15 runtime status and its limited academic diagnostics remain in the [README checkpoint](../README.md).
+
+This priority does not advance any historical milestone automatically. The integration, evaluation and Solution Advisor milestones below preserve their recorded evidence and limitations.
+
 ## Latest engineering follow-up — 2026-12-15
 
 This follow-up supersedes prior snapshots below where they call evaluation Ruff unresolved, the 2021/2022 metadata discrepancy unresolved, or Solution Advisor entirely unimplemented.

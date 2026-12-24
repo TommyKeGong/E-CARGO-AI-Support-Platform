@@ -1,6 +1,16 @@
 # Project State ΓÇö Update After Every Session
 
-Last updated: 2026-12-16
+Last updated: 2026-12-23
+
+## MCP Server direction - 2026-12-23
+
+- **Current priority:** design a read-only E-CARGO MCP Server for compatible external AI clients. Preserve the existing Research Copilot web interface and generation path; defer Solution Advisor. Develop this track in the same repository on `feature/mcp-server`.
+- **Planned design:** extract the reusable retrieval-before-generation boundary into an authorization-aware EvidenceService, then add a dedicated MCP adapter using Streamable HTTP. Share the encoder and PostgreSQL/pgvector index. The MCP path must make zero LLM provider, Agent planner or MCP sampling calls. The host AI owns generation and conversation context.
+- **Contract and authorization:** first expose `search(query)` and `fetch(id)` with schema-validated structured responses, stable versioned evidence-item IDs and source links. Filter by source rights and caller permissions before ranking and on fetch; keep the MCP authentication boundary distinct from the browser Access flow.
+- **Release state:** documentation only. No protocol implementation, model call, corpus transfer, client connection, runtime rebuild, deployment or production setting changed. v15 runtime observations remain separate from the reviewed source checkpoint and existing academic diagnostic results remain unchanged. MCP is not proof of semantic answer quality.
+- **Changed files:** README.md, PROJECT_STATE.md, docs/DEVELOPMENT_ROADMAP.md, docs/mcp-roadmap.md. Branch based on the December 23 review checkpoint, excluding unrelated local uncommitted source.
+- **Verification scope:** documentation consistency, relative links, fences, whitespace and allowlisted paths only. No runtime or model tests are represented as complete. Future acceptance criteria are in the [MCP Server roadmap](docs/mcp-roadmap.md).
+- **Next three steps:** (1) freeze a licensed synthetic fixture set and specify search/fetch, source-rights and permission contracts; (2) extract and test EvidenceService plus private MCP adapter with zero model calls; (3) test authorized client connections, isolation, citations and same-corpus web regression before release.
 
 ## Reviewed source snapshot — 2026-12-16
 

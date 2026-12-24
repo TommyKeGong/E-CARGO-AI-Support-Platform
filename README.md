@@ -4,6 +4,14 @@
 
 The E-CARGO AI Platform aims to connect E-CARGO and Role-Based Collaboration (RBC) knowledge with language-model assistance and, over time, verifiable problem-solving workflows. This repository currently develops the **E-CARGO Research Copilot** and an isolated **Solution Advisor foundation prototype**.
 
+## Current development priority: E-CARGO MCP Server (planned)
+
+The next development track exposes authorized E-CARGO literature through a read-only Model Context Protocol (MCP) service. Users of compatible AI clients, such as ChatGPT or Claude where custom connections are available, will be able to search and fetch citable evidence from the shared index while their own AI handles conversation and answer generation. This path will not invoke the platform's Qwen or require the platform to collect the user's model API key. Client eligibility, access policies and usage limits still apply.
+
+**Status: architecture and roadmap only.** The `feature/mcp-server` track preserves the existing Research Copilot website and evaluation history. Its first milestone is a shared, authorization-aware EvidenceService and a private, no-generation Streamable HTTP MCP prototype. Solution Advisor remains a separate foundation prototype with lower development priority. No MCP server, public endpoint, or client connection has been implemented or deployed by this update.
+
+See the [MCP roadmap](docs/mcp-roadmap.md) for architecture, tool contracts, authorization and source-rights boundaries, stages and acceptance tests.
+
 ## Project vision
 
 The platform is intended to support E-CARGO learning and academic research, help new users explore where E-CARGO may fit real problems, and connect domain knowledge with LLM reasoning. Its long-term goal is to make research assistance and problem formulation more transparent, evidence-based, and verifiable. The system must be able to identify missing evidence or requirements instead of presenting unsupported conclusions.
@@ -22,7 +30,7 @@ Planned capabilities include:
 - Solver integration and independent solution verification
 - Explainable solution proposals and project workspaces
 
-The **Constraint Discovery Engine** is the first strategic priority. The current CLI prototype explores problem intake, typed candidate extraction, source-span provenance, unknown-value preservation, deterministic readiness checks, and clarification prompts. The repository also contains opt-in, synthetic browser examples. They do not expose a live Advisor API, run a model or solver, or store user data. The earlier bounded CLI Qwen smoke extracted none of the expected agents or roles; that historical result does not verify real chat quality. See the [MVP guide](docs/solution-advisor/MVP_GUIDE.md) and [synthetic smoke report](evaluation/solution_advisor/PHASE_3_SYNTHETIC_SMOKE_REPORT.md).
+The **Constraint Discovery Engine** remains the first technical milestone within the Advisor track; that track is deferred in favor of Research Copilot and MCP. The current CLI prototype explores problem intake, typed candidate extraction, source-span provenance, unknown-value preservation, deterministic readiness checks, and clarification prompts. The repository also contains opt-in, synthetic browser examples. They do not expose a live Advisor API, run a model or solver, or store user data. The earlier bounded CLI Qwen smoke extracted none of the expected agents or roles; that historical result does not verify real chat quality. See the [MVP guide](docs/solution-advisor/MVP_GUIDE.md) and [synthetic smoke report](evaluation/solution_advisor/PHASE_3_SYNTHETIC_SMOKE_REPORT.md).
 
 ### E-CARGO Research Copilot — IN PROGRESS
 
@@ -116,6 +124,7 @@ This source checkpoint covers the constraint-discovery foundation: typed drafts,
 |---|---|
 | Shared knowledge infrastructure | **VERIFIED — INTEGRATED** |
 | Reliable RAG and Research Copilot | **IN PROGRESS** |
+| E-CARGO MCP Server (current development priority) | **PLANNED - ARCHITECTURE ONLY** |
 | Advanced research features | **PLANNED** |
 | Solution Advisor intake/readiness foundation | **FOUNDATION IMPLEMENTED — LOCAL CLI AND SYNTHETIC UI; REAL CHAT UNVERIFIED** |
 | Constraint Discovery Engine | **PARTIAL PROTOTYPE — SYNTHETIC FIXTURE VERIFIED; QWEN EXTRACTION QUALITY FAILED SMOKE** |
@@ -173,6 +182,8 @@ The default RAG provider is `mock`, which exercises retrieval/evidence contracts
 
 ## Documentation
 
+- [MCP Server roadmap](docs/mcp-roadmap.md): planned retrieval-only service, client contracts and release gates.
+
 - [Development Roadmap](docs/DEVELOPMENT_ROADMAP.md) — canonical product milestones and progress
 - [Project State](PROJECT_STATE.md) — detailed engineering status and handoff
 - [Architecture decisions](DECISIONS.md) — accepted design decisions
@@ -183,4 +194,4 @@ The default RAG provider is `mock`, which exercises retrieval/evidence contracts
 
 ## Project status and limitations
 
-E-CARGO AI Platform is an active research and development project, not an enterprise production-ready product. The Research Copilot is the current hosted development focus; answer reliability, semantic citation support, and evaluation remain active work. The Solution Advisor is an isolated foundation with a local CLI and opt-in synthetic browser examples, not a live hosted modeling or solving service in this checkpoint. Real chat quality and deployment readiness are not established. Constraint discovery remains its first strategic priority. Broader access requires stronger application-level authorization, data isolation, backup/recovery, and operational verification.
+E-CARGO AI Platform is an active research and development project, not an enterprise production-ready product. The Research Copilot is the current hosted development focus; answer reliability, semantic citation support, and evaluation remain active work. The Solution Advisor is an isolated foundation with a local CLI and opt-in synthetic browser examples, not a live hosted modeling or solving service in this checkpoint. Real chat quality and deployment readiness are not established. Constraint discovery remains the first technical milestone of the deferred Advisor track. The immediate development priority is retrieval-only MCP, without replacing the existing web path. Broader access requires stronger application-level authorization, data isolation, backup/recovery, and operational verification.
