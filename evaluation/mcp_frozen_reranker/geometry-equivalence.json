@@ -1,0 +1,9 @@
+{
+  "bank_spans": 384,
+  "canonical_pages": 155,
+  "checked_complete_witnesses": 16,
+  "empty_pages": 0,
+  "exact_quality_semantics": true,
+  "indeterminate": 0,
+  "rows_per_version": 40
+}
