@@ -1,0 +1,2 @@
+# Preserved unified diff is an experimental input. Blank context lines have a required single space.
+candidate.patch -text -whitespace
