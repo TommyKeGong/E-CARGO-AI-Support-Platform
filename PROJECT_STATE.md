@@ -1,5 +1,99 @@
 # Project State ΓÇö Update After Every Session
 
+## MCP takeover baseline recheck and local Codex installation (December 24)
+
+**Local Codex ready with synthetic evidence.** On Windows, built and audited
+the allowlisted local wheel from `b01991bf9cc605e559b7c139715a72633c1fdc4d`
+with `scripts/build_mcp_local_wheel.py`. Installed
+`ecargo-evidence-local==1.0.0+git.b01991bf9cc6` in a dedicated Python
+3.12.16 venv under the takeover workspace's `work/ecargo-codex-local`
+using `evaluation/mcp_local_kit/constraints-py312.txt`. `pip check` passed.
+The wheel SHA-256 is `0bb35bc6a9b1053f59c56557fe4b0778a552de78716cfd9bbe5169cded82aff5`.
+`codex mcp add ecargo-local-fictional -- <installed-console> --pack <installed-synthetic.json> --principal local-demo`
+registered the new global stdio entry. `codex mcp get ecargo-local-fictional --json`
+confirmed it enabled. A fresh Codex App Server 0.166.0 using the installed
+config started an ephemeral thread, reported the server connected and
+discovered exactly `search` and `fetch`. Direct App Server MCP calls verified
+search → exact fetched ID, text and page link, plus an empty query result
+for the absent fictional DOI. No model turn, live corpus, SQL or HTTP MCP
+listener was involved. In a fresh local Codex chat, ask it to use
+`ecargo-local-fictional` to search for `amber` and fetch the first result.
+The demo registration can be removed with `codex mcp remove ecargo-local-fictional`.
+
+**Repository recovery.** The former scratch path
+`/workspace/scratch/0818874005a6/ecargo` was unavailable. The original
+Windows checkout was on `main` at `a38a8823577056a74e19ce6e79eed0309835e87a`,
+with pre-existing edits to `AGENTS.md`, `PROJECT_STATE.md` and
+`backend/Dockerfile`. This session used a separate clone. GitHub's
+`git ls-remote --symref origin HEAD refs/heads/main refs/heads/feature/mcp-server refs/heads/work/mcp-remote-pilot-20261224`
+showed `main` at `aae3030f828f1f55ce241e1a856ca1a328ec6c95`, MCP at
+`b01991bf9cc605e559b7c139715a72633c1fdc4d` and no named remote-pilot branch.
+Direct fetch of `38e422a9789318849b1a5ab6f29403e8f061042b` returned
+`not our ref`. The named bundle was not found in the local handoff locations
+checked. The second-round versions of `docs/mcp-remote-pilot-runtime.zh.md`,
+`evaluation/mcp_managed_runtime/fixtures.py`,
+`evaluation/mcp_remote_runtime/README.md`,
+`evaluation/mcp_remote_runtime/native.py` and
+`evaluation/mcp_remote_runtime/native-observed.json` are unavailable.
+The baseline copy of `fixtures.py` exists. Work is on
+`work/mcp-remote-pilot-baseline-recheck-20261224`, based on `b01991b`.
+
+**New checks on the available source.** Test containers used Python 3.12.16,
+MCP SDK 2.4.1, read-only checkout mounts, `--network none` and temporary fixture
+clusters only. The [test image and commands](evaluation/mcp_managed_runtime/README.md)
+pin the PostgreSQL binaries and check live SQL versions.
+
+- `python -m pytest -q -p no:cacheprovider backend/tests_mcp` returned 124
+  passed and 27 subtests passed. Initial collection failed because Windows
+  converted the frozen identifier JSON to CRLF. The fixture now has a scoped
+  LF Git attribute, preserving the committed fixture bytes and digest.
+- `python -B evaluation/mcp_managed_runtime/test_config.py` returned seven
+  passed. `ruff check --no-cache --config backend/pyproject.toml evaluation/mcp_managed_runtime/run.py`
+  passed.
+- Two fresh `mcp_managed_runtime/run.py` runs with
+  `--postgres-profile pgvector-bookworm --pg-bin /usr/lib/postgresql/16/bin`
+  on PostgreSQL 16.15 and pgvector 0.8.7 produced identical
+  [sanitized receipts](evaluation/mcp_managed_runtime/bookworm-observed.json).
+  Each ran 17 controls, 20 real MCP SDK tool calls, ten access-checked HTML
+  receipts, eight raw controls and 45 TLS introspection calls. Covered reader
+  and recipient revocation in the same session, unaffected grants, invalid
+  or withdrawn identity, untrusted issuer CA and refusal to start with an
+  unsafe reader role. This is the managed-local profile.
+- `python evaluation/mcp_pgvector_smoke/run.py --pg-bin /usr/lib/postgresql/16/bin --scratch /tmp`
+  passed eight SDK tool calls for version-scoped vector retrieval, reader
+  isolation and release withdrawal with hand-set vectors on the same version pair.
+- `python evaluation/mcp_oauth_flow/run.py --approve-synthetic-fixture --out /tmp/oauth-recheck.json`
+  and `python -B evaluation/mcp_web_contract/run.py --synthetic-only --out /tmp/web-recheck.json`
+  passed. The fixed-callback TLS run made 25 SDK tool calls across five
+  sessions on MCP 2025-11-25 and 2026-07-28. OAuth used a synthetic issuer
+  and memory-backed evidence, independently of the managed-local SQL run.
+- `python -I -B scripts/audit_mcp_remote_pilot.py --public-projection evaluation/mcp_remote_pilot_audit/fictional-new-chatgpt.json`
+  returned `static_profile_consistent_not_connected`. The recorder and order
+  tests from `evaluation/mcp_host_pilot_recorder` returned 13 passed,
+  12 subtests passed, plus one pytest-asyncio fixture-loop deprecation notice.
+
+The PostgreSQL pair matches the documented local stack. The approved remote
+deployment version remains to be confirmed. Prior reported 16.2/0.6.2 results
+for the missing remote candidate are historical reports only. The two-ID
+remote allowlist, real IdP, production gateway, hosted ChatGPT connection and
+scholarly answer quality remain open. Test inputs were fictional, with
+ephemeral generated credentials. The new receipt contains check names,
+versions, counts, binary hashes and cleanup booleans.
+
+**Next actions**
+
+1. Recover the exact bundle and five second-round files with their directory
+   structure and verify their provenance and diff against the baseline. Use
+   a new branch for the recovered candidate. Recheck access and the two-ID
+   constraint with a fresh database pinned to the approved deployment versions.
+2. Obtain the approved test IdP, test gateway or tunnel, and ChatGPT workspace
+   owner. Review the [remote acceptance sequence](docs/mcp-remote-pilot-acceptance.zh.md)
+   and exercise it with synthetic evidence, including actual OAuth and
+   same-session and new-session revocation.
+3. If real evidence is separately approved for the selected host, preregister
+   the paired same-model comparison and independently score factual
+   correctness, citation coordinates and semantic claim support.
+
 ## E-CARGO MCP: what a user can actually try (December 24)
 
 The [first-pilot decision sheet (中文)](docs/mcp-pilot-decision.zh.md) separates a

@@ -90,6 +90,31 @@ The new capability does not establish a valid real provider profile. Do not
 substitute a public host, actual tenant credentials, original data directory,
 or commercial MCP connector.
 
+## PostgreSQL 16.15 / pgvector 0.8.7 source recheck
+
+The bookworm profile verifies the PostgreSQL server and vector module hashes
+and checks the running SQL server and extension versions. This is the version
+pair documented for the project's local stack. Confirm the pilot's deployment
+image before using this as its database version gate.
+
+Two fresh managed-local runs produced the same
+[bookworm receipt](bookworm-observed.json).
+
+From the repository root in PowerShell:
+
+```powershell
+$src = (Get-Location).Path
+docker build -f evaluation/mcp_managed_runtime/Dockerfile.recheck -t ecargo-mcp-handoff-test:20261224 evaluation/mcp_managed_runtime
+docker run --rm --network none --mount "type=bind,source=$src,target=/repo,readonly" ecargo-mcp-handoff-test:20261224 sh -ec 'scratch=$(mktemp -d); python evaluation/mcp_managed_runtime/run.py --postgres-profile pgvector-bookworm --pg-bin /usr/lib/postgresql/16/bin --scratch "$scratch" --out /tmp/managed-recheck.json; cat /tmp/managed-recheck.json; rmdir "$scratch"'
+```
+
+Build-time network access retrieves dependencies. Test containers have
+loopback only, no published ports or external database mount. Each invocation
+starts a new isolated PostgreSQL cluster inside the container. This command
+exercises the managed-local source entrypoint with fictional evidence and
+simulated introspection. The remote two-ID allowlist, actual IdP, public
+gateway and hosted clients require their own verification.
+
 ## Independent installed-entrypoint verification
 
 The new [e407699 operator wheel](../../packaging/mcp_server/MRRuntime1.md) was independently installed in a clean pinned Linux venv and exercised through the new actual console (not a source package import) from an empty cwd. All 17 named controls and actual TLS/PG/SDK counts matched, with exact installed version/source manifest. Logs and [wheel-observed.json](wheel-observed.json) are separate from the original source CLI receipt. The launcher/cwd and expected software version hooks in the test runner are solely for selecting the independently installed console during that probe; the actual managed runtime is not changed. This is a distinct short entrypoint qualification, not a SOAK3 or real host.

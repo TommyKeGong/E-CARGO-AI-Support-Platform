@@ -22,10 +22,11 @@ import tempfile
 import threading
 import time
 from contextlib import contextmanager
+from dataclasses import dataclass
 from importlib.metadata import version
 from pathlib import Path
-from urllib.parse import parse_qs
 from unittest.mock import patch
+from urllib.parse import parse_qs
 
 import httpx2
 import uvicorn
@@ -34,14 +35,13 @@ from app.evidence.excerpt_embeddings import provision_excerpt_store
 from app.evidence.recipient_access import bindings, provision_recipient_store
 from app.evidence.sql_repository import grants, manifest_metadata
 from app.models import Base
+from fixtures import DB, MAP, RESOURCE_CLIENT, ROLE, client_context, setup, write
 from mcp import Client
 from mcp.client.streamable_http import streamable_http_client
 from sqlalchemy import create_engine, delete, text, update
 from starlette.applications import Starlette
 from starlette.responses import JSONResponse
 from starlette.routing import Route
-
-from fixtures import DB, MAP, RESOURCE_CLIENT, ROLE, client_context, setup, write
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = importlib.util.spec_from_file_location(
@@ -56,16 +56,42 @@ BODY = {"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}
 EXPECTED_SOFTWARE_VERSION = "0.1.0"
 
 
-def exact_binaries(pg_bin):
+@dataclass(frozen=True)
+class PostgresProfile:
+    version: str
+    server_version: str
+    vector_version: str
+    postgres_sha: str
+    vector_sha: str
+    share: Path
+    lib: Path
+
+
+NATIVE_PROFILE = PostgresProfile(
+    "16.16", "16.16", "0.8.7", PG_SHA, VECTOR_SHA,
+    Path("share/postgresql"), Path("lib/postgresql"),
+)
+POSTGRES_PROFILES = {
+    "native": NATIVE_PROFILE,
+    "pgvector-bookworm": PostgresProfile(
+        "16.15", "16.15 (Debian 16.15-1.pgdg12+2)", "0.8.7",
+        "6912a2b38cc3d4d832820a781c7fad183cfaef32d0b34e79d7dda90348a7c88c",
+        "754b5877505c70c6d0a57d142caaccca07c2bf2d05c47a7c1a4450ba83dfe2ed",
+        Path("/usr/share/postgresql/16"), Path("/usr/lib/postgresql/16/lib"),
+    ),
+}
+
+
+def exact_binaries(pg_bin, profile=NATIVE_PROFILE):
     pg_bin = pg_bin.resolve(strict=True)
-    p = pg_bin.parent
+    share = pg_bin.parent / profile.share
+    lib = pg_bin.parent / profile.lib
     for path, expected in (
-        (pg_bin / "postgres", PG_SHA),
-        (p / "lib/postgresql/vector.so", VECTOR_SHA),
+        (pg_bin / "postgres", profile.postgres_sha),
+        (lib / "vector.so", profile.vector_sha),
     ):
         assert hashlib.sha256(path.read_bytes()).hexdigest() == expected
-    for arg, expected in (("--sharedir", p / "share/postgresql"),
-                          ("--pkglibdir", p / "lib/postgresql")):
+    for arg, expected in (("--sharedir", share), ("--pkglibdir", lib)):
         observed = subprocess.check_output([str(pg_bin / "pg_config"), arg], text=True).strip()
         assert Path(observed).resolve() == expected.resolve()
     return pg_bin
@@ -112,7 +138,11 @@ class Authority:
         if len(raw) > 8192:
             return JSONResponse({"active": False})
         values = parse_qs(raw.decode("ascii", errors="strict"), strict_parsing=True)
-        if set(values) != {"token", "token_type_hint"} or values["token_type_hint"] != ["access_token"] or len(values["token"]) != 1:
+        if (
+            set(values) != {"token", "token_type_hint"}
+            or values["token_type_hint"] != ["access_token"]
+            or len(values["token"]) != 1
+        ):
             return JSONResponse({"active": False})
         token = values["token"][0]
         with self.lock:
@@ -152,7 +182,7 @@ def authority_server(authority, sock, cert, key):
         assert not thread.is_alive(), "Synthetic local authority did not stop"
 
 
-def init_managed_db(owner, config):
+def init_managed_db(owner, config, profile=NATIVE_PROFILE):
     # Parent owner is an explicitly new disposable native cluster. Use our
     # uniquely named DB rather than the default database or any existing server.
     with owner.connect().execution_options(isolation_level="AUTOCOMMIT") as conn:
@@ -162,10 +192,12 @@ def init_managed_db(owner, config):
     try:
         with engine.begin() as conn:
             assert conn.scalar(text("SELECT current_database()")) == DB
-            assert conn.scalar(text("SHOW server_version")) == "16.16"
+            assert conn.scalar(text("SHOW server_version")) == profile.server_version
             assert conn.scalar(text("SELECT current_user")) == "mcp_fixture_owner"
             conn.exec_driver_sql("CREATE EXTENSION vector")
-            assert conn.scalar(text("SELECT extversion FROM pg_extension WHERE extname='vector'")) == "0.8.7"
+            assert conn.scalar(text(
+                "SELECT extversion FROM pg_extension WHERE extname='vector'"
+            )) == profile.vector_version
         Base.metadata.create_all(engine)
         manifest_metadata.create_all(engine)
         provision_excerpt_store(engine)
@@ -247,7 +279,11 @@ def candidate_server(config_path, env, resource, trust):
 class Exercise:
     def __init__(self, resource, trust, authority, items, owner, binding_rows, config, root):
         self.resource, self.trust, self.authority = resource, trust, authority
-        self.items, self.owner, self.binding_rows, self.config, self.root = items, owner, binding_rows, config, root
+        self.items = items
+        self.owner = owner
+        self.binding_rows = binding_rows
+        self.config = config
+        self.root = root
         self.checks = []
         self.sdk_calls = self.receipt_calls = self.raw_calls = 0
 
@@ -307,7 +343,8 @@ class Exercise:
 
     async def run(self, a, b, c, wrong_aud, wrong_scope):
         async with self.http() as anon:
-            m = await anon.get(self.resource.removesuffix("/mcp") + "/.well-known/oauth-protected-resource/mcp")
+            origin = self.resource.removesuffix("/mcp")
+            m = await anon.get(origin + "/.well-known/oauth-protected-resource/mcp")
             assert m.status_code == 200 and m.json()["resource"] == self.resource
             assert m.json()["authorization_servers"] == [self.config["issuer"]]
             assert m.json()["scopes_supported"] == ["evidence:read"]
@@ -366,7 +403,7 @@ class Exercise:
         }
 
 
-def run(pg_bin, scratch):
+def run(pg_bin, scratch, profile=NATIVE_PROFILE):
     assert version("mcp") == "2.4.1"
     with tempfile.TemporaryDirectory(dir=scratch, prefix="managed-fixture-") as temp:
         folder = Path(temp)
@@ -374,7 +411,9 @@ def run(pg_bin, scratch):
         # not a test ASGI adapter or an inherited socket.
         with socket_port() as (_rsock, resource_port), socket_port() as (asock, issuer_port):
             root = folder / "config"
-            config_path, cfg, authority_cert, authority_key = setup(root, resource_port, issuer_port)
+            config_path, cfg, authority_cert, authority_key = setup(
+                root, resource_port, issuer_port
+            )
             _rsock.close()
             trust = client_context(root)
             secret = secrets.token_hex(32)
@@ -385,15 +424,17 @@ def run(pg_bin, scratch):
             wrong_scope = authority.add("alice", "client-a", scope="unrelated:read")
             with u1.pg.private_cluster(pg_bin, folder) as owner:
                 assert owner.url.port not in (resource_port, issuer_port)
-                owner_db, dsn, items, binding_rows = init_managed_db(owner, cfg)
+                owner_db, dsn, items, binding_rows = init_managed_db(owner, cfg, profile)
                 try:
                     env = isolated_env(dsn, secret)
                     with owner_db.begin() as conn:
                         conn.exec_driver_sql("GRANT UPDATE ON papers TO " + ROLE)
-                    rejected = subprocess.run(command(config_path), env=env, cwd=launch_cwd(config_path),
-                                              stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                              text=True, timeout=15)
-                    assert rejected.returncode == 1 and "Managed MCP candidate unavailable" in rejected.stderr
+                    rejected = subprocess.run(
+                        command(config_path), env=env, cwd=launch_cwd(config_path),
+                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=15,
+                    )
+                    assert rejected.returncode == 1
+                    assert "Managed MCP candidate unavailable" in rejected.stderr
                     with owner_db.begin() as conn:
                         conn.exec_driver_sql("REVOKE UPDATE ON papers FROM " + ROLE)
 
@@ -404,15 +445,21 @@ def run(pg_bin, scratch):
                         calls_before = authority.calls
                         with candidate_server(config_path, env, cfg["resource"], trust):
                             with httpx2.Client(verify=trust, trust_env=False, timeout=8) as client:
-                                denied = client.post(cfg["resource"], json=BODY,
-                                                     headers={**HDR, "Authorization": "Bearer " + a})
+                                denied = client.post(
+                                    cfg["resource"], json=BODY,
+                                    headers={**HDR, "Authorization": "Bearer " + a},
+                                )
                                 assert denied.status_code == 401
                             assert authority.calls == calls_before
                         write(config_path, cfg)
                         with candidate_server(config_path, env, cfg["resource"], trust):
-                            exercise = Exercise(cfg["resource"], trust, authority, items, owner_db, binding_rows, cfg, root)
+                            exercise = Exercise(
+                                cfg["resource"], trust, authority, items, owner_db,
+                                binding_rows, cfg, root,
+                            )
                             out = asyncio.run(exercise.run(a, b, c, wrong_aud, wrong_scope))
-                            assert authority.calls > 0 and authority.calls == authority.authenticated_calls
+                            assert authority.calls > 0
+                            assert authority.calls == authority.authenticated_calls
                         # All validation used two actual sequential CLI launches on
                         # the same local canonical resource, never an old service.
                     out.update({
@@ -423,9 +470,10 @@ def run(pg_bin, scratch):
                         "candidate_cli_launches": 2,
                         "candidate_processes_stopped_without_forced_kill": True,
                         "synthetic_local_authority_stopped": True,
-                        "pg_version": "16.16",
-                        "pgvector_version": "0.8.7", "pg_binary_sha256": PG_SHA,
-                        "pgvector_binary_sha256": VECTOR_SHA,
+                        "pg_version": profile.version,
+                        "pgvector_version": profile.vector_version,
+                        "pg_binary_sha256": profile.postgres_sha,
+                        "pgvector_binary_sha256": profile.vector_sha,
                         "actual_sdk": version("mcp"), "external_host_calls": 0,
                         "generation_calls": 0, "public_listeners": 0,
                         "actual_real_host_login": False, "long_soak": False,
@@ -441,12 +489,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("pg-bin", "scratch", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--postgres-profile", choices=POSTGRES_PROFILES, default="native")
     args = parser.parse_args()
-    pg_bin = exact_binaries(args.pg_bin)
+    profile = POSTGRES_PROFILES[args.postgres_profile]
+    pg_bin = exact_binaries(args.pg_bin, profile)
     scratch = args.scratch.resolve(strict=True)
     assert scratch.is_dir() and not any(scratch.iterdir())
     assert args.out.parent.is_dir() and not args.out.exists()
-    result = run(pg_bin, scratch)
+    result = run(pg_bin, scratch, profile)
     assert not any(scratch.iterdir()) and result["private_fixture_directory_removed"]
     with args.out.open("x", encoding="utf-8", newline="\n") as stream:
         json.dump(result, stream, sort_keys=True, indent=2)
