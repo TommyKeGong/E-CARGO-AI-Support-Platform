@@ -2,6 +2,8 @@
 
 The service provides **evidence, not finished answers**. Your AI host searches and fetches passages; the host's own model can then explain or cite them. You do not paste a model API key into E-CARGO. Your host's account, model charges, connector availability and workspace policies still apply. Permission to use a host does not automatically give it access to any document.
 
+[中文简版：先本机试用，还是给真实宿主开通？](mcp-pilot-decision.zh.md)
+
 ## Test locally now
 
 **Shortest route for a desktop tool client:** use the [installable local Python wheel](mcp-local-wheel.md), the [source-only portable kit](mcp-local-kit.md), or launch the [local stdio server](mcp-local-stdio.md) with the invented pack. To try actual paper material without a database, [reconstruct the two permitted excerpts offline](../evaluation/mcp_local_paper_trial/README.md) from the exact source files. Start with the [short Windows guide](../evaluation/mcp_local_distribution/START-HERE.zh.md) for the current versioned test package. Its exact source and wheel snapshot passed [independent clean Windows and Linux trials](../evaluation/mcp_local_distribution/README.md), without any commercial host setup. After installing the wheel, you can [type your own search and inspect one exact excerpt](../evaluation/mcp_local_evidence_try/README.md) without using a commercial AI host. The next numbered steps below are for the *separate HTTP/SQL service*. No remote hostname or login is involved in the stdio test; launching a command does not connect a commercial AI host.
