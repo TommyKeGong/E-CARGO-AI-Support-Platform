@@ -1,0 +1,33 @@
+{
+  "sdk": "2.4.1",
+  "fixture": "synthetic_loopback",
+  "results": [
+    {
+      "protocol": "2025-11-25",
+      "mode": "legacy",
+      "resource_capability_advertised": true,
+      "listed_count": 0,
+      "template_count": 0,
+      "tools": [
+        "fetch",
+        "search"
+      ],
+      "known_fixture_search_results": 1
+    },
+    {
+      "protocol": "2026-07-28",
+      "mode": "auto",
+      "resource_capability_advertised": true,
+      "listed_count": 0,
+      "template_count": 0,
+      "tools": [
+        "fetch",
+        "search"
+      ],
+      "known_fixture_search_results": 1
+    }
+  ],
+  "production_changes": false,
+  "commercial_host_calls": 0,
+  "generation_calls": 0
+}
