@@ -2,7 +2,7 @@
 
 **Decision date:** December 23, 2026.
 
-**Status (December 24):** the [local prototype](mcp-local-preview.md) implements protocol-neutral search/fetch and Streamable HTTP. The official SDK client was tested over loopback with synthetic data and an isolated [two-paper licensed smoke test](../evaluation/mcp_licensed_smoke/README.md). A [protected ASGI resource factory](mcp-protected-resource.md) passed real loopback SDK tests with a simulated token issuer. A [disposable native PostgreSQL/pgvector test](../evaluation/mcp_pgvector_smoke/README.md) verified cosine ranking with known vectors and SQL permissions. An [excerpt-only vector store](mcp-excerpt-vectors.md) was tested for partial releases and revoke/regrant without reusing whole-chunk embeddings. Real semantic encoder quality, the live v15 database, production IdP, hosted-client interoperability and deployment remain unverified.
+**Status (December 24):** a [standalone protected candidate](mcp-candidate-runtime.md) serves two read-only tools against a separately provisioned PostgreSQL/pgvector database. A [pinned-excerpt receipt](mcp-evidence-receipt.md) is available to an authorized client. Real local embeddings, controlled lexical/dense/hybrid comparisons, and official TypeScript/Python interoperability have been exercised; see the [four-paper diagnostic](../evaluation/mcp_multisource_retrieval/README.md), [host matrix](mcp-host-compatibility.md), and [fixture OAuth flow](mcp-oauth-flow.md). This is not an integration with the live v15 database, a real issuer or a commercial chat host. The research results do not establish better generated answers.
 
 **Development branch:** `feature/mcp-server`. Retain the existing website and benchmark history; defer Solution Advisor development.
 
@@ -13,6 +13,8 @@ Provide a reusable scholarly evidence service for E-CARGO and Role-Based Collabo
 The MCP path must make zero calls to Qwen, Gemini, OpenAI or any other platform-side generative provider, including when evidence is missing. The user's host manages its model, conversation, tool selection and associated account or charges. Connecting a service neither grants redistribution rights nor ensures that every AI account supports custom connections.
 
 ## 2. Architecture
+
+The diagram shows the intended reuse boundary; the existing web API does **not** yet call the candidate EvidenceService.
 
 ```mermaid
 flowchart LR
@@ -25,7 +27,7 @@ flowchart LR
     Web --> LocalLLM["Existing Web generation path"]
 ```
 
-**Recommended initial boundary:** one Python codebase, one FastAPI/ASGI process with a dedicated authenticated MCP mount. Reuse the database, encoder, and retrieval logic, not the generation endpoints. Use the official Python MCP SDK, pinned after compatibility testing, with a protocol-neutral internal service; a separate public REST interface is not a first-release requirement.
+**Validated initial boundary:** one Python codebase, an independent loopback ASGI process with strict reader credentials, and a separate approved candidate database. A shared mount is an optional future deployment, not a requirement. Reuse the database, encoder, and retrieval logic, not the generation endpoints. Use the official Python MCP SDK, pinned after compatibility testing, with a protocol-neutral internal service; a separate public REST interface is not a first-release requirement.
 
 The observed v15 runtime has a retrieval-before-generation boundary: `hybrid_search_and_select` uses indexed text and the local encoder, but the surrounding answer orchestration may invoke a provider even on missing evidence. Merely wrapping existing ask endpoints does not accomplish the MCP goal. Runtime v15 and the reviewed source branch are separate artifacts, so reconcile relevant source and runtime behavior before extraction.
 

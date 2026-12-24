@@ -1,0 +1,24 @@
+# First connection: what can I use now?
+
+The service provides **evidence, not finished answers**. Your AI host searches and fetches passages; the host's own model can then explain or cite them. You do not paste a model API key into E-CARGO. Your host's account, model charges, connector availability and workspace policies still apply. Permission to use a host does not automatically give it access to any document.
+
+## Test locally now
+
+1. **For a protocol-only check:** run the [fictional-data preview](mcp-local-preview.md) or [three-client compatibility fixture](mcp-host-compatibility.md). Neither is the live scholarly index.
+2. **For real passages:** use the [closed-loop candidate acceptance test](../evaluation/mcp_candidate_smoke/README.md) on the explicitly permitted fixed-edition papers. For a small machine use the opt-in BM25 profile; no Qwen, ONNX weights or tokenizer is needed in its serving worker. The tested CLI listens on this computer only.
+3. Use an authorized client to list the two tools, search an English question and fetch a returned ID. Verify the exact text, attribution, edition and page before citing. A publisher link may point to a newer file. The optional [receipt](mcp-evidence-receipt.md) is an authenticated record of what the tool actually returned. A normal browser tab without its own authenticated session gets 401.
+4. If no evidence answers the question, say so. A nonempty list can contain related material without proving a claim. For comparisons a host may call the same tools more than once, but more calls add cost; the measured single-search evaluation [failed to pack all evidence on many comparisons](../evaluation/mcp_multisource_retrieval/README.md).
+
+## Before inviting someone in ChatGPT or Claude
+
+There is **no public MCP URL to paste yet**. A remote AI host cannot connect to an operator's `127.0.0.1`. Do not expose the test issuer, copy a bearer token into a URL, publish a private PDF, or point a test command at the website's database.
+
+| Owner decision | What a private pilot needs |
+|---|---|
+| Test address and owner | Choose a dedicated, operator-approved HTTPS host, canonical `/mcp` resource and rollback owner. Keep the existing website separate. |
+| Who may sign in? | Choose the real identity provider, approved pilot accounts and client registration. Register the **exact redirect URI provided by the chosen host**. Use a supported OAuth flow, exact audience, and a read-only scope; don't use the fixture's simulated user. |
+| What may leave the service? | Approve exact editions and excerpts, source license/permission and attribution, intended reader grants, and external-host transfer. Where permission is missing, withhold the material. |
+| Which client? | Check tenant/account connector eligibility with [the official host references](mcp-host-compatibility.md). Native SDK tests are not an endorsement from or a successful login to a hosted product. |
+| How will success be checked? | Sign in with an approved account, get a cited excerpt, try a cross-paper question, confirm unavailable evidence and access withdrawal, record actual tool use and claim support. Do not call a healthy endpoint proof of good answers. |
+
+No model-provider key is needed for the evidence server's two tools. A hosted pilot **does** need a real login/consent route, proper network and data rights. Those are separate from LLM billing and separate from the current website.

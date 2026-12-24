@@ -4,13 +4,15 @@
 
 The E-CARGO AI Platform aims to connect E-CARGO and Role-Based Collaboration (RBC) knowledge with language-model assistance and, over time, verifiable problem-solving workflows. This repository currently develops the **E-CARGO Research Copilot** and an isolated **Solution Advisor foundation prototype**.
 
-## Current development priority: E-CARGO MCP Server (local prototype)
+## Current development priority: an evidence MCP server for your own AI
 
 The next development track exposes authorized E-CARGO literature through a read-only Model Context Protocol (MCP) service. Users of compatible AI clients, such as ChatGPT or Claude where custom connections are available, will be able to search and fetch citable evidence from the shared index while their own AI handles conversation and answer generation. This path will not invoke the platform's Qwen or require the platform to collect the user's model API key. Client eligibility, access policies and usage limits still apply.
 
-**Status: [runnable local prototype](docs/mcp-local-preview.md).** The official MCP SDK client can search and fetch invented, export-approved evidence over loopback HTTP. A separate [two-paper test](evaluation/mcp_licensed_smoke/README.md) verified that a local SDK client can retrieve approved, edition-checked passages and their publisher page links. This is not yet a deployed literature connector: the live scholarly index, real OAuth identity provider, and external AI hosts have not been connected. A [protected resource candidate](docs/mcp-protected-resource.md) was tested against locally signed fixture identities. The existing Research Copilot website is unchanged; Solution Advisor remains lower priority.
+**Current status: a runnable, protected local candidate, not a public connector.** The [standalone service](docs/mcp-candidate-runtime.md) lets an authorized MCP client search approved excerpts and fetch their exact text, edition, page and attribution. No platform-side generative model is called. The BM25-only profile needs no embedding weights; dense/hybrid optionally use a local encoder. The existing Research Copilot website is unchanged.
 
-See the [MCP roadmap](docs/mcp-roadmap.md) for architecture, tool contracts, authorization and source-rights boundaries, stages and acceptance tests.
+- **Try and operate it:** [First connection: what works today](docs/mcp-first-connection.md), [how to run it](docs/mcp-candidate-runtime.md), [what the two citation links mean](docs/mcp-evidence-receipt.md).
+- **What was tested:** [three official client generations](docs/mcp-host-compatibility.md), [local OAuth grant/refresh/revocation](docs/mcp-oauth-flow.md), [two-paper](evaluation/mcp_licensed_retrieval/README.md) and [four-paper retrieval evaluations](evaluation/mcp_multisource_retrieval/README.md). This does not prove commercial-host integration or answer quality. The live academic index was not exposed or migrated.
+- **What's next:** [architecture and release gates](docs/mcp-roadmap.md). Connecting ChatGPT or Claude to the real site requires an approved HTTPS endpoint, a real issuer, an eligible client/account, and approved external-transfer rights to the selected material. No public connection URL has been issued.
 
 ## Project vision
 
