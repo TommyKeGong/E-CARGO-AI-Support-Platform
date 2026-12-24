@@ -1,0 +1,57 @@
+--- a/backend/app/evidence/service.py
++++ b/backend/app/evidence/service.py
+@@ -36,6 +36,7 @@
+ 
+     attribution: str | None = None
+     license_url: str | None = None
++    _verified_sql_id: str | None = field(default=None, init=False, repr=False, compare=False)
+ 
+     def __post_init__(self) -> None:
+         if not all(
+@@ -82,6 +83,8 @@
+ 
+     @property
+     def id(self) -> str:
++        if self._verified_sql_id is not None:
++            return self._verified_sql_id
+         # Include bibliographic metadata as well as passage material. Reuses across
+         # immutable snapshots are fine; reassignment to different material is not.
+         key = (
+--- a/backend/app/evidence/sql_repository.py
++++ b/backend/app/evidence/sql_repository.py
+@@ -117,7 +117,7 @@
+     return stmt
+ 
+ 
+-def decoded(record: Mapping) -> Evidence | None:
++def decoded(record: Mapping, *, _reuse_snapshot_id: bool = False) -> Evidence | None:
+     try:
+         item = Evidence(
+             record["source_key"],
+@@ -134,7 +134,13 @@
+         )
+     except (ValueError, TypeError):
+         return None
+-    return item if item.id == record["item_id"] else None
++    computed = item.id
++    if computed != record["item_id"]:
++        return None
++    if _reuse_snapshot_id:
++        # Newly materialized immutable object; this is identity, never authorization.
++        object.__setattr__(item, "_verified_sql_id", computed)
++    return item
+ 
+ 
+ class SQLRepository:
+@@ -158,7 +164,10 @@
+             # A partial vocabulary would bias BM25; refuse until a scalable
+             # permission-partitioned implementation is validated.
+             raise RuntimeError("Permitted corpus exceeds local preview capacity")
+-        return tuple(item for record in records if (item := decoded(record)) is not None)
++        return tuple(
++            item for record in records
++            if (item := decoded(record, _reuse_snapshot_id=item_id is None)) is not None
++        )
+ 
+ 
+ def dense_statement(principal, allowed_ids, vector, *, model_id, revision):
