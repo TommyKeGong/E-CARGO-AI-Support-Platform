@@ -1,0 +1,33 @@
+{
+  "schema": "ecargo-local-kit-wheel-independent-windows-acceptance-v1",
+  "source_commit": "d2b119bb1884370b2359f0b859f37ff9f139ad2b",
+  "platform": "win32",
+  "python": "3.12.14",
+  "mcp": "2.4.1",
+  "fresh_venv": true,
+  "dependency_source": "official PyPI binary distributions",
+  "pip_check": "passed",
+  "package_manifest_files": 14,
+  "package_manifest_sha256": "5c6f4d63ca708d076e028989891c6aa2f810b8446dfbd9509e5921d08803ee7c",
+  "manifest_before_after_identical": true,
+  "archive_sha256": "00979b099a06f6a22089c5092b828e18812e11dc61a72e0f80c86c157ec50b38",
+  "kit_sha256": "e655c5d0e00795b1b3d049b9d44f69e969917ff1ca27d15a3e135abca4a9443d",
+  "wheel_sha256": "f2565fad05b74f86754dea55845992d6f56f3f11d7c3b4ceb00dce46600b6a36",
+  "wheel_version": "1.0.0+git.d2b119bb1884",
+  "wheel_smoke": {
+    "wheel_sdk_calls": 14,
+    "raw_messages": 2,
+    "comparison_kit_sdk_calls": 7,
+    "common_contract_equal": true,
+    "exit_code": 0
+  },
+  "independent_source_kit_smoke": {
+    "sdk_calls": 13,
+    "raw_messages": 2,
+    "exit_code": 0
+  },
+  "data": "synthetic",
+  "generative_model_calls": 0,
+  "real_commercial_host_tested": false,
+  "receipt_origin": "Independent Windows installation performed by the coordinating agent on the same archive; aggregate result relayed, no private path or logs."
+}
