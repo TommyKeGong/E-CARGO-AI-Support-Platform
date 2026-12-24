@@ -2,6 +2,8 @@
 
 **Current boundary:** six fixed open-paper editions were used in isolated research checks. Their application examples are not a substitute for an E-CARGO textbook. No faculty account, external AI processor, public URL or textbook passage has been approved by those checks. This page is a review worksheet, not a request already sent and not a grant.
 
+See the [Chinese evidence-gap brief](mcp-foundation-coverage.zh.md) for actual frozen P01/P02/P09 results and a separately scoped sixth-paper source check.
+
 ## A small, useful starting set
 
 Start with three English, non-formula questions that a faculty reviewer considers worth answering:
