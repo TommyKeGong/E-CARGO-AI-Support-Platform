@@ -8,6 +8,8 @@ approve external transfer. Its only output file is the explicitly requested
 metadata queue; the source files are read-only. All recipients are **candidate
 scope labels**, not authenticated principals or current grants.
 
+If your starting point is an old Research Copilot index rather than a source PDF, the [legacy metadata triage](../evaluation/mcp_legacy_admission/README.md) explains which facts the old schema actually stores. It examines only a separately supplied bounded metadata manifest. A legacy `rights_status` field, an existing chunk or a vector proves no right to export. Even a gap-free row remains only a candidate for independent L3 review, not a grant, transfer or migration. No production database is read or changed.
+
 ## Prepare and run
 
 Use the project's isolated Python environment with pypdf 6.21.4 for PDF

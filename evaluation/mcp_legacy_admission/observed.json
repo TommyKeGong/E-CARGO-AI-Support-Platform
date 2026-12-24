@@ -1,0 +1,34 @@
+{
+  "standard_library_test_methods": 4,
+  "fictional_positive_candidate_only": true,
+  "real_metadata_demo": {
+    "sources": 2,
+    "exact_geometry_metadata_pinned": true,
+    "mock_legacy_ids": true,
+    "held": 2,
+    "candidate_count": 0,
+    "gaps": [
+      [
+        "attribution_review_missing",
+        "candidate_scope_changed_or_narrowed",
+        "candidate_scope_review_missing",
+        "independent_review_pending_or_withdrawn",
+        "local_review_rights_unknown_or_denied",
+        "rights_review_missing"
+      ],
+      [
+        "attribution_review_missing",
+        "candidate_scope_changed_or_narrowed",
+        "candidate_scope_review_missing",
+        "independent_review_pending_or_withdrawn",
+        "local_review_rights_unknown_or_denied",
+        "rights_review_missing"
+      ]
+    ],
+    "no_source_body_access": true
+  },
+  "database_calls": 0,
+  "network_calls": 0,
+  "grant_created": false,
+  "catalog_created": false
+}
