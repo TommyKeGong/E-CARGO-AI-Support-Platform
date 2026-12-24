@@ -1,0 +1,253 @@
+{
+  "actual_bursts": [
+    {
+      "authority_posts_during_burst": 12,
+      "batch_wall_ms": 564.405,
+      "health_200": true,
+      "inflight_peak": 12,
+      "label": "B12_all_valid",
+      "metadata_200": true,
+      "request_max_ms": 560.091,
+      "request_p50_ms": 548.931,
+      "requests": 12,
+      "responses": [
+        {
+          "duration_ms": 476.376,
+          "index": 0,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 530.026,
+          "index": 1,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 481.873,
+          "index": 2,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 560.091,
+          "index": 3,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 541.13,
+          "index": 4,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 539.833,
+          "index": 5,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 536.642,
+          "index": 6,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 558.871,
+          "index": 7,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 558.15,
+          "index": 8,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 557.717,
+          "index": 9,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 556.733,
+          "index": 10,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 559.563,
+          "index": 11,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        }
+      ],
+      "serial_temporary_retries": [],
+      "statuses": {
+        "200": 12,
+        "401": 0,
+        "503": 0
+      }
+    },
+    {
+      "authority_posts_during_burst": 16,
+      "batch_wall_ms": 524.535,
+      "health_200": true,
+      "inflight_peak": 16,
+      "label": "B16_alternating",
+      "metadata_200": true,
+      "request_max_ms": 515.014,
+      "request_p50_ms": 494.584,
+      "requests": 16,
+      "responses": [
+        {
+          "duration_ms": 485.009,
+          "index": 0,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 483.213,
+          "index": 1,
+          "result_sha256": null,
+          "status": 401,
+          "valid": false
+        },
+        {
+          "duration_ms": 484.978,
+          "index": 2,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 495.637,
+          "index": 3,
+          "result_sha256": null,
+          "status": 401,
+          "valid": false
+        },
+        {
+          "duration_ms": 497.288,
+          "index": 4,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 492.888,
+          "index": 5,
+          "result_sha256": null,
+          "status": 401,
+          "valid": false
+        },
+        {
+          "duration_ms": 496.86,
+          "index": 6,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 493.164,
+          "index": 7,
+          "result_sha256": null,
+          "status": 401,
+          "valid": false
+        },
+        {
+          "duration_ms": 493.184,
+          "index": 8,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 494.323,
+          "index": 9,
+          "result_sha256": null,
+          "status": 401,
+          "valid": false
+        },
+        {
+          "duration_ms": 498.504,
+          "index": 10,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 494.845,
+          "index": 11,
+          "result_sha256": null,
+          "status": 401,
+          "valid": false
+        },
+        {
+          "duration_ms": 497.583,
+          "index": 12,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 461.117,
+          "index": 13,
+          "result_sha256": null,
+          "status": 401,
+          "valid": false
+        },
+        {
+          "duration_ms": 502.811,
+          "index": 14,
+          "result_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+          "status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 515.014,
+          "index": 15,
+          "result_sha256": null,
+          "status": 401,
+          "valid": false
+        }
+      ],
+      "serial_temporary_retries": [],
+      "statuses": {
+        "200": 8,
+        "401": 8,
+        "503": 0
+      }
+    }
+  ],
+  "actual_serial_search_fetch_exact": true,
+  "arm": "before",
+  "authority_delay_s": 0.4,
+  "descriptor_sha256": "7a2a621855057c9e1157cd709433739421a8e8f287aa79cd86ee4cbcc3835e77",
+  "external_host_calls": 0,
+  "generation_calls": 0,
+  "other_reader_200": true,
+  "private_cli_and_authority_stopped": true,
+  "private_cluster_stopped": true,
+  "private_fixture_removed": true,
+  "public_listeners": 0,
+  "runtime": "source managed-local CLI",
+  "scope": "fictional local authority and corpus; scripted raw HTTP SDK protocol",
+  "sdk_server": "2.4.1",
+  "withdrawn_reader_next_401": true
+}
