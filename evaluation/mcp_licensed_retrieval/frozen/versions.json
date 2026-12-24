@@ -1,0 +1,10 @@
+{
+  "training": {
+    "sha256": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+    "pages": 16
+  },
+  "agra": {
+    "sha256": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+    "pages": 35
+  }
+}

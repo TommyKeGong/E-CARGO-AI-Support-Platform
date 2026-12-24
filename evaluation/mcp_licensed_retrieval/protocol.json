@@ -1,0 +1,19 @@
+{
+  "version": "E2.1",
+  "issued_before_ranking": true,
+  "language": "English",
+  "scope": "two fixed CC BY 4.0 publisher PDFs; not model generation",
+  "paper_sha256": {
+    "agra": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+    "training": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3"
+  },
+  "methods": ["bm25", "dense", "hybrid"],
+  "lexical": "existing unmodified authorized-only BM25; title, passage, DOI and ISBN",
+  "dense": "exact CPU fp32 publisher ONNX of pinned 384d project encoder, mean pool, L2; similarity over each approved passage text, not the title or neighboring material",
+  "fusion": "existing reciprocal rank fusion k=60, equal weights; no tuning",
+  "mcp_search_k": 5,
+  "pack_rule": "rank order; retain whole excerpts under both 3 excerpts and 2400 Unicode characters; skip an oversize excerpt and continue",
+  "outcomes": ["any group hit@1/@5", "all required support groups covered@5", "group coverage@5", "reciprocal first labeled support, truncated at 5", "all groups covered after packing", "no-support controls returning zero candidates", "tool-call count and local search/packing time"],
+  "rights": "reviewed authorial excerpts, two exact editions; no private corpus, model generation, model API or external AI host",
+  "interpretation": "Only evidence retrieval against independently prepared provisional support labels. Incomplete qrels may miss alternatives. Two related papers; no claim of overall RAG or generation superiority. Nonempty results are not answers."
+}

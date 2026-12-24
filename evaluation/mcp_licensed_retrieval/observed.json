@@ -1,0 +1,2033 @@
+{
+  "counts": {
+    "papers": 2,
+    "passages": 153,
+    "questions": 27,
+    "real_sdk_tool_calls": 471,
+    "generation_calls": 0,
+    "external_ai_hosts": 0
+  },
+  "methods": {
+    "bm25": {
+      "answerable": 23,
+      "insufficient": 4,
+      "hit1": 11,
+      "hit5": 18,
+      "complete5": 11,
+      "packed_complete": 10,
+      "groups_found": 18,
+      "groups_n": 34,
+      "mrr5": 0.587,
+      "insufficient_returning_empty": 1,
+      "mean_search_ms_precomputed_query_vector": 85.525
+    },
+    "dense": {
+      "answerable": 23,
+      "insufficient": 4,
+      "hit1": 5,
+      "hit5": 16,
+      "complete5": 9,
+      "packed_complete": 6,
+      "groups_found": 18,
+      "groups_n": 34,
+      "mrr5": 0.3964,
+      "insufficient_returning_empty": 1,
+      "mean_search_ms_precomputed_query_vector": 113.662
+    },
+    "hybrid": {
+      "answerable": 23,
+      "insufficient": 4,
+      "hit1": 9,
+      "hit5": 21,
+      "complete5": 12,
+      "packed_complete": 9,
+      "groups_found": 21,
+      "groups_n": 34,
+      "mrr5": 0.579,
+      "insufficient_returning_empty": 1,
+      "mean_search_ms_precomputed_query_vector": 153.624
+    }
+  },
+  "local_pg_index_seconds_precomputed_vectors": 2.0,
+  "source_file_sha256": {
+    "agra": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+    "training": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3"
+  },
+  "input_texts_sha256": "1d0972f095324e4ecdf87650a33ecfc4396ef3d3592004792c9a54788e5036bc",
+  "protocol_sha256": "fbdd367680dab210113e2a143edb237c23bdeb715141bb9c750ee1fa76d07a28",
+  "corpus_sha256": "cacf45f2c9d2446391256ed60949fc89b076bc6879c6c61df1c61684cdd7ed6d",
+  "queries_sha256": "ad220167f99e9dd9d2c56b6b533666e9ac094d25f9c9200625d65574e6697ac0",
+  "vector_file_sha256": "0efb6909522a9729ec99ecde3f366af82f7872f38e2fe0db9064ff2a455fd0d1",
+  "encoder_receipt": {
+    "model_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "variant": "model.onnx",
+    "input_file_sha256": "1d0972f095324e4ecdf87650a33ecfc4396ef3d3592004792c9a54788e5036bc",
+    "vector_file_sha256": "0efb6909522a9729ec99ecde3f366af82f7872f38e2fe0db9064ff2a455fd0d1",
+    "license": "apache-2.0",
+    "dimension": 384,
+    "max_sequence_length": 128,
+    "pooling": "attention-mask mean + L2 normalization",
+    "runtime": "1.24.2",
+    "provider": "CPUExecutionProvider",
+    "local_only": true,
+    "batch_size": 8,
+    "threads": 2,
+    "n": 180,
+    "init_s": 6.294468233999851,
+    "encode_s": 11.956917200000134,
+    "max_rss_mb": 1156.75390625,
+    "norm_range": [
+      0.9999999403953552,
+      1.0000001192092896
+    ]
+  },
+  "private_cluster_stopped": true,
+  "repeat": {
+    "separate_pg_clusters": 2,
+    "independent_encoder_passes": 2,
+    "identical_vector_file": true,
+    "identical_rank_and_pack_rows": 81,
+    "mcp_calls_per_run": [
+      471,
+      471
+    ]
+  },
+  "per_question": [
+    {
+      "id": "A01",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "agra-ties",
+        "agra-rr-update",
+        "training-redundant-agent",
+        "agra-parallel-tradeoff",
+        "agra-dependencies"
+      ],
+      "packed": [
+        "agra-ties",
+        "agra-rr-update",
+        "training-redundant-agent"
+      ],
+      "packed_chars": 1069,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "A02",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "agra-local-not-guarantee",
+        "agra-greedy-fallback",
+        "agra-resource-layer",
+        "agra-cpm-estimate",
+        "agra-clock-vs-local"
+      ],
+      "packed": [
+        "agra-local-not-guarantee",
+        "agra-greedy-fallback",
+        "agra-resource-layer"
+      ],
+      "packed_chars": 1132,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "A03",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "agra-negative-control",
+        "agra-cpm-pert",
+        "agra-sequential-negative",
+        "agra-local-global-objective",
+        "agra-specialized"
+      ],
+      "packed": [
+        "agra-negative-control",
+        "agra-cpm-pert",
+        "agra-sequential-negative"
+      ],
+      "packed_chars": 958,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "A04",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "agra-exact-solver",
+        "agra-future-baselines",
+        "agra-paired-analysis",
+        "agra-rule-selection",
+        "agra-exact-gap"
+      ],
+      "packed": [
+        "agra-exact-solver",
+        "agra-future-baselines",
+        "agra-paired-analysis"
+      ],
+      "packed_chars": 1060,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "A05",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "agra-unfeasible-reference",
+        "agra-rule-selection",
+        "agra-greedy-why",
+        "agra-critical-path-flexibility",
+        "agra-company-x"
+      ],
+      "packed": [
+        "agra-unfeasible-reference",
+        "agra-rule-selection",
+        "agra-greedy-why"
+      ],
+      "packed_chars": 1130,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "A06",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "agra-fixed-rule",
+        "agra-main-driver",
+        "agra-adaptive-benefit",
+        "agra-termination",
+        "training-training-objective"
+      ],
+      "packed": [
+        "agra-fixed-rule",
+        "agra-main-driver",
+        "agra-adaptive-benefit"
+      ],
+      "packed_chars": 1388,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.5
+    },
+    {
+      "id": "A07",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "agra-nonchain-results",
+        "agra-conclusion",
+        "agra-adaptive-benefit",
+        "agra-density-trend",
+        "agra-msrcpsp"
+      ],
+      "packed": [
+        "agra-nonchain-results",
+        "agra-conclusion",
+        "agra-adaptive-benefit"
+      ],
+      "packed_chars": 1377,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.25
+    },
+    {
+      "id": "A08",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "agra-ablation-purpose",
+        "agra-adaptive-collaboration",
+        "training-working-days",
+        "agra-msrcpsp-difference",
+        "agra-fixed-rule"
+      ],
+      "packed": [
+        "agra-ablation-purpose",
+        "agra-adaptive-collaboration",
+        "training-working-days"
+      ],
+      "packed_chars": 1287,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "A09",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "agra-future-baselines",
+        "agra-negative-control",
+        "agra-fixed-rule",
+        "agra-main-driver",
+        "agra-critical-path-flexibility"
+      ],
+      "packed": [
+        "agra-future-baselines",
+        "agra-negative-control",
+        "agra-fixed-rule"
+      ],
+      "packed_chars": 949,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "A10",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "agra-greedy-accept",
+        "agra-greedy-why",
+        "agra-density-trend",
+        "agra-bottleneck",
+        "agra-gra-methods"
+      ],
+      "packed": [
+        "agra-greedy-accept",
+        "agra-greedy-why",
+        "agra-density-trend"
+      ],
+      "packed_chars": 1702,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "T01",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "agra-critical-path-flexibility",
+        "training-employee-sustainability",
+        "training-rbc-tasks",
+        "training-training-threshold",
+        "training-limitations"
+      ],
+      "packed": [
+        "agra-critical-path-flexibility",
+        "training-employee-sustainability",
+        "training-rbc-tasks"
+      ],
+      "packed_chars": 1104,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "T02",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "training-construction-worker",
+        "training-employee-sustainability",
+        "training-construction-team",
+        "training-sustainability",
+        "training-digital-era"
+      ],
+      "packed": [
+        "training-construction-worker",
+        "training-employee-sustainability",
+        "training-construction-team"
+      ],
+      "packed_chars": 1012,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "T03",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "training-cost-definition",
+        "training-alignment",
+        "training-performance-metric",
+        "training-redundant-agent",
+        "training-cost-gap"
+      ],
+      "packed": [
+        "training-cost-definition",
+        "training-alignment",
+        "training-performance-metric"
+      ],
+      "packed_chars": 1193,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.5
+    },
+    {
+      "id": "T04",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "training-limitations",
+        "training-working-days",
+        "training-cost-definition",
+        "training-future-dynamic",
+        "training-rbc-tasks"
+      ],
+      "packed": [
+        "training-limitations",
+        "training-working-days",
+        "training-cost-definition"
+      ],
+      "packed_chars": 1544,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "T05",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "agra-scope-robustness",
+        "agra-greedy-accept",
+        "training-training-threshold",
+        "training-working-days",
+        "training-qualification"
+      ],
+      "packed": [
+        "agra-scope-robustness",
+        "agra-greedy-accept",
+        "training-training-threshold"
+      ],
+      "packed_chars": 1479,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "T06",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "training-on-duty",
+        "training-limitations",
+        "agra-conclusion",
+        "agra-project-role-model",
+        "agra-gap-setting"
+      ],
+      "packed": [
+        "training-on-duty",
+        "training-limitations",
+        "agra-conclusion"
+      ],
+      "packed_chars": 1106,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "T07",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "training-employee-sustainability",
+        "training-abstract-gap",
+        "training-abstract-results",
+        "agra-early-release",
+        "agra-task-complexity"
+      ],
+      "packed": [
+        "training-employee-sustainability",
+        "training-abstract-gap",
+        "training-abstract-results"
+      ],
+      "packed_chars": 1283,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.3333333333333333
+    },
+    {
+      "id": "T08",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "training-experiment1",
+        "training-simulated",
+        "training-limitations",
+        "training-cost-sensitivity",
+        "training-cumulative"
+      ],
+      "packed": [
+        "training-experiment1",
+        "training-simulated",
+        "training-limitations"
+      ],
+      "packed_chars": 1384,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "U01",
+      "answerable": false,
+      "method": "bm25",
+      "ranked": [
+        "training-limitations",
+        "agra-adaptive-collaboration",
+        "training-cost-conclusion",
+        "training-working-days",
+        "training-reassign"
+      ],
+      "packed": [
+        "training-limitations",
+        "agra-adaptive-collaboration",
+        "training-cost-conclusion"
+      ],
+      "packed_chars": 1314,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "U02",
+      "answerable": false,
+      "method": "bm25",
+      "ranked": [
+        "agra-exact-solver",
+        "agra-qualification-value",
+        "training-prior-correlation",
+        "agra-future-baselines",
+        "agra-case-reallocation"
+      ],
+      "packed": [
+        "agra-exact-solver",
+        "agra-qualification-value",
+        "training-prior-correlation"
+      ],
+      "packed_chars": 928,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "U03",
+      "answerable": false,
+      "method": "bm25",
+      "ranked": [],
+      "packed": [],
+      "packed_chars": 0,
+      "empty": true,
+      "n": 0
+    },
+    {
+      "id": "U04",
+      "answerable": false,
+      "method": "bm25",
+      "ranked": [
+        "training-simulated",
+        "training-limitations",
+        "training-experiment1",
+        "agra-greedy-accept",
+        "agra-specialized-benefit"
+      ],
+      "packed": [
+        "training-simulated",
+        "training-limitations",
+        "training-experiment1"
+      ],
+      "packed_chars": 1384,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "X01",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "training-cost-definition",
+        "training-training-objective",
+        "agra-event-trigger",
+        "agra-project-role-model",
+        "training-cost-gap"
+      ],
+      "packed": [
+        "training-cost-definition",
+        "training-training-objective",
+        "agra-event-trigger"
+      ],
+      "packed_chars": 1153,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.3333333333333333
+    },
+    {
+      "id": "X02",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "agra-roles",
+        "agra-msrcpsp-difference",
+        "training-redistribute",
+        "agra-conclusion",
+        "training-cost-sensitivity"
+      ],
+      "packed": [
+        "agra-roles",
+        "agra-msrcpsp-difference",
+        "training-redistribute"
+      ],
+      "packed_chars": 940,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "X03",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "training-employee-sustainability",
+        "agra-critical-path-flexibility",
+        "training-cost-definition",
+        "agra-dependencies",
+        "agra-project-role-model"
+      ],
+      "packed": [
+        "training-employee-sustainability",
+        "agra-critical-path-flexibility",
+        "training-cost-definition"
+      ],
+      "packed_chars": 1393,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "X04",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "training-cost-definition",
+        "agra-time-optimize",
+        "training-future-dynamic",
+        "training-future-stakeholder",
+        "training-contributions"
+      ],
+      "packed": [
+        "training-cost-definition",
+        "agra-time-optimize",
+        "training-future-dynamic"
+      ],
+      "packed_chars": 968,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.3333333333333333
+    },
+    {
+      "id": "X05",
+      "answerable": true,
+      "method": "bm25",
+      "ranked": [
+        "training-cost-definition",
+        "agra-fixed-compare",
+        "training-abstract-gap",
+        "training-reassign",
+        "training-contributions"
+      ],
+      "packed": [
+        "training-cost-definition",
+        "agra-fixed-compare",
+        "training-abstract-gap"
+      ],
+      "packed_chars": 1414,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.25
+    },
+    {
+      "id": "A01",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "agra-parallel-tradeoff",
+        "agra-dependencies",
+        "agra-advance-clock",
+        "agra-next-event",
+        "agra-task-complexity"
+      ],
+      "packed": [
+        "agra-parallel-tradeoff",
+        "agra-dependencies",
+        "agra-advance-clock"
+      ],
+      "packed_chars": 1416,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.25
+    },
+    {
+      "id": "A02",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "agra-next-event",
+        "agra-parallel-tradeoff",
+        "agra-clock-vs-local",
+        "agra-dependencies",
+        "agra-advance-clock"
+      ],
+      "packed": [
+        "agra-next-event",
+        "agra-parallel-tradeoff",
+        "agra-clock-vs-local"
+      ],
+      "packed_chars": 1224,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "A03",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "agra-sequential-negative",
+        "agra-negative-control",
+        "agra-gap-setting",
+        "agra-complexity-extension",
+        "agra-scope-robustness"
+      ],
+      "packed": [
+        "agra-sequential-negative",
+        "agra-negative-control",
+        "agra-gap-setting"
+      ],
+      "packed_chars": 1055,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "A04",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "agra-greedy-effect",
+        "agra-exact-solver",
+        "agra-runtime-not-proof",
+        "agra-exact-gap",
+        "training-limitations"
+      ],
+      "packed": [
+        "agra-greedy-effect",
+        "agra-exact-solver",
+        "agra-runtime-not-proof"
+      ],
+      "packed_chars": 886,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.5
+    },
+    {
+      "id": "A05",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "agra-unfeasible-reference",
+        "agra-rr-update",
+        "agra-time-difference",
+        "agra-skill-scheduling",
+        "agra-msrcpsp"
+      ],
+      "packed": [
+        "agra-unfeasible-reference",
+        "agra-rr-update",
+        "agra-time-difference"
+      ],
+      "packed_chars": 1236,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "A06",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "agra-adaptive-benefit",
+        "agra-termination",
+        "agra-clock-vs-local",
+        "agra-fixed-compare",
+        "agra-density-trend"
+      ],
+      "packed": [
+        "agra-adaptive-benefit",
+        "agra-termination",
+        "agra-clock-vs-local"
+      ],
+      "packed_chars": 1092,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "A07",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "agra-scope-robustness",
+        "agra-dependencies",
+        "agra-skill-scheduling",
+        "agra-density-trend",
+        "agra-sequential-negative"
+      ],
+      "packed": [
+        "agra-scope-robustness",
+        "agra-dependencies",
+        "agra-skill-scheduling"
+      ],
+      "packed_chars": 1194,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.25
+    },
+    {
+      "id": "A08",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "agra-skill-scheduling",
+        "agra-company-replay",
+        "agra-adaptive-collaboration",
+        "agra-scope-robustness",
+        "agra-fixed-compare"
+      ],
+      "packed": [
+        "agra-skill-scheduling",
+        "agra-company-replay",
+        "agra-adaptive-collaboration"
+      ],
+      "packed_chars": 1455,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "A09",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "agra-clock-vs-local",
+        "agra-future-baselines",
+        "agra-assignment-estimate",
+        "agra-ablation-purpose",
+        "agra-fixed-rule"
+      ],
+      "packed": [
+        "agra-clock-vs-local",
+        "agra-future-baselines",
+        "agra-assignment-estimate"
+      ],
+      "packed_chars": 1146,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.5
+    },
+    {
+      "id": "A10",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "agra-advance-clock",
+        "agra-task-complexity",
+        "agra-time-difference",
+        "agra-dependencies",
+        "agra-next-event"
+      ],
+      "packed": [
+        "agra-advance-clock",
+        "agra-task-complexity",
+        "agra-time-difference"
+      ],
+      "packed_chars": 1319,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "T01",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "agra-parallel-tradeoff",
+        "training-no-redundancy",
+        "agra-task-complexity",
+        "training-role-variation",
+        "training-abstract-results"
+      ],
+      "packed": [
+        "agra-parallel-tradeoff",
+        "training-no-redundancy",
+        "agra-task-complexity"
+      ],
+      "packed_chars": 1613,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.5
+    },
+    {
+      "id": "T02",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "training-construction-worker",
+        "training-abstract-results",
+        "training-role-variation",
+        "training-decision-maker",
+        "training-construction-team"
+      ],
+      "packed": [
+        "training-construction-worker",
+        "training-abstract-results",
+        "training-role-variation"
+      ],
+      "packed_chars": 898,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "T03",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "training-reassign",
+        "training-abstract-results",
+        "training-simultaneous-training",
+        "training-role-variation",
+        "training-training-objective"
+      ],
+      "packed": [
+        "training-reassign",
+        "training-abstract-results",
+        "training-simultaneous-training"
+      ],
+      "packed_chars": 1093,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "T04",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "training-limitations",
+        "training-role-variation",
+        "training-contributions",
+        "training-cost-definition",
+        "agra-greedy-effect"
+      ],
+      "packed": [
+        "training-limitations",
+        "training-role-variation",
+        "training-contributions"
+      ],
+      "packed_chars": 1274,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "T05",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "training-contributions",
+        "training-future-dynamic",
+        "training-cost-definition",
+        "agra-precedence-extension",
+        "agra-greedy-accept"
+      ],
+      "packed": [
+        "training-contributions",
+        "training-future-dynamic",
+        "training-cost-definition"
+      ],
+      "packed_chars": 1208,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.5
+    },
+    {
+      "id": "T06",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "training-role-variation",
+        "training-construction-worker",
+        "agra-msrcpsp-difference",
+        "agra-project-role-model",
+        "agra-qualification-value"
+      ],
+      "packed": [
+        "training-role-variation",
+        "training-construction-worker",
+        "agra-msrcpsp-difference"
+      ],
+      "packed_chars": 713,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "T07",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "training-redistribute",
+        "training-role-variation",
+        "training-cost-sensitivity",
+        "training-abstract-results",
+        "training-employee-sustainability"
+      ],
+      "packed": [
+        "training-redistribute",
+        "training-role-variation",
+        "training-cost-sensitivity"
+      ],
+      "packed_chars": 1197,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.3333333333333333
+    },
+    {
+      "id": "T08",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "training-role-variation",
+        "training-cumulative",
+        "training-cost-conclusion",
+        "training-abstract-results",
+        "training-contributions"
+      ],
+      "packed": [
+        "training-role-variation",
+        "training-cumulative",
+        "training-cost-conclusion"
+      ],
+      "packed_chars": 729,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "U01",
+      "answerable": false,
+      "method": "dense",
+      "ranked": [
+        "training-role-variation",
+        "training-contributions",
+        "training-working-days",
+        "agra-role-evals",
+        "training-cost-basis"
+      ],
+      "packed": [
+        "training-role-variation",
+        "training-contributions",
+        "training-working-days"
+      ],
+      "packed_chars": 1075,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "U02",
+      "answerable": false,
+      "method": "dense",
+      "ranked": [
+        "agra-pert-estimate",
+        "training-cost-sensitivity",
+        "agra-scale-runtime",
+        "agra-qualification-value",
+        "agra-experiment-setup"
+      ],
+      "packed": [
+        "agra-pert-estimate",
+        "training-cost-sensitivity",
+        "agra-scale-runtime"
+      ],
+      "packed_chars": 1237,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "U03",
+      "answerable": false,
+      "method": "dense",
+      "ranked": [],
+      "packed": [],
+      "packed_chars": 0,
+      "empty": true,
+      "n": 0
+    },
+    {
+      "id": "U04",
+      "answerable": false,
+      "method": "dense",
+      "ranked": [
+        "agra-assignment-estimate",
+        "agra-role-evals",
+        "agra-case-reallocation",
+        "agra-fixed-rule",
+        "agra-clock-vs-local"
+      ],
+      "packed": [
+        "agra-assignment-estimate",
+        "agra-role-evals",
+        "agra-case-reallocation"
+      ],
+      "packed_chars": 1216,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "X01",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "agra-time-difference",
+        "agra-rbc-process",
+        "agra-project-role-model",
+        "training-role-variation",
+        "training-reassign"
+      ],
+      "packed": [
+        "agra-time-difference",
+        "agra-rbc-process",
+        "agra-project-role-model"
+      ],
+      "packed_chars": 1082,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.2
+    },
+    {
+      "id": "X02",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "agra-msrcpsp-difference",
+        "training-simulated",
+        "agra-ablation-purpose",
+        "training-limitations",
+        "agra-paired-analysis"
+      ],
+      "packed": [
+        "agra-msrcpsp-difference",
+        "training-simulated",
+        "agra-ablation-purpose"
+      ],
+      "packed_chars": 979,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.25
+    },
+    {
+      "id": "X03",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "agra-skill-scheduling",
+        "agra-clock-vs-local",
+        "agra-advance-clock",
+        "agra-resource-layer",
+        "agra-task-complexity"
+      ],
+      "packed": [
+        "agra-skill-scheduling",
+        "agra-clock-vs-local",
+        "agra-advance-clock"
+      ],
+      "packed_chars": 1360,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.5
+    },
+    {
+      "id": "X04",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "agra-forecasting",
+        "training-role-variation",
+        "training-future-dynamic",
+        "agra-skill-scheduling",
+        "agra-pert-estimate"
+      ],
+      "packed": [
+        "agra-forecasting",
+        "training-role-variation",
+        "training-future-dynamic"
+      ],
+      "packed_chars": 902,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.3333333333333333
+    },
+    {
+      "id": "X05",
+      "answerable": true,
+      "method": "dense",
+      "ranked": [
+        "agra-task-complexity",
+        "agra-dependencies",
+        "agra-parallel-tradeoff",
+        "training-abstract-gap",
+        "training-reassign"
+      ],
+      "packed": [
+        "agra-task-complexity",
+        "agra-dependencies",
+        "agra-parallel-tradeoff"
+      ],
+      "packed_chars": 1496,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 2,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "A01",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "agra-parallel-tradeoff",
+        "agra-dependencies",
+        "agra-ties",
+        "agra-next-event",
+        "training-no-redundancy"
+      ],
+      "packed": [
+        "agra-parallel-tradeoff",
+        "agra-dependencies",
+        "agra-ties"
+      ],
+      "packed_chars": 1130,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.3333333333333333
+    },
+    {
+      "id": "A02",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "agra-clock-vs-local",
+        "agra-resource-layer",
+        "agra-project-management",
+        "agra-cpm-estimate",
+        "agra-local-not-guarantee"
+      ],
+      "packed": [
+        "agra-clock-vs-local",
+        "agra-resource-layer",
+        "agra-project-management"
+      ],
+      "packed_chars": 913,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.2
+    },
+    {
+      "id": "A03",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "agra-negative-control",
+        "agra-sequential-negative",
+        "agra-gap-setting",
+        "agra-specialized",
+        "agra-scope-robustness"
+      ],
+      "packed": [
+        "agra-negative-control",
+        "agra-sequential-negative",
+        "agra-gap-setting"
+      ],
+      "packed_chars": 1055,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "A04",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "agra-exact-solver",
+        "agra-exact-gap",
+        "agra-runtime-not-proof",
+        "training-limitations",
+        "agra-future-baselines"
+      ],
+      "packed": [
+        "agra-exact-solver",
+        "agra-exact-gap",
+        "agra-runtime-not-proof"
+      ],
+      "packed_chars": 1109,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "A05",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "agra-unfeasible-reference",
+        "agra-rule-selection",
+        "agra-resource-planning",
+        "agra-cpm-complement",
+        "agra-critical-path-flexibility"
+      ],
+      "packed": [
+        "agra-unfeasible-reference",
+        "agra-rule-selection",
+        "agra-resource-planning"
+      ],
+      "packed_chars": 910,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "A06",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "agra-adaptive-benefit",
+        "agra-termination",
+        "agra-local-global-objective",
+        "agra-density-trend",
+        "agra-main-driver"
+      ],
+      "packed": [
+        "agra-adaptive-benefit",
+        "agra-termination",
+        "agra-local-global-objective"
+      ],
+      "packed_chars": 994,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.2
+    },
+    {
+      "id": "A07",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "agra-density-trend",
+        "agra-adaptive-benefit",
+        "agra-sequential-negative",
+        "agra-nonchain-results",
+        "agra-skill-scheduling"
+      ],
+      "packed": [
+        "agra-density-trend",
+        "agra-adaptive-benefit",
+        "agra-sequential-negative"
+      ],
+      "packed_chars": 1257,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "A08",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "agra-adaptive-collaboration",
+        "agra-msrcpsp-difference",
+        "agra-skill-scheduling",
+        "agra-bottleneck",
+        "training-contributions"
+      ],
+      "packed": [
+        "agra-adaptive-collaboration",
+        "agra-msrcpsp-difference",
+        "agra-skill-scheduling"
+      ],
+      "packed_chars": 1314,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "A09",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "agra-future-baselines",
+        "agra-fixed-rule",
+        "agra-critical-path-flexibility",
+        "agra-bottleneck",
+        "agra-adaptive-benefit"
+      ],
+      "packed": [
+        "agra-future-baselines",
+        "agra-fixed-rule",
+        "agra-critical-path-flexibility"
+      ],
+      "packed_chars": 1025,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "A10",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "agra-task-complexity",
+        "agra-bottleneck",
+        "agra-greedy-accept",
+        "agra-scope-robustness",
+        "agra-parallel-tradeoff"
+      ],
+      "packed": [
+        "agra-task-complexity",
+        "agra-bottleneck",
+        "agra-greedy-accept"
+      ],
+      "packed_chars": 1643,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.3333333333333333
+    },
+    {
+      "id": "T01",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "training-no-redundancy",
+        "training-knowledge-management",
+        "training-construction-team",
+        "training-abstract-growth",
+        "training-training-threshold"
+      ],
+      "packed": [
+        "training-no-redundancy",
+        "training-knowledge-management",
+        "training-construction-team"
+      ],
+      "packed_chars": 1422,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "T02",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "training-construction-worker",
+        "training-construction-team",
+        "training-knowledge-management",
+        "training-abstract-growth",
+        "training-role-variation"
+      ],
+      "packed": [
+        "training-construction-worker",
+        "training-construction-team",
+        "training-knowledge-management"
+      ],
+      "packed_chars": 1047,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "T03",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "training-reassign",
+        "training-alignment",
+        "training-cost-definition",
+        "training-training-objective",
+        "training-contributions"
+      ],
+      "packed": [
+        "training-reassign",
+        "training-alignment",
+        "training-cost-definition"
+      ],
+      "packed_chars": 1259,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.5
+    },
+    {
+      "id": "T04",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "training-limitations",
+        "training-cost-definition",
+        "training-role-variation",
+        "training-prior-time",
+        "training-construction-worker"
+      ],
+      "packed": [
+        "training-limitations",
+        "training-cost-definition",
+        "training-role-variation"
+      ],
+      "packed_chars": 1426,
+      "hit1": true,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 1.0
+    },
+    {
+      "id": "T05",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "agra-greedy-accept",
+        "training-cost-definition",
+        "training-future-dynamic",
+        "agra-adaptive-collaboration",
+        "agra-precedence-extension"
+      ],
+      "packed": [
+        "agra-greedy-accept",
+        "training-cost-definition",
+        "training-future-dynamic"
+      ],
+      "packed_chars": 1426,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.3333333333333333
+    },
+    {
+      "id": "T06",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "agra-project-role-model",
+        "agra-msrcpsp-difference",
+        "training-on-duty",
+        "agra-task-complexity",
+        "training-employee-sustainability"
+      ],
+      "packed": [
+        "agra-project-role-model",
+        "agra-msrcpsp-difference",
+        "training-on-duty"
+      ],
+      "packed_chars": 784,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.3333333333333333
+    },
+    {
+      "id": "T07",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "training-employee-sustainability",
+        "training-abstract-results",
+        "training-role-variation",
+        "training-knowledge-management",
+        "training-cost-definition"
+      ],
+      "packed": [
+        "training-employee-sustainability",
+        "training-abstract-results",
+        "training-role-variation"
+      ],
+      "packed_chars": 1121,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": true,
+      "rr5": 0.5
+    },
+    {
+      "id": "T08",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "training-role-variation",
+        "training-cumulative",
+        "training-simulated",
+        "training-experiment1",
+        "training-limitations"
+      ],
+      "packed": [
+        "training-role-variation",
+        "training-cumulative",
+        "training-simulated"
+      ],
+      "packed_chars": 810,
+      "hit1": false,
+      "hit5": true,
+      "complete5": true,
+      "groups_found": 1,
+      "groups_n": 1,
+      "packed_complete": false,
+      "rr5": 0.25
+    },
+    {
+      "id": "U01",
+      "answerable": false,
+      "method": "hybrid",
+      "ranked": [
+        "training-working-days",
+        "training-role-variation",
+        "training-reassign",
+        "training-cost-basis",
+        "training-cost-definition"
+      ],
+      "packed": [
+        "training-working-days",
+        "training-role-variation",
+        "training-reassign"
+      ],
+      "packed_chars": 1118,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "U02",
+      "answerable": false,
+      "method": "hybrid",
+      "ranked": [
+        "agra-qualification-value",
+        "agra-future-baselines",
+        "agra-experiment-setup",
+        "agra-forecasting",
+        "training-cost-gap"
+      ],
+      "packed": [
+        "agra-qualification-value",
+        "agra-future-baselines",
+        "agra-experiment-setup"
+      ],
+      "packed_chars": 694,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "U03",
+      "answerable": false,
+      "method": "hybrid",
+      "ranked": [],
+      "packed": [],
+      "packed_chars": 0,
+      "empty": true,
+      "n": 0
+    },
+    {
+      "id": "U04",
+      "answerable": false,
+      "method": "hybrid",
+      "ranked": [
+        "agra-assignment-estimate",
+        "agra-fixed-rule",
+        "agra-member-release",
+        "agra-specialized-benefit",
+        "agra-role-evals"
+      ],
+      "packed": [
+        "agra-assignment-estimate",
+        "agra-fixed-rule",
+        "agra-member-release"
+      ],
+      "packed_chars": 1378,
+      "empty": false,
+      "n": 5
+    },
+    {
+      "id": "X01",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "agra-project-role-model",
+        "agra-rbc-process",
+        "training-reassign",
+        "agra-time-difference",
+        "training-training-objective"
+      ],
+      "packed": [
+        "agra-project-role-model",
+        "agra-rbc-process",
+        "training-reassign"
+      ],
+      "packed_chars": 1241,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 3,
+      "packed_complete": false,
+      "rr5": 0.3333333333333333
+    },
+    {
+      "id": "X02",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "agra-msrcpsp-difference",
+        "training-limitations",
+        "training-contributions",
+        "training-simulated",
+        "agra-cpm-complement"
+      ],
+      "packed": [
+        "agra-msrcpsp-difference",
+        "training-limitations",
+        "training-contributions"
+      ],
+      "packed_chars": 1287,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.5
+    },
+    {
+      "id": "X03",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "agra-project-role-model",
+        "agra-resource-layer",
+        "agra-critical-path-flexibility",
+        "agra-dependencies",
+        "agra-assignment-estimate"
+      ],
+      "packed": [
+        "agra-project-role-model",
+        "agra-resource-layer",
+        "agra-critical-path-flexibility"
+      ],
+      "packed_chars": 1189,
+      "hit1": false,
+      "hit5": false,
+      "complete5": false,
+      "groups_found": 0,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.0
+    },
+    {
+      "id": "X04",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "training-future-dynamic",
+        "agra-time-optimize",
+        "agra-forecasting",
+        "training-contributions",
+        "training-future-stakeholder"
+      ],
+      "packed": [
+        "training-future-dynamic",
+        "agra-time-optimize",
+        "agra-forecasting"
+      ],
+      "packed_chars": 812,
+      "hit1": true,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 1.0
+    },
+    {
+      "id": "X05",
+      "answerable": true,
+      "method": "hybrid",
+      "ranked": [
+        "training-abstract-gap",
+        "training-reassign",
+        "training-cost-definition",
+        "training-abstract-results",
+        "training-contributions"
+      ],
+      "packed": [
+        "training-abstract-gap",
+        "training-reassign",
+        "training-cost-definition"
+      ],
+      "packed_chars": 1464,
+      "hit1": false,
+      "hit5": true,
+      "complete5": false,
+      "groups_found": 1,
+      "groups_n": 2,
+      "packed_complete": false,
+      "rr5": 0.5
+    }
+  ]
+}

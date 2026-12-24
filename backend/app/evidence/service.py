@@ -201,7 +201,14 @@ class EvidenceService:
         dense: DenseRanker | None = None,
         *,
         scoped_dense: Callable[[str | None, str, Sequence[Evidence]], Sequence[str]] | None = None,
+        retrieval_mode: str = "hybrid",
     ):
+        # Configuration chosen by the operator for comparable evaluation; never a tool argument.
+        if retrieval_mode not in {"bm25", "dense", "hybrid"} or (
+            retrieval_mode == "dense" and dense is None and scoped_dense is None
+        ):
+            raise ValueError("Invalid retrieval mode or missing dense ranker")
+        self.retrieval_mode = retrieval_mode
         if dense is not None and scoped_dense is not None:
             raise ValueError("Supply only one dense ranker")
         self.scoped_dense = scoped_dense
@@ -223,10 +230,10 @@ class EvidenceService:
         by_id = {r.id: r for r in rows}
         if not rows:
             return {"results": []}
-        rankings = [lexical(query, rows)]
-        if self.dense is not None:
+        rankings = [] if self.retrieval_mode == "dense" else [lexical(query, rows)]
+        if self.retrieval_mode != "bm25" and self.dense is not None:
             rankings.append(list(self.dense(query, rows)))
-        if self.scoped_dense is not None:
+        if self.retrieval_mode != "bm25" and self.scoped_dense is not None:
             rankings.append(list(self.scoped_dense(principal, query, rows)))
         totals: dict[str, float] = {}
         for ranking in rankings:
