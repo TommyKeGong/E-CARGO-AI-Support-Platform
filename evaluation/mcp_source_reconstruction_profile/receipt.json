@@ -1,0 +1,52 @@
+{
+  "schema": "source-reconstruction-profile-v1",
+  "source": "GMRACCF",
+  "raw_edition_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+  "historical_bank_sha256": "075aaad17052f6392a07280a38ff028afbaa5c20bdfc78e1149aefbe843c307c",
+  "canonical_15_page_sidecar_container_sha256": "a614378c92c4606d770cbb75f32e9d224fdf11b6633b3278c497212dcafdab52",
+  "reference_pages_total": 15,
+  "historical_bank_referenced_pages_total": 12,
+  "historical_approved_spans_total": 69,
+  "python": "3.12.16",
+  "pypdf": "6.21.4",
+  "summary_of_observed_independent_processes": [
+    {
+      "interpreter": "../.venv/bin/python",
+      "seed_runs": ["0", "1", "2", "random", "random"],
+      "runs": 5,
+      "every_run_pages_exact": 15,
+      "every_run_historical_pages_exact": 12,
+      "every_run_spans_exact": 69,
+      "every_run_page_digest": "9b5650c88b9b70190b7fc311d947477e3fcddcb29bee091df76f838c01d5c312",
+      "optional_dependencies": {"fonttools": null, "pillow": null, "charset-normalizer": null, "cryptography": "51.0.1"}
+    },
+    {
+      "interpreter": "system python",
+      "seed_runs": ["0", "1", "random", "random"],
+      "runs": 4,
+      "every_run_pages_exact": 6,
+      "every_run_historical_pages_exact": 4,
+      "every_run_spans_exact": 66,
+      "every_run_pages_mismatch": [4,5,6,7,8,9,10,11,12],
+      "every_run_page_digest": "beeabaf2da52ea1d57d135e238c4c34197a4ff82fe28418d0d7f3db654a79f5c",
+      "optional_dependencies": {"fonttools": "4.61.1", "pillow": "13.0.0", "charset-normalizer": "3.5.3", "cryptography": "50.0.0"}
+    },
+    {
+      "interpreter": "system python",
+      "diagnostic_only": "in fresh process sys.modules['fontTools']=None before pypdf import; no changes to installed packages",
+      "seed_runs": ["0"],
+      "runs": 1,
+      "every_run_pages_exact": 15,
+      "every_run_historical_pages_exact": 12,
+      "every_run_spans_exact": 69,
+      "every_run_page_digest": "9b5650c88b9b70190b7fc311d947477e3fcddcb29bee091df76f838c01d5c312",
+      "optional_dependencies": {"fonttools": "4.61.1 (hidden from import only)", "pillow": "13.0.0", "charset-normalizer": "3.5.3", "cryptography": "50.0.0"}
+    }
+  ],
+  "synthetic_unit_tests_passed": 2,
+  "disposition": "Use the historical isolated lean venv explicitly. Preserve all frozen hashes and fail-closed checks. Fix optional dependency profile in reproducible environment lock. Use seed 0 for broader reproducibility convention, not as an extraction fix. Diagnostic import hiding is not an operational retrieval or verification method.",
+  "limitations": "Only this one exact 15-page edition tested. Matching historical extraction shows reproducibility, not normative best decoding or complete authorial accuracy. Canonical sidecar and historical bank agree on all twelve overlapping raw-page references.",
+  "source_text_output": false,
+  "question_qrel_rank_access": false,
+  "external_transfer": false
+}

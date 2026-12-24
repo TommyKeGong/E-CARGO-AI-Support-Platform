@@ -1,0 +1,14 @@
+{
+  "schema": "X1-strict-cli-v1",
+  "supersedes_diagnostic_receipt": false,
+  "prior_receipt_sha256": "2c950952814230aef53b669273c2285f66b60fcfb31f7af0bf71e0069865560f",
+  "actual_real_strict_cli_runs": [
+    {"interpreter": "../.venv/bin/python", "mode": "-B", "seed": "0", "exit": 0, "pages": "15/15", "spans": "69/69", "referenced_pages": "12/12"},
+    {"interpreter": "../.venv/bin/python", "mode": "-B -O", "seed": "0", "exit": 0, "pages": "15/15", "spans": "69/69", "referenced_pages": "12/12"},
+    {"interpreter": "system python", "mode": "-B", "seed": "0", "exit": 1, "failure": "historical optional dependency profile mismatch"},
+    {"interpreter": "system python", "mode": "-B -O", "seed": "0", "exit": 1, "failure": "historical optional dependency profile mismatch"}
+  ],
+  "synthetic_unit_tests": {"python_regular": "6/6", "python_optimized": "6/6"},
+  "strict_success_scope": "historical local extraction integrity only",
+  "no_text_no_qrels_no_rank_no_external_transfer": true
+}
