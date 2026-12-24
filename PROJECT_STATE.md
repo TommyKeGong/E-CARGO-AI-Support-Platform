@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-24
 
+## MCP branch handoff: protected local clients, evidence quality and capacity (December 24)
+
+- **Runnable access path:** [first connection](docs/mcp-first-connection.md), [protected candidate](docs/mcp-candidate-runtime.md), [versioned receipt](docs/mcp-evidence-receipt.md). The existing Research Copilot web runtime and default branch were not targeted. The read-only service generates no answer and never accepts a model-provider key.
+- **Interoperability, not a public launch:** official TypeScript clients negotiated three protocol revisions over local sockets; an official client exercised code + PKCE, refresh and withdrawal using a test-only issuer; a separate TLS 1.3 loopback fixture rechecked the canonical audience. See [clients](docs/mcp-host-compatibility.md), [OAuth trace](docs/mcp-oauth-flow.md) and [TLS fixture](docs/mcp-private-https-operations.md). No commercial-host login or production IdP.
+- **Measured data:** [E3](evaluation/mcp_multisource_retrieval/README.md), 4 CC BY articles, 24 new answerable questions plus 4 controls, 265 approved excerpts, two repetitions/1,630 actual tool calls. At three passages, BM25/dense/hybrid/round-robin/MMR completed 9/6/8/6/10 questions respectively. No default policy promotion or model-answer result. In [F4](evaluation/mcp_candidate_smoke/README.md), a BM25-only worker with the same licensed input and same evidence returned had median Linux peak RSS 1,244.95 → 107.38 MiB across three paired runs (server process only, not Windows or total machine use).
+- **Capacity:** [H1a](docs/mcp-capacity.md) issued 450 timed SDK searches on invented data using isolated native PostgreSQL 16.16. All 360 successful listings matched the reference; 90 were deliberate capacity refusals. At 1,687 eligible items the existing 2,000-row Python option served all 50; the experimental SQL projection also served 50, but with worse tail latency. Keep defaults bounded. This does not authorize any of the website's real 1,687 chunks for external transfer.
+- **Next:** verified operator-only corpus lifecycle; matched-budget, source-aware multi-evidence search; an authorized owner-approved host/identity/corpus pilot. Continue using the branch's sanitized fixtures and instructions, not the live database. Detailed commands and per-item receipts are linked from each stage.
+
 ## MCP: authorized excerpt vectors (December 24)
 
 An optional [excerpt-only cache](docs/mcp-excerpt-vectors.md) is now verified against disposable, native PostgreSQL. Only the exact allowed span reaches the injected local encoder; reader, version, text hash, source range, and model profile are rechecked at ranking. Withdrawal purges cached embeddings, preventing stale reuse on regrant. Four SDK calls plus native lifecycle tests passed on invented fixtures. This measures safety/behavior, not learned encoder retrieval quality or a public release.

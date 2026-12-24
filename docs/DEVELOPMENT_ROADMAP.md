@@ -10,11 +10,13 @@ This roadmap records what exists, what was verified, and what remains planned. A
 
 ## Current implementation checkpoint - 2026-12-24
 
-A [synthetic-only local MCP prototype](mcp-local-preview.md) can search, fetch and open local citations with the official SDK. It is not connected to the actual academic index or released to external hosts. The following original direction is retained for context.
+The [protected private candidate](mcp-candidate-runtime.md) serves versioned, explicitly export-approved evidence from a separate PostgreSQL/pgvector corpus. It implements read-only search/fetch; the user's AI host supplies the model. The ordinary reader cannot import or release documents. The [standalone synthetic preview](mcp-local-preview.md) remains available but is **not** the real-passage acceptance test.
+
+**Verified:** pinned scholarly excerpts, real local Streamable HTTP/SDK clients, live access withdrawal, citation receipts, a loopback OAuth test-issuer flow and a separate local TLS proxy fixture. **Not verified or deployed:** the production paper index, a commercial AI host, actual IdP consent, public HTTPS, superior academic answers or a better default ranking policy. [First connection and owner decisions](mcp-first-connection.md) · [Four-paper retrieval results](../evaluation/mcp_multisource_retrieval/README.md) · [Scoped capacity limits](mcp-capacity.md). The original December 23 plan is retained below as history, not the current implementation status.
 
 ## Development direction - 2026-12-23: E-CARGO MCP Server
 
-**PLANNED - ARCHITECTURE ONLY.** The next priority extends the Research Copilot knowledge base to compatible external AI clients through MCP. This is a retrieval-service interface, not a new generation engine. Retain the existing website and local-model option; defer Solution Advisor development.
+**Historical plan at December 23 (superseded by the checkpoint above).** The next priority extends the Research Copilot knowledge base to compatible external AI clients through MCP. This is a retrieval-service interface, not a new generation engine. Retain the existing website and local-model option; defer Solution Advisor development.
 
 See the [MCP Server roadmap](mcp-roadmap.md): protocol-neutral EvidenceService, authorization-aware hybrid retrieval, read-only search/fetch over Streamable HTTP, host-owned conversation and generation, private licensed-first tests, and same-host comparisons against no corpus and direct document provision. The current v15 runtime status and its limited academic diagnostics remain in the [README checkpoint](../README.md).
 
