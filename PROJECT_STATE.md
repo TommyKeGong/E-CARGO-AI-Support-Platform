@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-24
 
+## MCP: native PostgreSQL/pgvector regression (December 24)
+
+The [isolated test](evaluation/mcp_pgvector_smoke/README.md) ran the actual SQLAlchemy schema and cosine operator in native PostgreSQL 16.16 with pgvector 0.8.7. Eight fictional entries and three calls to a hand-set query-vector function exercised ranking, revoked/partial/nonmatching releases, isolated readers, and version/dimension filters. Eight real SDK tool calls and no generative calls. This is database/transport correctness, not evidence of semantic retrieval quality. No production database, model or external AI was used.
+
 ## MCP: protected resource candidate (December 24)
 
 The official MCP SDK's resource-server authentication now guards both tools via verified issuer, subject, audience and read scope. Local TCP + ephemeral signed access tokens passed anonymous/malformed-policy/expired/scope/reader-isolation and revoke-on-next-call tests; anonymous users receive a machine-readable 401, not a browser login redirect. The SDK's RFC 9728 metadata was checked. No signing credentials are shipped or read from users; real IdP login, key rotation service, production OAuth, remote hosts and deployment have not been tested. See the [trust contract and checks](docs/mcp-protected-resource.md).
