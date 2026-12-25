@@ -1,0 +1,10 @@
+FROM ecargo-codex-paper-offline:0.166.0 AS codex
+FROM ghcr.io/ggml-org/llama.cpp@sha256:0bdbfe8a95b3dfb83830697b688eaf14dbd2ca890eab3eb88626d7d42e28d1e9
+
+COPY --from=codex /usr/local/ /usr/local/
+COPY --from=codex /opt/paper-test/ /opt/paper-test/
+COPY --from=codex /opt/codex/ /opt/codex/
+ENV PATH="/opt/paper-test/bin:/opt/codex/x86_64-unknown-linux-musl/bin:/app:${PATH}" PYTHONDONTWRITEBYTECODE=1
+
+ENTRYPOINT []
+RUN python -c 'import pypdf, mcp, http.client' && codex --version && llama-server --version

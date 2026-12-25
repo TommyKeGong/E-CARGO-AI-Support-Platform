@@ -100,3 +100,30 @@ quit
 `search` 也接受英文关键词或问题。`fetch` 支持最新结果的编号或完整证据 ID。
 显示前会核对证据 ID、原文摘要和出处。正文仅显示在当前本机终端，
 终端自身可能保留滚屏。关闭窗口或输入 `quit` 结束会话。
+
+### 本机模型中文问答
+
+另一个入口使用本机安装的 Qwen3 4B GGUF，文件 SHA-256 为
+`3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f`。
+它使用 [llama.cpp 的本机推理服务](https://github.com/ggml-org/llama.cpp/tree/master/tools/server)
+加载现成权重，对现有 Ollama 服务不需要任何改动。它和 Codex App Server
+在同一个 `--network none` 容器中运行，仅通过容器内回环地址和 stdio 通信。
+不要在普通 Codex 云模型对话里登记此入口。
+
+用上述 Codex 离线镜像作为构建输入，再以空目录作为构建上下文：
+
+```powershell
+docker build --network none -f evaluation/mcp_local_paper_manual/Dockerfile.codex-local-model -t ecargo-codex-local-qwen:4b $emptyBuildContext
+```
+
+运行使用同样的只读 PDF 和代码挂载，额外只读挂载本机单个 GGUF 到
+`/input/qwen3-4b.gguf`。镜像用 `ecargo-codex-local-qwen:4b`，入口为
+`python -X utf8 -B /test/codex_qa.py --agra-pdf /input/agra.pdf --training-pdf /input/training.pdf --model /input/qwen3-4b.gguf`。
+加 `--self-test` 会执行中文本机验收并只打印调用、DOI 和弃答结果。
+Windows 工作区的 `E-CARGO-Codex-Offline-QA.cmd` 已封装启动配置。
+
+你可以直接问“AGRA 摘录中提到的项目总工期指标英文叫什么？”。模型先生成
+MCP `search` 的查询，再对返回的 ID 调用 `fetch`。每个问题独立处理，
+程序校验模型选择的原文句段编号，使用实际 fetch 返回的身份来附加 DOI、
+PDF 物理页码和出版商链接。证据不足时明确弃答，无法核验的模型回答不显示。
+原文匹配检查只能确认出处和锚点，学术论断仍需对照出版商原文。

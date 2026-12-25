@@ -1,5 +1,38 @@
 # Project State ΓÇö Update After Every Session
 
+## Local Qwen3-4B Chinese MCP Q&A (December 24)
+
+`outputs/E-CARGO-Codex-Offline-QA.cmd` starts the separate local-language
+console. It uses the already installed Ollama Qwen3 4B model blob, verified
+against SHA-256 `3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f`.
+No model weights were fetched. The pinned llama.cpp CPU runtime and Codex
+App Server 0.166.0 run together in a Docker Desktop container with
+`--network none`. The two PDFs and the model file are read-only mounts.
+The llama.cpp HTTP endpoint is reachable only on the container loopback.
+The existing Ollama and research database were not used or modified.
+
+The model emits schema-constrained search and fetch requests. The controller
+dispatches only these two MCP tools and lets fetch use only IDs returned by
+search for the same question. It checks the usual pinned excerpt hash and
+provenance before passing the text to the model. Generated claims refer to
+numbered source spans. The renderer resolves the DOI, physical page and
+publisher URL from the verified fetch. Source-span checks establish
+provenance and are independent of semantic evaluation.
+
+`codex_qa.py --self-test` passed three actual Chinese questions. The first
+two each issued `search → fetch`, rendered Chinese text and cited the
+expected DOI and physical page 1. The third also fetched evidence and
+abstained on a requested 95% confidence interval absent from the excerpt.
+The two PDF hashes were checked before and after. A network-connected
+control refused before opening a model or source, and targeted Ruff passed.
+The workspace receipt contains no source text or complete model answers.
+
+The embedded GGUF template always opened a reasoning block, and the first
+OpenAI-compatible native tool attempt did not produce a valid tool call.
+The tested path uses constrained local completions with an explicitly
+closed reasoning block. The Windows launcher is separate from the
+previous manual search/fetch launcher.
+
 ## Independent offline Codex MCP console (December 24)
 
 Added an interactive mode to
