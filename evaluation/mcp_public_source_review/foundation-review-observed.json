@@ -1,0 +1,26 @@
+{
+  "scope": "public DOI bibliographic metadata only",
+  "looked_up_doi_records": 27,
+  "shortlist_work_families": 25,
+  "new_candidates": 18,
+  "category_counts": {
+    "foundation": 7,
+    "method": 11,
+    "application": 7
+  },
+  "triage_counts": {
+    "HOLD_TDM_ONLY": 3,
+    "HOLD_STANDARD_LICENSE": 11,
+    "HOLD_LICENSE_UNVERIFIED": 3,
+    "HOLD_PREPRINT_IDENTITY": 1,
+    "ELIGIBLE_METADATA_REVIEW": 6,
+    "HOLD_EDITION_MISMATCH": 1
+  },
+  "source_authorizations": 0,
+  "pdf_reads": 0,
+  "provider_calls": 0,
+  "production_changes": 0,
+  "checks_passed": 10,
+  "checks_scope": "rank, unique DOI, required metadata, zero authorizations, eligible categories and counts, book-family dedup and preprint hold",
+  "limitation": "No independent PDF/edition/span rights verified; no retrieval or generation experiment."
+}

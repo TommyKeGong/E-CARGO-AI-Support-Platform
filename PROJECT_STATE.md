@@ -1,5 +1,18 @@
 # Project State ΓÇö Update After Every Session
 
+## Scholarly foundation source plan (December 30)
+
+Crossref metadata audit of 27 public DOI records, 25 shortlisted
+distinct works/families (7 foundation, 11 method, 7 application;
+18 new against M10). Six open application metadata review candidates
+(one newly found), 19 HOLD; no permission established for the 18
+foundational/method candidates. No PDF/edition/span read or new grant,
+external source transfer, model invocation or deployment. Prioritize
+2026 survey, 2021 book, RBC/GRA/GRA+ primary sources and a separately
+reviewed original-author glossary with explicit rights. See
+evaluation/mcp_public_source_review/FOUNDATION_COVERAGE_PLAN.md and
+ranked metadata CSV. Existing service/code behavior unchanged.
+
 ## Cumulative integration and code-quality audit (December 30)
 
 Fresh Linux CPython3.12 offline exact-hash runtime/test dependency

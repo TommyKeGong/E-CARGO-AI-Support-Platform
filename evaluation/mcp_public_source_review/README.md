@@ -1,5 +1,7 @@
 # Scholarly source review inventory (December 30, 2026)
 
+For the later 25-work foundational coverage review, see [FOUNDATION_COVERAGE_PLAN.md](FOUNDATION_COVERAGE_PLAN.md) and its metadata-only [ranked CSV](foundation-candidates-20261230.csv). The original ten-record inventory and grant workflow remain unchanged.
+
 Purpose: make a real E-CARGO scholarly pilot useful without implicitly
 exporting the live index, licensed textbook, previous experimental fixtures
 or any new content. This is a metadata-only inventory of ten specific
