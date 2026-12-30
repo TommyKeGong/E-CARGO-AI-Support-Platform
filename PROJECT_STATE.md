@@ -1,5 +1,52 @@
 # Project State ΓÇö Update After Every Session
 
+## Local-only reviewed source manifest prototype (December 30)
+
+Continued from the published offline QA hardening commit 3bef54d on the
+same independent development branch. The ordinary external-transfer STDIO
+pack already supports multiple sources and live revocation; the remaining
+gap was the offline PDF QA runner's hardcoded two-excerpt list. The separate
+evaluation/mcp_local_paper_manual/reviewed_manifest.py prototype generalizes
+reviewed local-only PDF excerpts without modifying that launcher or
+extending any actual evidence permission.
+
+- The manifest pins source edition SHA-256, page count, physical page, span
+  locator, excerpt SHA-256 and existing Evidence ID. Explicit local-display
+  authorization is needed at both source and item levels. A fixed local
+  directory maps bounded source labels to PDFs. No excerpt body is stored in
+  the manifest. The exact manifest digest is confirmed before opening its
+  eligible sources.
+- A separate live grant file binds the manifest digest and a subset of
+  reviewed IDs; missing, malformed, duplicate or unapproved grants yield no
+  evidence. Manifest edits require a new reviewed session. Old IDs after
+  edition changes cannot be fetched. Direct fetch and DOI/ISBN-scoped
+  retrieval open only matching granted sources; ordinary retrieval opens the
+  current scope and fails closed if a selected source no longer matches.
+- Existing wheel parse_pack, EvidenceService, and official MCP SDK are
+  reused. All intermediate Release.external_transfer flags are false;
+  MemoryRepository external visibility is empty. A local-only process
+  capability is used in the prototype; it is not an identity provider or
+  appropriate remote/regular-cloud-host transport.
+- Windows Python 3.12.16: 11 new tests plus the preceding 15 controller tests
+  passed, 26/26 total. One actual in-process SDK test listed exactly two
+  tools and made 12 calls with 3 generated fictional PDFs, 5 candidates and
+  3 granted spans, including a correct physical page 2, no-hit, and live
+  grant withdrawal. A larger generated 12-PDF/48-excerpt fixture returned
+  exactly the 4 expected IDs for each of 12 DOI searches; four withdrawn
+  IDs were then absent, and another source remained available. Direct
+  fetch read only its one PDF; unknown IDs opened no PDF. New reviewed
+  edition and stale ID, denied source/item, bad hashes, malformed grants,
+  wrong capability and case-folded source alias controls also passed.
+
+All PDFs are generated in temporary directories and discarded. No actual
+Qwen/Docker, external model, original corpus PDF, database, website,
+regular Codex registration, or public service used. These tests do not
+constitute response-quality or large-corpus performance validation. The
+prototype does not register a launcher or expand existing two-excerpt
+permissions. Next, review operator workflow and integration contracts
+using fictional fixtures; only a separately approved, source-reviewed
+manifest and safe offline runtime may extend the actual local corpus.
+
 ## Local offline QA controller hardening (December 30)
 
 Resumed the clean NewMCP checkout at da5afc9 in an independent clone and

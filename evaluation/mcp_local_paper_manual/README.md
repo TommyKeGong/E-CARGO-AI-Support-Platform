@@ -135,3 +135,52 @@ From this directory, run `python -B -m unittest -v test_codex_qa` with Python
 malformed output, literal template markers, unknown IDs, and hash/citation
 guards. They do not open PDFs, start a model, or contact any server. This is
 not a substitute for the real offline launcher self-test or semantic review.
+
+### Reviewed multi-source PDF manifest prototype
+
+The existing external-transfer STDIO pack and its grants remain unchanged.
+The separate reviewed_manifest.py prototype uses the same installed parser
+and EvidenceService, but its releases always deny external transfer. It is
+not the installed two-excerpt launcher, a public MCP endpoint, or a new
+permission to expose project PDFs.
+
+An operator-selected absolute local directory contains SOURCE.pdf files,
+where SOURCE is a unique bounded ASCII source label (case-insensitive
+collisions forbidden). The manifest schema ecargo-local-review-manifest-v1
+has exactly schema, sources and items. Each source has source, edition
+(exact PDF SHA-256), title, url_base, doi, isbn, attribution, license_url,
+page_count, local_display (boolean) and external_transfer (always false).
+Each item has id, source, edition, locator (pN:start-end in normalized
+physical-page text), page, text_sha256, local_display and external_transfer
+(always false). The manifest contains no excerpt body.
+
+Confirm exact manifest bytes with LOCAL-MANIFEST-ONLY:<manifest_sha256>.
+Both local_display flags must be true, and eligible entries must pass
+source edition, page count, span, digest, stable Evidence ID and common
+pack validation. A separate atomic grant snapshot has schema
+ecargo-local-review-grants-v1, manifest_sha256, ids (a subset of reviewed
+IDs) and external_transfer (false). No default grant: an empty, missing or
+invalid grant file yields no results. A changed manifest requires new
+confirmation and a new repository. Removing an ID withdraws it on the next
+operation, not retroactively from prior results.
+
+Use ReviewedManifestRepository(manifest_path, source_directory, grant_path,
+confirmation) with EvidenceService and the repository's process-private
+capability, not an external principal or host that forwards evidence.
+The receiving process is trusted; neither a manifest hash nor a local
+capability proves human review, redistribution rights or authentication.
+Directory ACL and review workflow are the operator's responsibility.
+The prototype is bounded to 32 sources, 500 items, 512 KiB metadata,
+16 MiB per source, 64 MiB aggregate selected source bytes and the existing
+shared pack limit. This is not a sandbox for hostile PDFs or a tested
+maximum-capacity claim.
+
+Run from this directory with the already pinned local wheel, MCP SDK 2.4.1
+and pypdf 6.21.4:
+
+    python -B -m unittest -v test_reviewed_manifest test_codex_qa
+
+Tests generate and discard fictional PDFs. Actual in-process tool calls
+and the small direct-service multi-source fixture do not require Docker,
+a model, original research papers, a database or network. The real
+two-excerpt launcher has not been migrated to this prototype.
