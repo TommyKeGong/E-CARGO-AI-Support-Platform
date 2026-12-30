@@ -53,3 +53,19 @@ text, host, real IdP, key use, commercial model or external request in the
 SDK check. The re-run's raw stdout is [sdk-observed.json](sdk-observed.json).
 Every subsequent real deployment/identity/source-rights gate remains
 `not_verified` regardless of a consistent file.
+
+
+## December 30 public-discovery preflight
+
+See [operator readiness and decision gates](../../docs/mcp-remote-operator-readiness.md).
+The new script is an explicit, credential-free, bounded HTTPS public
+discovery diagnostic, not the previous copied-field audit, issuer login,
+or a deployment.
+
+    python -B evaluation/mcp_remote_pilot_audit/test_live_discovery.py
+
+Eleven new tests passed with actual ephemeral localhost TLS, 19 diagnostic
+invocations and 34 HTTP receipts; four CLI opt-in/negative controls.
+The existing six static audits also passed. No genuine remote HTTPS probe
+because the approved test hostname did not resolve and no issuer or
+account entitlement is confirmed.

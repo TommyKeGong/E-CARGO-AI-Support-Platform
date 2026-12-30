@@ -1,5 +1,51 @@
 # Project State ΓÇö Update After Every Session
 
+## Protected remote operator readiness (December 30)
+
+Continued from 3668ffb. Current official OpenAI plan-specific Help Center
+lists private custom MCP creation on ChatGPT web for Business and
+Enterprise/Edu with admin/eligible role; generic plugin docs mention
+personal plugin listings but do not prove actual Plus account entitlement.
+No actual account/workspace UI authorization or issuer selected. First
+operator checkpoint is check intended Plugins menu/role before provisioning
+an external service. Secure MCP Tunnel also requires separate organization
+permissions, workspace association and runtime key; no new credential or
+fee action. Public plugin distribution requires stable public HTTPS.
+
+Actual existing remote candidate is still a local-only runtime profile:
+managed recipient-bound HTTPS entry is POSIX and loopback resource/issuer;
+older F1 default HTTP loopback, canonical mTLS experiment private. A separate
+reviewed canonical ingress profile is a remaining engineering gate, not a
+DNS-only fix. Windows read-only check: mcp.kegong.dev A record did not
+resolve; cloudflared 2026.10.7 present/running, tunnel-client not found on
+PATH. No tunnel/Cloudflare account/config, issuer or DNS changes.
+
+Added scripts/probe_mcp_remote_readiness.py, complementary to earlier static
+projection audit. Explicit fictional-only public test configuration and
+named resource, exact approved issuer/discovery URLs, public DNS pinned to
+TLS connection, system trust, no redirects/no secrets/no proxy. At most
+three anonymous requests: MCP POST 401 discovery, public resource metadata,
+explicit issuer metadata. Strict profile scope, PKCE S256, selected client
+mode and issuer/authority checks. It never calls token, authorization,
+registration or tools; output is redacted and all actual host/authorization
+gates remain unverified.
+
+Windows 11 new tests passed: 19 probe cases, 34 actual localhost HTTPS
+requests using temporary test CA and hostname validation; four CLI opt-in
+or rejection controls. Six prior static audit tests also passed. Actual
+negative trust/hostname, redirects, wrong metadata, missing S256,
+CIMD/DCR, unsafe DNS, malformed/oversize JSON and extra config controls.
+No actual remote probe, model, real source, Docker, account/secret read,
+production/database/installed launcher change.
+
+See docs/mcp-remote-operator-readiness.md for primary sources, exact
+operator checkpoint and later probe instructions. Next engineering step
+if the user confirms actual target host entitlement: a separately reviewed
+canonical public-identity candidate (still isolated/local fixtures first)
+for the real issuer and external ingress; otherwise prioritize working
+local Codex and approved transferable academic source review.
+
+
 ## Portable reviewed fictional own-host bundle (December 30)
 
 Continued from 0961efc. Source release commit 9bfbc34f28c87486fe3583448a329748d9af76f5.
