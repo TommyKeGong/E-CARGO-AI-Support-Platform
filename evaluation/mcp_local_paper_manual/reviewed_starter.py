@@ -132,16 +132,12 @@ def unavailable(message, mcp_tool_calls=0):
     }
 
 
-async def use_kit(path, approved_confirmation, command, argument):
-    if command == "search":
-        if (
-            not isinstance(argument, str)
-            or not 1 <= len(argument.strip()) <= 512
-            or len(argument) > 512
-        ):
-            return unavailable("Enter a search query of 1-512 characters.")
-    elif command != "fetch" or not evidence_id(argument):
-        return unavailable("Enter an exact evidence ID returned by search.")
+class InvalidGrant(ValueError):
+    """The local starter grant snapshot is unavailable or invalid."""
+
+
+def open_reviewed_fixture(path, approved_confirmation):
+    """Shared fictional-only gate; never accepts a custom or real corpus."""
     require_runtime()
     root = local_root(path)
     _, expected, _, evidence = build_fixture()
@@ -154,18 +150,35 @@ async def use_kit(path, approved_confirmation, command, argument):
             "Inspect and explicitly confirm the fictional manifest first")
     sources, items = parse_manifest(raw)
     try:
-        parse_grants(read_local(root / "grants.json", MAX_METADATA), sha(raw),
-                     allowed_ids(sources, items))
-    except (OSError, ValueError, TypeError, RecursionError, UnicodeError):
-        return unavailable(
-            "Grant file unavailable or invalid. Inspect the manifest and use "
-            "the local operator CLI to prepare a valid grant."
-        )
+        current = parse_grants(read_local(root / "grants.json", MAX_METADATA), sha(raw),
+                               allowed_ids(sources, items))
+    except (OSError, ValueError, TypeError, RecursionError, UnicodeError) as error:
+        raise InvalidGrant("Fictional grant unavailable or invalid") from error
     directory = root / "documents"
     require(not directory.is_symlink() and directory.resolve().parent == root,
             "Fictional document directory is not inside the kit")
     repo = ReviewedManifestRepository(root / "manifest.json", directory,
                                       root / "grants.json", approved_confirmation)
+    return repo, evidence, current
+
+
+async def use_kit(path, approved_confirmation, command, argument):
+    if command == "search":
+        if (
+            not isinstance(argument, str)
+            or not 1 <= len(argument.strip()) <= 512
+            or len(argument) > 512
+        ):
+            return unavailable("Enter a search query of 1-512 characters.")
+    elif command != "fetch" or not evidence_id(argument):
+        return unavailable("Enter an exact evidence ID returned by search.")
+    try:
+        repo, evidence, _ = open_reviewed_fixture(path, approved_confirmation)
+    except InvalidGrant:
+        return unavailable(
+            "Grant file unavailable or invalid. Inspect the manifest and use "
+            "the local operator CLI to prepare a valid grant."
+        )
     server = make_server(EvidenceService(repo, retrieval_mode="bm25"), lambda: repo.capability)
     async with Client(server, cache=None, read_timeout_seconds=10) as client:
         if command == "search":
@@ -198,18 +211,22 @@ async def use_kit(path, approved_confirmation, command, argument):
         return {
             "status": "fetched", "fictional_only": True, "external_transfer": False,
             "mcp_tool_calls": 1,
-            "source_receipt": {
-                "id": doc["id"], "title": doc["title"], "url": doc["url"],
-                "edition_sha256": doc["metadata"]["edition"],
-                "excerpt_sha256": sha(doc["text"].encode()),
-                "locator": doc["metadata"]["locator"], "pdf_page": doc["metadata"]["pdf_page"],
-                "doi": doc["metadata"]["doi"], "attribution": doc["metadata"]["attribution"],
-                "license_url": doc["metadata"]["license_url"],
-            },
+            "source_receipt": source_receipt(doc),
             "text": doc["text"],
             "message": "Exact fictional excerpt only (not a scholarly claim or generated answer).",
         }
 
+
+
+def source_receipt(doc):
+    return {
+        "id": doc["id"], "title": doc["title"], "url": doc["url"],
+        "edition_sha256": doc["metadata"]["edition"],
+        "excerpt_sha256": sha(doc["text"].encode()),
+        "locator": doc["metadata"]["locator"], "pdf_page": doc["metadata"]["pdf_page"],
+        "doi": doc["metadata"]["doi"], "attribution": doc["metadata"]["attribution"],
+        "license_url": doc["metadata"]["license_url"],
+    }
 
 def render(result, as_json):
     if as_json:

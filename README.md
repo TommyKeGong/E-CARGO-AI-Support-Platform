@@ -20,6 +20,8 @@ The next development track exposes authorized E-CARGO literature through a read-
 - **What's next:** [architecture and release gates](docs/mcp-roadmap.md). Connecting ChatGPT or Claude to the real site requires an approved HTTPS endpoint, a real issuer, an eligible client/account, and approved external-transfer rights to the selected material. No public connection URL has been issued.
 - **Professor-facing evaluation:** [中文：现实宿主同模型的三条件对照与首次批准](docs/mcp-faculty-host-pilot.zh.md). The approval worksheet and balanced run-order helper record a plan only; no real remote AI assessment has been run.
 
+- **New experimental offline workflow:** [fictional starter, reviewed manifest, explicit grant planning and manual search/fetch](evaluation/mcp_local_paper_manual/README.md). A separate scripted-model-double QA candidate uses actual in-process MCP tools, same-turn source checks and citation receipts. This is a tested fictional-only local development path, not a real model or installed/remote corpus connection; the existing two-excerpt offline launcher and website are unchanged.
+
 ## Project vision
 
 The platform is intended to support E-CARGO learning and academic research, help new users explore where E-CARGO may fit real problems, and connect domain knowledge with LLM reasoning. Its long-term goal is to make research assistance and problem formulation more transparent, evidence-based, and verifiable. The system must be able to identify missing evidence or requirements instead of presenting unsupported conclusions.

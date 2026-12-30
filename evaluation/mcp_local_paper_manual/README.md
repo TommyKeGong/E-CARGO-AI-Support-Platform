@@ -321,3 +321,52 @@ files, empty/unknown/withdrawn IDs, same-plan stale rejection, and the
 second physical page citation.
 
     python -B -m unittest -v test_reviewed_starter test_reviewed_grants test_reviewed_manifest test_codex_qa
+
+### Fictional natural-language QA controller candidate (scripted model double)
+
+The separate reviewed_qa_candidate.py entry combines the exact fictional
+starter manifest and live local grant file with the existing hardened QA
+controller and actual SDK search/fetch tools. It is intentionally not an
+installed launcher, real model, remote host integration or accuracy test.
+Its explicit test cases use scripted fixture responses; they do not
+interpret arbitrary questions. There is no automatic model fallback.
+
+First create the fictional starter and use the preceding inspect/plan/apply
+workflow to explicitly grant both the Alder physical-page-2 and Birch
+physical-page-1 IDs. Keep the manifest confirmation. Ask the scripted
+comparison using the existing kit:
+
+    python -B reviewed_qa_candidate.py --kit $kit --manifest-confirmation $confirm --fictional-model-double --case compare --question "What fictional materials are described on Alder page 2 and Birch page 1?"
+
+Add --json for a local receipt identifying model_mode=scripted_test_double,
+real_model_calls=0, academic_accuracy_validated=false, the actual MCP tool
+trace, controller stages, and exact citation metadata. The two fabricated
+claims are in Chinese, retaining the existing QA controller's output
+contract. A model double emits fixed outputs only for the named test case.
+The actual tools, current grants, file hashes, excerpts, physical pages and
+citation coordinates are checked independently of those scripted outputs.
+
+Other explicit cases: no-hit, abstain, malformed-search, hallucinated-id,
+invalid-citation, malformed-answer, unsupported-number, uncited-dependency.
+A valid no-hit or unsupported/invalid generated answer displays no cited
+answer (abstained or unavailable). The controller never fetches an ID
+outside that question's returned search IDs. A later grant addition does
+not implicitly widen a question already in progress.
+
+For this candidate, all fetched passages are considered dependencies,
+even if the generated answer cites only some. The controller re-fetches
+them with the actual MCP service before passing passages to generation,
+then re-fetches again after generation before rendering. A final scoped
+repository snapshot also checks changes between the individual fetches.
+If a dependency has been withdrawn or its source edition changed, the
+candidate withholds the entire answer and all citation receipts. This
+cannot recall an earlier emitted answer or guarantee races after the last
+verified snapshot. The duplicate checks cost extra source reads/tool
+calls; no latency benefit is claimed.
+
+The original two-excerpt QA controller's default provider and provenance
+contract remain unchanged; the new entry uses explicit injected hooks
+for its fictional fixture, scripted backend and live checks. No actual
+source access or user model is authorized by this prototype.
+
+    python -B -m unittest -v test_reviewed_qa_candidate test_reviewed_starter test_reviewed_grants test_reviewed_manifest test_codex_qa

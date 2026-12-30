@@ -173,7 +173,7 @@ async def structured(messages, schema, max_tokens):
     return strict_json(response["content"])
 
 
-async def model_calls(messages, name, argument, value_schema):
+async def model_calls(messages, name, argument, value_schema, *, generation=None):
     schema = {
         "type": "array", "minItems": 1, "maxItems": 2 if name == "fetch" else 1,
         "items": {
@@ -187,7 +187,8 @@ async def model_calls(messages, name, argument, value_schema):
             "required": ["name", "arguments"], "additionalProperties": False,
         },
     }
-    calls = await structured(messages, schema, 200 if name == "fetch" else 100)
+    generate = structured if generation is None else generation
+    calls = await generate(messages, schema, 200 if name == "fetch" else 100)
     if not isinstance(calls, list) or not 1 <= len(calls) <= (2 if name == "fetch" else 1):
         raise ValueError("Local model did not return a valid tool call")
     values = []
@@ -253,13 +254,22 @@ def validated_claims(answer, fetched):
     return lines, citations
 
 
-async def answer_question(question, tool, approved):
+async def answer_question(
+    question, tool, approved, *, generation=None, document_validator=None,
+    revalidate=None, citation_sink=None,
+):
+    # The installed two-excerpt workflow uses the original defaults. A
+    # separate caller may explicitly inject a model test double, provenance
+    # contract, current-authorization recheck, and metadata-only receipt sink.
+    generate = structured if generation is None else generation
+    verify_document = check_document if document_validator is None else document_validator
     messages = [
         {"role": "system", "content": TOOL_PROMPT},
         {"role": "user", "content": f"为下列问题生成一个 search 调用：{question}"},
     ]
     query, = await model_calls(
-        messages, "search", "query", {"type": "string", "minLength": 1, "maxLength": 512}
+        messages, "search", "query", {"type": "string", "minLength": 1, "maxLength": 512},
+        generation=generate,
     )
     hits = data(await tool("search", {"query": query}))["results"]
     if not isinstance(hits, list) or len(hits) > len(approved):
@@ -285,7 +295,9 @@ async def answer_question(question, tool, approved):
                    f"search 返回：{json.dumps(hits, ensure_ascii=False)}",
     }
     ids = {hit["id"] for hit in hits}
-    calls = await model_calls(messages, "fetch", "id", {"type": "string", "enum": sorted(ids)})
+    calls = await model_calls(
+        messages, "fetch", "id", {"type": "string", "enum": sorted(ids)}, generation=generate
+    )
     # Validate the entire proposed batch before any MCP fetch.
     if any(item_id not in ids for item_id in calls):
         raise ValueError("Fetch ID was not returned by search")
@@ -296,9 +308,14 @@ async def answer_question(question, tool, approved):
         seen.add(item_id)
         item, ref = approved[item_id]
         doc = data(await tool("fetch", {"id": item_id}))
-        check_document(doc, item, ref)
+        verify_document(doc, item, ref)
         fetched.append((doc, ref))
         trace.append("fetch")
+
+    if revalidate is not None:
+        trace.append("revalidate_before_answer")
+        if not await revalidate(fetched):
+            return ABSTAIN, trace, []
 
     lead = [f"Question: {question}", "Approved evidence:"]
     for i, (doc, _) in enumerate(fetched, 1):
@@ -308,7 +325,7 @@ async def answer_question(question, tool, approved):
             for j, span in enumerate(source_spans(doc["text"]), 1)
         )
     try:
-        result = await structured([
+        result = await generate([
             {"role": "system", "content": ANSWER_PROMPT},
             {"role": "user", "content": "\n".join(lead)},
         ], ANSWER_SCHEMA, 300)
@@ -317,10 +334,19 @@ async def answer_question(question, tool, approved):
         return "本机模型未生成可核对的引用，无法给出可靠回答。", trace, []
     if not lines:
         return ABSTAIN, trace, []
+    # An answer may depend on any fetched passage, not just those ultimately
+    # cited. Do not expose any generated text if one of them is no longer
+    # available after generation.
+    if revalidate is not None:
+        trace.append("revalidate_after_answer")
+        if not await revalidate(fetched):
+            return ABSTAIN, trace, []
     sources, dois = [], []
     for index in citations:
         doc, ref = fetched[index - 1]
         dois.append(ref["doi"])
+        if citation_sink is not None:
+            citation_sink(doc, ref)
         sources.append(f"- {display(doc['title'])} | {display(doc['url'])}")
     return "\n".join(lines + ["出处"] + sources), trace, dois
 

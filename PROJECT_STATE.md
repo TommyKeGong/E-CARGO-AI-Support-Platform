@@ -1,5 +1,53 @@
 # Project State ΓÇö Update After Every Session
 
+## Fictional natural-language QA controller wiring (December 30)
+
+Continued from 51e87fe. Added reviewed_qa_candidate.py, a separate explicit
+fictional-model-double CLI, and reused the hardened codex_qa answer_question,
+exact fictional starter manifest, current local grants, EvidenceService and
+in-process official MCP SDK. The previous two-excerpt launcher and its
+default controller provider/provenance contract stay unchanged. The
+candidate has no actual model fallback and refuses a custom/real manifest.
+
+- Explicit dependency injection makes generation, document verification,
+  live revalidation and citation receipt recording independently testable.
+  Current reviewed grant IDs are frozen at the start of a question; the
+  actual service also checks each operation. Newly added grants do not
+  silently expand a pending question. Model-selected fetch IDs must come
+  from this question's search.
+- The candidate re-fetches every fetched passage before generation, and
+  re-fetches every dependency again after any valid generated answer.
+  A final scoped repository snapshot checks changes between individual
+  MCP re-fetches. A withdrawn or changed dependency withholds the entire
+  answer and citation receipts, even if that dependency was not cited.
+  This cannot recall a previously delivered answer or guarantee changes
+  after the final verified snapshot.
+- The explicit scripted model double supplies fixed fictional search,
+  fetch and claim outputs; no model understanding or academic accuracy
+  measured. Positive comparison retrieves Alder physical page 2 and
+  Birch physical page 1 and returns exactly their two provenance receipts.
+  A positive two-source round uses seven actual MCP calls (one search, two
+  fetches plus two re-fetches before and two after generation). Added
+  checks are a quality/safety tradeoff, not a speed improvement claim.
+- Windows Python 3.12.16, pinned MCP SDK 2.4.1 and pypdf 6.21.4. Initial
+  9 new and 15 prior controller tests passed 24/24. Final QA-specific
+  11/11 tests passed in 7.942 s, 88 actual MCP calls, 50 scripted model
+  calls, 3 actual CLI subprocess commands, zero real model. Final full
+  suite passed 56/56 in 149.064 s (11 new plus 45 prior tests). Positive
+  citation checks, no-hit, malformed/hallucinated ID, invalid citation,
+  unsupported number, partial comparison, inter-turn withdrawal/new-grant
+  behavior, pre-generation revocation, during-generation revocation,
+  uncited dependency revoked after last re-fetch, source edition change
+  before and during answer generation all passed. Tests assert no local
+  model-request function is called.
+
+No actual Qwen, Docker, real research PDFs, browser host, new permissions,
+database, installed launcher or website changes. Next: verify production
+runner integration on a separately approved low-memory/offline synthetic
+Qwen trial when available, compare true model response/citation results
+and latency, and retain the existing launcher until that gate passes.
+Without a real provider trial, do not claim that the model is better.
+
 ## Fictional-only local starter end-to-end workflow (December 30)
 
 Continued from d23571d. Added fictional_pdf.py and reviewed_starter.py,
