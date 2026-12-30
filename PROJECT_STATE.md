@@ -1,5 +1,16 @@
 # Project State ΓÇö Update After Every Session
 
+## Actual fixed guided Windows Codex host (December 30)
+
+One actual existing ChatGPT-account Codex CLI0.180.0-alpha.5.1 ephemeral
+model turn using exact M27 generated config/M26 pypdf72 archive. Seven
+actual MCP calls, 3/3 exact DOI searches and ID/text/page/edition/locator/
+URL fetches, exact final JSON 3 sources + NO_MATCH, no other tools, exit0.
+Separate fictional grants cleared afterwards; user launcher unchanged,
+no real sources/paid API/global config/site/remote web connection.
+Windows available RAM4.869→4.791GiB. See
+evaluation/mcp_local_paper_manual/M29_ACTUAL_FIXED_CODEX_HOST.md.
+
 ## Guided fixed Windows MCP trial (December 30)
 
 Separate double-click convenience launcher for M26 pinned archive/source
