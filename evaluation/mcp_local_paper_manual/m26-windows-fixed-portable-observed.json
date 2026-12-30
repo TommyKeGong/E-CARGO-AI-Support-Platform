@@ -1,0 +1,117 @@
+{
+  "actual_model_calls": 0,
+  "archive": {
+    "archive": "ecargo-reviewed-fictional-host-pypdf72-v1-b8c847c92c77.zip",
+    "bytes": 135912,
+    "core_wheel_sha256": "dd54b84586a0339809e411a28b7b6e9aa3f90e311e1753e1bd87679c44f4e06e",
+    "manifest_sha256": "ec8ba507ebcb9b1f09d50055d31660b43f0883c3a4575f341d72448f5bb86c36",
+    "sha256": "de58b77c70216aeef07c8ae18b8b34c5cf1b129bed896d2a7ccbef4f153a4c83",
+    "source_commit": "b8c847c92c77f7a3afb938568feaa60bc3a3e070"
+  },
+  "deterministic_archive_builds": 2,
+  "external_real_evidence_transfer": 0,
+  "fixed_acceptance": {
+    "cli_commands": 25,
+    "cloud_model_calls": 0,
+    "existing_pinned_venv": false,
+    "fixed_profile": true,
+    "fresh_workspace": true,
+    "manifest_sha256": "ec8ba507ebcb9b1f09d50055d31660b43f0883c3a4575f341d72448f5bb86c36",
+    "negative_integrity_controls": 8,
+    "sdk_tool_calls": 36,
+    "sessions": [
+      {
+        "mode": "legacy",
+        "protocol": "2025-11-25",
+        "server_version": "0.1.0"
+      },
+      {
+        "mode": "auto",
+        "protocol": "2026-07-28",
+        "server_version": "0.1.0"
+      }
+    ],
+    "status": "passed"
+  },
+  "legacy_acceptance": {
+    "cli_commands": 24,
+    "cloud_model_calls": 0,
+    "existing_pinned_venv": true,
+    "fixed_profile": false,
+    "fresh_workspace": true,
+    "manifest_sha256": "470363defc7c60e0eaeee1954b0c6bb1257791d6ebab69909a536b1cc15c1948",
+    "negative_integrity_controls": 5,
+    "sdk_tool_calls": 32,
+    "sessions": [
+      {
+        "mode": "legacy",
+        "protocol": "2025-11-25",
+        "server_version": "0.1.0"
+      },
+      {
+        "mode": "auto",
+        "protocol": "2026-07-28",
+        "server_version": "0.1.0"
+      }
+    ],
+    "status": "passed"
+  },
+  "old_archive_sha256": "dfe2b7cab1bd56ec720b6a2f760ca2158d85c355b0ba9bed245ad0362248487a",
+  "old_artifacts_replaced": 0,
+  "old_installed_parser": "6.21.4",
+  "parity": {
+    "actual_model_calls": 0,
+    "documents": 9,
+    "initial_powershell_pipe_metadata_encoding_mismatch_corrected_by_raw_utf8_capture": true,
+    "pages": 14,
+    "real_pdfs": 0,
+    "spans": 28,
+    "status": "passed",
+    "windows_equals_linux_exact": true,
+    "windows_legacy_equals_windows_fixed": true
+  },
+  "production_changes": 0,
+  "pypdf_wheel": {
+    "bytes": 428449,
+    "download_url": "https://files.pythonhosted.org/packages/9d/b5/36b52010264f40f35fcd469f62586c0d88753c16682f2e156c42347f884b/pypdf-7.2.0-py3-none-any.whl",
+    "filename": "pypdf-7.2.0-py3-none-any.whl",
+    "index_metadata_url": "https://pypi.org/pypi/pypdf/7.2.0/json",
+    "license_classifiers": [],
+    "license_expression": "BSD-3-Clause",
+    "license_files": [
+      "pypdf-7.2.0.dist-info/licenses/LICENSE"
+    ],
+    "license_legacy_present": false,
+    "license_pypi_expression": "BSD-3-Clause",
+    "name": "pypdf",
+    "sha256": "5edb9b033dd55cecead9303370e6854c1a3b979669bde1c46024cde0228405b1",
+    "version": "7.2.0"
+  },
+  "ram_available_gib": {
+    "after_fixed_test": 5.019,
+    "after_install": 5.093,
+    "after_legacy_test": 4.908,
+    "before_fixed_test": 5.131,
+    "before_install": 5.235
+  },
+  "real_pdfs": 0,
+  "remote_runtime_changed": false,
+  "runtime": {
+    "core": "1.0.0+git.d2b119bb1884",
+    "fresh_venv": true,
+    "hash_enforced": true,
+    "installed_distributions": 32,
+    "mcp": "2.4.1",
+    "no_index": true,
+    "pip_check": "passed",
+    "platform": "Windows AMD64",
+    "pypdf": "7.2.0",
+    "python": "3.12.16"
+  },
+  "schema": "ecargo-fixed-windows-portable-observed-v1",
+  "source_commit": "b8c847c92c77f7a3afb938568feaa60bc3a3e070",
+  "status": "passed_tested_fictional_scope",
+  "wheelhouse_bytes": 18895459,
+  "wheelhouse_count": 30,
+  "wheelhouse_manifest_sha256": "e8c5739454cf1ca57f4924f2ceab091448365b66991e8ed3e6044c989a1645e8"
+}

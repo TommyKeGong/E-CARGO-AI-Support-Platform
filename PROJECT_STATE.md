@@ -1,5 +1,18 @@
 # Project State ΓÇö Update After Every Session
 
+## Fixed Windows portable MCP candidate (December 30)
+
+Frozen source b8c847c, two deterministic builds 135912-byte ZIP SHA
+de58b77c70216aeef07c8ae18b8b34c5cf1b129bed896d2a7ccbef4f153a4c83.
+30 exact dependency wheels, new Windows CPython3.12.16 AMD64 venv,
+hash-enforced offline install/pip check passed. New 25 CLI/36 SDK/8
+negative controls; unchanged old ZIP 24 CLI/32 SDK/5 controls. Windows
+old/new/Linux exact benign PDF parity 9/14/28. Config emits separate
+ecargo_fictional_reviewed_pypdf72 and process-local extraction profile;
+legacy grants denied. Original portable archive/old venv/site/remote
+runtime preserved. No real paper or model calls. Candidate only; see
+evaluation/mcp_local_paper_manual/WINDOWS_FIXED_PORTABLE_REPORT.zh.md.
+
 ## Fixed local PDF parser compatibility candidate (December 30)
 
 Separate opt-in `pypdf-7.2.0-nfkc-v1` profile and exact Linux Py3.12
