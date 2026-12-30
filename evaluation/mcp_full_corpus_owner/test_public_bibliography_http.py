@@ -27,7 +27,7 @@ def main():
     except ValueError:pass
     else:raise AssertionError("Non-metadata field accepted")
     with tempfile.TemporaryDirectory(prefix="ecargo public bibliography test ") as tmp:
-        path=Path(tmp)/"catalog.json";path.write_bytes(raw)
+        path=Path(tmp)/"catalog.json";path.write_bytes(raw);path.chmod(0o600)
         catalog=PublicBibliography(path,digest);catalog.ready()
         service=EvidenceService(MemoryRepository(()),retrieval_mode="bm25")
         try:make_server(service,lambda:None,public_bibliography=catalog)

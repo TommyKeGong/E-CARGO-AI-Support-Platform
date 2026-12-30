@@ -8,11 +8,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
+import stat
 from pathlib import Path
 
 from .identifiers import candidates, occurrences
-from .stdio_pack import _read_file, _unique, _invalid_constant
 
 SCHEMA="ecargo-public-bibliography-v1"
 SCOPE="public_metadata_only"
@@ -23,6 +24,40 @@ LICENSE_CLASSES=frozenset({
 FIELDS=frozenset({"doi","title","authors","publisher","year","license_class"})
 MAX_PUBLICATIONS=128
 MAX_BYTES=128*1024
+
+def _unique(pairs):
+    out={}
+    for key,value in pairs:
+        if key in out:raise ValueError("Duplicate bibliographic field")
+        out[key]=value
+    return out
+
+
+def _invalid_constant(_):
+    raise ValueError("Non-finite metadata value")
+
+
+def _stamp(info):
+    return (info.st_dev,info.st_ino,info.st_size,info.st_mtime_ns,info.st_ctime_ns,info.st_mode,info.st_uid)
+
+
+def _read_file(path):
+    # Same bounded stable read policy as other protected operator files, but no
+    # dependency on the local stdio evidence pack or its transfer entrypoint.
+    if path.is_symlink():raise ValueError("Invalid catalog file")
+    flags=os.O_RDONLY | getattr(os,"O_BINARY",0) | getattr(os,"O_NOFOLLOW",0) | getattr(os,"O_NONBLOCK",0)
+    with os.fdopen(os.open(path,flags),"rb") as stream:
+        first=os.fstat(stream.fileno())
+        if (not stat.S_ISREG(first.st_mode) or first.st_size>MAX_BYTES
+                or (os.name=="posix" and (first.st_uid!=os.getuid() or first.st_mode&0o077))):
+            raise ValueError("Invalid private operator catalog")
+        data=stream.read(MAX_BYTES+1)
+        last=os.fstat(stream.fileno())
+        current=path.stat(follow_symlinks=False)
+        if len(data)!=first.st_size or len(data)>MAX_BYTES or _stamp(first)!=_stamp(last) or _stamp(last)!=_stamp(current):
+            raise ValueError("Catalog changed during read")
+    return data
+
 
 def _text(v,limit):
     return isinstance(v,str) and 1<=len(v)<=limit and v.strip()==v and v.isprintable()

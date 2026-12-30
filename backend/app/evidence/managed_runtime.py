@@ -373,7 +373,7 @@ def build_managed_candidate(config_path, *, enabled=False):
 
 def _prepare_managed(
     settings, trust, secret, *, reader_loader=read_reader_map,
-    database_env=DATABASE_ENV, approved_item_ids=None,
+    database_env=DATABASE_ENV, approved_item_ids=None, public_bibliography=None,
 ):
     """Assemble the same recipient-bound service after profile-specific validation."""
     engine = None
@@ -399,7 +399,8 @@ def _prepare_managed(
         service = SafeEvidenceService(
             repository, retrieval_mode="bm25", receipt_resource=settings.resource
         )
-        app = protected_app(service, verifier, access_context=resolver)
+        app = protected_app(service, verifier, access_context=resolver,
+                            **({"public_bibliography": public_bibliography} if public_bibliography is not None else {}))
         add_receipts(app, service, settings.resource, access_context=resolver)
         # Outermost local managed admission occurs before bearer verification;
         # other protected and stdio launch paths are deliberately unchanged.
@@ -411,6 +412,8 @@ def _prepare_managed(
             try:
                 reader_loader(settings)
                 _reader_preflight(engine, settings.db_role, recipient_bound=True)
+                if public_bibliography is not None:
+                    public_bibliography.ready()
             except Exception:
                 return JSONResponse({"status": "unavailable"}, status_code=503,
                                     headers={"Cache-Control": "no-store"})
