@@ -5,6 +5,7 @@ import asyncio
 import http.client
 import json
 import logging
+import math
 import re
 import shutil
 import socket
@@ -59,6 +60,34 @@ ANSWER_SCHEMA = {
 }
 
 
+def strict_json(payload):
+    """Reject ambiguous JSON rather than allowing last-key-wins or NaN."""
+    def unique_keys(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError("Duplicate JSON key")
+            obj[key] = value
+        return obj
+
+    def invalid_constant(_value):
+        raise ValueError("Unsupported JSON constant")
+
+    def finite_float(value):
+        number = float(value)
+        if not math.isfinite(number):
+            raise ValueError("Non-finite JSON number")
+        return number
+
+    try:
+        return json.loads(
+            payload, object_pairs_hook=unique_keys,
+            parse_constant=invalid_constant, parse_float=finite_float,
+        )
+    except RecursionError:
+        raise ValueError("JSON response is too deeply nested") from None
+
+
 def model_request(path, body=None, timeout=120):
     connection = http.client.HTTPConnection("127.0.0.1", PORT, timeout=timeout)
     try:
@@ -74,7 +103,7 @@ def model_request(path, body=None, timeout=120):
             raise ValueError(f"Local inference endpoint returned HTTP {response.status}")
         if len(payload) > 262144:
             raise ValueError("Local inference response exceeded its limit")
-        return json.loads(payload)
+        return strict_json(payload)
     finally:
         connection.close()
 
@@ -112,19 +141,36 @@ async def local_model(model):
                 await process.wait()
 
 
-async def structured(messages, schema, max_tokens):
-    # This GGUF's embedded template always starts a thinking block. Close it
+def render_prompt(messages):
+    """Keep literal chat-template markers inside message content, not control syntax."""
+    parts = []
+    for message in messages:
+        if (
+            not isinstance(message, dict)
+            or set(message) != {"role", "content"}
+            or message["role"] not in ("system", "user")
+            or not isinstance(message["content"], str)
+        ):
+            raise ValueError("Invalid local message structure")
+        # Preserve the existing escaping of Qwen special tokens and also escape
+        # the explicit reasoning markers used by the pinned GGUF template.
+        content = message["content"].replace("<|", "\u2039|")
+        content = content.replace("<think>", "\u2039think>").replace("</think>", "\u2039/think>")
+        parts.append(f"<|im_start|>{message['role']}\n{content}<|im_end|>\n")
+    # This GGUF's embedded template always opens a thinking block. Close it
     # explicitly so the constrained completion starts at the answer.
-    prompt = "".join(
-        f"<|im_start|>{message['role']}\n"
-        f"{message['content'].replace('<|', '‹|')}<|im_end|>\n"
-        for message in messages
-    ) + "<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    return "".join(parts) + "<|im_start|>assistant\n<think>\n\n</think>\n\n"
+
+
+async def structured(messages, schema, max_tokens):
+    prompt = render_prompt(messages)
     response = await asyncio.to_thread(model_request, "/completion", {
         "prompt": prompt, "stream": False, "temperature": 0, "n_predict": max_tokens,
         "json_schema": schema, "stop": ["<|im_end|>"],
     })
-    return json.loads(response["content"])
+    if not isinstance(response, dict) or not isinstance(response.get("content"), str):
+        raise ValueError("Malformed local inference response")
+    return strict_json(response["content"])
 
 
 async def model_calls(messages, name, argument, value_schema):
@@ -146,12 +192,22 @@ async def model_calls(messages, name, argument, value_schema):
         raise ValueError("Local model did not return a valid tool call")
     values = []
     for call in calls:
+        if not isinstance(call, dict) or set(call) != {"name", "arguments"}:
+            raise ValueError("Malformed local tool call")
         args = call["arguments"]
-        if call["name"] != name or set(args) != {argument} or not isinstance(args[argument], str):
+        if (
+            call["name"] != name
+            or not isinstance(args, dict)
+            or set(args) != {argument}
+            or not isinstance(args[argument], str)
+        ):
             raise ValueError("Local model used an invalid tool or argument")
-        if not args[argument].strip() or len(args[argument]) > 512:
+        value = args[argument]
+        if not value.strip() or len(value) > 512:
             raise ValueError("Local model used an invalid tool argument")
-        values.append(args[argument])
+        if "enum" in value_schema and value not in value_schema["enum"]:
+            raise ValueError("Local model used an argument outside the allowed values")
+        values.append(value)
     return values
 
 
@@ -164,15 +220,17 @@ def source_spans(text):
 def validated_claims(answer, fetched):
     if answer == {"claims": []}:
         return [], []
-    if answer.keys() != {"claims"}:
+    if not isinstance(answer, dict) or set(answer) != {"claims"}:
         raise ValueError("Malformed local answer")
     if not isinstance(answer["claims"], list) or not 1 <= len(answer["claims"]) <= 3:
         raise ValueError("Malformed local claims")
     lines, citations = [], []
     for claim in answer["claims"]:
-        if claim.keys() != {"text", "evidence", "anchor"}:
+        if not isinstance(claim, dict) or set(claim) != {"text", "evidence", "anchor"}:
             raise ValueError("Malformed local claim")
         index, text, anchor = claim["evidence"], claim["text"], claim["anchor"]
+        if not isinstance(text, str):
+            raise ValueError("Malformed claim text")
         if type(index) is not int or not 1 <= index <= len(fetched):
             raise ValueError("Reference was not fetched for this question")
         doc, ref = fetched[index - 1]
@@ -204,8 +262,19 @@ async def answer_question(question, tool, approved):
         messages, "search", "query", {"type": "string", "minLength": 1, "maxLength": 512}
     )
     hits = data(await tool("search", {"query": query}))["results"]
+    if not isinstance(hits, list) or len(hits) > len(approved):
+        raise ValueError("Malformed local search results")
+    result_ids = set()
     for hit in hits:
+        if (
+            not isinstance(hit, dict)
+            or not isinstance(hit.get("id"), str)
+            or hit["id"] not in approved
+            or hit["id"] in result_ids
+        ):
+            raise ValueError("Search returned unapproved or duplicate evidence")
         check_listing(hit, approved[hit["id"]][0])
+        result_ids.add(hit["id"])
     trace = ["search"]
     if not hits:
         return ABSTAIN, trace, []
@@ -217,10 +286,11 @@ async def answer_question(question, tool, approved):
     }
     ids = {hit["id"] for hit in hits}
     calls = await model_calls(messages, "fetch", "id", {"type": "string", "enum": sorted(ids)})
+    # Validate the entire proposed batch before any MCP fetch.
+    if any(item_id not in ids for item_id in calls):
+        raise ValueError("Fetch ID was not returned by search")
     fetched, seen = [], set()
     for item_id in calls:
-        if item_id not in ids:
-            raise ValueError("Fetch ID was not returned by search")
         if item_id in seen:
             continue
         seen.add(item_id)

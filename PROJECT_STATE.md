@@ -1,5 +1,37 @@
 # Project State ΓÇö Update After Every Session
 
+## Local offline QA controller hardening (December 30)
+
+Resumed the clean NewMCP checkout at da5afc9 in an independent clone and
+branch work/mcp-offline-qa-hardening-20261230. The earlier 2-positive/1-abstention
+live-model receipt remains historical, not repeated tonight. The new changes
+are limited to the local QA controller and synthetic unit tests.
+
+- Preserve the existing escape of literal Qwen chat delimiters, and escape
+  literal reasoning markers in both question/evidence content. Validate
+  message roles before calling the model. This is template-boundary hygiene,
+  not a claim that semantic prompt injection is solved.
+- Fail closed on duplicate JSON object keys, non-finite numbers, malformed
+  response envelopes, tool-call fields and claim types. Validate the entire
+  fetch selection against the same-turn search before any fetch, and reject
+  unapproved/duplicate search IDs. Existing pinned hash and citation checks
+  remain in force.
+- Windows Python 3.12.16, no Docker, model, network or PDFs: an initial 13-test
+  suite against da5afc9 reproduced 5 failing assertions and 15 subtest errors.
+  The final augmented suite python -B -m unittest -v test_codex_qa from
+  evaluation/mcp_local_paper_manual passed 15/15, including positive
+  search/fetch/answer and tampered evidence negatives, no-hit, malformed
+  output, unauthorized ID, literal markers, and numeric/citation guards.
+  The tool and model calls are mocked; this is controller regression coverage,
+  not actual MCP/model acceptance. The installed launcher, production site,
+  existing databases, approved evidence scope and model are unchanged.
+
+Next: once RAM permits, run the existing offline QA launcher self-test with the
+new controller in a separate read-only mount, compare its historical receipt
+and report actual model behaviors; no global Codex settings or expanded
+evidence use without approval. Continue generalizing approved-evidence
+packaging with synthetic data and bounded manifests before adding real sources.
+
 ## Local Qwen3-4B Chinese MCP Q&A (December 24)
 
 `outputs/E-CARGO-Codex-Offline-QA.cmd` starts the separate local-language

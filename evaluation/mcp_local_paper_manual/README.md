@@ -127,3 +127,11 @@ MCP `search` 的查询，再对返回的 ID 调用 `fetch`。每个问题独立�
 程序校验模型选择的原文句段编号，使用实际 fetch 返回的身份来附加 DOI、
 PDF 物理页码和出版商链接。证据不足时明确弃答，无法核验的模型回答不显示。
 原文匹配检查只能确认出处和锚点，学术论断仍需对照出版商原文。
+
+### Offline controller regression tests (no model or Docker)
+
+From this directory, run `python -B -m unittest -v test_codex_qa` with Python
+3.12. Tests cover synthetic question-to-search/fetch/answer control flow,
+malformed output, literal template markers, unknown IDs, and hash/citation
+guards. They do not open PDFs, start a model, or contact any server. This is
+not a substitute for the real offline launcher self-test or semantic review.
