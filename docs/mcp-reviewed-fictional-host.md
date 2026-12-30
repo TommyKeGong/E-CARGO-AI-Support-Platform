@@ -117,3 +117,46 @@ for physical page 1. No other observed tools. One nonterminal host notice
 was recorded; cause not established. No raw conversation saved. This
 demonstrates a real host model using the tool, not a general answer-quality
 benchmark. The service itself generated no answer and invoked no model.
+
+
+## Portable reviewed owner bundle (December 30)
+
+The newer five-source fixture now also has a versioned source ZIP from
+the reviewed Git snapshot 9bfbc34f28c87486fe3583448a329748d9af76f5,
+not the old two-excerpt demo package. It includes 12 explicitly allowlisted
+files plus MANIFEST.json; the only wheel is the pinned E-CARGO pure Python
+core code. No research PDF, corpus, account data, settings or model weights
+are packaged. Fixture PDFs and initially empty grants are generated after
+setup. Dependencies remain separate approved wheels. The bundle README is
+the primary installation guide; the included CONNECTION.md is the broader
+source-repository guide, so its optional Codex verification script is not
+packaged.
+
+Archive: ecargo-reviewed-fictional-host-v1-9bfbc34f28c8.zip (94,740 bytes).
+Archive SHA-256:
+dfe2b7cab1bd56ec720b6a2f760ca2158d85c355b0ba9bed245ad0362248487a
+Manifest SHA-256:
+470363defc7c60e0eaeee1954b0c6bb1257791d6ebab69909a536b1cc15c1948
+Core wheel SHA-256:
+dd54b84586a0339809e411a28b7b6e9aa3f90e311e1753e1bd87679c44f4e06e
+
+Two builds were byte-identical. Fresh Windows extracted workspace with
+spaces in paths, existing verified 3.12 environment: 24 CLI commands,
+32 actual MCP SDK tool calls, both legacy initialization (2025-11-25)
+and current discovery (2026-07-28). Five negative integrity controls
+(wrong independent digest, modified code, unexpected file, modified wheel,
+config refused after code tamper) passed. The generated Codex TOML and
+generic JSON share the same literal argv; tests spawned that exact
+configuration and repeated the full explicit grant/fetch/withdraw workflow
+in both protocol modes. No new cloud model call; the previous genuine
+host model run proves this underlying source entry, not the newly packaged
+artifact itself. No new dependency installation was performed because
+matching complete offline dependency wheelhouse was unavailable.
+
+The builder is scripts/build_reviewed_host_kit.py; it reads only reviewed
+regular Git blobs and a fixed wheel SHA. The acceptance runner is
+evaluation/mcp_local_paper_manual/test_portable_host_bundle.py. This
+portable proof does not change the protected remote host dependency:
+read-only check found cloudflared 2026.10.7 present/running, but the
+previously proposed mcp.kegong.dev did not resolve. No DNS, Access, issuer,
+tunnel or production settings were modified.

@@ -1,5 +1,42 @@
 # Project State ΓÇö Update After Every Session
 
+## Portable reviewed fictional own-host bundle (December 30)
+
+Continued from 0961efc. Source release commit 9bfbc34f28c87486fe3583448a329748d9af76f5.
+Built the distinct newer reviewed host source bundle from explicitly
+allowlisted regular Git blobs and the previously audited fixed pure Python
+core wheel (d2b119bb1884), no dependency binaries, paper/PDF corpus,
+account settings or credentials. Generated fixture and grants are outside
+the immutable bundle. Output ZIP 94,740 bytes, 13 entries, two byte-identical
+builds: SHA dfe2b7cab1bd56ec720b6a2f760ca2158d85c355b0ba9bed245ad0362248487a;
+manifest 470363defc7c60e0eaeee1954b0c6bb1257791d6ebab69909a536b1cc15c1948.
+The user-designated report folder contains the ZIP and separate hash receipt.
+
+- Fresh Windows extraction and fixture workspace with spaces, existing
+  pinned Python 3.12 environment (not fresh dependency installation):
+  24 CLI commands, 32 official SDK tool calls, legacy 2025-11-25 and
+  current 2026-07-28 initialization/discovery. Exact exported TOML and
+  JSON literal argv, only expected server and read-only search/fetch.
+  Empty grants, explicitly set, three-source fetch, source/item denials,
+  no-hit, same-process withdrawal and empty final grants in both modes.
+  Five negative artifact controls: wrong digest, changed code, extra
+  file, altered wheel, and print-config rejection after code tamper.
+- Config exporter prints only; no global settings, account, credential,
+  model, Docker, website, database or public endpoint changes. No additional
+  genuine cloud model call; earlier real Codex host result used same
+  underlying reviewed source, not this portable archive.
+- No complete matching offline dependency wheelhouse was found; the
+  bundle includes dependency pins and instructions for independently
+  approved matching wheels. Fresh workspace validation passed using
+  existing pinned venv. No claim of new dependency installation or
+  macOS/Linux execution.
+- Read-only network prerequisite: cloudflared 2026.10.7 installed/running;
+  mcp.kegong.dev did not resolve. No DNS, Access, issuer or tunnel changed.
+  The remaining remote gate is actual protected HTTPS and compatible
+  host authorization plus rights-scoped evidence, not local generation.
+
+Existing full regression re-run 65/65 in 119.339 s, unchanged. Independent\nportable acceptance passed (24 commands/32 tool calls/five negative\ncontrols), separate from the unittest total. Ruff unavailable in pinned venv.
+
 ## Reviewed fictional own-host stdio MCP (December 30)
 
 Continued from f8f0fd5. Implemented a separate exact generated host-transfer
