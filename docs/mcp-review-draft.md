@@ -131,3 +131,15 @@ See `evaluation/mcp_review_draft/README.md` and metadata-only receipt
 `evaluation/mcp_review_draft/observed.json`. No original PDF or excerpt text,
 real credentials, user data, approval catalog, or grant is part of these
 deliverables.
+
+
+## December 30 public source planning inventory
+
+Before preparing individual L3 requests, the [public source review inventory](../evaluation/mcp_public_source_review/README.md)
+separates publisher license, Crossref license deposit, historical edition
+pin and actual recipient/excerpt approvals. Six known open journal articles
+and four foundational chapter DOI records were reviewed as metadata only.
+Five eligible for metadata review, five HOLD, no real data access/transfer
+or grants. The inventory is not an L3 request or L1 catalog; follow the
+existing operator steps only after independent permission and local exact
+version/span review.

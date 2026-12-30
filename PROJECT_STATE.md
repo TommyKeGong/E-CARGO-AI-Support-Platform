@@ -1,5 +1,39 @@
 # Project State ΓÇö Update After Every Session
 
+## Public scholarly source review inventory (December 30)
+
+Continued from 5e8bbfd. Ten already documented public DOIs checked using
+publisher landing metadata and live Crossref public API (10/10). Six
+articles have explicit publisher CC BY 4.0; five MDPI Crossref VOR
+license deposits, SciOpen GMRACCF absent Crossref license but publisher
+explicit. Four Wiley foundational chapters have TDM-only Crossref
+licenses; no evidence of applicable host redistribution rights. One
+chapter publisher page unavailable; metadata from Crossref retained
+without replacing rights evidence. Offload display currently 32 pages vs
+historical updated 31-page exact PDF; publisher version notes identify
+separate Jan10/Jan11 records, HOLD. AGRA/Training/Privacy version notes
+not accessible on this lookup; prior pinned metadata retained with warning.
+No live PDF bytes/extracted text inspected or sent externally.
+
+Added evaluation/mcp_public_source_review/{inventory.json,triage.py,
+test_triage.py,README.md}. Public records only, no local paths or evidence
+text. Deterministic source triage 5 eligible-for-metadata-review, 5 HOLD.
+Historical 384 screened spans are prior research numbers, not current
+grants. Explicit false local display, outside transfer, operator approval,
+current version/span validation for every row. No new source admission,
+grant, model, Docker, DB or deployment. Seven synthetic metadata tests
+passed, actual CLI byte-identical repeat and malformed/duplicate refusal.
+The workflow links to previous L3 draft, L1 catalog/operator lifecycle
+and reviewed local pack export rather than creating another release system.
+
+Start the next genuinely useful scholarly pilot with separately reviewed
+AGRA/GMRACCF and Training examples. Formal foundation questions still need
+explicitly scoped textbook permission or independently authored reviewed
+glossary, not relabelled book text. A cloud-capable local AI host can use
+a real scholarly pack only after exact rights/recipient/edition/span
+review and explicit release; current own-host demo remains fictional.
+
+
 ## Protected remote operator readiness (December 30)
 
 Continued from 3668ffb. Current official OpenAI plan-specific Help Center
