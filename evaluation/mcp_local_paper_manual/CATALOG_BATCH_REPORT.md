@@ -66,9 +66,9 @@ Run with pinned candidate SQL/MCP env and existing native binaries:
 
     PYTHONPATH=backend python -B evaluation/mcp_local_paper_manual/run_catalog_batch_pg.py --pg-bin ABSOLUTE_NATIVE_PG_BIN --scratch ABSOLUTE_PRIVATE_SCRATCH --out NEW_RECEIPT.json
 
-The harness does not need the portable pure-Python local wheel used by
-M13, but imports a shared test-only private-cluster helper from that path.
-The runtime must include the same existing pinned dependencies.
+The harness imports the shared test-only private-cluster helper through M13.
+Provide the same pinned SQL/MCP dependencies and audited local core wheel;
+the actual run used the separate core target on PYTHONPATH as in M13.
 
 ## What this establishes for a 26-document, 1,687-chunk legacy corpus
 
