@@ -1,5 +1,21 @@
 # Project State ΓÇö Update After Every Session
 
+## Combined independent review candidate (December 30)
+
+New review branch only: merge 4917459, parents f4746cc/cfe23c9,
+merge base 55166554. Only PROJECT_STATE.md conflicted; both distinct
+sections and all 66 other changed parent paths preserved exactly.
+Executed 13-group offline suite 305 pass/1 skip/130 subtests; separate
+remote 7+20 subtests; educational 23; frontend 53 and three build gates.
+Actual merged source native PG16.16/vector0.8.7/TLS/SDK 84 checks, 38
+tool/20 receipt/69 issuer requests. Frozen installed c1ad0f9 wheel
+OAuth lifecycle 19 checks +3 invalid controls, 8 SDK/6 receipts/24 posts;
+both native receipts byte-identical to prior. All 19 wheel source
+preimages match merged source; no new wheel/portable artifact built.
+Real website, host, issuer, external source rights and browser acceptance
+remain unverified/unmodified. See docs/mcp-integrated-handoff-20261230.zh.md
+and evaluation/mcp_integrated_candidate/. No deployment or main merge.
+
 ## Connect your AI frontend onboarding candidate (December 30)
 
 Separate static React route/sidebar link requires explicit mcp-preview

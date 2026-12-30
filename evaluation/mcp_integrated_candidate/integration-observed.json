@@ -1,0 +1,77 @@
+{
+  "actual_model_calls": 0,
+  "current_local_source_sdk_tests": "included in 101-case regression; uses existing historical installed core",
+  "educational_unit_tests": 23,
+  "frontend": {
+    "browser_acceptance": "not_run; M22 blocker unchanged",
+    "builds": {
+      "cloudflare_with_both_flags": "preserves Advisor; omits onboarding",
+      "default_with_flag": "omits onboarding",
+      "explicit_preview": "contains onboarding"
+    },
+    "lint": "pass",
+    "offline_cache_packages": 313,
+    "tests_passed": 53
+  },
+  "frozen_installed_oauth": {
+    "byte_identical_to_m19": true,
+    "checks": 19,
+    "code_refresh_revoke": [
+      1,
+      1,
+      1
+    ],
+    "introspection_posts": 24,
+    "invalid_claim_raw_controls": 3,
+    "receipt_sha256": "0caf3d14167c92d5e15ae1afadcba21b77c168f47654c9eeaa23cba3b5b3f749",
+    "receipts": 6,
+    "sdk_calls": 8,
+    "source": "c1ad0f9de02600f6d5301e9b0e7fbc70e6fd3a7f",
+    "source_preimages_matching_merged": 19,
+    "stopped": true,
+    "token_http_calls": 6,
+    "wheel_rebuilt": false
+  },
+  "historical_portable_zip_rebuilt": false,
+  "historical_portable_zip_retested": false,
+  "merge_base": "55166554be3ca80e11685060decc4e2fdb369235",
+  "merged_source": "49174596906082dd3203603ca42187d09c0c7524",
+  "native_remote_source": {
+    "byte_identical_to_m17": true,
+    "checks": 84,
+    "pg": "16.16",
+    "pgvector": "0.8.7",
+    "raw_controls": 15,
+    "receipt_sha256": "79947d4c2cf5b22b66d04dcba514ce5f79b1fb13e92877e5d7d9543e4d6ea3a6",
+    "receipts": 20,
+    "sdk_calls": 38,
+    "stopped": true,
+    "tls_issuer_posts": 69
+  },
+  "offline_regression": {
+    "byte_identical_to_m16": true,
+    "groups": 13,
+    "local_unit_cases": 101,
+    "passed": 305,
+    "receipt_sha256": "a32473f6f8014db61cf8453b381ae72ec43da75e102d86a5979f2d04c5fb2f82",
+    "skipped": 1,
+    "subtests": 130,
+    "warnings": 2
+  },
+  "only_conflict": "PROJECT_STATE.md",
+  "parent_project_state_added_sections_preserved": 6,
+  "parent_unique_changed_paths_preserved": [
+    25,
+    41
+  ],
+  "parents": [
+    "f4746cc4bab9375dfcd5f3f46a730049b7690c52",
+    "cfe23c999247b15273a359b82c8270c36cd055d3"
+  ],
+  "production_changes": 0,
+  "public_listeners": 0,
+  "real_source_transfer": 0,
+  "remote_source_unit_subtests": 20,
+  "remote_source_unit_tests": 7,
+  "scoped_lint": "pass"
+}
