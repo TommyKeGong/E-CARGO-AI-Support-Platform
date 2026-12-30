@@ -370,3 +370,57 @@ for its fictional fixture, scripted backend and live checks. No actual
 source access or user model is authorized by this prototype.
 
     python -B -m unittest -v test_reviewed_qa_candidate test_reviewed_starter test_reviewed_grants test_reviewed_manifest test_codex_qa
+
+
+### Local HTTP transport boundary (fictional stub only)
+
+The offline controller's native /completion request now has an elapsed-time
+deadline in addition to the socket timeout. It uses only 127.0.0.1, with
+no proxy, redirect, alternate provider or fallback. Cancelling a turn or
+reaching the deadline shuts down the actual connected socket and waits for
+the worker's connection cleanup. The remote side may continue computation
+after disconnect; client cancellation is not proof of model cancellation.
+It refuses explicit provider errors, limit/unknown stop_type, non-false
+truncation flags, declared-length incomplete bodies, excessive responses,
+non-200 status and malformed/ambiguous JSON even if a truncated completion
+contains a parseable claims array. Older response envelopes without optional
+termination fields remain accepted; absence is not proof of completion.
+
+Run the transport tests using the pinned local Python environment:
+
+    python -B -m unittest -v test_model_http
+
+The tests run a deterministic HTTP server on an ephemeral loopback port,
+with actual sockets and no real generation. They inspect the native request
+schema, test the complete reviewed fictional MCP workflow with two sources
+and inspect its returned provenance. They also observe a real client
+disconnect on timeout and cancellation. No real model used.
+
+**Future real-model trial gate (not executed):** continue using the exact
+fictional starter kit and explicitly grant its Alder p2 and Birch p1
+excerpts; leave every real paper and installed launcher untouched. The
+existing native /completion endpoint is not Ollama /api/chat; do not assume
+compatibility or switch providers silently. First identify an independently
+verified already-loaded native Qwen3-4B instance with the pinned GGUF and
+expected server lifecycle; otherwise separately review a disposable
+network-isolated runner or a correctly scoped Ollama adapter. Check available
+physical RAM, commit/paging and GPU if applicable before starting, require
+no concurrent generation and at least 6 GiB available physical RAM as an
+initial conservative gate, and do not load anything if the gate is not met.
+In the approved disposable runner, inject the real structured generator
+into the same reviewed controller, with explicit model mode distinct from
+scripted fixture output. Record actual provider and MCP calls, peak memory,
+elapsed time, exact provenance and independently checked answer/abstention.
+Use at most three serial English questions: known two-source comparison,
+one known positive, and an unsupported requested count. Do not consider a
+pass evidence of broad academic quality. No external inference or real
+source data may be used for this gate.
+
+This optional local QA path complements, but does not implement, the main
+product objective: a user's own AI host uses the read-only retrieval MCP;
+the server itself must not invoke any model. The primary remaining host
+gate is a real compatible remote-host connection via protected HTTPS,
+real issuer/consent and scoped retrieval rights, then actual host search
+and fetch/citation verification. No public or production deployment is
+approved by these synthetic tests. A local CLI with a model does not
+substitute for that gate.

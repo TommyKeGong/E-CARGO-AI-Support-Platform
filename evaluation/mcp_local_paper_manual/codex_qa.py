@@ -11,6 +11,7 @@ import shutil
 import socket
 import sys
 import tempfile
+import threading
 import traceback
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -88,9 +89,42 @@ def strict_json(payload):
         raise ValueError("JSON response is too deeply nested") from None
 
 
-def model_request(path, body=None, timeout=120):
+class RequestSocket:
+    """A connected socket can be shut down even if HTTPResponse owns it."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.socket = None
+        self.cancelled = False
+
+    def register(self, sock):
+        with self.lock:
+            if self.cancelled:
+                sock.close()
+                raise OSError("Local request cancelled")
+            self.socket = sock
+
+    def cancel(self):
+        with self.lock:
+            self.cancelled = True
+            if self.socket is not None:
+                try:
+                    self.socket.shutdown(socket.SHUT_RDWR)
+                except OSError:
+                    pass
+
+    def release(self):
+        with self.lock:
+            self.socket = None
+
+
+def model_request(path, body=None, timeout=120, *, request_socket=None):
     connection = http.client.HTTPConnection("127.0.0.1", PORT, timeout=timeout)
+    response = None
     try:
+        if request_socket is not None:
+            connection.connect()
+            request_socket.register(connection.sock)
         if body is None:
             connection.request("GET", path)
         else:
@@ -98,14 +132,52 @@ def model_request(path, body=None, timeout=120):
                 "POST", path, json.dumps(body).encode(), {"Content-Type": "application/json"}
             )
         response = connection.getresponse()
-        payload = response.read(262145)
         if response.status != 200:
             raise ValueError(f"Local inference endpoint returned HTTP {response.status}")
+        if response.length is not None and response.length > 262144:
+            raise ValueError("Local inference response exceeded its limit")
+        payload = response.read(262145)
+        if response.length not in (None, 0):
+            raise ValueError("Local inference response ended before its declared length")
         if len(payload) > 262144:
             raise ValueError("Local inference response exceeded its limit")
         return strict_json(payload)
     finally:
+        if response is not None:
+            response.close()
         connection.close()
+        if request_socket is not None:
+            request_socket.release()
+
+
+async def completion_request(body, *, timeout=120):
+    """Bound total elapsed time, not just individual socket reads.
+
+    Cancellation closes the underlying loopback socket before propagating.
+    This cannot promise that a provider stops generating after disconnect.
+    """
+    lease = RequestSocket()
+    worker = asyncio.create_task(asyncio.to_thread(
+        model_request, "/completion", body, timeout, request_socket=lease,
+    ))
+    try:
+        async with asyncio.timeout(timeout):
+            return await asyncio.shield(worker)
+    except (TimeoutError, asyncio.CancelledError):
+        lease.cancel()
+        # The worker owns the HTTP resources and finishes after socket shutdown.
+        # A callback consumes its result if an additional cancellation interrupts
+        # the cleanup wait.
+        def consume(task):
+            if not task.cancelled():
+                task.exception()
+
+        worker.add_done_callback(consume)
+        try:
+            await asyncio.shield(worker)
+        except (OSError, ValueError, http.client.HTTPException):
+            pass
+        raise
 
 
 @asynccontextmanager
@@ -162,14 +234,23 @@ def render_prompt(messages):
     return "".join(parts) + "<|im_start|>assistant\n<think>\n\n</think>\n\n"
 
 
-async def structured(messages, schema, max_tokens):
+async def structured(messages, schema, max_tokens, *, timeout=120):
     prompt = render_prompt(messages)
-    response = await asyncio.to_thread(model_request, "/completion", {
+    response = await completion_request({
         "prompt": prompt, "stream": False, "temperature": 0, "n_predict": max_tokens,
         "json_schema": schema, "stop": ["<|im_end|>"],
-    })
+    }, timeout=timeout)
     if not isinstance(response, dict) or not isinstance(response.get("content"), str):
         raise ValueError("Malformed local inference response")
+    # llama.cpp reports explicit limit/truncation status. Even parseable JSON
+    # must not be accepted when the native provider says generation was cut.
+    if response.get("error") is not None:
+        raise ValueError("Local inference reported an error")
+    for key in ("truncated", "stopped_limit"):
+        if key in response and response[key] is not False:
+            raise ValueError("Local inference was truncated or has malformed termination metadata")
+    if "stop_type" in response and response["stop_type"] not in ("word", "eos"):
+        raise ValueError("Local inference did not report a completed termination")
     return strict_json(response["content"])
 
 

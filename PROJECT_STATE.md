@@ -1,5 +1,45 @@
 # Project State ΓÇö Update After Every Session
 
+## Native local HTTP completion boundary (December 30)
+
+Continued from 5e5ac70. The offline controller source now bounds completion
+elapsed time, shuts down the actual connected loopback socket on timeout or
+task cancellation, waits for worker cleanup, and rejects provider limit,
+truncation, error, malformed JSON, overlong and incomplete declared-length
+responses. A parseable JSON claims array is not sufficient if the native
+model declares truncation. Optional absent stop metadata remains compatible
+with older response envelopes. The client cannot guarantee the provider
+stops generation after disconnect.
+
+- Added test_model_http.py: real ephemeral 127.0.0.1 HTTP server,
+  deterministic synthetic model responses, request schema checked, no
+  model calls or internet. Full reviewed fixture and SDK two-source
+  comparison: 3 native HTTP stub requests + 7 real MCP calls, 2 citations;
+  truncated answer: 3 stub requests + 5 MCP calls, no answer/citations.
+  Timeout and cancellation each observed the actual client disconnect.
+  One reserved non-listening port exercised unavailable-provider handling.
+  Six transport tests cover 22 accepted/failed HTTP requests in total.
+- Read-only Windows checks: 15.715 GiB physical RAM, 5.308 GiB available,
+  66% load; ollama ps listed no loaded model; Docker ps showed only
+  the pre-existing E-CARGO development tunnel container. No real-model
+  trial, no starting Docker/model, no real PDF reads, no installed launcher,
+  no database or website changes.
+- README documents the exact fictional-only real-model trial gate and
+  the main product's still-unverified protected remote AI-host connection.
+  A local provider QA trial is optional, not part of the retrieval-only
+  MCP server; do not infer actual native model compatibility or quality
+  from deterministic HTTP stubs.
+
+Full regression: 62/62 tests, 100.754 s (six new transport tests and
+56 prior). Prior QA regression retained 88 MCP calls, 50 scripted calls,
+three CLI commands. No Ruff available in the existing pinned virtualenv.
+
+Next: prioritize retrieval-only host onboarding and portability with the
+authorized independent pilot; real host connection still needs protected
+HTTPS, real issuer/consent and scoped source rights. Do not silently
+expose a public endpoint. Only consider a small serial fictional real
+Qwen trial when the provider and resources are independently verified.
+
 ## Fictional natural-language QA controller wiring (December 30)
 
 Continued from 51e87fe. Added reviewed_qa_candidate.py, a separate explicit
