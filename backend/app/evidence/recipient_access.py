@@ -7,6 +7,7 @@ to read a passage is necessary but not sufficient to transfer it to that recipie
 
 from __future__ import annotations
 
+import re
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -279,10 +280,21 @@ def recipient_permitted_select(
 class RecipientSQLRepository:
     """No bare-principal downgrade; every call issues a fresh scoped SQL read."""
 
-    def __init__(self, engine: Engine, *, max_visible: int = 500):
+    def __init__(self, engine: Engine, *, max_visible: int = 500, approved_item_ids=None):
         if engine.dialect.name != "postgresql" or not 1 <= max_visible <= 2000:
             raise ValueError("Invalid recipient repository policy")
+        if approved_item_ids is not None:
+            if (
+                not isinstance(approved_item_ids, frozenset)
+                or not 1 <= len(approved_item_ids) <= max_visible
+                or not all(
+                    isinstance(x, str) and re.fullmatch(r"ev1_[0-9a-f]{64}", x)
+                    for x in approved_item_ids
+                )
+            ):
+                raise ValueError("Invalid explicit evidence allowlist")
         self.engine, self.max_visible = engine, max_visible
+        self.approved_item_ids = approved_item_ids
 
     def visible(self, context, *, doi=None, isbn=None, item_id=None, identifiers=None):
         if not isinstance(context, RecipientContext):
@@ -290,6 +302,9 @@ class RecipientSQLRepository:
         stmt = recipient_permitted_select(
             context, doi=doi, isbn=isbn, item_id=item_id, identifiers=identifiers
         )
+        if self.approved_item_ids is not None:
+            # Intersect in SQL, before ranking, for both search and direct fetch.
+            stmt = stmt.where(exports.c.item_id.in_(sorted(self.approved_item_ids)))
         with self.engine.connect() as conn:
             records = conn.execute(stmt.limit(self.max_visible + 1)).mappings().all()
         if len(records) > self.max_visible:

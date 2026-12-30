@@ -5,6 +5,8 @@ This is a public-discovery acceptance check for the independently approved
 registration tool, or a public deployment. The existing Research Copilot
 site and the user's verified local STDIO flow remain unchanged.
 
+**December 30 later update:** the reconciled bounded remote runtime is now packaged, and an actual installed official OAuth SDK + synthetic TLS issuer + native SQL end-to-end lifecycle has passed. See [M19 integration](../evaluation/mcp_remote_runtime/OAUTH_INSTALLED_REPORT.md) and [actual connection checklist](mcp-actual-connection-checklist.zh.md). The original public-probe guidance below remains valid; the earlier implementation gap details are retained as historical observations, not current blocks. Real issuer, eligible account, public route and source permissions remain unverified.
+
 ## First decide which host can actually create a connection
 
 The current plan-specific [OpenAI Help Center article](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
@@ -40,7 +42,7 @@ publicly reachable HTTPS endpoint, so a private tunnel alone is not
 the distribution path. We have not checked entitlement, created or
 requested a tunnel or a key.
 
-## Existing candidate mismatch (not a bug fixed by DNS)
+## Historical candidate mismatch (before remote package M17/M18/M19)
 
 - The older F1 executable configuration permits local loopback HTTP, not
   a public audience. The managed recipient-bound HTTPS runner is

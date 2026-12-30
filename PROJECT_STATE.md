@@ -38,6 +38,75 @@ reviewed original-author glossary with explicit rights. See
 evaluation/mcp_public_source_review/FOUNDATION_COVERAGE_PLAN.md and
 ranked metadata CSV. Existing service/code behavior unchanged.
 
+## Integrated installed remote OAuth lifecycle (December 30)
+
+Existing F3 mock OAuth SDK provider + exact MRRemote1 installed
+runtime c1ad0f9 on native PG16.16/vector0.8.7. Fresh offline exact
+Linux venv, separate actual official MCP2.4.1 OAuth client process
+without source imports, canonical resource/issuer actual TLS with
+process-local dial mapping and real callback listener, no OS config.
+Final enhanced and repeat receipts byte-identical SHA
+0caf3d14167c92d5e15ae1afadcba21b77c168f47654c9eeaa23cba3b5b3f749.
+19 named SDK client checks, 3 invalid introspection claims 401, 8 SDK
+calls, 6 receipts, 6 token endpoint POSTs, 1 actual code exchange,
+1 refresh rotation, 1 SDK revocation, 24 actual TLS introspection
+POSTs. Missing/denied consent, wrong callback/issuer/redirect/scope/
+resource, bad PKCE and replay refused. Exactly 2 allowed vs 3 ordinary
+recipient-approved synthetic records; old access/revoked receipt/
+refresh refused. No real issuer/account/browser/host or public
+listener, all processes/cluster stopped. Same original package bytes.
+See evaluation/mcp_remote_runtime/OAUTH_INSTALLED_REPORT.md and
+docs/mcp-actual-connection-checklist.zh.md. Next: user chooses actual
+eligible host/account, compatible issuer and isolated HTTPS domain;
+no more equivalent synthetic tests or real papers without approval.
+
+## MRRemote1 installed operator package (December 30)
+
+Minimal pinned build profile from c1ad0f9, exact 19 source module
+closure and three console entries (old two preserved). Two pinned
+standard builds byte-identical 66,873 B SHA bfd0d4fc361a9f7284e00e1caa2c86b61f388aa193d508cc3bb55c5fe4e3ea78.
+Historical managed 09e46d7 wheel rebuilt byte-identical. Manual kit
+77,147 B SHA 11d9932145f4405ab491a55244cf71fc6f98b85f9e6cbf3037b7305cea835aaf,
+two byte-identical builds, 10 members + manifest, five integrity
+controls, no configured real data/credentials/binaries. Two fresh Linux
+CPython3.12 offline hash installs with 32 verified public runtime
+wheels plus exact source wheel; pip check good; source fallback and
+model dependencies absent. Actual installed remote console with
+fixture-only dial mapping, native PG/TLS/official SDK: identical
+receipts across both runs, final 84 assertions, 38 SDK, 20 receipts,
+15 raw controls, 71 introspection posts, 2 actual console starts,
+9 direct CLI checks, 5 invalid configs; all stopped. Exact package
+version seen on wire, old console help commands pass. Actual installed
+managed-local legacy native regression 17 checks, 20 SDK, 10 receipts,
+45 actual issuer TLS posts and 2 real CLI starts, all stopped.
+See packaging/mcp_server/MRRemotePilotWheel1.md. Manual pilot only:
+actual host eligibility/issuer/gateway/source review remain gated;
+no website or production changes.
+
+## Reconciled original protected remote pilot (December 30, separate branch)
+
+Reconciled six exact 38e422a files from verified bundle on separate
+remote-review branch based on 55166554 (first commit 11d73f1).
+Both original preimages matched; newer project state preserved.
+Original cloud path absent; known Windows checkouts and exact Library
+title lookup did not recover the later original native harness.
+New independent actual native PG16.16/vector0.8.7 + real TLS resource
+and mock issuer, canonical reserved DNS with test-local socket mapping,
+official MCP SDK2.4.1. Final 84 assertions, 38 SDK calls, 20 receipts,
+15 raw controls, 69 actual TLS introspection posts, two config CLI
+calls, 3 valid ordinary recipient items vs exact 2 remote IDs.
+Third denied before ranking/fetch/receipt; same-session grant, binding,
+transfer, exact content/version mismatch and reader/token revocation
+fail closed; direct database write and writable startup denied. No
+external DNS, real issuer/host, real papers/model, site or public
+listener. All test listeners/cluster stopped. Exact runtime unchanged.
+Selected regression: 138 tests +90 subtests, two config warnings;
+actual legacy managed-local 17 checks/20 SDK/10 receipts/45 TLS issuer
+POSTs and two real CLI starts, cleaned up. Scoped Ruff checks passed.
+Report: evaluation/mcp_remote_runtime/NATIVE_REQUALIFICATION_REPORT.md.
+Next: eligible actual host/issuer/OAuth registration/gateway permission,
+protected two-fictional-source pilot only; no production deployment.
+
 ## Cumulative integration and code-quality audit (December 30)
 
 Fresh Linux CPython3.12 offline exact-hash runtime/test dependency

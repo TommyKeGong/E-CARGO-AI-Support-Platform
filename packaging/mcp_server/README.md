@@ -58,6 +58,8 @@ Withdrawal prevents future requests, not recovery of delivered content.
 
 The [MRRuntime1 independent managed-local profile](MRRuntime1.md) adds a separate explicit managed HTTPS console command and frozen source snapshot. The original W1/M1/VSTAMP historical builds and CLI remain distinct.
 
+The separate [MRRemote1 operator kit](MRRemotePilotWheel1.md) adds exact canonical remote runtime with an audited new wheel and manual installer-free guide, independently installed and qualified on fictional native SQL/TLS. Earlier local artifacts and entrypoints remain intact.
+
 ## Qualification
 
 See `evaluation/mcp_server_wheel`. Two pinned build artifacts were identical

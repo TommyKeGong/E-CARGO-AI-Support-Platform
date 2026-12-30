@@ -1,0 +1,21 @@
+{
+  "profile": "managed-issuer-remote-pilot-v1",
+  "recipient_profile": "recipient-bound-v1",
+  "retrieval_mode": "bm25",
+  "resource": "https://mcp.example.invalid/mcp",
+  "issuer": "https://issuer.example.invalid/academic",
+  "introspection_endpoint": "https://issuer.example.invalid/introspect",
+  "introspection_client_id": "fictional-resource-verifier",
+  "clients": ["fictional-client"],
+  "reader_map": "readers.json",
+  "issuer_ca": "issuer-ca.pem",
+  "server_certificate": "server.pem",
+  "server_private_key": "server-key.pem",
+  "db_role": "mcp_managed_reader_remote_fixture",
+  "db_name": "mcp_managed_pilot_remote_fixture",
+  "listen_port": 28769,
+  "approved_item_ids": [
+    "ev1_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "ev1_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "base": "55166554be3ca80e11685060decc4e2fdb369235",
+  "external_service_calls": 0,
+  "format_check": {
+    "already_formatted": 4,
+    "reason": "Preserve exact original runtime source",
+    "would_reformat": [
+      "backend/app/evidence/managed_runtime.py"
+    ]
+  },
+  "initial_exact_source_files": 6,
+  "later_native_harness_recovered": false,
+  "legacy_native": {
+    "actual_cli_starts": 2,
+    "authenticated_actual_issuer_posts": 45,
+    "checks": 17,
+    "raw_controls": 8,
+    "receipt_calls": 10,
+    "sdk_tool_calls": 20
+  },
+  "legacy_native_receipt_sha256": "62751d0c90de92b61932b59f65e0b1bdca73c129f3e76f50e3fbbbc81ececdc4",
+  "native_final_assertions": 84,
+  "native_final_receipt_sha256": "79947d4c2cf5b22b66d04dcba514ce5f79b1fb13e92877e5d7d9543e4d6ea3a6",
+  "original_bundle": {
+    "bytes": 15309,
+    "commit": "38e422a9789318849b1a5ab6f29403e8f061042b",
+    "prerequisite": "b01991bf9cc605e559b7c139715a72633c1fdc4d",
+    "sha256": "98a2394a82c7419c5e354e2da1fb7e63d391d12cbc6687c642e7e724522aba91"
+  },
+  "original_reconciliation_commit": "11d73f12d3283d70be03da37d076d9b988af462c",
+  "production_changes": false,
+  "public_listeners": 0,
+  "real_model_calls": 0,
+  "real_source_reads": 0,
+  "runtime_source_changes_after_reconciliation": 0,
+  "schema": "ecargo-remote-reconciliation-m17-v1",
+  "scoped_ruff_check": "pass",
+  "selected_regression_passed": 138,
+  "selected_regressions": {
+    "existing_core": {
+      "passed": 124,
+      "subtests": 27,
+      "warnings": 2
+    },
+    "legacy_managed_configuration": {
+      "passed": 7,
+      "subtests": 43
+    },
+    "original_remote_fixture": {
+      "passed": 7,
+      "subtests": 20
+    }
+  },
+  "selected_subtests_passed": 90
+}

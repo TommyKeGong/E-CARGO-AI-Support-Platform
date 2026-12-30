@@ -1,0 +1,15 @@
+{
+  "archive_sha256": "11d9932145f4405ab491a55244cf71fc6f98b85f9e6cbf3037b7305cea835aaf",
+  "checks": [
+    "exact-extracted-members",
+    "wrong-manifest-digest",
+    "config.example.json-tamper-refused",
+    "ecargo_evidence_server-1.0.0+git.c1ad0f9de026-py3-none-any.whl-tamper-refused",
+    "unexpected-member-refused",
+    "symlink-refused",
+    "exact-restored-members"
+  ],
+  "exact_members": 11,
+  "manifest_sha256": "2908deb9b30ea129a371240356ca248ff3cc017300b2130f2f1cdf7540ab4aa0",
+  "negative_controls": 5
+}
