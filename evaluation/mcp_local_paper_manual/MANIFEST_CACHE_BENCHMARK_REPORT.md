@@ -44,14 +44,13 @@ then 60/60 integrated regressions in 118.608s with cache enabled by default,
 including operator grants, starter, QA candidate with scripted model doubles
 and separate fictional host. This includes 47 starter CLI / 15 SDK from JSON
 receipts, 88 QA SDK / 50 scripted model calls / 3 QA CLI, and 24 separate host
-subprocess SDK / 23 CLI. The cache-specific tests included actual SDK, including actual
-in-process SDK, warm withdrawal/regrant, same-size/same-mtime altered PDF,
+subprocess SDK / 23 CLI. The cache-specific tests included actual in-process SDK, warm withdrawal/regrant, same-size/same-mtime altered PDF,
 wrong capability, invalid grant, manifest modification, direct-only source
 reads, exact ordering, and existing strict corpus rules. Existing local
 candidate limit remains 32 sources, 500 excerpts, 16 MiB single PDF,
 64 MiB selected PDFs and 512 KiB manifest/grants. The installed pack
-parser independently caps 128 sources, 500 items, and 4 MiB encoded pack bytes. A 1,687-row academic corpus
-cannot simply use this exact reviewed local manifest as one pack. Use
+parser independently caps 128 sources, 500 items, and 4 MiB encoded pack bytes.
+A 1,687-row academic corpus cannot simply use this exact reviewed local manifest as one pack. Use
 the production-neutral SQL evidence service with authorized bounded
 candidate retrieval and independent load/rights review; do not just
 raise these local caps.
