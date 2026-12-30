@@ -8,6 +8,7 @@ import stat
 from pathlib import Path
 
 SCHEMA = "ecargo-reviewed-fictional-host-kit-v1"
+FIXED_SCHEMA = "ecargo-reviewed-fictional-host-kit-pypdf72-v1"
 WHEEL = "ecargo_evidence_local-1.0.0+git.d2b119bb1884-py3-none-any.whl"
 WHEEL_SHA = "dd54b84586a0339809e411a28b7b6e9aa3f90e311e1753e1bd87679c44f4e06e"
 FILES = frozenset({
@@ -16,6 +17,8 @@ FILES = frozenset({
     "reviewed_starter.py", "fictional_pdf.py", "verify_portable_host_kit.py",
     "print_portable_host_config.py", "core/" + WHEEL,
 })
+FIXED_FILES = FILES | {"wheelhouse-manifest.json", "portable_wheelhouse.py", "parser_compatibility.py",
+                       "wheelhouse-requirements.txt"}
 
 
 def sha(data):
@@ -65,15 +68,18 @@ def verify(root, manifest_sha):
     raw = file_bytes(root, "MANIFEST.json", 128 * 1024)
     require(sha(raw) == manifest_sha, "Independent manifest digest mismatch")
     manifest = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
-    require(isinstance(manifest, dict) and set(manifest) == {
+    require(isinstance(manifest, dict), "Unexpected bundle manifest")
+    fixed = manifest.get("schema") == FIXED_SCHEMA
+    files = FIXED_FILES if fixed else FILES
+    require(set(manifest) == {
         "schema", "source_commit", "files", "core_wheel_sha256"
-    } and manifest["schema"] == SCHEMA and
+    } and manifest["schema"] in {SCHEMA, FIXED_SCHEMA} and
         isinstance(manifest["source_commit"], str) and
         re.fullmatch("[0-9a-f]{40}", manifest["source_commit"]) and
         manifest["core_wheel_sha256"] == WHEEL_SHA and
-        isinstance(manifest["files"], dict) and set(manifest["files"]) == FILES,
+        isinstance(manifest["files"], dict) and set(manifest["files"]) == files,
         "Unexpected bundle manifest")
-    allowed_top = {p.split("/")[0] for p in FILES} | {"MANIFEST.json"}
+    allowed_top = {p.split("/")[0] for p in files} | {"MANIFEST.json"}
     require({p.name for p in root.iterdir()} == allowed_top, "Unexpected bundle entries")
     require(not (root / "core").is_symlink() and
             {p.name for p in (root / "core").iterdir()} == {WHEEL},
@@ -86,7 +92,8 @@ def verify(root, manifest_sha):
         data = file_bytes(root, name, item["bytes"])
         require(len(data) == item["bytes"] and sha(data) == item["sha256"], "File digest mismatch")
     require(manifest["files"]["core/" + WHEEL]["sha256"] == WHEEL_SHA, "Core wheel not pinned")
-    return {"status": "verified", "files": len(FILES), "manifest_sha256": manifest_sha,
+    return {"status": "verified", "files": len(files),
+            "extraction_profile": ("pypdf-7.2.0-nfkc-v1" if fixed else "pypdf-6.21.4-nfkc-v1"), "manifest_sha256": manifest_sha,
             "source_commit": manifest["source_commit"], "core_wheel_sha256": WHEEL_SHA}
 
 

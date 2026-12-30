@@ -24,13 +24,30 @@ SOURCES = {
         "print_portable_host_config.py",
     )},
 }
+FIXED_SOURCES = {
+    **SOURCES,
+    PREFIX + "PORTABLE_HOST_FIXED_README.md": "README.md",
+    PREFIX + "PORTABLE_HOST_FIXED_CONNECTION.md": "CONNECTION.md",
+    PREFIX + "portable-win-amd64-pypdf72-requirements.txt": "requirements.txt",
+    PREFIX + "portable-wheelhouse-win-amd64-pypdf72.json": "wheelhouse-manifest.json",
+    PREFIX + "portable_wheelhouse.py": "portable_wheelhouse.py",
+    PREFIX + "portable-wheelhouse-win-amd64-pypdf72.txt": "wheelhouse-requirements.txt",
+    PREFIX + "parser_compatibility.py": "parser_compatibility.py",
+}
+# Override rather than duplicate destinations in the committed allowlist.
+FIXED_SOURCES = {source: dest for source, dest in FIXED_SOURCES.items()
+                 if source not in {
+                     PREFIX + "PORTABLE_HOST_README.md",
+                     "docs/mcp-reviewed-fictional-host.md",
+                     PREFIX + "portable-host-requirements.txt",
+                 }}
 
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def build(repo, commit, wheel):
+def build(repo, commit, wheel, fixed=False):
     if not re.fullmatch("[0-9a-f]{40}", commit) or git(repo, "cat-file", "-t", commit).strip() != b"commit":
         raise ValueError("Reviewed full commit required")
     if checked_blob(repo, commit, "scripts/build_reviewed_host_kit.py") != Path(__file__).read_bytes().replace(bytes((13,10)), bytes((10,))):
@@ -44,9 +61,11 @@ def build(repo, commit, wheel):
     contents = wheel.read_bytes()
     if sha(contents) != WHEEL_SHA:
         raise ValueError("Pinned core wheel digest mismatch")
-    data = {dest: checked_blob(repo, commit, source) for source, dest in SOURCES.items()}
+    sources = FIXED_SOURCES if fixed else SOURCES
+    data = {dest: checked_blob(repo, commit, source) for source, dest in sources.items()}
     data["core/" + WHEEL] = contents
-    manifest = {"schema": "ecargo-reviewed-fictional-host-kit-v1", "source_commit": commit,
+    manifest = {"schema": ("ecargo-reviewed-fictional-host-kit-pypdf72-v1" if fixed else
+                           "ecargo-reviewed-fictional-host-kit-v1"), "source_commit": commit,
                 "core_wheel_sha256": WHEEL_SHA, "files": {
                     key: {"bytes": len(value), "sha256": sha(value)}
                     for key, value in sorted(data.items())
@@ -69,11 +88,13 @@ def main():
     p.add_argument("--commit", required=True)
     p.add_argument("--core-wheel", required=True, type=Path)
     p.add_argument("--output-dir", required=True, type=Path)
+    p.add_argument("--fixed-pypdf72", action="store_true")
     a = p.parse_args()
     try:
         repo = Path(__file__).resolve().parents[1]
-        payload, manifest_sha = build(repo, a.commit, a.core_wheel)
-        name = "ecargo-reviewed-fictional-host-v1-" + a.commit[:12] + ".zip"
+        payload, manifest_sha = build(repo, a.commit, a.core_wheel, a.fixed_pypdf72)
+        name = ("ecargo-reviewed-fictional-host-pypdf72-v1-" if a.fixed_pypdf72 else
+                "ecargo-reviewed-fictional-host-v1-") + a.commit[:12] + ".zip"
         with (a.output_dir / name).open("xb") as stream:
             stream.write(payload)
         print(json.dumps({"archive": name, "source_commit": a.commit, "bytes": len(payload),

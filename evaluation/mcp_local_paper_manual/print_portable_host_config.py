@@ -8,6 +8,7 @@ from pathlib import Path
 from verify_portable_host_kit import verify
 
 SERVER = "ecargo_fictional_reviewed"
+FIXED_SERVER = "ecargo_fictional_reviewed_pypdf72"
 
 
 def literal(value):
@@ -32,10 +33,15 @@ def toml_string(value):
 
 
 def config(root, kit, manifest_sha, confirmation):
-    verify(root, manifest_sha)
+    verified = verify(root, manifest_sha)
     if sys.prefix == sys.base_prefix:
         raise ValueError("Dedicated venv required")
     from reviewed_host_stdio import ReviewedHostRepository
+    from reviewed_manifest import (CANDIDATE_EXTRACTION_PROFILE, EXTRACTION_PROFILE_ENV,
+                                   require_runtime)
+    profile = require_runtime()
+    if verified["extraction_profile"] != profile:
+        raise ValueError("Bundle extraction profile differs from exact runtime")
     repo = ReviewedHostRepository(kit, confirmation)
     repo.current()
     if repo.root == root or repo.root.is_relative_to(root):
@@ -44,19 +50,27 @@ def config(root, kit, manifest_sha, confirmation):
              "args": ["-E", "-s", "-B", str(root / "reviewed_host_stdio.py"),
                       "serve", "--kit", str(repo.root),
                       "--manifest-confirmation", repo.token, "--fictional-host-transfer"]}
+    if profile == CANDIDATE_EXTRACTION_PROFILE:
+        entry["env"] = {EXTRACTION_PROFILE_ENV: profile}
     if not all(literal(s) for s in [entry["command"], *entry["args"]]):
         raise ValueError("Unsafe literal argument")
     return entry
 
 
 def render(core, target):
+    server = FIXED_SERVER if "env" in core else SERVER
     if target == "codex":
-        return (f"[mcp_servers.{SERVER}]" + chr(10) +
+        rendered = (f"[mcp_servers.{server}]" + chr(10) +
                 f"command = {toml_string(core['command'])}" + chr(10) +
                 "args = [" + ", ".join(toml_string(a) for a in core["args"]) + "]" + chr(10) +
                 'enabled_tools = ["search","fetch"]' + chr(10))
+        if "env" in core:
+            rendered += f"[mcp_servers.{server}.env]" + chr(10)
+            rendered += "".join(f"{name} = {toml_string(value)}" + chr(10)
+                                for name, value in core["env"].items())
+        return rendered
     if target == "json":
-        return json.dumps({"mcpServers": {SERVER: {"type": "stdio", **core}}},
+        return json.dumps({"mcpServers": {server: {"type": "stdio", **core}}},
                           ensure_ascii=True, indent=2) + chr(10)
     raise ValueError("Unsupported format")
 
