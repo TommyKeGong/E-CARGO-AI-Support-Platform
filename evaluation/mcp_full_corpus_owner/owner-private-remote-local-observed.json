@@ -1,0 +1,20 @@
+{
+  "metadata_works": 26,
+  "actual_distinct_sources_fetched": 4,
+  "official_sdk_calls": 37,
+  "local_fixture_chars": 1596,
+  "shared_budget_fifth_fetch_denied": true,
+  "revoked_search_empty": true,
+  "authority_negative_controls": 7,
+  "metadata_discovery": true,
+  "actual_external_article_transfer": 0,
+  "actual_model_calls": 0,
+  "exact_client_receipts": 4,
+  "lease_revoked_before_call_budget_exhaustion": true,
+  "issuer_tls_calls": 46,
+  "consumed_grant_replay_denied": true,
+  "previous_stdio_grant_denied": true,
+  "receipt_has_no_body": true,
+  "public_listener": false,
+  "database_started": false
+}
