@@ -76,6 +76,7 @@ def _software_version() -> str:
     packages = {
         "ecargo_evidence_local": "ecargo-evidence-local",
         "ecargo_evidence_server": "ecargo-evidence-server",
+        "ecargo_owner_remote": "ecargo-owner-remote",
     }
     distribution_name = packages.get(__package__)
     if distribution_name is None:
