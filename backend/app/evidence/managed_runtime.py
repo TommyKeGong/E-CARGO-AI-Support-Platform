@@ -24,7 +24,13 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.exc import ArgumentError
 from starlette.responses import JSONResponse
 
-from .candidate_runtime import SafeEvidenceService, _local_https_resource, _object, _operator_file, _reader_preflight
+from .candidate_runtime import (
+    SafeEvidenceService,
+    _local_https_resource,
+    _object,
+    _operator_file,
+    _reader_preflight,
+)
 from .issuer_introspection import IntrospectionPolicy, IntrospectionVerifier
 from .protected import protected_app
 from .receipts import add_receipts
@@ -187,7 +193,11 @@ def read_reader_map(settings):
     # Current exact verified issuer/subject/client -> local person. No wildcard,
     # environment-derived fallback, or positive cache. A valid empty map denies all.
     doc = _object(settings.reader_map)
-    if set(doc) != {"bindings"} or not isinstance(doc["bindings"], list) or len(doc["bindings"]) > MAX_READERS:
+    if (
+        set(doc) != {"bindings"}
+        or not isinstance(doc["bindings"], list)
+        or len(doc["bindings"]) > MAX_READERS
+    ):
         raise ValueError("Invalid reader map")
     result, by_subject, by_principal = {}, {}, {}
     for row in doc["bindings"]:
@@ -247,8 +257,8 @@ def validate_files(settings):
     return trust
 
 
-def _database_url(settings):
-    raw = os.environ.get(DATABASE_ENV)
+def _database_url(settings, *, env_name=DATABASE_ENV):
+    raw = os.environ.get(env_name)
     if not raw:
         raise ValueError("Explicit managed candidate reader DSN required")
     try:
@@ -270,8 +280,8 @@ def _database_url(settings):
     return url
 
 
-def _issuer_secret():
-    value = os.environ.get(SECRET_ENV)
+def _issuer_secret(*, env_name=SECRET_ENV):
+    value = os.environ.get(env_name)
     if (
         not isinstance(value, str)
         or not 1 <= len(value) <= 4096
@@ -282,9 +292,9 @@ def _issuer_secret():
     return value
 
 
-def _reader_engine(settings):
+def _reader_engine(settings, *, env_name=DATABASE_ENV):
     return create_engine(
-        _database_url(settings),
+        _database_url(settings, env_name=env_name),
         hide_parameters=True,
         echo=False,
         pool_pre_ping=True,
@@ -352,24 +362,39 @@ class Prepared:
 
 def build_managed_candidate(config_path, *, enabled=False):
     """Explicit local opt-in; no alternate repository, listener or old JWT mode."""
-    engine = None
     try:
         settings = read_settings(Path(config_path), enabled=enabled)
         trust = validate_files(settings)
         secret = _issuer_secret()
+        return _prepare_managed(settings, trust, secret)
+    except Exception:
+        raise RuntimeError("Managed MCP candidate unavailable") from None
+
+
+def _prepare_managed(
+    settings, trust, secret, *, reader_loader=read_reader_map,
+    database_env=DATABASE_ENV, approved_item_ids=None,
+):
+    """Assemble the same recipient-bound service after profile-specific validation."""
+    engine = None
+    try:
         policy = IntrospectionPolicy(
             settings.issuer, settings.resource, settings.endpoint, settings.clients
         )
         verifier = IntrospectionVerifier(
             policy, settings.introspection_client_id, secret,
-            lambda iss, subject, client: read_reader_map(settings).get((iss, subject, client)),
+            lambda iss, subject, client: reader_loader(settings).get((iss, subject, client)),
             enabled=True, ssl_context=trust,
         )
-        engine = _reader_engine(settings)
+        engine = _reader_engine(settings, env_name=database_env)
         if engine.dialect.name != "postgresql":
             raise ValueError("Managed candidate requires PostgreSQL recipient store")
         _reader_preflight(engine, settings.db_role, recipient_bound=True)
-        repository = RecipientSQLRepository(engine, max_visible=MAX_VISIBLE)
+        repository = RecipientSQLRepository(
+            engine,
+            max_visible=MAX_VISIBLE if approved_item_ids is None else len(approved_item_ids),
+            approved_item_ids=approved_item_ids,
+        )
         resolver = partial(context_from_verified, policy=policy)
         service = SafeEvidenceService(
             repository, retrieval_mode="bm25", receipt_resource=settings.resource
@@ -384,7 +409,7 @@ def build_managed_candidate(config_path, *, enabled=False):
             # No tokenless introspection call. Read-side health is not a
             # claim that a user can authenticate or has an excerpt grant.
             try:
-                read_reader_map(settings)
+                reader_loader(settings)
                 _reader_preflight(engine, settings.db_role, recipient_bound=True)
             except Exception:
                 return JSONResponse({"status": "unavailable"}, status_code=503,
@@ -443,7 +468,9 @@ def main():
         ready = build_managed_candidate(args.config, enabled=args.enable_managed_local)
         config = server_config(ready)
     except Exception:
-        parser.exit(1, "Managed MCP candidate unavailable; inspect private configuration locally.\n")
+        parser.exit(
+            1, "Managed MCP candidate unavailable; inspect private configuration locally.\n"
+        )
     from uvicorn import Server
 
     Server(config).run()
