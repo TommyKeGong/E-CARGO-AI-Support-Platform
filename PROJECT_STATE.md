@@ -1,5 +1,28 @@
 # Project State ΓÇö Update After Every Session
 
+## Local reviewed manifest cache and scale audit (December 30)
+
+Predeclared 30/100/500 excerpts, 6/10/26 synthetic PDFs. Four alternating
+AB/BA rounds per size, 60 paired actual EvidenceService BM25/fetch outputs
+exactly identical. Broad median 37.54->21.15, 82.33->37.52,
+318.09->95.65 ms; 500-row all-operation median 309.18->92.54 ms.
+500-row PDF parses 320->26, reads 320->320. Promoted bounded private
+cache of immutable validated releases on unchanged current grant snapshot;
+all manifest/live grants/source bytes and exact hashes reread every
+operation, scope and limits unchanged. Cache erased on observed grant
+change/error, no persistent files or cross-principal access. Same-size
+same-mtime PDF mutation denied; no security erasure or instantaneous
+retraction of already delivered bytes. 27/27 baseline and candidate
+manifest tests before promotion; 60/60 integrated regressions in 118.608s
+after default enabled, including actual SDK and scripted QA doubles.
+No model calls, no real papers, no production or host changes. Local
+32-source/500-item cap (core 128/500/4 MiB) unchanged; tiny synthetic
+PDFs do not establish 1,687-item capacity or real accuracy. Existing
+host fixture separate. See MANIFEST_CACHE_BENCHMARK_PLAN.md and
+MANIFEST_CACHE_BENCHMARK_REPORT.md in evaluation/mcp_local_paper_manual.
+If real corpus requires >500 reviewed items, use scoped SQL evidence
+service with explicit rights/release and separate load verification.
+
 ## Fresh Windows portable MCP dependency install (December 30)
 
 Continued from 10c26ae. 30 PyPI wheels (18,877,440 bytes) downloaded

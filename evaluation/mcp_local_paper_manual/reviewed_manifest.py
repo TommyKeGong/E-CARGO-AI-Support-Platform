@@ -231,6 +231,19 @@ def load_releases(directory, sources, items, granted):
     return releases
 
 
+def verify_cached_sources(directory, sources, items, granted):
+    # Same selected source/byte budget and full-content digest check as the
+    # extraction path. File timestamps alone never establish an edition.
+    names = dict.fromkeys(items[key]["source"] for key in sorted(granted))
+    total_bytes = 0
+    for name in names:
+        path = directory / (name + ".pdf")
+        require(path.resolve().parent == directory, "Source escapes reviewed directory")
+        raw = read_local(path, min(MAX_SOURCE, MAX_TOTAL_SOURCE - total_bytes))
+        total_bytes += len(raw)
+        require(sha(raw) == sources[name]["edition"], "Wrong source edition")
+
+
 def require_runtime():
     require(version("ecargo-evidence-local") == "1.0.0+git.d2b119bb1884"
             and version("mcp") == "2.4.1" and pypdf.__version__ == "6.21.4",
@@ -251,7 +264,8 @@ def trusted_source_directory(source_directory):
 class ReviewedManifestRepository:
     """Per-operation local grants; never an external transferable pack."""
 
-    def __init__(self, manifest, source_directory, grants, approved_confirmation):
+    def __init__(self, manifest, source_directory, grants, approved_confirmation,
+                 *, cache_validated=True):
         require_runtime()
         self.directory = trusted_source_directory(source_directory)
         self.manifest, self.grants = Path(manifest), Path(grants)
@@ -266,6 +280,11 @@ class ReviewedManifestRepository:
         # manifest. A later grant operation cannot introduce a different edition.
         load_releases(self.directory, self.sources, self.items, self.allowed)
         self.capability = object()
+        self.cache_validated = cache_validated
+        # Only exact reviewed excerpts from the current explicit grant
+        # snapshot. No full pages, PDF bytes, disk cache or other principals.
+        # Replace instead of mutating a published snapshot.
+        self._cache = (frozenset(), {})
 
     def visible(self, principal, *, doi=None, isbn=None, item_id=None, identifiers=None):
         if principal is not self.capability:
@@ -278,6 +297,11 @@ class ReviewedManifestRepository:
                     "Reviewed manifest has changed")
             current = parse_grants(read_local(self.grants, MAX_METADATA),
                                    self.manifest_sha, self.allowed)
+            snapshot = current
+            cache_grants, cached = self._cache
+            if cache_grants != snapshot:
+                cached = {}
+                self._cache = (snapshot, cached)
             # Scoped reads avoid opening unrelated source files for direct
             # fetches and explicit identifiers. Only currently granted rows
             # contribute to retrieval or citation resolution.
@@ -293,7 +317,20 @@ class ReviewedManifestRepository:
                         self.sources[self.items[key]["source"]]["isbn"],
                     )))
                 )
-            releases = load_releases(self.directory, self.sources, self.items, current)
+            if self.cache_validated and current <= cached.keys():
+                verify_cached_sources(self.directory, self.sources, self.items, current)
+                groups = defaultdict(list)
+                for key in sorted(current):
+                    groups[self.items[key]["source"]].append(key)
+                releases = tuple(cached[key] for keys in groups.values() for key in keys)
+            else:
+                releases = load_releases(self.directory, self.sources, self.items, current)
+                if self.cache_validated:
+                    # All stored items have passed the shared pack parser;
+                    # only currently granted rows are retained, at most MAX_ITEMS.
+                    self._cache = (snapshot, {**cached, **{
+                        row.evidence.id: row for row in releases
+                    }})
             return tuple(
                 row.evidence for row in releases
                 if (doi is None or row.evidence.doi == doi)
@@ -307,4 +344,5 @@ class ReviewedManifestRepository:
             ValueError, OSError, TypeError, RecursionError, UnicodeError,
             IndexError, KeyError, AttributeError, pypdf.errors.PyPdfError,
         ):
+            self._cache = (frozenset(), {})
             return ()
