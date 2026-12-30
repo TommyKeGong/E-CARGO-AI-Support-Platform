@@ -1,5 +1,46 @@
 # Project State ΓÇö Update After Every Session
 
+## Reviewed fictional own-host stdio MCP (December 30)
+
+Continued from f8f0fd5. Implemented a separate exact generated host-transfer
+manifest, reviewed_host_stdio.py, independent host grant file, metadata-only
+inspect, explicit plan/apply, atomic update and same-process per-tool grant
+and source edition checks. Five deterministic one-page PDFs, three source
+and item transfer eligible, one item-denied and one source-denied. Empty at
+creation; no auto grant. The exact fictional manifest is required; local-only
+manifest, grants, custom or real corpus cannot be used. The actual stdio
+server uses shared EvidenceService, the pinned SDK and BM25 only, exposing
+only search/fetch; no model call or network listener.
+
+- New subprocess tests exercise empty state, three source/edition/page
+  chains, source/item denial, exact absent DOI, live withdrawal without
+  restarting the process, stale plan denial, tampered PDF and invalid
+  transfer-grant failure, and refusal of the separate local-only kit.
+- Actual signed-in Codex CLI 0.166.0, ephemeral per-run config, only
+  search/fetch, one model turn using explicitly granted fictional data.
+  Exit 0, turn completed, seven MCP calls (three exact DOI searches and
+  fetches, absent search), all three source ID/text/edition/page chains and
+  all three exact sentences in final answer, page 1 mentioned globally,
+  NO_MATCH for absent, no other observed tools. One nonterminal notice,
+  cause unknown. No API-key login, no captured raw transcript, no global
+  installation, no real paper transfer, no local model/Docker startup.
+  The external host used its own existing ChatGPT-account usage, and all
+  data passed to it was generated fictional fixture. This is an observed
+  true host model turn, not academic accuracy.
+- New docs/mcp-reviewed-fictional-host.md gives user steps and clear
+  local-only vs fictional transferable vs future real rights-approved
+  modes. It is source-level onboarding, not a packaged new installer.
+  Existing native launcher, website, real corpus, database and deployment
+  settings remain unchanged.
+
+Final combined regression 65/65 in 122.921 s (three new tests and\n62 prior). New stdio tests completed 24 actual SDK tool calls and\n23 actual CLI commands; the separate real host turn added seven calls.\nEarlier QA/starter regression counts unchanged. Ruff unavailable in the\npinned runtime; git diff whitespace check passed.
+
+Next: the protected remote HTTPS and real compatible web/desktop
+host/issuer/consent acceptance path remains open. Do not start generation
+or create an unapproved public endpoint; use independent synthetic
+acceptance and explicitly scoped rights. This milestone remains independent
+of the old two-excerpt launcher and the live web API.
+
 ## Native local HTTP completion boundary (December 30)
 
 Continued from 5e5ac70. The offline controller source now bounds completion

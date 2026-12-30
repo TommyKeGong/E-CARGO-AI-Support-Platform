@@ -31,6 +31,16 @@ excerpts. The [canonical HTTPS integration](../evaluation/mcp_canonical_https/RE
 uses loopback, temporary trust roots and a private mutually authenticated
 upstream, not a real public identity provider or a hosted AI connection.
 
+**December 30 independent development:** [reviewed fictional own-host stdio](mcp-reviewed-fictional-host.md)
+now demonstrates a separate exact generated manifest with explicit transfer
+eligibility, empty initial grants, reviewed operator updates and next-tool-call
+withdrawal. A real signed-in Windows Codex CLI turn used three distinct
+fictional sources and a no-hit control (seven tool calls); all requested
+sources and fetched text validated. No service-side generation, no real
+paper transfer, no public remote host or production change. The separate
+local-only PDF route remains non-transferable. Commercial web-host
+authentication/connection is still a separate open gate.
+
 **Development branch:** `feature/mcp-server`. Retain the existing website and benchmark history; defer Solution Advisor development.
 
 ## 1. Product objective

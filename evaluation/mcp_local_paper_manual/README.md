@@ -424,3 +424,16 @@ real issuer/consent and scoped retrieval rights, then actual host search
 and fetch/citation verification. No public or production deployment is
 approved by these synthetic tests. A local CLI with a model does not
 substitute for that gate.
+
+
+### Own-host reviewed fictional stdio entry
+
+See [connection and operator instructions](../../docs/mcp-reviewed-fictional-host.md).
+This independent manifest has explicit host-transfer eligibility, initially
+empty grants and three separately selectable generated sources, plus two
+denied source/item controls. It never accepts a local-only or real corpus.
+The actual SDK subprocess server rereads grants and validates source
+editions on each search or fetch. The user-supplied host generates its own
+answer; the MCP server makes zero model calls.
+
+    python -B -m unittest -v test_reviewed_host_stdio
