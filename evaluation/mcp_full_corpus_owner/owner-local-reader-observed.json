@@ -1,0 +1,19 @@
+{
+  "documents": 26,
+  "pages": 714,
+  "spans": 1650,
+  "exact_doi_sources": 26,
+  "sdk_tool_calls": 54,
+  "listings_checked": 130,
+  "citation_display_checks": 26,
+  "absent_doi_denied": true,
+  "external_principal_denied": true,
+  "same_process_revocation": true,
+  "control_chars_sanitized": true,
+  "network_guard_resolution_denied": true,
+  "article_text_exported": 0,
+  "model_calls": 0,
+  "redirected_io_refused": true,
+  "wrong_snapshot_digest_refused": true,
+  "launcher_audit_passed": true
+}
