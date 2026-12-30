@@ -11,7 +11,9 @@ Actual merged source native PG16.16/vector0.8.7/TLS/SDK 84 checks, 38
 tool/20 receipt/69 issuer requests. Frozen installed c1ad0f9 wheel
 OAuth lifecycle 19 checks +3 invalid controls, 8 SDK/6 receipts/24 posts;
 both native receipts byte-identical to prior. All 19 wheel source
-preimages match merged source; no new wheel/portable artifact built.
+preimages match merged source. Historical portable ZIP rehashed and actual
+Windows acceptance 24 CLI/32 SDK/5 negatives passed in existing venv;
+no new wheel/portable artifact built.
 Real website, host, issuer, external source rights and browser acceptance
 remain unverified/unmodified. See docs/mcp-integrated-handoff-20261230.zh.md
 and evaluation/mcp_integrated_candidate/. No deployment or main merge.

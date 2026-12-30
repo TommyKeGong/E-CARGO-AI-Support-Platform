@@ -56,7 +56,8 @@
 当前合并[总体验收摘要](../evaluation/mcp_integrated_candidate/integration-observed.json)、
 [累计离线原始摘要](../evaluation/mcp_integrated_candidate/offline-regression-observed.json)、
 [实际源码 native](../evaluation/mcp_integrated_candidate/native-source-observed.json)、
-[安装版 OAuth](../evaluation/mcp_integrated_candidate/installed-oauth-observed.json)均可独立查阅。
+[安装版 OAuth](../evaluation/mcp_integrated_candidate/installed-oauth-observed.json)与
+[固定便携 ZIP 复验](../evaluation/mcp_integrated_candidate/portable-archive-observed.json)均可独立查阅。
 
 所有源代码及详细历史记录位于 [PROJECT_STATE.md](../PROJECT_STATE.md)；
 M7 真实宿主与其他合成模型严格区分。旧网站运行资料与新 MCP 证据授权体系分开；
@@ -69,7 +70,10 @@ M7 真实宿主与其他合成模型严格区分。旧网站运行资料与新 M
 - 核心与累计离线 suite：13 组 **305 pass / 1 skip / 130 subtests**，包括核心124、
   evaluation 80（1 skip）、本机101；2 个可选 pytest 配置警告。一遍实际运行与 M16
   receipt 同字节。包含使用已安装固定历史本地 core wheel 的官方 SDK 子进程（非新安装包）。
-  旧 Windows 便携 ZIP 本轮未重建/未重跑，不把此前试用冒充最新安装。不使用 Qwen/真实文献。
+  旧 Windows 便携 ZIP 本轮核对实际 94,740 B 与 SHA 后在既有准确安装的 Python 环境重跑；
+  24 CLI、32 SDK、5 negative integrity controls，初始空 grant、三源获取、未命中、
+  两种协议（2025-11-25/2026-07-28）和撤回均通过。是旧包实际复验，不是合并源码重建。
+  不使用 Qwen/真实文献。
 - 专门远程源码测试 7 pass +20 subtests；三臂科研记录器 23/23。
 - 真实合并**源码** remote runtime 在独立 native PostgreSQL16.16 / pgvector0.8.7、
   loopback TLS 及官方 SDK 2.4.1：84 named checks、38 SDK、20 receipt、
@@ -87,7 +91,7 @@ M7 真实宿主与其他合成模型严格区分。旧网站运行资料与新 M
   没有真实 UI 视觉验收或网站测试，原浏览器不受影响。
 - 远程与本地变动代码 lint 和 diff whitespace 检查通过；未执行全历史安全审计。
   所有实际网络 fixture 只在云端临时 loopback，模型/真实外部服务调用为零。
-  Windows 本轮仅用于正常 Git 同步/保存报告。
+  Windows 本轮仅执行 Git 同步、固定便携 ZIP 的低资源独立虚构 SDK 复验及报告保存，不运行任何模型或浏览器。
 
 ## 4. 安装产物：保持原始版本，避免假装新版本已部署
 
@@ -96,7 +100,7 @@ M7 真实宿主与其他合成模型严格区分。旧网站运行资料与新 M
 
 | 产物 | 冻结 source/version | 字节或配置摘要 SHA-256 | 验证和限制 |
 |---|---|---|---|
-| 便携 fictional host ZIP 94,740 B，`ecargo-reviewed-fictional-host-v1-9bfbc34f28c8.zip` | 9bfbc34f28c87486fe3583448a329748d9af76f5 | dfe2b7cab1bd56ec720b6a2f760ca2158d85c355b0ba9bed245ad0362248487a | M8 双构建一致，M11 Windows 新依赖 venv 真正试用；M23 不重建/不称最新代码。 |
+| 便携 fictional host ZIP 94,740 B，`ecargo-reviewed-fictional-host-v1-9bfbc34f28c8.zip` | 9bfbc34f28c87486fe3583448a329748d9af76f5 | dfe2b7cab1bd56ec720b6a2f760ca2158d85c355b0ba9bed245ad0362248487a | M8 双构建一致，M11 干净 Windows venv 真正试用；M23 核对原 ZIP bytes 并同一受控测试再通过，未重建/不称最新代码。 |
 | 便携内 core wheel | d2b119bb1884370b2359f0b859f37ff9f139ad2b | dd54b84586a0339809e411a28b7b6e9aa3f90e311e1753e1bd87679c44f4e06e | 便携 Windows 原件；本次 Linux 测试的同源码重建 wheel 哈希 f2565fad05b74f86754dea55845992d6f56f3f11d7c3b4ceb00dce46600b6a36，不是同一 wheel bytes |
 | Windows 30 公共依赖 wheel manifest | CPython3.12.16 amd64 | 9386e2a48a99d1501903424345e8bfa4116f155e0b64a439e033550e1b73f955 | M11 精确哈希离线验证；不默认支持新平台 |
 | 原始 remote Git bundle 15,309 B | 38e422a9789318849b1a5ab6f29403e8f061042b | 98a2394a82c7419c5e354e2da1fb7e63d391d12cbc6687c642e7e724522aba91 | M16/17 已校验旧实际 bundle，后来 5 文件未恢复 |

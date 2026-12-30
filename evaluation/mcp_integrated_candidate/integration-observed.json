@@ -32,8 +32,20 @@
     "token_http_calls": 6,
     "wheel_rebuilt": false
   },
+  "historical_portable_acceptance": {
+    "artifact_rebuilt": false,
+    "cli_commands": 24,
+    "existing_exact_venv": true,
+    "fresh_temporary_workspace": true,
+    "model_calls": 0,
+    "negative_integrity_controls": 5,
+    "platform": "Windows",
+    "receipt_sha256": "b4d6389bfde0992dcdc5ca3f98c4ad889534af55d519ed849c129fb1ec2bc942",
+    "sdk_calls": 32
+  },
   "historical_portable_zip_rebuilt": false,
-  "historical_portable_zip_retested": false,
+  "historical_portable_zip_retested": true,
+  "historical_portable_zip_sha256": "dfe2b7cab1bd56ec720b6a2f760ca2158d85c355b0ba9bed245ad0362248487a",
   "merge_base": "55166554be3ca80e11685060decc4e2fdb369235",
   "merged_source": "49174596906082dd3203603ca42187d09c0c7524",
   "native_remote_source": {

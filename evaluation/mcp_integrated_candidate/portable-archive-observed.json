@@ -1,0 +1,22 @@
+{
+  "cli_commands": 24,
+  "cloud_model_calls": 0,
+  "existing_pinned_venv": true,
+  "fresh_workspace": true,
+  "manifest_sha256": "470363defc7c60e0eaeee1954b0c6bb1257791d6ebab69909a536b1cc15c1948",
+  "negative_integrity_controls": 5,
+  "sdk_tool_calls": 32,
+  "sessions": [
+    {
+      "mode": "legacy",
+      "protocol": "2025-11-25",
+      "server_version": "0.1.0"
+    },
+    {
+      "mode": "auto",
+      "protocol": "2026-07-28",
+      "server_version": "0.1.0"
+    }
+  ],
+  "status": "passed"
+}
