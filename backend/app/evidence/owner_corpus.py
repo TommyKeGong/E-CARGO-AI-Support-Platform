@@ -17,6 +17,9 @@ from .service import Evidence
 
 SCHEMA = "ecargo-owner-corpus-v1"
 PROFILE = "pypdf-7.2.0-nfkc-v1-350w50o"
+SCHEMA_V2 = "ecargo-owner-corpus-v2"
+PROFILE_V2 = "owner-reviewed-local-mixed-v2"
+OCR_PROFILE = "winrt-en-us-216dpi-nfkc-v1-350w50o"
 DDL = """
 CREATE TABLE meta (name TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE documents (
@@ -65,8 +68,11 @@ def local_citation(doc_id: str, page: int) -> str:
     return f"https://owner-local.invalid/document/{quote(doc_id, safe='')}#page={page}"
 
 
-def evidence(doc_id, edition, page, start, end, title, text, doi=None, isbn=None):
-    return Evidence(doc_id, edition, f"p{page}:{start}-{end}", title, text,
+def evidence(doc_id, edition, page, start, end, title, text, doi=None, isbn=None, extraction_profile=PROFILE):
+    if extraction_profile not in (PROFILE, OCR_PROFILE):
+        raise ValueError("Unknown local extraction profile")
+    locator=f"p{page}:{start}-{end}" if extraction_profile==PROFILE else f"{OCR_PROFILE}/p{page}:{start}-{end}"
+    return Evidence(doc_id, edition, locator, title, text,
                     local_citation(doc_id, page), page, doi, isbn)
 
 
@@ -122,8 +128,9 @@ class OwnerCorpusRepository:
         self.identity=initial
         with closing(open_readonly(self.path)) as con:
             metadata=dict(con.execute("SELECT name,value FROM meta"))
-            if metadata.get("schema")!=SCHEMA or metadata.get("profile")!=PROFILE or metadata.get("external_transfer")!="false":
+            if (metadata.get("schema"),metadata.get("profile")) not in ((SCHEMA,PROFILE),(SCHEMA_V2,PROFILE_V2)) or metadata.get("external_transfer")!="false":
                 raise ValueError("Owner index policy mismatch")
+            self.schema=metadata["schema"]
         self.capability=object()
         self.active=True
 
@@ -140,6 +147,8 @@ class OwnerCorpusRepository:
             if stamp(self.path)!=self.identity:
                 return ()
             sql=SELECT
+            if self.schema==SCHEMA_V2:
+                sql=sql.replace("d.isbn\n","d.isbn,s.extraction_profile\n").replace("FROM spans s JOIN documents d ON d.doc_id=s.doc_id","FROM spans s JOIN documents d ON d.doc_id=s.doc_id JOIN pages p ON p.doc_id=s.doc_id AND p.page=s.page AND p.extraction_profile=s.extraction_profile")
             values=[]
             for column,value in (("s.id",item_id),("d.doi",doi),("d.isbn",isbn)):
                 if value is not None:
@@ -149,12 +158,13 @@ class OwnerCorpusRepository:
             result=[]
             with closing(open_readonly(self.path)) as con:
                 for r in con.execute(sql+" ORDER BY s.id",values):
-                    sid,doc,page,lo,hi,text,sha,edition,title,rowdoi,rowisbn=r
+                    sid,doc,page,lo,hi,text,sha,edition,title,rowdoi,rowisbn=r[:11]
+                    extraction_profile=r[11] if self.schema==SCHEMA_V2 else PROFILE
                     if identifiers is not None and not (keys & evidence_keys(rowdoi,rowisbn)):
                         continue
                     if hi-lo!=len(text) or digest(text.encode())!=sha:
                         return ()
-                    ev=evidence(doc,edition,page,lo,hi,title,text,rowdoi,rowisbn)
+                    ev=evidence(doc,edition,page,lo,hi,title,text,rowdoi,rowisbn,extraction_profile)
                     if ev.id!=sid:
                         return ()
                     result.append(ev)

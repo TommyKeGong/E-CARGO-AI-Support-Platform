@@ -111,6 +111,8 @@ class Settings:
     available_sources_manifest: Path | None = None
     recipient_profile: str | None = None
     listing_locations_manifest: Path | None = None
+    public_bibliography_manifest: Path | None = None
+    public_bibliography_sha256: str | None = None
 
 
 def _local_https_resource(value: str):
@@ -165,11 +167,21 @@ def read_settings(config_path: Path, *, transport_profile: str = "loopback") -> 
         or transport_profile != "loopback"
     ):
         raise ValueError("Listing locations requires explicit local HTTP recipient profile")
+    bibliography_manifest=doc.get("public_bibliography_manifest")
+    bibliography_sha=doc.get("public_bibliography_sha256")
+    if "public_bibliography_manifest" in doc or "public_bibliography_sha256" in doc:
+        if (not isinstance(bibliography_manifest,str) or not bibliography_manifest
+                or Path(bibliography_manifest).is_absolute() or ".." in Path(bibliography_manifest).parts
+                or not isinstance(bibliography_sha,str) or not re.fullmatch(r"[0-9a-f]{64}",bibliography_sha)
+                or recipient_profile!="recipient-bound-v1"):
+            raise ValueError("Explicit paired publication catalog manifest/digest and recipient profile required")
     fields = set(doc) - {
         "max_visible",
         "available_sources_manifest",
         "recipient_profile",
         "listing_locations_manifest",
+        "public_bibliography_manifest",
+        "public_bibliography_sha256",
     }
     # A legacy BM25 config may have the complete recognized model fields. They
     # are never loaded in lexical mode. An incomplete or unknown profile is an error.
@@ -237,6 +249,8 @@ def read_settings(config_path: Path, *, transport_profile: str = "loopback") -> 
         root / sources_manifest if sources_manifest else None,
         recipient_profile,
         root / locations_manifest if locations_manifest else None,
+        root / bibliography_manifest if bibliography_manifest else None,
+        bibliography_sha,
     )
 
 
@@ -531,7 +545,14 @@ def build_candidate(config_path: str | Path, *, transport_profile: str = "loopba
                 settings.clients,
             )
             locations.ready()
+        publication_catalog=None
+        if settings.public_bibliography_manifest is not None:
+            from .public_bibliography import PublicBibliography
+            publication_catalog=PublicBibliography(settings.public_bibliography_manifest,settings.public_bibliography_sha256)
+            publication_catalog.ready()
         optional_locations = {"listing_locations": locations} if locations is not None else {}
+        if publication_catalog is not None:
+            optional_locations["public_bibliography"]=publication_catalog
         app = protected_app(
             service,
             verifier,
@@ -549,6 +570,8 @@ def build_candidate(config_path: str | Path, *, transport_profile: str = "loopba
                     catalog.ready()
                 if locations is not None:
                     locations.ready()
+                if publication_catalog is not None:
+                    publication_catalog.ready()
             except Exception:
                 return JSONResponse(
                     {"status": "unavailable"},

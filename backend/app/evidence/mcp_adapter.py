@@ -9,7 +9,7 @@ from collections.abc import Callable
 from importlib import metadata
 from pathlib import Path
 from threading import BoundedSemaphore
-from typing import Annotated
+from typing import Annotated, Literal
 
 import anyio
 from mcp.server import MCPServer
@@ -36,6 +36,32 @@ class Results(BaseModel):
 class Document(Listing):
     text: str
     metadata: dict[str, str | int]
+
+
+
+class PublicPublication(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    doi: str
+    title: str
+    authors: list[str]
+    publisher: str
+    year: int
+    license_class: str
+    landing_url: str
+    access_scope: Literal["public_metadata_only"]
+    passage_access: Literal["not_conveyed_by_catalog"]
+
+
+class PublicPublicationResults(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    scope: Literal["public_metadata_only"]
+    publications: list[PublicPublication]
+
+
+class PublicPublicationDetail(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    scope: Literal["public_metadata_only"]
+    publication: PublicPublication | None
 
 
 def _software_version() -> str:
@@ -100,12 +126,15 @@ def make_server(
     token_verifier=None,
     read_available_sources=None,
     read_listing_locations=None,
+    public_bibliography=None,
 ):
     """Caller identity must come from trusted ASGI context, never tool arguments."""
     if read_available_sources is not None and auth is None:
         raise ValueError("Available sources requires protected resource")
     if read_listing_locations is not None and auth is None:
         raise ValueError("Listing locations requires protected resource")
+    if public_bibliography is not None and auth is None:
+        raise ValueError("Publication catalog requires protected resource")
     if (auth is None) != (token_verifier is None):
         raise ValueError("Verifier and authorization settings must be supplied together")
     # Optional HTTP-only resource imports: the default and stdio path must not
@@ -252,6 +281,23 @@ def make_server(
         If unavailable, acknowledge the evidence gap rather than infer an answer.
         """
         return Document.model_validate(await run(service.fetch, id))
+
+    if public_bibliography is not None:
+
+        @server.tool(annotations=annotations, meta=tool_auth_metadata())
+        async def discover_publications(query: Annotated[str, Field(min_length=1, max_length=512)]) -> PublicPublicationResults:
+            """Search reviewed PUBLIC bibliographic metadata only; not article evidence.
+
+            Results offer DOI/title/author/publisher/year/license labels. No text,
+            abstract, local file identity or passage permission is conveyed.
+            Use the separate search/fetch tools for currently authorized evidence.
+            """
+            return PublicPublicationResults.model_validate(await run(public_bibliography.discover, query))
+
+        @server.tool(annotations=annotations, meta=tool_auth_metadata())
+        async def describe_publication(doi: Annotated[str, Field(min_length=1, max_length=256)]) -> PublicPublicationDetail:
+            """Describe one public DOI record; no article text or passage grant."""
+            return PublicPublicationDetail.model_validate(await run(public_bibliography.describe, doi))
 
     if read_available_sources is not None:
 
