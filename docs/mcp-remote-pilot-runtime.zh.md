@@ -1,3 +1,5 @@
+> 2026-12-30：独立分支已恢复原始运行时代码并完成新一轮合成数据的原生 SQL 与实际本地 TLS 验证，详见 [native report](../evaluation/mcp_remote_runtime/NATIVE_REQUALIFICATION_REPORT.md)。这仍是受保护的两条虚构证据试用候选，并非已部署或已接入 ChatGPT 网页。以下为原有阶段说明。
+
 # MCP 远程试点源代码候选（接管后第一阶段）
 
 **未部署。** 此独立入口将 OAuth 公开资源身份与实际 TLS 回环监听分离，不修改既有网站、数据库、stdio、本机 managed launcher 或已发布轮包。它不是身份供应商、Cloudflare 配置器或远程 ChatGPT 安装工具。先读[远程试点审阅](mcp-remote-pilot-audit.zh.md)与[本机 managed 入口](mcp-managed-local-runtime.md)。

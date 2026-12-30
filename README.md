@@ -24,6 +24,8 @@ The next development track exposes authorized E-CARGO literature through a read-
 
 - **December 30 independent development candidate:** [integrated verification, source versus artifact, and remote readiness](docs/mcp-nightly-candidate-20261230.md). A prior genuine signed-in Codex CLI test is verified with three fictional sources only; public ChatGPT web connectivity and real corpus approval remain unverified. The 32-source SQL profile is opt-in and is not deployed.
 
+- **Independent remote pilot review branch:** [recovered original remote runtime and native requalification](evaluation/mcp_remote_runtime/NATIVE_REQUALIFICATION_REPORT.md). Linux native synthetic SQL and actual loopback TLS/official SDK passed; the gateway, real issuer and commercial host remain unverified. The two-excerpt pilot is not a deployed or packaged general-corpus service.
+
 ## Project vision
 
 The platform is intended to support E-CARGO learning and academic research, help new users explore where E-CARGO may fit real problems, and connect domain knowledge with LLM reasoning. Its long-term goal is to make research assistance and problem formulation more transparent, evidence-based, and verifiable. The system must be able to identify missing evidence or requirements instead of presenting unsupported conclusions.

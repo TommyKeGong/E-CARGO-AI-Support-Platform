@@ -1,3 +1,5 @@
+**December 30 reconciliation update:** see the independently rebuilt [native qualification report](NATIVE_REQUALIFICATION_REPORT.md) and its observed receipt. The historical section below is preserved as the original candidate evidence.
+
 # Remote pilot runtime — local verification, 2026-12-24
 
 Base: `b01991bf9cc605e559b7c139715a72633c1fdc4d` (the previous dual-user fixed-callback TLS rehearsal). Development isolated on `work/mcp-remote-pilot-20261224`. No external MCP hostname, real auth provider, real user account, model, database or tunnel was used.

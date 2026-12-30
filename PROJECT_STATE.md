@@ -1,5 +1,29 @@
 # Project State ΓÇö Update After Every Session
 
+## Reconciled original protected remote pilot (December 30, separate branch)
+
+Reconciled six exact 38e422a files from verified bundle on separate
+remote-review branch based on 55166554 (first commit 11d73f1).
+Both original preimages matched; newer project state preserved.
+Original cloud path absent; known Windows checkouts and exact Library
+title lookup did not recover the later original native harness.
+New independent actual native PG16.16/vector0.8.7 + real TLS resource
+and mock issuer, canonical reserved DNS with test-local socket mapping,
+official MCP SDK2.4.1. Final 84 assertions, 38 SDK calls, 20 receipts,
+15 raw controls, 69 actual TLS introspection posts, two config CLI
+calls, 3 valid ordinary recipient items vs exact 2 remote IDs.
+Third denied before ranking/fetch/receipt; same-session grant, binding,
+transfer, exact content/version mismatch and reader/token revocation
+fail closed; direct database write and writable startup denied. No
+external DNS, real issuer/host, real papers/model, site or public
+listener. All test listeners/cluster stopped. Exact runtime unchanged.
+Selected regression: 138 tests +90 subtests, two config warnings;
+actual legacy managed-local 17 checks/20 SDK/10 receipts/45 TLS issuer
+POSTs and two real CLI starts, cleaned up. Scoped Ruff checks passed.
+Report: evaluation/mcp_remote_runtime/NATIVE_REQUALIFICATION_REPORT.md.
+Next: eligible actual host/issuer/OAuth registration/gateway permission,
+protected two-fictional-source pilot only; no production deployment.
+
 ## Cumulative integration and code-quality audit (December 30)
 
 Fresh Linux CPython3.12 offline exact-hash runtime/test dependency
