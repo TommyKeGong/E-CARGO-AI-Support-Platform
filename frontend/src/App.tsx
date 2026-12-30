@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { AssistantAvatar } from './AssistantAvatar'
+import { mcpOnboardingEnabled } from './mcp-onboarding/preview'
 import { ApiError, api } from './api'
 import type {
   AgentAskResponse,
@@ -217,6 +218,9 @@ export default function App() {
           <button className={view === 'chat' ? 'nav-item nav-item-active' : 'nav-item'} onClick={() => { setView('chat'); setSidebarOpen(false) }} type="button"><Icon name="chat" /><span>Research chat</span></button>
           <button className={view === 'library' ? 'nav-item nav-item-active' : 'nav-item'} onClick={() => { setView('library'); setSidebarOpen(false) }} type="button"><Icon name="library" /><span>Document library</span></button>
           <button className={view === 'sources' ? 'nav-item nav-item-active' : 'nav-item'} onClick={() => { setView('sources'); setSidebarOpen(false) }} type="button"><Icon name="sources" /><span>Source chunks</span></button>
+          {mcpOnboardingEnabled(import.meta.env.MODE, import.meta.env.VITE_MCP_ONBOARDING_PREVIEW) && (
+            <a className="nav-item" href="/connect-your-ai" target="_blank" rel="noopener noreferrer" aria-label="Connect your AI (opens setup preview in a new tab)"><Icon name="arrow-up-right" /><span>Connect your AI</span></a>
+          )}
         </nav>
 
         <div className="sidebar-section-title">Recent chats</div>

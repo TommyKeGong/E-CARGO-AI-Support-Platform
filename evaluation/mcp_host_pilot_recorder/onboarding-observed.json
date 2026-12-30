@@ -1,0 +1,21 @@
+{
+  "stage": "M22 source-only gated onboarding",
+  "lock_entries_verified_public_registry_and_integrity": 418,
+  "npm_ci_packages_added": 313,
+  "npm_scripts_run_on_install": false,
+  "lint": "pass",
+  "frontend_tests_passed": 53,
+  "frontend_tests_failed": 0,
+  "new_tests": 4,
+  "build_variants": {
+    "mcp_preview_flag_true": "onboarding chunk present",
+    "mcp_preview_flag_absent": "onboarding absent",
+    "default_flag_true": "onboarding absent",
+    "cloudflare_flag_true": "onboarding absent",
+    "cloudflare_both_flags_true": "Advisor demo/workspace present; onboarding absent"
+  },
+  "cloud_browser_attempt": "NOT_RUN: system wrapper target missing; official Playwright-pinned headless download HTTP403, stopped",
+  "live_site_changes": 0,
+  "api_model_calls": 0,
+  "real_documents_transferred": 0
+}

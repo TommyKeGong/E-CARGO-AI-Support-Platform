@@ -1,12 +1,22 @@
 import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import { previewRoute } from './advisor-preview-route'
+import { mcpOnboardingEnabled, isMcpOnboardingPath } from './mcp-onboarding/preview'
 import './styles.css'
 
 const root = createRoot(document.getElementById('root')!)
 const route = previewRoute(window.location.pathname)
 
-if (route !== null) {
+if (mcpOnboardingEnabled(import.meta.env.MODE, import.meta.env.VITE_MCP_ONBOARDING_PREVIEW) && isMcpOnboardingPath(window.location.pathname)) {
+  const Onboarding = lazy(() => import('./mcp-onboarding/Onboarding'))
+  root.render(
+    <StrictMode>
+      <Suspense fallback={<p role="status" className="p-6">Loading the setup guide…</p>}>
+        <Onboarding />
+      </Suspense>
+    </StrictMode>,
+  )
+} else if (route !== null) {
   if (import.meta.env.MODE === 'cloudflare' && import.meta.env.VITE_SYNTHETIC_ADVISOR_DEMO === 'true') {
     const Preview = route === 'workspace'
       ? lazy(() => import('./advisor-workspace/AdvisorWorkspaceShell'))

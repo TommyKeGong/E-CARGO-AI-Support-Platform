@@ -1,5 +1,17 @@
 # Project State ΓÇö Update After Every Session
 
+## Connect your AI frontend onboarding candidate (December 30)
+
+Separate static React route/sidebar link requires explicit mcp-preview
+mode and flag; default/Cloudflare (even with flag set) builds omit both.
+Uses actual local fictional Codex/SDK status and setup documentation,
+remote unavailable notice, no input or network API; preserves existing
+Research Copilot/Advisor release flags. Exact existing npm lock installed
+in isolated Linux, npm lint and 53 tests passed, five build variants
+verified, four new tests. Cloud browser binary absent and official
+headless download HTTP403; interactive verification separate, see
+docs/mcp-onboarding-preview.md. No production deployment.
+
 ## Educational host evaluation receipt extension (December 30)
 
 Reuses the old three-arm recorder and balanced order; optional per-question
