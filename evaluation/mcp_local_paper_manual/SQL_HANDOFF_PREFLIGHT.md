@@ -90,3 +90,33 @@ H1b operator harness to perform the pending actual SQL dry-run/apply
 and receipt/withdrawal confirmation. Do not connect to the user's
 existing DB or modify the site. Host account/issuer/HTTPS and actual
 scholarly source rights remain independent blockers.
+
+## Actual independent cloud PostgreSQL verification
+
+The public branch was separately cloned and the pinned core rebuilt from
+exact d2b119bb1884370b2359f0b859f37ff9f139ad2b using the existing pinned
+build tools. Linux pure wheel SHA f2565fad05b74f86754dea55845992d6f56f3f11d7c3b4ceb00dce46600b6a36
+differs from the previous Windows wheel archive; its runtime blobs and RECORD
+were independently verified against the Git snapshot. It was installed in
+a new isolated target, not into the existing environment. The actual
+PostgreSQL dialect scope query compiled successfully.
+
+The new run_sql_handoff_pg.py uses the existing disposable native cluster
+harness, no external DSN, with already installed PostgreSQL 16.16 and pgvector
+0.8.7. It exercises the exact fixture preflight, a dedicated format-2
+target/operator and restricted read-only role, independent reviewed catalog,
+empty DB, actual operator dry-run/apply with wrong-plan denial, two
+explicit grants, official MCP SDK in-process search/fetch backed by real SQL,
+wrong/unknown/old evidence IDs and unapproved recipient. The local host
+transfer grant is withdrawn; preflight refuses while the separate SQL release
+remains available, then an explicit SQL revoke plan/apply makes subsequent
+same-session search/fetch fail, and the unrelated source stays available.
+
+Actual result: 19 named checks, 5 real operator CLI invocations, 16 actual
+SDK calls, no model generation, final papers/chunks/releases/grants/vectors/
+events/tombstones/generation = 2/2/2/1/0/2/1/2. New cluster stopped.
+See sql-handoff-pg-receipt.json. No existing user database, Qwen/Docker,
+real scholarly text, cloud inference, production website or external endpoint.
+The two synthetic artifacts are not evidence of actual corpus ranking or
+real publisher authorization. There is no automatic bridge between live
+host grant withdrawal and SQL release; a separate operator explicitly revokes.

@@ -1,5 +1,26 @@
 # Project State ΓÇö Update After Every Session
 
+## Actual native SQL handoff verification (December 30)
+
+Independent cloud public branch b9df54d, pinned core rebuilt from exact
+d2b119 with audited runtime blobs; Linux wheel SHA f2565fad05b74f86754dea55845992d6f56f3f11d7c3b4ceb00dce46600b6a36.
+Existing isolated PG16.16/pgvector0.8.7 binaries used in fresh disposable
+loopback cluster only. 19 named checks, 5 actual operator CLI (dry-run,
+wrong-plan refusal, apply, revoke dry-run/apply), 16 official SDK
+calls backed by actual scoped SQL; exact text and locator parity against
+fixed fictional host while new canonical ID/edition are distinct. Two
+explicit grants from empty state, wrong principal and old/unknown IDs denied.
+Host withdrawal denies future handoff but SQL independent grant remains
+until explicit SQL revoke, then same-session search/fetch denied, second
+source remains available. Final papers/chunks/releases/grants/vectors/
+events/tombs/generation 2/2/2/1/0/2/1/2. Cluster stopped. No model,
+real papers, user Windows DB, public remote host or production changes.
+See evaluation/mcp_local_paper_manual/run_sql_handoff_pg.py and
+sql-handoff-pg-receipt.json. The 20-source L1 catalog cap still prevents
+blind migration of 26-document historical corpus. Next actual value:
+operator review/source rights, scoped release/catalog planning and
+real host authorization; SQL bridge validated on synthetic data only.
+
 ## Local manifest to SQL evidence preflight (December 30)
 
 Continued from 468d501. Existing H1b/L1/L3 lifecycle and prior actual
