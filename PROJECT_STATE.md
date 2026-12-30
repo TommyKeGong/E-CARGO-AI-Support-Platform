@@ -1,5 +1,51 @@
 # Project State ΓÇö Update After Every Session
 
+## Fictional-only local starter end-to-end workflow (December 30)
+
+Continued from d23571d. Added fictional_pdf.py and reviewed_starter.py,
+reusing the operator CLI, local-only manifest repository, installed wheel
+EvidenceService and official MCP SDK. The original two-excerpt launcher,
+real materials, ordinary host registration and production site stay unchanged.
+
+- The create command exclusively creates an unused local directory and
+  deterministic fictional PDFs, manifest and explicitly empty grants.
+  Three PDFs contain five candidate spans and three eligible local-display
+  candidates; no grant is created automatically. Two independent Windows
+  CLI builds matched all file bytes with the pinned pypdf runtime. The
+  fixture manifest SHA-256 is
+  04cb249a9679efd645ffea78ce4c93098b030b2eb419b5e8bc10f158229cf1f2.
+- Manual search/fetch accept only these exact fictional manifest bytes
+  and explicit manifest confirmation; real/custom manifests are rejected.
+  The current grant file and source editions are rechecked. Search and
+  fetch are actual in-process SDK operations; human-friendly output and
+  optional JSON provide explicit no-hit/denial guidance and exact physical
+  page, locator, source and excerpt digests. No generated academic answer,
+  general host access or external transfer.
+- The actual subprocess workflow creates an empty kit, inspects, plans
+  without writing, applies explicit grants, searches/fetches fictional
+  evidence on physical pages 1 and 2, denies unapproved/unknown material,
+  withdraws, denies old fetch and stale approval, checks unaffected
+  grants, then clears explicitly. Tampered manifest/PDF, invalid grants,
+  bad confirmation/arguments, existing-directory no-overwrite and
+  human-readable output controls passed. Temporary fixture files were
+  removed through the test's owned temporary-directory lifecycle.
+- Windows Python 3.12.16, MCP 2.4.1, pypdf 6.21.4. Initial new suite
+  passed 5/5 in 79.908 s. Final combined suite passed 45/45 in 136.164 s
+  (5 starter, 14 operator, 11 manifest and 15 controller tests). The
+  starter involved 47 actual CLI subprocess commands and recorded 15
+  actual SDK tool calls in JSON receipts; two text-mode results were
+  additionally checked. Prior operator tests include 34 CLI subprocesses.
+  The final formatting adjustment was checked AST-identical.
+- No Qwen, Docker, network listener, original research PDF, DB or actual
+  host integration was invoked. This is fictional local operator/user
+  workflow acceptance, not remote MCP or academic generation quality.
+
+Next: connect the reviewed manifest and grant flow to a separate offline
+QA-controller candidate using fictional evidence and fake/synthetic
+generation under the same provenance guards; make its model-independent
+wiring testable before any actual Qwen/container trial or expansion of
+real reviewed sources. Do not replace the existing two-excerpt launcher.
+
 ## Operator-reviewed local grant CLI (December 30)
 
 Continued from f3395d5. Added reviewed_grants.py and test_reviewed_grants.py

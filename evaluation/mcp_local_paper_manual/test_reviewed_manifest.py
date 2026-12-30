@@ -10,8 +10,7 @@ from unittest.mock import patch
 from ecargo_evidence_local.mcp_adapter import make_server
 from ecargo_evidence_local.service import Evidence, EvidenceService, MemoryRepository
 from mcp import Client
-from pypdf import PdfWriter
-from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+from fictional_pdf import write_pdf
 
 from reviewed_manifest import (
     FORMAT,
@@ -23,25 +22,6 @@ from reviewed_manifest import (
     read_local,
     sha,
 )
-
-
-def write_pdf(path, pages):
-    writer = PdfWriter()
-    for text in pages:
-        page = writer.add_blank_page(width=300, height=300)
-        font = DictionaryObject({
-            NameObject("/Type"): NameObject("/Font"),
-            NameObject("/Subtype"): NameObject("/Type1"),
-            NameObject("/BaseFont"): NameObject("/Helvetica"),
-        })
-        page[NameObject("/Resources")] = DictionaryObject({
-            NameObject("/Font"): DictionaryObject({NameObject("/F1"): writer._add_object(font)})
-        })
-        stream = DecodedStreamObject()
-        stream.set_data(f"BT /F1 12 Tf 30 250 Td ({text}) Tj ET".encode("ascii"))
-        page[NameObject("/Contents")] = writer._add_object(stream)
-    with path.open("wb") as file:
-        writer.write(file)
 
 
 class Fixture:

@@ -243,3 +243,81 @@ receipts and failure behavior:
 
 No installed launcher, live website, regular Codex setup or real document
 permission has been changed.
+
+### Reproducible fictional starter: complete operator-to-retrieval workflow
+
+This independent starter is a safe, model-free way to try the reviewed
+manifest workflow with fabricated material. It does not connect to the
+actual research corpus or the installed two-excerpt launcher. The manual
+search/fetch commands accept only the exact generated fictional manifest,
+not an arbitrary PDF collection. All DOIs/links are fictional and must not
+be used as literature references.
+
+Use the dedicated Python 3.12 environment with the pinned local wheel,
+MCP 2.4.1 and pypdf 6.21.4. From this directory on Windows PowerShell,
+choose an unused absolute local folder under an existing trusted parent:
+
+    $kit = Join-Path $env:TEMP "ecargo-fictional-starter"
+    python -B reviewed_starter.py create --kit $kit
+
+This exclusively creates documents/alder.pdf, documents/birch.pdf,
+documents/cedar.pdf, manifest.json and grants.json. The writer uses fixed
+fictional ASCII text and metadata; two independent Windows builds match
+byte-for-byte with the pinned runtime. There are three PDFs and five
+candidate spans, but only three are local-display candidates. The initial
+grant ID list is empty. Existing folders are never overwritten; if creation
+is interrupted, use a new unused folder rather than overwriting the partial kit.
+
+Inspect the manifest without reading source bodies:
+
+    python -B reviewed_grants.py inspect --manifest (Join-Path $kit "manifest.json")
+
+Copy the exact manifest_confirmation after reviewing the fictional metadata
+and choose an actual ID from local_display_candidates for the desired
+source/page. Set variables to those values (do not treat the digest as
+automatic consent):
+
+    $confirm = "LOCAL-MANIFEST-ONLY:PASTE_REVIEWED_DIGEST"
+    $id = "PASTE_REVIEWED_EVIDENCE_ID"
+
+Before a grant, searching returns no approved evidence; direct fetch is
+also denied:
+
+    python -B reviewed_starter.py search --kit $kit --manifest-confirmation $confirm --query amber
+
+Dry-run and approve only the chosen evidence:
+
+    python -B reviewed_grants.py plan --manifest (Join-Path $kit "manifest.json") --source-directory (Join-Path $kit "documents") --grants (Join-Path $kit "grants.json") --manifest-confirmation $confirm --action set --id $id
+
+Review added/withdrawn IDs and the metadata-only plan receipt. Copy its
+plan_confirmation and repeat the exact selection with apply:
+
+    $plan = "LOCAL-GRANT-PLAN:PASTE_REVIEWED_PLAN_DIGEST"
+    python -B reviewed_grants.py apply --manifest (Join-Path $kit "manifest.json") --source-directory (Join-Path $kit "documents") --grants (Join-Path $kit "grants.json") --manifest-confirmation $confirm --action set --id $id --confirm-plan $plan
+
+Now search the relevant fictional term (amber, oak, or violet), then fetch the
+returned exact ID. If a different source was granted, search amber can
+correctly remain empty. The tool result includes real checked fictional
+provenance: PDF physical page, locator, excerpt and edition SHA-256.
+
+    python -B reviewed_starter.py search --kit $kit --manifest-confirmation $confirm --query amber
+    python -B reviewed_starter.py fetch --kit $kit --manifest-confirmation $confirm --id $id
+
+Add --json for local machine-readable receipts. Manual text output is
+intentionally plain and identifies the excerpt as fictional, not AI-generated.
+
+To withdraw, perform another plan with --action withdraw --id $id, review
+the new receipt and then apply with that exact confirmation and selection.
+Fetching the old ID after withdrawal is denied, and other granted IDs
+remain available. To remove every grant, plan then apply --action set
+--clear (no IDs). Previously returned text cannot be recalled.
+
+The CLI uses only the existing local EvidenceService and actual MCP SDK
+in-process calls. It creates no network listener, Codex registration,
+external model call, real research corpus, or general host access. The
+starter tests perform the full operation through actual subprocess
+commands in fresh temporary directories, including corrupt or changed
+files, empty/unknown/withdrawn IDs, same-plan stale rejection, and the
+second physical page citation.
+
+    python -B -m unittest -v test_reviewed_starter test_reviewed_grants test_reviewed_manifest test_codex_qa
