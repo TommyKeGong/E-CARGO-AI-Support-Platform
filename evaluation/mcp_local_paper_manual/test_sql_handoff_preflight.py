@@ -9,13 +9,14 @@ from pathlib import Path
 
 from app.evidence.approval_catalog import CC0, ApprovalCatalog
 from app.evidence.approval_input import ReviewedLoader
-from app.evidence.operator_input import canonical, parse_request, sha
+from app.evidence.operator_input import WIDE_REVIEW_PROFILE, canonical, parse_request, sha
 from app.evidence.service import EvidenceService, MemoryRepository, Release
 
 from reviewed_host_stdio import PRINCIPAL, ReviewedHostRepository, create, fixture, manifest_token, plan, apply
 from ecargo_evidence_local.service import EvidenceService as HostEvidenceService
 from test_reviewed_manifest import Fixture
 from reviewed_manifest import confirmation
+from sql_handoff_preflight import crosswalk
 
 ROOT = Path(__file__).resolve().parents[2]
 DEPLOYMENT = "b46d0dba-47dc-4d47-98eb-9fd20d4911d6"
@@ -101,12 +102,14 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual(p.returncode, 0 if good else 1, p.stdout)
         return json.loads(p.stdout)
 
-    def preflight(self, ids=None, good=True, extras=()):
+    def preflight(self, ids=None, good=True, extras=(), overrides=()):
         args = ["fictional-preflight","--kit",self.kit,"--manifest-confirmation",self.token,
                 "--fictional-host-transfer","--catalog",self.catalog,"--catalog-sha",self.catalog_sha,
                 "--artifact-dir",self.artifacts,"--deployment",DEPLOYMENT,"--principal","one",
                 "--allowed-principal","one","--allowed-principal","two",
                 "--request",self.request,"--request-sha",self.request_sha]
+        for flag,value in overrides:
+            args[args.index(flag)+1]=value
         for item in self.ids if ids is None else ids:
             args += ["--host-id",item]
         return self.cli(args+list(extras),good=good)
@@ -156,8 +159,8 @@ class BridgeTests(unittest.TestCase):
     def test_local_kit_cannot_be_external(self):
         path=self.root/"local"
         path.mkdir()
-        local=Fixture(path)
-        result=self.preflight(extras=("--kit",path),good=False)
+        Fixture(path)
+        result=self.preflight(overrides=(("--kit",path),),good=False)
         self.assertEqual(result["sql_grants_created"],0)
 
     def test_revoked_host_grant_rejects_even_valid_sql_review(self):
@@ -172,9 +175,13 @@ class BridgeTests(unittest.TestCase):
                     [self.ids[0],self.ids[0]]):
             self.assertEqual(self.preflight(ids,good=False)["status"],"REFUSED")
 
+    def test_repeated_identical_approval_argument_is_refused(self):
+        result=self.preflight(good=False,extras=("--request-sha",self.request_sha))
+        self.assertEqual(result["status"],"REFUSED")
+
     def test_wrong_request_and_catalog_digests(self):
-        self.assertEqual(self.preflight(good=False,extras=("--request-sha","0"*64))["status"],"REFUSED")
-        self.assertEqual(self.preflight(good=False,extras=("--catalog-sha","0"*64))["status"],"REFUSED")
+        self.assertEqual(self.preflight(good=False,overrides=(("--request-sha","0"*64),))["status"],"REFUSED")
+        self.assertEqual(self.preflight(good=False,overrides=(("--catalog-sha","0"*64),))["status"],"REFUSED")
 
     def test_wrong_recipient_and_policy(self):
         self.req["add"][0]["principals"]=["two"]
@@ -191,6 +198,16 @@ class BridgeTests(unittest.TestCase):
         (self.artifacts/"maple.txt").write_bytes(self.rows["maple"].text.encode())
         (self.kit/"documents"/"maple.pdf").write_bytes(b"not the approved fictional PDF")
         self.preflight(good=False)
+
+    def test_wide_profile_cannot_be_misreported_as_legacy_preflight(self):
+        doc={**self.doc,"format":2,"review_profile":WIDE_REVIEW_PROFILE}
+        self.catalog.write_bytes(canonical(doc))
+        digest=sha(self.catalog.read_bytes())
+        catalog=ApprovalCatalog(self.catalog,self.artifacts,digest,DEPLOYMENT,ALLOWED,
+                                review_profile=WIDE_REVIEW_PROFILE)
+        with self.assertRaisesRegex(ValueError,"legacy reviewed profile"):
+            crosswalk(self.repo,catalog,DEPLOYMENT,self.request,self.request_sha,
+                      "one",ALLOWED,self.ids)
 
     def test_unknown_catalog_source_and_excerpt(self):
         self.req["add"][0]["approval_id"]="unknown"

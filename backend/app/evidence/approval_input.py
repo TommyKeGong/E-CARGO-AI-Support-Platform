@@ -47,8 +47,9 @@ class ReviewedLoader:
             "authority_sha": item.authority_sha,
         }
         if self.catalog.review_profile:
-            approval.update(review_profile=self.catalog.review_profile,
-                            source_limit=self.catalog.source_limit)
+            approval.update(
+                review_profile=self.catalog.review_profile, source_limit=self.catalog.source_limit
+            )
         return Excerpt(
             evidence,
             item.artifact_sha,

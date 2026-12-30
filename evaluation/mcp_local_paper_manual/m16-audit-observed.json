@@ -1,0 +1,89 @@
+{
+  "audited_pre_fix_head": "ba5661f38a493916c79afb09bfeb337277c8c263",
+  "baseline": "da5afc9abb062eaf6a17812cf612527b3e21ecf1",
+  "external_transfer_real_data": false,
+  "fresh_dependency_install": {
+    "all_matched_public_release_hash_and_size": true,
+    "core_source_commit": "d2b119bb1884370b2359f0b859f37ff9f139ad2b",
+    "hash_enforced_offline_install": true,
+    "local_core_archive_sha256": "f2565fad05b74f86754dea55845992d6f56f3f11d7c3b4ceb00dce46600b6a36",
+    "pip_check": "pass",
+    "pypi_runtime_wheels": 33,
+    "pypi_test_wheels": 6,
+    "python": "3.12.16",
+    "runtime_bytes": 20645868,
+    "test_bytes": 12910391,
+    "yanked": 0
+  },
+  "historical_portable": {
+    "bytes": 94740,
+    "filename": "ecargo-reviewed-fictional-host-v1-9bfbc34f28c8.zip",
+    "rebuilt": false,
+    "sha256": "dfe2b7cab1bd56ec720b6a2f760ca2158d85c355b0ba9bed245ad0362248487a",
+    "source_commit": "9bfbc34f28c87486fe3583448a329748d9af76f5"
+  },
+  "lint": {
+    "backend_configured_ruff_and_format": "pass",
+    "backend_files": 7,
+    "evaluation_f_class": "pass",
+    "style_only_remaining": {
+      "E501": 92,
+      "E701": 9,
+      "E713": 1,
+      "E731": 1,
+      "I001": 17
+    },
+    "would_reformat_evaluation_files": 38
+  },
+  "native_sql": {
+    "clusters_stopped": true,
+    "m13": {
+      "checks": 19,
+      "cli_calls": 5,
+      "sdk_calls": 16
+    },
+    "m15": {
+      "checks": 37,
+      "cli_calls": 19,
+      "fictional_catalog_sources": 26,
+      "sdk_calls": 114
+    },
+    "pgvector": "0.8.7",
+    "postgres": "16.16"
+  },
+  "production_changes": false,
+  "public_tree_audit": {
+    "candidate_added_document_or_model_or_binary_archive": 0,
+    "candidate_added_secret_pattern_hits": 0,
+    "note": "limited pattern/schema scan; not a vulnerability, legal or full history audit",
+    "preexisting_tracked_csv": 25,
+    "tracked_json_checked_text_field_over_200_chars": 0
+  },
+  "real_model_calls": 0,
+  "real_paper_reads": 0,
+  "regression": {
+    "passed": 305,
+    "receipt_sha256": "a32473f6f8014db61cf8453b381ae72ec43da75e102d86a5979f2d04c5fb2f82",
+    "scope_groups": 13,
+    "skipped": 1,
+    "subtests": 130,
+    "test_cases": 306,
+    "warnings": 2
+  },
+  "remote_bundle_review": {
+    "actual_remote_deployment": false,
+    "bytes": 15309,
+    "commit": "38e422a9789318849b1a5ab6f29403e8f061042b",
+    "focused_tests_passed": 7,
+    "later_native_harness_in_bundle": false,
+    "prerequisite": "b01991bf9cc605e559b7c139715a72633c1fdc4d",
+    "separate_checkout": true,
+    "sha256": "98a2394a82c7419c5e354e2da1fb7e63d391d12cbc6687c642e7e724522aba91"
+  },
+  "schema": "ecargo-mcp-nightly-audit-v1",
+  "targeted_fixes": [
+    "Reject ambiguous, duplicated, malformed HTTP response-length and transfer framing",
+    "Reject duplicate or abbreviated scalar SQL handoff command options",
+    "Reject candidate-reviewed-32 catalog in legacy-only handoff"
+  ]
+}

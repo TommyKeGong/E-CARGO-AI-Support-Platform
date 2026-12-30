@@ -86,8 +86,14 @@ class CatalogEntry:
 
 class ApprovalCatalog:
     def __init__(
-        self, path: Path, pdf_dir: Path, approved_sha: str, deployment: str,
-        allowed: frozenset[str], *, review_profile: str | None = None,
+        self,
+        path: Path,
+        pdf_dir: Path,
+        approved_sha: str,
+        deployment: str,
+        allowed: frozenset[str],
+        *,
+        review_profile: str | None = None,
     ):
         raw, actual = read_object(path, 524288)
         if actual != hexhash(approved_sha):
@@ -259,7 +265,8 @@ class ApprovalCatalog:
                             source["license_evidence"],
                             source["recipients"],
                             excerpt,
-                        ] + ([review_profile, self.source_limit] if review_profile else [])
+                        ]
+                        + ([review_profile, self.source_limit] if review_profile else [])
                     )
                 )
                 self.entries[index] = CatalogEntry(

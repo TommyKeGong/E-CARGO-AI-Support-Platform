@@ -247,7 +247,7 @@ def run(args):
                   not rotation_plan.exists() and a.counts()==expected_a)
             rot["retire"]=list(a.ids.values())
             write(rotation_request,rot)
-            approved_rotation=a.rotate("dry-run",new_target,rotation_catalog,rotation_sha,rotation_request,rotation_plan)["plan_sha"]
+            a.rotate("dry-run",new_target,rotation_catalog,rotation_sha,rotation_request,rotation_plan)["plan_sha"]
             recorded_rotation=json.loads(rotation_plan.read_bytes())
             check("rotation-plan-computed-retire-exact-20",
                   set(recorded_rotation["diff"]["retire"])==set(a.ids.values()))

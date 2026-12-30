@@ -1,5 +1,25 @@
 # Project State ΓÇö Update After Every Session
 
+## Cumulative integration and code-quality audit (December 30)
+
+Fresh Linux CPython3.12 offline exact-hash runtime/test dependency
+installation, pip check, 124 core tests +27 subtests, 80 evaluation
+tests +103 subtests (one AF_UNIX sandbox skip), 101 local tests. Direct clean runner repeated all 13 groups: 305 passed,
+1 skip, 130 subtests; no duplicate test runs counted.
+Native disposable PG16.16+vector0.8.7 M13 and M15 repeat passed
+19 checks/5 CLI/16 SDK and 37 checks/19 CLI/114 SDK; all clusters stopped.
+Concrete fixes: ambiguous/duplicate/invalid local model HTTP framing,
+repeated or abbreviated SQL handoff review options, and candidate-profile
+misclassification in legacy crosswalk. Backend scoped lint/format
+passed; evaluation F-class checks passed, residual style only.
+Independently verified 38e422a remote bundle and seven fixture tests
+in separate checkout; later native harness changes not in bundle.
+No remote integration/real host or production claims. Historical
+portable artifact remains frozen; current source is not installed.
+See docs/mcp-nightly-candidate-20261230.md and M16 aggregate receipts.
+Next reconcile exact earlier remote runtime/harness before building
+anything duplicate; actual host/issuer/DNS/permissions remain gated.
+
 ## Explicit candidate 32-source SQL review profile (December 30)
 
 Implemented separately provisioned target format3/catalog format2 with

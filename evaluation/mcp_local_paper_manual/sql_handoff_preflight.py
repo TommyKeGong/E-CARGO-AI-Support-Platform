@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from app.evidence.approval_catalog import ApprovalCatalog
@@ -51,6 +52,7 @@ def crosswalk(repo, catalog, deployment, request_path, request_sha, principal, a
     """Fixed fictional host fixture only, with two separately reviewed scopes."""
     require(principal in allowed and token(principal) == principal, "Unknown SQL recipient")
     require(isinstance(repo, ReviewedHostRepository), "Only fixed fictional host accepted")
+    require(catalog.review_profile is None, "This handoff accepts only the legacy reviewed profile")
     require(all(x.source_type == "synthetic-text" and
                 x.source_key in {"reviewed-synthetic-"+r.source for r in repo.rows.values()}
                 for x in catalog.entries.values()), "Fixed fictional catalog only")
@@ -120,14 +122,14 @@ def crosswalk(repo, catalog, deployment, request_path, request_sha, principal, a
     }
 
 
-def main():
+def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     sub = p.add_subparsers(dest="mode", required=True)
-    q = sub.add_parser("local-hold")
+    q = sub.add_parser("local-hold", allow_abbrev=False)
     q.add_argument("--manifest", type=Path, required=True)
     q.add_argument("--grants", type=Path, required=True)
     q.add_argument("--manifest-confirmation", required=True)
-    q = sub.add_parser("fictional-preflight")
+    q = sub.add_parser("fictional-preflight", allow_abbrev=False)
     q.add_argument("--kit", type=Path, required=True)
     q.add_argument("--manifest-confirmation", required=True)
     q.add_argument("--fictional-host-transfer", action="store_true", required=True)
@@ -140,7 +142,17 @@ def main():
     q.add_argument("--request", type=Path, required=True)
     q.add_argument("--request-sha", required=True)
     q.add_argument("--host-id", action="append", required=True)
-    a = p.parse_args()
+    argv = list(sys.argv[1:] if argv is None else argv)
+    seen = set()
+    for value in argv:
+        option = value.split("=", 1)[0]
+        if option.startswith("--") and option not in ("--allowed-principal", "--host-id"):
+            if option in seen:
+                print(json.dumps({"status": "REFUSED", "sql_grants_created": 0,
+                                  "release_authority": False}, sort_keys=True))
+                return 1
+            seen.add(option)
+    a = p.parse_args(argv)
     try:
         if a.mode == "local-hold":
             result = local_hold(a.manifest, a.grants, a.manifest_confirmation)

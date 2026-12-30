@@ -1,0 +1,121 @@
+{
+  "fictional_only": true,
+  "groups": [
+    {
+      "group": "backend/tests_mcp",
+      "skipped": 0,
+      "status": "passed",
+      "subtests": 27,
+      "tests": 124,
+      "warnings": 2
+    },
+    {
+      "group": "mcp_capacity",
+      "skipped": 0,
+      "status": "passed",
+      "subtests": 0,
+      "tests": 1,
+      "warnings": 0
+    },
+    {
+      "group": "mcp_ingress_contract",
+      "skipped": 1,
+      "status": "passed",
+      "subtests": 0,
+      "tests": 4,
+      "warnings": 0
+    },
+    {
+      "group": "mcp_legacy_admission",
+      "skipped": 0,
+      "status": "passed",
+      "subtests": 15,
+      "tests": 4,
+      "warnings": 0
+    },
+    {
+      "group": "mcp_listing_locations",
+      "skipped": 0,
+      "status": "passed",
+      "subtests": 0,
+      "tests": 13,
+      "warnings": 0
+    },
+    {
+      "group": "mcp_managed_admission",
+      "skipped": 0,
+      "status": "passed",
+      "subtests": 0,
+      "tests": 1,
+      "warnings": 0
+    },
+    {
+      "group": "mcp_managed_issuer",
+      "skipped": 0,
+      "status": "passed",
+      "subtests": 0,
+      "tests": 2,
+      "warnings": 0
+    },
+    {
+      "group": "mcp_managed_runtime",
+      "skipped": 0,
+      "status": "passed",
+      "subtests": 43,
+      "tests": 7,
+      "warnings": 0
+    },
+    {
+      "group": "mcp_pack_export",
+      "skipped": 0,
+      "status": "passed",
+      "subtests": 0,
+      "tests": 11,
+      "warnings": 0
+    },
+    {
+      "group": "mcp_review_draft",
+      "skipped": 0,
+      "status": "passed",
+      "subtests": 0,
+      "tests": 13,
+      "warnings": 0
+    },
+    {
+      "group": "mcp_public_source_review",
+      "skipped": 0,
+      "status": "passed",
+      "subtests": 0,
+      "tests": 7,
+      "warnings": 0
+    },
+    {
+      "group": "mcp_remote_pilot_audit",
+      "skipped": 0,
+      "status": "passed",
+      "subtests": 45,
+      "tests": 18,
+      "warnings": 0
+    },
+    {
+      "group": "local-nightly",
+      "skipped": 0,
+      "status": "passed",
+      "subtests": 0,
+      "tests": 101,
+      "warnings": 0
+    }
+  ],
+  "model_calls": 0,
+  "production_db_calls": 0,
+  "runtime": {
+    "SQLAlchemy": "2.1.10",
+    "ecargo-evidence-local": "1.0.0+git.d2b119bb1884",
+    "mcp": "2.4.1",
+    "pypdf": "6.21.4",
+    "pytest": "9.0.2",
+    "ruff": "0.14.14"
+  },
+  "scope": "full",
+  "status": "passed"
+}

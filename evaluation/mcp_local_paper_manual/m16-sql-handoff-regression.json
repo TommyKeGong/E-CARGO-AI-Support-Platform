@@ -1,0 +1,42 @@
+{
+  "checks": [
+    "crosswalk-matches-but-distinct-identities",
+    "empty-scoped-sql-state",
+    "dry-run-nonmutating",
+    "wrong-plan-digest-nonmutating",
+    "two-explicit-releases-and-grants",
+    "sql-search-copper clips",
+    "sql-exact-text-locator-copper clips",
+    "sql-other-principal-no-match-copper clips",
+    "sql-search-silver tabs",
+    "sql-exact-text-locator-silver tabs",
+    "sql-other-principal-no-match-silver tabs",
+    "sql-unknown-no-match",
+    "host-withdrawal-denies-host-fetch",
+    "withdrawn-source-denies-future-preflight",
+    "independent-sql-grant-still-active",
+    "revoke-plan-nonmutating",
+    "revoked-on-next-sql-call",
+    "separate-sql-source-remains-readable",
+    "revoke-changes-only-one-grant"
+  ],
+  "cli_calls": 5,
+  "cluster_stopped": true,
+  "external_service": false,
+  "fictional_only": true,
+  "final_table_counts": [
+    2,
+    2,
+    2,
+    1,
+    0,
+    2,
+    1,
+    2
+  ],
+  "model_calls": 0,
+  "pgvector_version": "0.8.7",
+  "postgres_version": "16.16",
+  "sdk_calls": 16,
+  "status": "passed"
+}

@@ -16,8 +16,17 @@ from .approval_history import (
     scope_key,
 )
 from .approval_input import evidence_for_entry
-from .operator_input import (WIDE_REVIEW_SOURCE_LIMIT, Request, canonical, exact_dict,
-                             hexhash, principals, sha, token, uid)
+from .operator_input import (
+    WIDE_REVIEW_SOURCE_LIMIT,
+    Request,
+    canonical,
+    exact_dict,
+    hexhash,
+    principals,
+    sha,
+    token,
+    uid,
+)
 from .operator_runtime import (
     TABLES,
     assert_target,
@@ -318,8 +327,11 @@ def plan_rotation(conn, old_target, new_target, old_catalog, new_catalog, rotati
         "expires": now + 300,
         "snapshot_sha": snapshot(conn, marker),
         "diff": diff,
-    } | ({"review_profile":old_target.review_profile, "source_limit":WIDE_REVIEW_SOURCE_LIMIT}
-         if old_target.review_profile else {})
+    } | (
+        {"review_profile": old_target.review_profile, "source_limit": WIDE_REVIEW_SOURCE_LIMIT}
+        if old_target.review_profile
+        else {}
+    )
 
 
 def apply_rotation(
@@ -394,8 +406,11 @@ def apply_rotation(
             )
         },
         "diff": fresh["diff"],
-    } | ({"review_profile":old_target.review_profile, "source_limit":WIDE_REVIEW_SOURCE_LIMIT}
-         if old_target.review_profile else {})
+    } | (
+        {"review_profile": old_target.review_profile, "source_limit": WIDE_REVIEW_SOURCE_LIMIT}
+        if old_target.review_profile
+        else {}
+    )
     conn.execute(
         insert(events).values(
             operation=rotation.operation,

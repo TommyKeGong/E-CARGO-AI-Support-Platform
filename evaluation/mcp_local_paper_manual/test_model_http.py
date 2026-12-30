@@ -47,7 +47,10 @@ class Stub(http.server.BaseHTTPRequestHandler):
         body = server.respond(request) if server.respond is not None else server.payload
         self.send_response(server.status)
         self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(body) + server.length_delta))
+        self.send_header("Content-Length", str(len(body) + server.length_delta)
+                         if server.content_length is None else server.content_length)
+        for name, value in server.extra_headers:
+            self.send_header(name, value)
         self.send_header("Connection", "close")
         self.end_headers()
         try:
@@ -58,7 +61,8 @@ class Stub(http.server.BaseHTTPRequestHandler):
 
 
 @contextmanager
-def stub(*, response=GOOD, raw=None, status=200, hang=False, length_delta=0, respond=None):
+def stub(*, response=GOOD, raw=None, status=200, hang=False, length_delta=0, respond=None,
+         content_length=None, extra_headers=()):
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Stub)
     server.requests = []
     server.entered = threading.Event()
@@ -68,6 +72,8 @@ def stub(*, response=GOOD, raw=None, status=200, hang=False, length_delta=0, res
     server.hang = hang
     server.length_delta = length_delta
     server.respond = respond
+    server.content_length = content_length
+    server.extra_headers = extra_headers
     thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": .03})
     thread.start()
     try:
@@ -114,6 +120,20 @@ class ModelHTTPTests(unittest.IsolatedAsyncioTestCase):
             with self.subTest(case=list(case)):
                 with stub(**case) as server:
                     with self.assertRaises((ValueError, OSError)):
+                        await qa.structured(MESSAGES, SCHEMA, 10, timeout=2)
+                    self.assertEqual(len(server.requests), 1)
+
+    async def test_ambiguous_response_framing_is_rejected(self):
+        cases = [
+            {"extra_headers": [("Content-Length", str(len(json.dumps(GOOD).encode())))]},
+            {"extra_headers": [("Transfer-Encoding", "chunked")]},
+            {"content_length": "invalid"},
+            {"content_length": "1, 2"},
+        ]
+        for case in cases:
+            with self.subTest(case=case):
+                with stub(**case) as server:
+                    with self.assertRaises(ValueError):
                         await qa.structured(MESSAGES, SCHEMA, 10, timeout=2)
                     self.assertEqual(len(server.requests), 1)
 

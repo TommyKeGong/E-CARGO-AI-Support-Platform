@@ -134,6 +134,17 @@ def model_request(path, body=None, timeout=120, *, request_socket=None):
         response = connection.getresponse()
         if response.status != 200:
             raise ValueError(f"Local inference endpoint returned HTTP {response.status}")
+        lengths = response.headers.get_all("Content-Length") or []
+        encodings = response.headers.get_all("Transfer-Encoding") or []
+        if len(lengths) > 1 or len(encodings) > 1 or (lengths and encodings):
+            raise ValueError("Ambiguous local inference HTTP framing")
+        if lengths and (
+            not re.fullmatch(r"[0-9]{1,10}", lengths[0].strip())
+            or response.length != int(lengths[0])
+        ):
+            raise ValueError("Malformed local inference content length")
+        if encodings and encodings[0].strip().lower() != "chunked":
+            raise ValueError("Unsupported local inference transfer encoding")
         if response.length is not None and response.length > 262144:
             raise ValueError("Local inference response exceeded its limit")
         payload = response.read(262145)
