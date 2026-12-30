@@ -1,0 +1,14 @@
+@echo off
+setlocal DisableDelayedExpansion
+set "PY=@PYTHON@"
+set "BUNDLE=@BUNDLE@"
+if not exist "%PY%" (
+  echo Fixed candidate Python not found. See README.
+  pause
+  exit /b 1
+)
+"%PY%" -E -s -B "%~dp0guided_fixed_trial.py" --bundle "%BUNDLE%" --kit "%~dp0Guided Fictional Fixture" --config-output "%~dp0Codex-Fictional-MCP.toml" --action menu
+set "RESULT=%ERRORLEVEL%"
+echo.
+pause
+exit /b %RESULT%

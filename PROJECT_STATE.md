@@ -1,5 +1,17 @@
 # Project State ΓÇö Update After Every Session
 
+## Guided fixed Windows MCP trial (December 30)
+
+Separate double-click convenience launcher for M26 pinned archive/source
+b8c847c and installed exact candidate, no archive rebuild or global host
+configuration. Verify all source files on each action, create empty
+fictional kit, explicit APPROVE FICTIONAL for three eligible IDs, config
+export, optional separate RUN SMOKE; safe resume and WITHDRAW ALL.
+Actual Windows 13 direct CLI processes + 4 CMD menu processes, 13 controls
+and 7 official local SDK tool calls, all passed. RAM 5.026→4.992 GiB.
+No real paper, model, provider or host registration. See
+evaluation/mcp_local_paper_manual/GUIDED_FIXED_TRIAL.md.
+
 ## Fixed Windows portable MCP candidate (December 30)
 
 Frozen source b8c847c, two deterministic builds 135912-byte ZIP SHA
