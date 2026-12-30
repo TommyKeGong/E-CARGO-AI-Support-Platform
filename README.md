@@ -28,6 +28,8 @@ The next development track exposes authorized E-CARGO literature through a read-
 
 - **New protected remote operator kit:** [MRRemote1 frozen wheel and manual Linux package](packaging/mcp_server/MRRemotePilotWheel1.md). Fresh offline install and actual protected two-fictional-source native SQL/TLS/official SDK passed; independent eligibility, issuer and public gateway remain unverified. No website deployment.
 
+- **Installed OAuth end-to-end:** [official SDK through the protected remote package](evaluation/mcp_remote_runtime/OAUTH_INSTALLED_REPORT.md) verifies fictional discovery, PKCE, consent, recipient SQL search/fetch, token rotation/revoke and exact receipt. Real host remains unverified; [next actual connection decisions (中文)](docs/mcp-actual-connection-checklist.zh.md).
+
 ## Project vision
 
 The platform is intended to support E-CARGO learning and academic research, help new users explore where E-CARGO may fit real problems, and connect domain knowledge with LLM reasoning. Its long-term goal is to make research assistance and problem formulation more transparent, evidence-based, and verifiable. The system must be able to identify missing evidence or requirements instead of presenting unsupported conclusions.

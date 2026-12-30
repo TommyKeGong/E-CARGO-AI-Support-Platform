@@ -1,5 +1,27 @@
 # Project State ΓÇö Update After Every Session
 
+## Integrated installed remote OAuth lifecycle (December 30)
+
+Existing F3 mock OAuth SDK provider + exact MRRemote1 installed
+runtime c1ad0f9 on native PG16.16/vector0.8.7. Fresh offline exact
+Linux venv, separate actual official MCP2.4.1 OAuth client process
+without source imports, canonical resource/issuer actual TLS with
+process-local dial mapping and real callback listener, no OS config.
+Final enhanced and repeat receipts byte-identical SHA
+0caf3d14167c92d5e15ae1afadcba21b77c168f47654c9eeaa23cba3b5b3f749.
+19 named SDK client checks, 3 invalid introspection claims 401, 8 SDK
+calls, 6 receipts, 6 token endpoint POSTs, 1 actual code exchange,
+1 refresh rotation, 1 SDK revocation, 24 actual TLS introspection
+POSTs. Missing/denied consent, wrong callback/issuer/redirect/scope/
+resource, bad PKCE and replay refused. Exactly 2 allowed vs 3 ordinary
+recipient-approved synthetic records; old access/revoked receipt/
+refresh refused. No real issuer/account/browser/host or public
+listener, all processes/cluster stopped. Same original package bytes.
+See evaluation/mcp_remote_runtime/OAUTH_INSTALLED_REPORT.md and
+docs/mcp-actual-connection-checklist.zh.md. Next: user chooses actual
+eligible host/account, compatible issuer and isolated HTTPS domain;
+no more equivalent synthetic tests or real papers without approval.
+
 ## MRRemote1 installed operator package (December 30)
 
 Minimal pinned build profile from c1ad0f9, exact 19 source module
