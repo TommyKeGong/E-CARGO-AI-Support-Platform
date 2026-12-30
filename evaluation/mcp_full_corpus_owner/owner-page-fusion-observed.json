@@ -1,0 +1,125 @@
+{
+  "exact_pages_reconstructed": 714,
+  "held_pages": 0,
+  "space_gap_chars_verified_by_page_digest": 0,
+  "derived_windows": 9649,
+  "build_seconds": 0.372,
+  "questions": 19,
+  "top_k": 5,
+  "fetch_k": 4,
+  "max_chars": 520,
+  "summary": {
+    "book_frozen": {
+      "baseline": {
+        "n": 6,
+        "any_page": 4,
+        "complete_pages": 3,
+        "target_pages": 4,
+        "anchors": 0,
+        "complete_anchors": 0,
+        "median_ms": 331.773
+      },
+      "page_rank_only": {
+        "n": 6,
+        "any_page": 4,
+        "complete_pages": 3,
+        "target_pages": 4,
+        "anchors": 0,
+        "complete_anchors": 0,
+        "median_ms": 642.941
+      },
+      "page_window_equal_rrf": {
+        "n": 6,
+        "any_page": 5,
+        "complete_pages": 4,
+        "target_pages": 5,
+        "anchors": 0,
+        "complete_anchors": 0,
+        "median_ms": 624.724
+      }
+    },
+    "other_frozen_book_page": {
+      "baseline": {
+        "n": 7,
+        "any_page": 2,
+        "complete_pages": 2,
+        "target_pages": 2,
+        "anchors": 0,
+        "complete_anchors": 0,
+        "median_ms": 267.71
+      },
+      "page_rank_only": {
+        "n": 7,
+        "any_page": 3,
+        "complete_pages": 3,
+        "target_pages": 4,
+        "anchors": 0,
+        "complete_anchors": 0,
+        "median_ms": 607.504
+      },
+      "page_window_equal_rrf": {
+        "n": 7,
+        "any_page": 3,
+        "complete_pages": 3,
+        "target_pages": 3,
+        "anchors": 0,
+        "complete_anchors": 0,
+        "median_ms": 575.085
+      }
+    },
+    "paper_anchor_frozen": {
+      "baseline": {
+        "n": 6,
+        "any_page": 4,
+        "complete_pages": 4,
+        "target_pages": 4,
+        "anchors": 5,
+        "complete_anchors": 2,
+        "median_ms": 289.092
+      },
+      "page_rank_only": {
+        "n": 6,
+        "any_page": 4,
+        "complete_pages": 4,
+        "target_pages": 4,
+        "anchors": 4,
+        "complete_anchors": 1,
+        "median_ms": 612.894
+      },
+      "page_window_equal_rrf": {
+        "n": 6,
+        "any_page": 5,
+        "complete_pages": 5,
+        "target_pages": 5,
+        "anchors": 4,
+        "complete_anchors": 1,
+        "median_ms": 639.857
+      }
+    }
+  },
+  "paired": {
+    "page_rank_only": {
+      "fetched_pages": {
+        "wins": 2,
+        "losses": 1
+      },
+      "anchors_fetched": {
+        "wins": 0,
+        "losses": 1
+      }
+    },
+    "page_window_equal_rrf": {
+      "fetched_pages": {
+        "wins": 3,
+        "losses": 0
+      },
+      "anchors_fetched": {
+        "wins": 0,
+        "losses": 1
+      }
+    }
+  },
+  "external_article_transfer": 0,
+  "model_calls": 0,
+  "semantic_correctness": null
+}
