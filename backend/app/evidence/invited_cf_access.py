@@ -21,7 +21,7 @@ from types import SimpleNamespace
 
 import jwt
 from mcp.server.auth.provider import AccessToken
-from starlette.responses import JSONResponse
+from starlette.responses import JSONResponse, Response
 
 from .owner_cf_access import Keys, secure_path
 from .owner_private_remote import Admission, digest, identity, safe_filename, strict_pairs
@@ -39,6 +39,7 @@ LIMITS = {"searches": 30, "fetches": 12, "characters": 6240, "metadata": 100}
 LICENSES = {"https://creativecommons.org/licenses/by/4.0/", "https://creativecommons.org/publicdomain/zero/1.0/"}
 FIELDS = {"profile","resource","issuer","audience","listen_port","catalog","catalog_sha256",
           "release","release_sha256","database","server_certificate","server_private_key"}
+GUIDE_FIELDS={"guide","guide_sha256","guide_qr","guide_qr_sha256"}
 
 def email_valid(s):
     return isinstance(s, str) and s == s.casefold() and s.isascii() and bool(re.fullmatch(r"[^\s@]{1,128}@[^\s@]{1,128}", s))
@@ -253,22 +254,56 @@ class Gate:
         try:await self.app(scope,receive,send)
         finally:REQUEST.reset(mark)
 
+class GuideAssets:
+    """Only two hash-pinned static files behind the same invitation identity."""
+    def __init__(self,app,s):
+        self.app=app
+        self.assets={}
+        if hasattr(s,"guide"):
+            for path,digest_value,route,media in ((s.guide,s.guide_sha256,"/connect","text/html"),(s.guide_qr,s.guide_qr_sha256,"/Connect-QR.svg","image/svg+xml")):
+                raw=path.read_bytes()
+                if not 1<=len(raw)<=65536 or sha(raw)!=digest_value:raise ValueError("Connection guide changed")
+                self.assets[route]=(raw,media)
+    async def __call__(self,scope,receive,send):
+        route=scope.get("ecargo_invited_guide")
+        if route is None:return await self.app(scope,receive,send)
+        if scope["type"]!="http" or scope["method"]!="GET" or route not in self.assets:
+            return await JSONResponse({"status":"unavailable"},status_code=404)(scope,receive,send)
+        raw,media=self.assets[route]
+        return await Response(raw,media_type=media,headers={
+            "Cache-Control":"no-store, private","X-Content-Type-Options":"nosniff",
+            "Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+            "Referrer-Policy":"no-referrer"})(scope,receive,send)
+
+class GuideRoutes:
+    """Map only named static routes through the unchanged canonical TLS guard
+    and the exact JWT/DB gate. No bypass or alternate authentication path."""
+    def __init__(self,app,enabled):self.app=app;self.enabled=enabled
+    async def __call__(self,scope,receive,send):
+        path=scope.get("path")
+        if self.enabled and scope.get("type")=="http" and path in {"/connect","/Connect-QR.svg"}:
+            scope=dict(scope,path="/mcp",raw_path=b"/mcp",ecargo_invited_guide=path)
+        return await self.app(scope,receive,send)
+
 def read_config(path):
     root=secure_path(path.parent,directory=True);secure_path(path)
     if path.stat().st_size>16384:raise ValueError("Config too large")
     doc=json.loads(path.read_bytes(),object_pairs_hook=strict_pairs)
-    if set(doc)!=FIELDS or doc["profile"]!=PROFILE:raise ValueError("Exact invited profile required")
+    if set(doc) not in (FIELDS,FIELDS|GUIDE_FIELDS) or doc["profile"]!=PROFILE:raise ValueError("Exact invited profile required")
     _dns_https(doc["resource"],resource=True)
     if not re.fullmatch(r"https://[a-z0-9][a-z0-9-]{0,62}\.cloudflareaccess\.com",doc["issuer"]):
         raise ValueError("Exact Access issuer required")
     if not all(digest(doc[k]) for k in ("audience","catalog_sha256","release_sha256")) or type(doc["listen_port"]) is not int or not 1024<=doc["listen_port"]<=65535:
         raise ValueError("Explicit audience/hash/port required")
     authority=sha(canonical({k:doc[k] for k in ("profile","resource","issuer","audience","catalog_sha256","release_sha256")}))
-    for k in ("catalog","release","database","server_certificate","server_private_key"):
+    guide_keys=("guide","guide_qr") if "guide" in doc else ()
+    if guide_keys and not all(digest(doc[k]) for k in ("guide_sha256","guide_qr_sha256")):raise ValueError("Pinned guide hashes required")
+    file_keys=("catalog","release","database","server_certificate","server_private_key")+guide_keys
+    for k in file_keys:
         if not safe_filename(doc[k]):raise ValueError("Exact dedicated filenames required")
         doc[k]=root/doc[k]
         if k!="database" or doc[k].exists():secure_path(doc[k])
-    if len({doc[k] for k in ("catalog","release","database","server_certificate","server_private_key")})!=5:
+    if len({doc[k] for k in file_keys})!=len(file_keys):
         raise ValueError("Distinct files required")
     return SimpleNamespace(**doc,authority=authority)
 
@@ -279,7 +314,8 @@ def assemble(s,store,rows,catalog,*,key_loader=None):
         return (token.claims or {}).get("evidence_principal")
     app=protected_app(service,Verifier(s),access_context=resolve,public_bibliography=service)
     app.add_middleware(Admission)
-    return RemoteOriginGuard(Gate(app,s,key_loader or Keys(s.issuer),store),s.resource)
+    assets=GuideAssets(app,s)
+    return GuideRoutes(RemoteOriginGuard(Gate(assets,s,key_loader or Keys(s.issuer),store),s.resource),bool(assets.assets))
 
 def main():
     p=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)

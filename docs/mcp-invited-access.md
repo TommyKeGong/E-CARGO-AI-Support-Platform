@@ -116,3 +116,52 @@ before review, wrong subject and unknown release rejected, exact results
 and fetch content, persistent per-invite budget, replay and scope withdrawal
 after discovery, and same-session revocation. No actual Cloudflare call,
 external transfer, real paper, public listener, or model invocation.
+
+
+## Live metadata-only pilot qualification (2026-12-30)
+
+A separate real Cloudflare Access application and outbound tunnel were created
+with two explicitly approved, exact email allow rules (no shared service
+credential, no public path bypass, no owner-private index). 25 public
+bibliographic records were independently refreshed from Crossref using the
+existing public DOI planning list. The excerpt manifest is empty. There are
+two active, not-yet-enrolled invitees and zero excerpt grants. No identities,
+credentials, repository inventory, original documents, or deployment config
+are in the source branch.
+
+`prepare_invited_metadata_pilot.py` reproducibly prepares only this narrow
+metadata profile: direct public Crossref DOI requests, strict field projection,
+empty release, hash-pinned connection guide, and 8-day private CA/signed
+origin certificate. It never creates recipients or a Cloudflare route.
+
+Two exact static routes (/connect and /Connect-QR.svg) go through the same
+canonical TLS guard, signed user assertion and current invitation check.
+No public bypass is needed. The guide QR is not a credential. The real
+origin certificate is validated using the pinned private CA and exact SNI.
+The independent tunnel validates the exact app audience too.
+
+Updated Windows local TLS/SDK fixture: 39 tool-call attempts, 13 anonymous or
+wrong-identity 401 controls, 9 actual operator subprocesses, protected guide
+and QR exact bytes, wrong method refusal; isolation/withdrawal/replay and
+restart budget tests still passed. Actual loopback origin (empty release)
+verified TLS hostname and four anonymous denials. Actual external edge:
+trusted TLS 1.3 and DNS, MCP GET/POST 401, guide redirects to login, QR 401;
+public resource metadata and authorization server metadata 200, exact
+resource and issuer, authorization code/S256/DCR/refresh advertised.
+No real external recipient has completed login yet; therefore authenticated
+remote guide and actual tool responses for either invitee are NOT_RUN.
+The same issuer did **not** advertise RFC 9207 authorization-response issuer
+identification; the generic stable ChatGPT redirect was included only as
+an exact documented callback, but ChatGPT may require the connection-
+specific redirect URI. Ask for exact connection URI when a real eligible
+workspace connects; never wildcard the domain or claim the host is tested.
+Claude documented callback and local Codex redirects are configured, not
+live authenticated tests. No actual source text has left the device.
+
+`manage_invited_metadata_pilot.ps1` is a manual Check/Start/Stop tool for
+the separately recorded process identities and actual listening worker;
+never creates other invitations, refuses automatic start if no active
+invite or if the release is no longer empty, does not change auto-start.
+Pilot operates only while the Windows machine stays online, and before
+invitation/certificate expiry. No AWS purchase, extra paid plan or existing
+website change was made.

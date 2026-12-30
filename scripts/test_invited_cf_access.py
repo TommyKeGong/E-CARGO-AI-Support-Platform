@@ -76,8 +76,10 @@ def run():
             cli_calls+=1
             assert (proc.returncode==0)==ok,(args,proc.returncode,proc.stderr)
             return proc.stdout
+        guide=root/"Connect.html";guide_sha=write(guide,b"<!doctype html><title>Synthetic guide</title>")
+        qr=root/"Connect-QR.svg";qr_sha=write(qr,b"<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>")
         def settings(port):
-            write(config,canonical(dict(profile=PROFILE,resource=RESOURCE,issuer=ISSUER,audience=AUD,listen_port=port,catalog=cat.name,catalog_sha256=catsha,release=pack_path.name,release_sha256=pack_sha,database="invites.sqlite",server_certificate=res[0].name,server_private_key=res[1].name)))
+            write(config,canonical(dict(profile=PROFILE,resource=RESOURCE,issuer=ISSUER,audience=AUD,listen_port=port,catalog=cat.name,catalog_sha256=catsha,release=pack_path.name,release_sha256=pack_sha,database="invites.sqlite",server_certificate=res[0].name,server_private_key=res[1].name,guide=guide.name,guide_sha256=guide_sha,guide_qr=qr.name,guide_qr_sha256=qr_sha)))
             return read_config(config)
         def h(token=None):
             out={"Host":HOST,"Accept":"application/json, text/event-stream"}
@@ -94,6 +96,13 @@ def run():
                 invalid=[h(),h(assertion("unknown@example.invalid","unknown")),h(assertion(aud=["b"*64])),h(assertion(exp=int(time.time())-10)),h(assertion(key=other)),h(assertion(type="service")),h(assertion(iss="https://other.cloudflareaccess.com")),h(assertion())|{"Authorization":"Bearer not-edge-oauth"}]
                 for headers in invalid:
                     r=await http.post(url,json=body,headers=headers);assert r.status_code==401;denials+=1
+                base=url.removesuffix("/mcp")
+                for path in ("/connect","/Connect-QR.svg"):
+                    rr=await http.get(base+path,headers=h());assert rr.status_code==401;denials+=1
+                    rr=await http.get(base+path,headers=h(assertion("unknown@example.invalid","unknown")));assert rr.status_code==401;denials+=1
+                rr=await http.get(base+"/connect",headers=h(assertion()));assert rr.status_code==200 and rr.content==guide.read_bytes() and "no-store" in rr.headers["cache-control"]
+                rr=await http.get(base+"/Connect-QR.svg",headers=h(assertion(B,SUBB)));assert rr.status_code==200 and rr.content==qr.read_bytes()
+                rr=await http.post(base+"/connect",headers=h(assertion()));assert rr.status_code==404
             async with httpx2.AsyncClient(verify=trust,trust_env=False,timeout=10,headers=h(assertion())) as ha,httpx2.AsyncClient(verify=trust,trust_env=False,timeout=10,headers=h(assertion(B,SUBB))) as hb:
                 async with Client(streamable_http_client(url,http_client=ha)) as a, Client(streamable_http_client(url,http_client=hb)) as b:
                     assert {x.name for x in (await a.list_tools()).tools}=={"search","fetch","discover_publications","describe_publication"}
@@ -154,6 +163,6 @@ def run():
                 server=uvicorn.Server(server_config(app,SimpleNamespace(managed=s,listen_port=port)))
                 with listener(server,sock):asyncio.run(exercise(f"https://127.0.0.1:{port}/mcp"))
         assert store.status(A)["fetches"]==12 and store.status(B)["enabled"]==0
-        print(json.dumps(dict(actual_sdk_calls=sdk,raw_auth_denials=denials,operator_cli_processes=cli_calls,identity_isolated=True,scope_separated=True,persistent_budget=True,replay_and_scope_withdrawal=True,revocation_same_session=True,generated_fixture_only=True,external_transfers=0,model_calls=0,public_listener=False)))
+        print(json.dumps(dict(actual_sdk_calls=sdk,raw_auth_denials=denials,operator_cli_processes=cli_calls,identity_isolated=True,protected_guide_and_qr=True,scope_separated=True,persistent_budget=True,replay_and_scope_withdrawal=True,revocation_same_session=True,generated_fixture_only=True,external_transfers=0,model_calls=0,public_listener=False)))
 
 if __name__=="__main__":run()
