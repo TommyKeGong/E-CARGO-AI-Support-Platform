@@ -1,5 +1,26 @@
 # Project State ΓÇö Update After Every Session
 
+## Fresh Windows portable MCP dependency install (December 30)
+
+Continued from 10c26ae. 30 PyPI wheels (18,877,440 bytes) downloaded
+from the public package index, verified independently against exact
+version JSON SHA-256/size, none yanked. Added metadata/notice inventory,
+hash lock and offline verifier in evaluation/mcp_local_paper_manual.
+Manifest SHA 9386e2a48a99d1501903424345e8bfa4116f155e0b64a439e033550e1b73f955.
+Fresh CPython 3.12.16 Windows AMD64 venv initially only pip 26.3.1;
+offline --no-index --require-hashes --only-binary install accepted all
+30 third-party wheels and the exact previously verified core wheel.
+pip check: no broken requirements. 7/7 new integrity unit tests.
+Existing archive receipt verified and existing archive acceptance executed
+under fresh installed venv: 24 CLI, 32 official SDK tool calls, 5
+negative integrity controls, legacy and auto protocols, empty grants,
+explicit grant, fetch, revocation and no-hit. No model/Docker/site.
+Private local wheel files only; no distribution or security audit claim.
+Windows only; no new independent Linux/macOS setup verified. See
+evaluation/mcp_local_paper_manual/OFFLINE_WINDOWS_SETUP.md. Next:
+real source approval and remote host entitlement/issuer/HTTPS gate;
+no additional synthetic demo is a proof of real scholarly usability.
+
 ## Public scholarly source review inventory (December 30)
 
 Continued from 5e8bbfd. Ten already documented public DOIs checked using
