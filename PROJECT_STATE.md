@@ -1,5 +1,27 @@
 # Project State ΓÇö Update After Every Session
 
+## Local manifest to SQL evidence preflight (December 30)
+
+Continued from 468d501. Existing H1b/L1/L3 lifecycle and prior actual
+2002-row/95 SDK capacity scope inspected. Local limit 32/500 vs L1
+20 sources/2000 rows/300 each, 300 actions per operator manifest, SQL
+BM25 default500/explicit cap2000: 26-document legacy corpus requires
+scoped independently reviewed catalog strategy, not blind cap increase.
+Added metadata-only local HOLD inventory and fixed fictional host to
+independently supplied SQL L1 synthetic-text catalog/request preflight
+in evaluation/mcp_local_paper_manual/sql_handoff_preflight.py. Uses actual
+ApprovalCatalog, ReviewedLoader, parse_request plus current exact host
+rights, PDF byte/physical-span hash and distinct approved SQL recipient
+scope. Two synthetic exact matches have different canonical IDs and
+artifact SHA (PDF vs text), no alias or auto grant. 10/10 tests in
+17.346s, actual CLI plus local-host/backend-memory search/fetch parity,
+no-hit, denied/unknown recipient and old-ID, source tamper, metadata
+digest/policy, local-only and withdrawal controls. No actual SQL server
+or model or production changes. Source grants remain independent:
+after SQL apply explicit operator revocation is required for new ID.
+See SQL_HANDOFF_PREFLIGHT.md for precise pending isolated native PG
+test and existing review lifecycle, actual source/recipient gates.
+
 ## Local reviewed manifest cache and scale audit (December 30)
 
 Predeclared 30/100/500 excerpts, 6/10/26 synthetic PDFs. Four alternating
