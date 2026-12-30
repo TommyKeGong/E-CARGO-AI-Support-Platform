@@ -1,0 +1,316 @@
+"""Invite-only remote MCP for separately reviewed redistributable excerpts.
+
+This profile cannot open the owner's private index. Cloudflare authenticates
+an exact user, not a proven AI client; only material approved for onward
+transfer to an invited user's selected host may enter this profile.
+"""
+from __future__ import annotations
+
+import argparse
+import contextvars
+import hmac
+import json
+import os
+import re
+import sqlite3
+import ssl
+import time
+from contextlib import contextmanager
+from pathlib import Path
+from types import SimpleNamespace
+
+import jwt
+from mcp.server.auth.provider import AccessToken
+from starlette.responses import JSONResponse
+
+from .owner_cf_access import Keys, secure_path
+from .owner_private_remote import Admission, digest, identity, safe_filename, strict_pairs
+from .owner_private_scope import canonical, sha
+from .protected import protected_app
+from .public_bibliography import PublicBibliography
+from .remote_transport import RemoteOriginGuard, _dns_https, server_config
+from .service import Evidence, EvidenceService, MemoryRepository, Release
+
+PROFILE = "invited-cloudflare-mcp-v1"
+RELEASE_SCHEMA = "independently-reviewed-excerpts-v1"
+REQUEST = contextvars.ContextVar("invited_mcp_request", default=None)
+MAX_DAYS = 7
+LIMITS = {"searches": 30, "fetches": 12, "characters": 6240, "metadata": 100}
+LICENSES = {"https://creativecommons.org/licenses/by/4.0/", "https://creativecommons.org/publicdomain/zero/1.0/"}
+FIELDS = {"profile","resource","issuer","audience","listen_port","catalog","catalog_sha256",
+          "release","release_sha256","database","server_certificate","server_private_key"}
+
+def email_valid(s):
+    return isinstance(s, str) and s == s.casefold() and s.isascii() and bool(re.fullmatch(r"[^\s@]{1,128}@[^\s@]{1,128}", s))
+
+def read_release(path, expected):
+    # This is a separate reviewed pack, NOT any of the owner's index formats.
+    secure_path(path)
+    if path.stat().st_size > 1024*1024 or not digest(expected):
+        raise ValueError("Release exceeds bounds")
+    raw = path.read_bytes()
+    if len(raw)>1024*1024 or sha(raw)!=expected:
+        raise ValueError("Release changed")
+    doc=json.loads(raw,object_pairs_hook=strict_pairs)
+    if set(doc)!={"schema","review_reference","excerpts"} or doc["schema"]!=RELEASE_SCHEMA or not identity(doc["review_reference"]) or not isinstance(doc["excerpts"],list) or len(doc["excerpts"])>500:
+        raise ValueError("Explicit independent excerpt review required")
+    out={}
+    for item in doc["excerpts"]:
+        if set(item)!={"evidence","license_review","transfer_approved"} or item["transfer_approved"] is not True or not identity(item["license_review"]):
+            raise ValueError("Independent transfer approval required")
+        v=item["evidence"]
+        if set(v)!={"source","edition","locator","title","text","url","page","doi","attribution","license_url"}:
+            raise ValueError("Exact release fields required")
+        if v["license_url"] not in LICENSES or not isinstance(v["text"],str) or not 1<=len(v["text"])<=520 or not v["attribution"] or not v["doi"] or type(v["page"]) is not int:
+            raise ValueError("Only reviewed CC BY/CC0 bounded excerpts")
+        obj=Evidence(**v)
+        if obj.id in out:raise ValueError("Duplicate released evidence")
+        out[obj.id]=obj
+    return out
+
+class Store:
+    """Durable per-invitation budgets; all modifying operations serialized by SQLite.
+
+    Only the operator controls rows. OAuth reconnects, parallel sessions and
+    process restarts cannot refill the same invitation's allowance.
+    """
+    def __init__(self,path,authority,release_ids):
+        self.path=Path(path)
+        self.authority=authority
+        self.release_ids=frozenset(release_ids)
+        if not self.path.is_file():
+            raise ValueError("Initialize the dedicated invitation database first")
+        secure_path(self.path)
+        with self.tx() as c:
+            if c.execute("SELECT authority FROM deployment").fetchall()!=[(authority,)]:
+                raise ValueError("Wrong deployment database")
+    @staticmethod
+    def initialize(path,authority):
+        if Path(path).exists() or Path(path).is_symlink():
+            raise ValueError("Fresh dedicated database required")
+        fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY|getattr(os,"O_NOFOLLOW",0),0o600)
+        os.close(fd)
+        secure_path(Path(path))
+        with sqlite3.connect(path) as c:
+            c.executescript("""
+                CREATE TABLE deployment(authority TEXT NOT NULL);
+                CREATE TABLE invitations(
+                    id TEXT PRIMARY KEY, email TEXT UNIQUE NOT NULL, subject TEXT UNIQUE,
+                    expires INTEGER NOT NULL, enabled INTEGER NOT NULL,
+                    approval TEXT NOT NULL, scope_review TEXT,
+                    searches INTEGER NOT NULL DEFAULT 0,
+                    fetches INTEGER NOT NULL DEFAULT 0,
+                    characters INTEGER NOT NULL DEFAULT 0,
+                    metadata INTEGER NOT NULL DEFAULT 0
+                );
+                CREATE TABLE released(id TEXT NOT NULL, evidence TEXT NOT NULL, PRIMARY KEY(id,evidence), FOREIGN KEY(id) REFERENCES invitations(id));
+                CREATE TABLE discovered(id TEXT NOT NULL, evidence TEXT NOT NULL, fetched INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(id,evidence), FOREIGN KEY(id) REFERENCES invitations(id));
+            """)
+            c.execute("INSERT INTO deployment VALUES (?)",(authority,))
+    @contextmanager
+    def tx(self):
+        # mode=rw means a deleted database cannot be silently recreated.
+        if self.path.is_symlink() or (hasattr(self.path,"is_junction") and self.path.is_junction()):raise ValueError("Private database required")
+        c=sqlite3.connect(self.path.resolve().as_uri()+"?mode=rw",uri=True,timeout=2,isolation_level=None)
+        try:
+            c.execute("PRAGMA foreign_keys=ON")
+            c.execute("BEGIN IMMEDIATE")
+            if c.execute("SELECT authority FROM deployment").fetchall()!=[(self.authority,)]:
+                raise ValueError("Wrong invitation deployment")
+            yield c
+            c.execute("COMMIT")
+        except BaseException:
+            c.rollback()
+            raise
+        finally:
+            c.close()
+    def invite(self,email,approval,expires):
+        if not email_valid(email) or not identity(approval) or type(expires) is not int or not time.time()<expires<=time.time()+MAX_DAYS*86400:
+            raise ValueError("Exact invitation identity, approval and expiry required")
+        import secrets
+        p=secrets.token_hex(32)
+        with self.tx() as c:
+            c.execute("INSERT INTO invitations(id,email,expires,enabled,approval) VALUES(?,?,?,1,?)",(p,email,expires,approval))
+        return p
+    def enroll(self,email,subject):
+        if not email_valid(email) or not identity(subject):
+            return None
+        with self.tx() as c:
+            r=c.execute("SELECT id,subject,expires,enabled FROM invitations WHERE email=?",(email,)).fetchone()
+            if not r or not r[3] or r[2]<=time.time() or (r[1] is not None and r[1]!=subject):
+                return None
+            if r[1] is None:
+                if c.execute("SELECT id FROM invitations WHERE subject=?",(subject,)).fetchone():
+                    return None
+                c.execute("UPDATE invitations SET subject=? WHERE id=?",(subject,r[0]))
+            return (r[0],r[2])
+    def set_scope(self,email,subject,review,ids):
+        if not email_valid(email) or not identity(subject) or not identity(review) or len(ids)!=len(set(ids)) or not set(ids)<=self.release_ids:
+            raise ValueError("Exact reviewed release IDs and verified subject required")
+        with self.tx() as c:
+            row=c.execute("SELECT id,subject,expires,enabled FROM invitations WHERE email=?",(email,)).fetchone()
+            if not row or row[1]!=subject or row[2]<=time.time() or not row[3]:
+                raise ValueError("Invitation is not active and bound")
+            c.execute("DELETE FROM released WHERE id=?",(row[0],))
+            c.executemany("INSERT INTO released VALUES (?,?)",[(row[0],i) for i in ids])
+            c.execute("UPDATE invitations SET scope_review=? WHERE id=?",(review,row[0]))
+    def revoke(self,email):
+        if not email_valid(email):raise ValueError("Exact email required")
+        with self.tx() as c:
+            if c.execute("UPDATE invitations SET enabled=0 WHERE email=?",(email,)).rowcount!=1:
+                raise ValueError("Unknown invitation")
+    def status(self,email):
+        with self.tx() as c:
+            r=c.execute("SELECT id,email,subject,expires,enabled,searches,fetches,characters,metadata FROM invitations WHERE email=?",(email,)).fetchone()
+            if not r:raise ValueError("Unknown invitation")
+            result=dict(zip(("id","email","subject","expires","enabled","searches","fetches","characters","metadata"),r))
+            result["scope_count"]=c.execute("SELECT COUNT(*) FROM released WHERE id=?",(r[0],)).fetchone()[0]
+            return result
+    @staticmethod
+    def active(c,p):
+        if not isinstance(p,str) or not digest(p):return False
+        row=c.execute("SELECT subject,expires,enabled FROM invitations WHERE id=?",(p,)).fetchone()
+        return bool(row and row[0] and row[2] and row[1]>time.time())
+    @staticmethod
+    def charge(c,p,kind,n=1):
+        assert kind in LIMITS and type(n) is int and n>=0
+        return c.execute(f"UPDATE invitations SET {kind}={kind}+? WHERE id=? AND enabled=1 AND expires>? AND {kind}+?<=?",(n,p,time.time(),n,LIMITS[kind])).rowcount==1
+
+class Service:
+    def __init__(self,store,rows,catalog):
+        self.store=store
+        self.rows=rows
+        self.catalog=catalog
+    def search(self,p,query):
+        with self.store.tx() as c:
+            if not self.store.active(c,p) or not self.store.charge(c,p,"searches"):
+                return {"results":[]}
+            ids=[x[0] for x in c.execute("SELECT evidence FROM released WHERE id=?",(p,))]
+            repo=MemoryRepository(tuple(Release(self.rows[i],frozenset({p}),True) for i in ids if i in self.rows))
+            result=EvidenceService(repo,retrieval_mode="bm25").search(p,query)
+            if not self.store.active(c,p):return {"results":[]}
+            c.executemany("INSERT OR IGNORE INTO discovered(id,evidence) VALUES (?,?)",[(p,r["id"]) for r in result["results"]])
+            return result
+    def fetch(self,p,item_id):
+        with self.store.tx() as c:
+            if not self.store.active(c,p) or not self.store.charge(c,p,"fetches"):
+                raise LookupError("Evidence unavailable")
+            row=c.execute("SELECT d.fetched FROM discovered d JOIN released r ON r.id=d.id AND r.evidence=d.evidence WHERE d.id=? AND d.evidence=?",(p,item_id)).fetchone()
+            item=self.rows.get(item_id)
+            if not row or row[0] or item is None or not self.store.charge(c,p,"characters",len(item.text)):
+                # Return a non-disclosing error. Charge denied attempts, too.
+                result=None
+            else:
+                c.execute("UPDATE discovered SET fetched=1 WHERE id=? AND evidence=?",(p,item_id))
+                result=item.document() if self.store.active(c,p) else None
+        if result is None:raise LookupError("Evidence unavailable")
+        return result
+    def discover(self,p,query):
+        with self.store.tx() as c:
+            if not self.store.active(c,p) or not self.store.charge(c,p,"metadata"):
+                return {"scope":"public_metadata_only","publications":[]}
+            return self.catalog.discover(p,query)
+    def describe(self,p,doi):
+        with self.store.tx() as c:
+            if not self.store.active(c,p) or not self.store.charge(c,p,"metadata"):
+                return {"scope":"public_metadata_only","publication":None}
+            return self.catalog.describe(p,doi)
+
+class Verifier:
+    def __init__(self,s):self.policy=SimpleNamespace(issuer=s.issuer,resource=s.resource)
+    async def verify_token(self,token):
+        x=REQUEST.get()
+        if not x or not hmac.compare_digest(x["token"],token):return None
+        return AccessToken(token=token,client_id="invited-access-identity",subject=x["sub"],scopes=["evidence:read"],resource=self.policy.resource,expires_at=x["exp"],claims={"evidence_principal":x["id"]})
+
+class Gate:
+    def __init__(self,app,s,keys,store):
+        self.app=app;self.s=s;self.keys=keys;self.store=store
+    async def __call__(self,scope,receive,send):
+        if scope["type"]!="http" or scope.get("path")!="/mcp":
+            return await self.app(scope,receive,send)
+        h=scope.get("headers",())
+        try:
+            assertions=[v for k,v in h if k.lower()==b"cf-access-jwt-assertion"]
+            if len(assertions)!=1 or len(assertions[0])>16384:raise ValueError("Invalid assertion")
+            token=assertions[0].decode("ascii")
+            auth=[v.decode("ascii") for k,v in h if k.lower()==b"authorization"]
+            if len(auth)>1 or auth and not re.fullmatch(r"Bearer oauth:[A-Za-z0-9._~-]{12,2048}",auth[0]):
+                raise ValueError("Unexpected external Authorization")
+            head=jwt.get_unverified_header(token)
+            if head.get("alg")!="RS256" or not identity(head.get("kid")) or set(head)-{"alg","kid","typ"}:
+                raise ValueError("Invalid JWT header")
+            x=jwt.decode(token,await self.keys(head["kid"]),algorithms=["RS256"],audience=self.s.audience,issuer=self.s.issuer,options={"require":["exp","iat","nbf","aud","iss","sub","email","type"]})
+            if x["aud"]!=[self.s.audience] or x["type"]!="app" or type(x["exp"]) is not int or x["exp"]<=time.time() or not isinstance(x["email"],str) or not x["email"].isascii():
+                raise ValueError("Invalid Access claims")
+            p=self.store.enroll(x["email"].casefold(),x["sub"])
+            if not p:raise ValueError("Invitation unavailable")
+            internal=sha((token+":"+p[0]).encode("ascii"))
+            mark=REQUEST.set(dict(token=internal,sub=x["sub"],id=p[0],exp=min(x["exp"],p[1])))
+            scope=dict(scope,headers=[(k,v) for k,v in h if k.lower()!=b"authorization"]+[(b"authorization",("Bearer "+internal).encode("ascii"))])
+        except Exception:
+            return await JSONResponse({"status":"unauthorized"},status_code=401,headers={"Cache-Control":"no-store, private"})(scope,receive,send)
+        try:await self.app(scope,receive,send)
+        finally:REQUEST.reset(mark)
+
+def read_config(path):
+    root=secure_path(path.parent,directory=True);secure_path(path)
+    if path.stat().st_size>16384:raise ValueError("Config too large")
+    doc=json.loads(path.read_bytes(),object_pairs_hook=strict_pairs)
+    if set(doc)!=FIELDS or doc["profile"]!=PROFILE:raise ValueError("Exact invited profile required")
+    _dns_https(doc["resource"],resource=True)
+    if not re.fullmatch(r"https://[a-z0-9][a-z0-9-]{0,62}\.cloudflareaccess\.com",doc["issuer"]):
+        raise ValueError("Exact Access issuer required")
+    if not all(digest(doc[k]) for k in ("audience","catalog_sha256","release_sha256")) or type(doc["listen_port"]) is not int or not 1024<=doc["listen_port"]<=65535:
+        raise ValueError("Explicit audience/hash/port required")
+    authority=sha(canonical({k:doc[k] for k in ("profile","resource","issuer","audience","catalog_sha256","release_sha256")}))
+    for k in ("catalog","release","database","server_certificate","server_private_key"):
+        if not safe_filename(doc[k]):raise ValueError("Exact dedicated filenames required")
+        doc[k]=root/doc[k]
+        if k!="database" or doc[k].exists():secure_path(doc[k])
+    if len({doc[k] for k in ("catalog","release","database","server_certificate","server_private_key")})!=5:
+        raise ValueError("Distinct files required")
+    return SimpleNamespace(**doc,authority=authority)
+
+def assemble(s,store,rows,catalog,*,key_loader=None):
+    service=Service(store,rows,catalog)
+    def resolve(token):
+        if token is None or token.client_id!="invited-access-identity" or token.resource!=s.resource:return None
+        return (token.claims or {}).get("evidence_principal")
+    app=protected_app(service,Verifier(s),access_context=resolve,public_bibliography=service)
+    app.add_middleware(Admission)
+    return RemoteOriginGuard(Gate(app,s,key_loader or Keys(s.issuer),store),s.resource)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
+    p.add_argument("--config",required=True,type=Path);p.add_argument("--enable-invited-origin",action="store_true")
+    sub=p.add_subparsers(dest="action",required=True)
+    sub.add_parser("init");sub.add_parser("serve")
+    inv=sub.add_parser("invite");inv.add_argument("--email",required=True);inv.add_argument("--approval",required=True);inv.add_argument("--hours",type=int,required=True);inv.add_argument("--confirm",required=True)
+    sc=sub.add_parser("scope");sc.add_argument("--email",required=True);sc.add_argument("--subject",required=True);sc.add_argument("--review",required=True);sc.add_argument("--evidence-id",action="append",default=[]);sc.add_argument("--confirm",required=True)
+    rv=sub.add_parser("revoke");rv.add_argument("--email",required=True);rv.add_argument("--confirm",required=True)
+    st=sub.add_parser("status");st.add_argument("--email",required=True)
+    a=p.parse_args()
+    try:
+        if not a.enable_invited_origin:raise ValueError("Explicit opt-in required")
+        s=read_config(a.config)
+        rows=read_release(s.release,s.release_sha256);catalog=PublicBibliography(s.catalog,s.catalog_sha256);catalog.ready()
+        if a.action=="init":Store.initialize(s.database,s.authority);return 0
+        store=Store(s.database,s.authority,rows)
+        if a.action=="invite":
+            if a.confirm!="APPROVE INVITATION":raise ValueError("Confirmation required")
+            store.invite(a.email,a.approval,int(time.time())+a.hours*3600)
+        elif a.action=="scope":
+            if a.confirm!="APPROVE EXCERPT SCOPE":raise ValueError("Confirmation required")
+            store.set_scope(a.email,a.subject,a.review,a.evidence_id)
+        elif a.action=="revoke":
+            if a.confirm!="REVOKE INVITATION":raise ValueError("Confirmation required")
+            store.revoke(a.email)
+        elif a.action=="status":print(json.dumps(store.status(a.email)))
+        elif a.action=="serve":
+            ctx=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);ctx.load_cert_chain(str(s.server_certificate),str(s.server_private_key),password="")
+            from uvicorn import Server
+            Server(server_config(assemble(s,store,rows,catalog),SimpleNamespace(managed=s,listen_port=s.listen_port))).run()
+        return 0
+    except Exception:p.exit(1,"Invited origin or operator action refused.\n")
+if __name__=="__main__":raise SystemExit(main())
