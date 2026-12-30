@@ -30,12 +30,13 @@ def main():
     parser.add_argument("--pdf-dir", type=Path)
     parser.add_argument("--review-catalog", type=Path)
     parser.add_argument("--review-catalog-sha")
+    parser.add_argument("--candidate-reviewed-32", action="store_true")
     args = parser.parse_args()
     eng = None
     # Dependency font/parse warnings can contain arbitrary source fragments.
     logging.getLogger("pypdf").setLevel(logging.CRITICAL)
     try:
-        target = target_from_file(args.target)
+        target = target_from_file(args.target, candidate_reviewed_32=args.candidate_reviewed_32)
         manifest, digest = read_object(args.manifest)
         eng = engine_for(target)
         if target.review_catalog_sha is not None:
@@ -60,6 +61,7 @@ def main():
                 target.review_catalog_sha,
                 target.deployment,
                 target.allowed,
+                review_profile=target.review_profile,
             )
             request = parse_request(
                 manifest, target.allowed, reviewed_loader=ReviewedLoader(catalog)

@@ -11,6 +11,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from .operator_input import (
+    WIDE_REVIEW_PROFILE,
+    WIDE_REVIEW_SOURCE_LIMIT,
     canonical,
     exact_dict,
     hexhash,
@@ -84,18 +86,26 @@ class CatalogEntry:
 
 class ApprovalCatalog:
     def __init__(
-        self, path: Path, pdf_dir: Path, approved_sha: str, deployment: str, allowed: frozenset[str]
+        self, path: Path, pdf_dir: Path, approved_sha: str, deployment: str,
+        allowed: frozenset[str], *, review_profile: str | None = None,
     ):
         raw, actual = read_object(path, 524288)
         if actual != hexhash(approved_sha):
             raise ValueError("Catalog content differs from preapproved digest")
         self.sha = actual
-        exact_dict(
-            raw, "format catalog_id revision deployment reviewed_at reviewer purpose sources"
-        )
+        if review_profile not in (None, WIDE_REVIEW_PROFILE):
+            raise ValueError("Unknown explicit review profile")
+        fields = "format catalog_id revision deployment reviewed_at reviewer purpose sources"
+        if review_profile == WIDE_REVIEW_PROFILE:
+            fields += " review_profile"
+        exact_dict(raw, fields)
+        if review_profile is not None and raw["review_profile"] != review_profile:
+            raise ValueError("Reviewed catalog profile differs")
+        self.review_profile = review_profile
+        self.source_limit = WIDE_REVIEW_SOURCE_LIMIT if review_profile else 20
         if (
             type(raw["format"]) is not int
-            or raw["format"] != 1
+            or raw["format"] != (2 if review_profile else 1)
             or uid(raw["deployment"]) != deployment
             or raw["purpose"] != "reviewed-excerpt-external-transfer"
         ):
@@ -115,7 +125,7 @@ class ApprovalCatalog:
         self.entries = {}
         self.documents = {}
         sources = raw["sources"]
-        if not isinstance(sources, list) or not 1 <= len(sources) <= 20:
+        if not isinstance(sources, list) or not 1 <= len(sources) <= self.source_limit:
             raise ValueError("Catalog source capacity")
         seen_sources = set()
         seen_approvals = set()
@@ -249,7 +259,7 @@ class ApprovalCatalog:
                             source["license_evidence"],
                             source["recipients"],
                             excerpt,
-                        ]
+                        ] + ([review_profile, self.source_limit] if review_profile else [])
                     )
                 )
                 self.entries[index] = CatalogEntry(

@@ -13,6 +13,10 @@ from pathlib import Path
 
 from .service import Evidence
 
+# Explicit isolated operator candidate; never a caller-provided numeric limit.
+WIDE_REVIEW_PROFILE = "reviewed-catalog-32-v1"
+WIDE_REVIEW_SOURCE_LIMIT = 32
+
 
 def canonical(value) -> bytes:
     return json.dumps(

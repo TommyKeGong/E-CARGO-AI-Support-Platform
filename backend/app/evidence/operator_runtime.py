@@ -28,7 +28,8 @@ from sqlalchemy import (
 from sqlalchemy.engine import URL
 
 from .excerpt_embeddings import _check_lifecycle, vectors
-from .operator_input import canonical, exact_dict, hexhash, read_object, sha, token, uid
+from .operator_input import (WIDE_REVIEW_PROFILE, WIDE_REVIEW_SOURCE_LIMIT, canonical, exact_dict,
+                             hexhash, read_object, sha, token, uid)
 from .sql_repository import chunks, decoded, exports, grants, papers, permitted_select
 
 operator_metadata = MetaData()
@@ -83,22 +84,29 @@ class Target:
     policy_sha: str
     fingerprint: str
     review_catalog_sha: str | None = None
+    review_profile: str | None = None
 
 
-def target_from_file(path: Path):
+def target_from_file(path: Path, *, candidate_reviewed_32=False):
     raw, digest = read_object(path)
     fields = "format deployment host port database operator reader allowed_principals"
     profile = raw.get("format") if isinstance(raw, dict) else None
-    if profile == 2:
+    if profile in (2, 3):
         fields += " review_catalog_sha"
+    if profile == 3:
+        fields += " review_profile"
     exact_dict(raw, fields)
-    review = hexhash(raw["review_catalog_sha"]) if profile == 2 else None
+    wide = raw.get("review_profile")
+    if (profile == 3 and (candidate_reviewed_32 is not True or wide != WIDE_REVIEW_PROFILE)
+            or profile != 3 and candidate_reviewed_32):
+        raise ValueError("Explicit matching candidate target and operator opt-in required")
+    review = hexhash(raw["review_catalog_sha"]) if profile in (2, 3) else None
     deployment = uid(raw["deployment"])
     role_pattern = r"mcp_(?:op|read)_[a-f0-9]{12}"
     user = token(raw["operator"], role_pattern)
     reader = token(raw["reader"], role_pattern)
     if (
-        raw["format"] not in (1, 2)
+        raw["format"] not in (1, 2, 3)
         or type(raw["format"]) is not int
         or raw["host"] != "127.0.0.1"
         or type(raw["port"]) is not int
@@ -127,11 +135,13 @@ def target_from_file(path: Path):
             canonical(
                 ["operator-policy-v1", sorted(allowed)]
                 if review is None
-                else ["operator-policy-v2", sorted(allowed), review]
+                else (["operator-policy-v3", sorted(allowed), review, wide, WIDE_REVIEW_SOURCE_LIMIT]
+                      if wide else ["operator-policy-v2", sorted(allowed), review])
             )
         ),
         digest,
         review,
+        wide,
     )
 
 
@@ -418,7 +428,8 @@ def create_plan(conn, target, request, manifest_sha, ttl=300):
         "expires": now + ttl,
         "snapshot_sha": snapshot(conn, marker),
         "diff": diff,
-    }
+    } | ({"review_profile":target.review_profile, "source_limit":WIDE_REVIEW_SOURCE_LIMIT}
+         if target.review_profile else {})
 
 
 def plan_digest(plan):
@@ -571,7 +582,8 @@ def apply(conn, target, request, manifest_sha, plan, approved_sha):
         "manifest_sha": manifest_sha,
         "plan_sha": approved_sha,
         "diff": fresh["diff"],
-    }
+    } | ({"review_profile":target.review_profile, "source_limit":WIDE_REVIEW_SOURCE_LIMIT}
+         if target.review_profile else {})
     conn.execute(
         insert(events).values(
             operation=request.operation,

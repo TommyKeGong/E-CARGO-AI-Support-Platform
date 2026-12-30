@@ -14,7 +14,7 @@ from app.evidence.approval_catalog import ApprovalCatalog, CC0
 from app.evidence.approval_input import ReviewedLoader
 from app.evidence.excerpt_embeddings import provision_excerpt_store, vectors
 from app.evidence.mcp_adapter import make_server
-from app.evidence.operator_input import canonical, parse_request, sha
+from app.evidence.operator_input import WIDE_REVIEW_PROFILE, WIDE_REVIEW_SOURCE_LIMIT, canonical, parse_request, sha
 from app.evidence.operator_runtime import events, operator_metadata, state, tombs
 from app.evidence.service import EvidenceService
 from app.evidence.sql_repository import SQLRepository, chunks, exports, grants, manifest_metadata, papers
@@ -65,12 +65,15 @@ def catalog_doc(deployment,sources,catalog_id=None,revision=1):
 
 
 class Target:
-    def __init__(self, admin, root, tag, doc, artifact_dir, receipt):
+    def __init__(self, admin, root, tag, doc, artifact_dir, receipt, *, wide=False):
         self.root, self.tag, self.artifacts, self.outcome = root,tag,artifact_dir,receipt
         self.deployment=doc["deployment"]
+        self.wide=wide
         self.catalog=root/(tag+".catalog.json")
         self.catsha=write(self.catalog,doc)
-        self.policy=sha(canonical(["operator-policy-v2",sorted(ALLOWED),self.catsha]))
+        self.policy=sha(canonical(["operator-policy-v3",sorted(ALLOWED),self.catsha,
+                                   WIDE_REVIEW_PROFILE,WIDE_REVIEW_SOURCE_LIMIT]
+                                  if wide else ["operator-policy-v2",sorted(ALLOWED),self.catsha]))
         self.doc=doc
         suffix=self.deployment.replace("-","")[:12]
         self.op,self.reader="mcp_op_"+suffix,"mcp_read_"+suffix
@@ -110,6 +113,8 @@ class Target:
                          "port":admin.url.port,"database":self.database,"operator":self.op,
                          "reader":self.reader,"allowed_principals":sorted(ALLOWED),
                          "review_catalog_sha":self.catsha}
+        if wide:
+            self.target_doc.update(format=3,review_profile=WIDE_REVIEW_PROFILE)
         self.target=root/(tag+".target.json")
         write(self.target,self.target_doc)
         self.add=root/(tag+".add.json")
@@ -124,7 +129,8 @@ class Target:
         self.svc=EvidenceService(SQLRepository(self.client_engine),retrieval_mode="bm25")
 
     def fresh_catalog(self):
-        return ApprovalCatalog(self.catalog,self.artifacts,self.catsha,self.deployment,ALLOWED)
+        return ApprovalCatalog(self.catalog,self.artifacts,self.catsha,self.deployment,ALLOWED,
+                               review_profile=WIDE_REVIEW_PROFILE if self.wide else None)
 
     def request(self,generation,add=(),revoke=(),retire=()):
         return {"format":1,"operation":str(uuid.uuid4()),"expected_generation":generation,
@@ -144,10 +150,12 @@ class Target:
             raise AssertionError((module,args[0],p.returncode))
         return json.loads(p.stdout if success else p.stderr)
 
-    def cli(self,mode,request,plan,approved=None,success=True):
-        args=[mode,"--target",self.target,"--manifest",request,"--plan",plan,
+    def cli(self,mode,request,plan,approved=None,success=True,*,candidate_flag=None,target_path=None):
+        args=[mode,"--target",target_path or self.target,"--manifest",request,"--plan",plan,
               "--review-catalog",self.catalog,"--review-catalog-sha",self.catsha,"--pdf-dir",self.artifacts]
         if approved is not None: args+=["--plan-sha",approved]
+        if self.wide if candidate_flag is None else candidate_flag:
+            args+=["--candidate-reviewed-32"]
         return self.run_cli("app.evidence.operator_cli",args,success)
 
     def rotate(self,mode,new_target,new_catalog,new_sha,request,plan,approved=None,success=True):
@@ -156,6 +164,8 @@ class Target:
               "--old-source-dir",self.artifacts,"--new-source-dir",self.artifacts,
               "--approved-catalog-sha",new_sha,"--manifest",request,"--plan",plan]
         if approved is not None: args+=["--plan-sha",approved]
+        if self.wide:
+            args+=["--candidate-reviewed-32"]
         return self.run_cli("app.evidence.approval_rotation_cli",args,success)
 
     def close(self):

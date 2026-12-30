@@ -31,12 +31,13 @@ def main():
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--approved-catalog-sha", required=True)
     parser.add_argument("--plan-sha")
+    parser.add_argument("--candidate-reviewed-32", action="store_true")
     args = parser.parse_args()
     engine = None
     logging.getLogger("pypdf").setLevel(logging.CRITICAL)
     try:
-        old = target_from_file(args.target)
-        new = target_from_file(args.new_target)
+        old = target_from_file(args.target, candidate_reviewed_32=args.candidate_reviewed_32)
+        new = target_from_file(args.new_target, candidate_reviewed_32=args.candidate_reviewed_32)
         ensure_targets(old, new)
         if args.approved_catalog_sha != new.review_catalog_sha:
             raise ValueError("Independently approved new catalog SHA required")
@@ -50,6 +51,7 @@ def main():
             old.review_catalog_sha,
             old.deployment,
             old.allowed,
+            review_profile=old.review_profile,
         )
         newcat = ApprovalCatalog(
             args.new_catalog,
@@ -57,6 +59,7 @@ def main():
             new.review_catalog_sha,
             new.deployment,
             new.allowed,
+            review_profile=new.review_profile,
         )
         manifest, manifest_sha = read_object(args.manifest)
         rotation = parse_rotation(manifest, old.allowed)

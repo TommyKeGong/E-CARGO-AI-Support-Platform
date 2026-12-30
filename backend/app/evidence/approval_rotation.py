@@ -16,7 +16,8 @@ from .approval_history import (
     scope_key,
 )
 from .approval_input import evidence_for_entry
-from .operator_input import Request, canonical, exact_dict, hexhash, principals, sha, token, uid
+from .operator_input import (WIDE_REVIEW_SOURCE_LIMIT, Request, canonical, exact_dict,
+                             hexhash, principals, sha, token, uid)
 from .operator_runtime import (
     TABLES,
     assert_target,
@@ -81,6 +82,7 @@ def ensure_targets(old, new):
     new_values = (new.deployment, new.database, new.operator, new.reader, new.port, new.allowed)
     if (
         old_values != new_values
+        or old.review_profile != new.review_profile
         or not old.review_catalog_sha
         or not new.review_catalog_sha
         or old.review_catalog_sha == new.review_catalog_sha
@@ -96,6 +98,8 @@ def ensure_catalogs(old_target, new_target, old_catalog, new_catalog, rotation):
         (rotation.old_sha, rotation.new_sha)
         != (old_target.review_catalog_sha, new_target.review_catalog_sha)
         or (old_catalog.sha, new_catalog.sha) != (rotation.old_sha, rotation.new_sha)
+        or old_catalog.review_profile != old_target.review_profile
+        or new_catalog.review_profile != new_target.review_profile
         or old_catalog.id != new_catalog.id
         or new_catalog.revision != old_catalog.revision + 1
     ):
@@ -314,7 +318,8 @@ def plan_rotation(conn, old_target, new_target, old_catalog, new_catalog, rotati
         "expires": now + 300,
         "snapshot_sha": snapshot(conn, marker),
         "diff": diff,
-    }
+    } | ({"review_profile":old_target.review_profile, "source_limit":WIDE_REVIEW_SOURCE_LIMIT}
+         if old_target.review_profile else {})
 
 
 def apply_rotation(
@@ -389,7 +394,8 @@ def apply_rotation(
             )
         },
         "diff": fresh["diff"],
-    }
+    } | ({"review_profile":old_target.review_profile, "source_limit":WIDE_REVIEW_SOURCE_LIMIT}
+         if old_target.review_profile else {})
     conn.execute(
         insert(events).values(
             operation=rotation.operation,

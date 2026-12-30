@@ -1,5 +1,37 @@
 # Project State ΓÇö Update After Every Session
 
+## Explicit candidate 32-source SQL review profile (December 30)
+
+Implemented separately provisioned target format3/catalog format2 with
+fixed reviewed-catalog-32-v1 and explicit candidate CLI flag on import
+and rotation; hard32, default20 and all other caps unchanged. Domain
+separated marker policy hash includes profile/cap, exact reviewed
+catalog digest and principals; plan/receipt/authority hash binding.
+Default target/parser refuses candidate format, old profile cannot switch
+through rotation. Existing portable export and recipient setup are not
+implicitly enabled. No actual installation or production configuration.
+Actual disposable native PG16.16/vector0.8.7 candidate 26 fictional
+sources, separate approved20+6 operator changes in ONE SQL scoped
+service. First development harness rotation variable shadow failed and
+was corrected; 35-check completed pass17 CLI/114 SDK; final tightened
+repeat37 checks/19 CLI/114 SDK including unused stale-generation plan.
+Default20 accepts20/refuses21/26, candidate32 accepts32/refuses33.
+Missing/wrong profile, marker, tampered self-digested cap, stale plan,
+wrong plan, changed artifact fail unchanged. All26 source IDs/text/
+locator/edition matched; only explicit recipient two source19/25.
+Same-session revoke, same-profile rotation retaining26 sources and
+narrowing one grant, prior revoke not restored, old target rejected.
+Final 26/26/26/26/0/4/3/4 papers/chunks/releases/grants/vectors/events/
+tombs/generation. Actual default M14 regression 23 checks/12 CLI/139
+SDK matching prior pass; all isolated clusters stopped, zero models
+or real source data. Tiny synthetic 26-source catalog24,483 B, artifacts
+1,066 B, final Linux parent/child individual maxRSS 117,516/117,388KiB;
+CLI stage0.90–1.40s not production, no 1,687 excerpt capacity claim.
+See CATALOG_WIDE_PROFILE_REPORT.md and two receipts in
+evaluation/mcp_local_paper_manual. Next: independent actual source
+release/rights and profile approval, real host eligibility/issuer/HTTPS.
+No more arbitrary limit changes.
+
 ## Actual 26-source catalog batch capacity/authority audit (December 30)
 
 Predeclared 26 distinct fictional sources, split20+6. Existing L1 20-source
