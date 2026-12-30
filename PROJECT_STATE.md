@@ -1,5 +1,18 @@
 # Project State ΓÇö Update After Every Session
 
+## Fixed local PDF parser compatibility candidate (December 30)
+
+Separate opt-in `pypdf-7.2.0-nfkc-v1` profile and exact Linux Py3.12
+hash lock. Frozen synthetic reader/writer parity: 9 PDFs, 14 pages,
+28 selected spans, both manifest digests and evidence identifiers exact.
+Candidate confirmations, grant snapshots and dry-run receipts are
+profile-bound; legacy approvals cannot silently migrate. Existing
+portable ZIP, Windows wheelhouse, original two-excerpt launcher,
+Linux remote runtime, and deployed site remain unchanged. No malicious
+or real PDF opened; real-document re-review and candidate package
+platform testing remain necessary. See
+evaluation/mcp_local_paper_manual/PDF_PARSER_SECURITY_CANDIDATE.md.
+
 ## Independent dependency security review (December 30)
 
 Separate security review candidate from d9bebd8; exact PyPI+OSV 34

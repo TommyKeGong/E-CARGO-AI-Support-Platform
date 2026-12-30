@@ -55,7 +55,7 @@ class HostTests(unittest.IsolatedAsyncioTestCase):
         return plan
 
     def client(self):
-        env = {k: os.environ[k] for k in ("SYSTEMROOT", "PATH", "TEMP", "TMP")
+        env = {k: os.environ[k] for k in ("SYSTEMROOT", "PATH", "TEMP", "TMP", "ECARGO_LOCAL_EXTRACTION_PROFILE")
                if k in os.environ}
         return Client(StdioServerParameters(
             command=sys.executable,

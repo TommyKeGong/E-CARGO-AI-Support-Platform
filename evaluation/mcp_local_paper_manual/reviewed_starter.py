@@ -25,6 +25,7 @@ from reviewed_manifest import (
     confirmation,
     evidence_id,
     parse_grants,
+    profiled_grants,
     parse_manifest,
     read_local,
     require,
@@ -70,10 +71,10 @@ def build_fixture():
                 "external_transfer": False, "local_display": page == 1 or name == "alder",
             })
     manifest = canonical({"schema": FORMAT, "sources": sources, "items": items})
-    grants = canonical({
+    grants = canonical(profiled_grants({
         "schema": GRANTS, "manifest_sha256": sha(manifest), "ids": [],
         "external_transfer": False,
-    })
+    }))
     return files, manifest, grants, evidence
 
 

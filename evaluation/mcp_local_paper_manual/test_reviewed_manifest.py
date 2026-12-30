@@ -19,6 +19,7 @@ from reviewed_manifest import (
     ReviewedManifestRepository,
     confirmation,
     load_releases,
+    profiled_grants,
     read_local,
     sha,
 )
@@ -75,7 +76,7 @@ class Fixture:
             "ids": ids, "external_transfer": False, **changes,
         }
         tmp = self.grants.with_suffix(".tmp")
-        tmp.write_text(json.dumps(grant), encoding="utf-8")
+        tmp.write_text(json.dumps(profiled_grants(grant)), encoding="utf-8")
         tmp.replace(self.grants)
 
     def repo(self, confirm=None):

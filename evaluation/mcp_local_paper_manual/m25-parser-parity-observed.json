@@ -1,0 +1,329 @@
+{
+  "candidate_extraction_profile": "pypdf-7.2.0-nfkc-v1",
+  "candidate_parser": "7.2.0",
+  "document_count": 9,
+  "equal_except_parser_and_profile": true,
+  "exact_shared_receipt": {
+    "documents": {
+      "host-larch.pdf": {
+        "edition_sha256": "6ac12f5168e10d7973f5fb3fc6ca656b9d3e8ebdb5d4a6801d320342544ec740",
+        "metadata_title": null,
+        "pages": [
+          {
+            "length": 47,
+            "normalized_sha256": "2fae7d83ecb0aeceb13169f0c4508244482065471560d1b000246ac2ed3aa2b4",
+            "physical_page": 1,
+            "raw_sha256": "2fae7d83ecb0aeceb13169f0c4508244482065471560d1b000246ac2ed3aa2b4",
+            "spans": [
+              {
+                "id": "ev1_66f91db64fd5055cd4986031a67c3af44b6e9298c24f3e9bd67e8f3617d06aa7",
+                "locator": "p1:0-47",
+                "sha256": "2fae7d83ecb0aeceb13169f0c4508244482065471560d1b000246ac2ed3aa2b4"
+              },
+              {
+                "id": "ev1_94d5ff1ded649add55f390d748b184823f9f2f8a963fe7c4d47c105fc7e9a4be",
+                "locator": "p1:2-47",
+                "sha256": "3f99a5c50afb8de23fa1aa752a8d99fd1a697fa5cd74f173d7188fee387e7ad1"
+              }
+            ]
+          }
+        ]
+      },
+      "host-maple.pdf": {
+        "edition_sha256": "47634cfa687313e066381cc87135043a5addca21a7fd54ecfa16869f630b1914",
+        "metadata_title": null,
+        "pages": [
+          {
+            "length": 45,
+            "normalized_sha256": "8eee80fcba4fd4e63599bf9badfa6e3b264f02777e3a2a5ebd7f767fe76a06d3",
+            "physical_page": 1,
+            "raw_sha256": "8eee80fcba4fd4e63599bf9badfa6e3b264f02777e3a2a5ebd7f767fe76a06d3",
+            "spans": [
+              {
+                "id": "ev1_1d56521bed51611178aac234ae608e88dbf2244158b5f7ec144d7becfd9274e6",
+                "locator": "p1:0-45",
+                "sha256": "8eee80fcba4fd4e63599bf9badfa6e3b264f02777e3a2a5ebd7f767fe76a06d3"
+              },
+              {
+                "id": "ev1_7d07523076dafa055230f1131c166c17956a267b7d2f96266270229361861828",
+                "locator": "p1:2-45",
+                "sha256": "bc521ade770b5d04df67887a4f125f37aca19c89e6b8b378675086af0fe6c9aa"
+              }
+            ]
+          }
+        ]
+      },
+      "host-pine.pdf": {
+        "edition_sha256": "a819a82e81ec1cf5d4fbc51a78d4404c23952e9f66b4ccb5aeef9ca0c5140bf5",
+        "metadata_title": null,
+        "pages": [
+          {
+            "length": 46,
+            "normalized_sha256": "08c361d3be3d835738b9ff5165660e91c0db04187785e83d3c1f2e30c8ffdaca",
+            "physical_page": 1,
+            "raw_sha256": "08c361d3be3d835738b9ff5165660e91c0db04187785e83d3c1f2e30c8ffdaca",
+            "spans": [
+              {
+                "id": "ev1_170af4df0ed5317ed77e2b134296127390de33511fbf1d1619571a296fd435b4",
+                "locator": "p1:0-46",
+                "sha256": "08c361d3be3d835738b9ff5165660e91c0db04187785e83d3c1f2e30c8ffdaca"
+              },
+              {
+                "id": "ev1_c2f6f77ce85c62dabc8f063dc01267da540f19b952ff69d0f99a143de3c294fe",
+                "locator": "p1:2-46",
+                "sha256": "bd47a54d4b4952c8b965061e8b5a09083c1f5f8569d9daf2095c11eb7b9d5180"
+              }
+            ]
+          }
+        ]
+      },
+      "host-spruce.pdf": {
+        "edition_sha256": "2aa13c9c35ab86f8b98e23d3b0784269a49dd5ac680f384338f2fea5d4281936",
+        "metadata_title": null,
+        "pages": [
+          {
+            "length": 46,
+            "normalized_sha256": "087fd46f8af21e2a2a513c387551ae06063b67dcf377d71fbd812d707d8959e8",
+            "physical_page": 1,
+            "raw_sha256": "087fd46f8af21e2a2a513c387551ae06063b67dcf377d71fbd812d707d8959e8",
+            "spans": [
+              {
+                "id": "ev1_7356ada6f675ab712b8b1ebdaeff13c51555938b3385ee82f4d412dbb9f4e906",
+                "locator": "p1:0-46",
+                "sha256": "087fd46f8af21e2a2a513c387551ae06063b67dcf377d71fbd812d707d8959e8"
+              },
+              {
+                "id": "ev1_0d3f0cd41df0d3d2cafeefeaa8c16747fdb33914193700c1d4b61663c3a96db4",
+                "locator": "p1:2-46",
+                "sha256": "2ed75133e05d88c4e5b2f74d0193a76e14615a7e55dca6995030527cc1c57f07"
+              }
+            ]
+          }
+        ]
+      },
+      "host-willow.pdf": {
+        "edition_sha256": "c5d3e398df88900121b57fed3e43208b9e3660cd4efdcf853bc7867919b88305",
+        "metadata_title": null,
+        "pages": [
+          {
+            "length": 45,
+            "normalized_sha256": "98895b987006377b6c0ff38f05bb84717c73d4bfceac7152283f0d798e3d3ffe",
+            "physical_page": 1,
+            "raw_sha256": "98895b987006377b6c0ff38f05bb84717c73d4bfceac7152283f0d798e3d3ffe",
+            "spans": [
+              {
+                "id": "ev1_9925311bd5591bb74e7939f5800cad9dac2073246b541487c6dcf855e930fae9",
+                "locator": "p1:0-45",
+                "sha256": "98895b987006377b6c0ff38f05bb84717c73d4bfceac7152283f0d798e3d3ffe"
+              },
+              {
+                "id": "ev1_071c6d799f7b33a0f0997cd01f06b84147f1d442f3f670d36fd6bcb4c69ef8e8",
+                "locator": "p1:2-45",
+                "sha256": "5a5104a38b6b4b3f8bd2aeb51b976f6d7dba84d4fcb0009db672a6ac0b006120"
+              }
+            ]
+          }
+        ]
+      },
+      "local-alder.pdf": {
+        "edition_sha256": "ccf192ee8b8a74312e26925705806aac121f2bc902a29258a96564adf1a27bc4",
+        "metadata_title": null,
+        "pages": [
+          {
+            "length": 28,
+            "normalized_sha256": "51d91f0236900cb387cb076833d784189f3b41967edb2250b6eb7060dfb9daa4",
+            "physical_page": 1,
+            "raw_sha256": "51d91f0236900cb387cb076833d784189f3b41967edb2250b6eb7060dfb9daa4",
+            "spans": [
+              {
+                "id": "ev1_ee2044c24ef5644aefb8e850a06eadff179fe15f3fbc8fe50eb9eb61b97123a0",
+                "locator": "p1:0-28",
+                "sha256": "51d91f0236900cb387cb076833d784189f3b41967edb2250b6eb7060dfb9daa4"
+              },
+              {
+                "id": "ev1_564d4a8ceb9624c7653cde6940c06a5b380f9e7bed6960d7efaa331b224ebbff",
+                "locator": "p1:2-28",
+                "sha256": "d44b817aa73de2c1826ae1a7470f9fb16c0f0522da413fa257c9990d10290ff7"
+              }
+            ]
+          },
+          {
+            "length": 22,
+            "normalized_sha256": "fa323ba5daa0c5a91fbc2da67a3a90c9573fe01891729ca93b1e2fdc75711fc8",
+            "physical_page": 2,
+            "raw_sha256": "fa323ba5daa0c5a91fbc2da67a3a90c9573fe01891729ca93b1e2fdc75711fc8",
+            "spans": [
+              {
+                "id": "ev1_2b2bb2a629c0dbed187082efd888f7ba126eaf7c7e29147273a3ce91f671d4ad",
+                "locator": "p2:0-22",
+                "sha256": "fa323ba5daa0c5a91fbc2da67a3a90c9573fe01891729ca93b1e2fdc75711fc8"
+              },
+              {
+                "id": "ev1_67a96d68fb4498c4dcc861de47d42123a2c116eb3bca3298b86fac440dbed519",
+                "locator": "p2:2-22",
+                "sha256": "3b70c171972cd6f307b0a8821c62f2c678b6c9e205abe3c769a2aa47c00b7bfa"
+              }
+            ]
+          }
+        ]
+      },
+      "local-birch.pdf": {
+        "edition_sha256": "71460a7518f2c034ab29763cfdde3f577f3dbe04926f672dc5d69a2dd22575b0",
+        "metadata_title": null,
+        "pages": [
+          {
+            "length": 27,
+            "normalized_sha256": "5cd9929a26bded1b8fd3c86c876ec078ba8bad54d8c3914ab94270718e5da04f",
+            "physical_page": 1,
+            "raw_sha256": "5cd9929a26bded1b8fd3c86c876ec078ba8bad54d8c3914ab94270718e5da04f",
+            "spans": [
+              {
+                "id": "ev1_d606ae1c906004bba3cd564653b8c52d695ebeb6ef51911e306db6036cebed78",
+                "locator": "p1:0-27",
+                "sha256": "5cd9929a26bded1b8fd3c86c876ec078ba8bad54d8c3914ab94270718e5da04f"
+              },
+              {
+                "id": "ev1_30f998bc32225189c4e2ea347633d138122941adc5ee38441190382973f2ad7f",
+                "locator": "p1:2-27",
+                "sha256": "6c90268027144677b507ed0e6f4d8b708fa049011c2cc54dd5f681ebee28baf0"
+              }
+            ]
+          },
+          {
+            "length": 25,
+            "normalized_sha256": "9dc0a23097b1e2de4f7db425b00b203dba73a388c5300a2933f38e07a480ffbf",
+            "physical_page": 2,
+            "raw_sha256": "9dc0a23097b1e2de4f7db425b00b203dba73a388c5300a2933f38e07a480ffbf",
+            "spans": [
+              {
+                "id": "ev1_7882437bf83aceea484944c85c0a804d33a88d90f2b009300b0ce11018111bd3",
+                "locator": "p2:0-25",
+                "sha256": "9dc0a23097b1e2de4f7db425b00b203dba73a388c5300a2933f38e07a480ffbf"
+              },
+              {
+                "id": "ev1_ce3f5427fa32aeabdc0a30b78fe026bdde72830566358c18d1e79265f76d5094",
+                "locator": "p2:2-25",
+                "sha256": "93a7a3cbe0c3b5c8c753c738f2512523ac0eecaaca439ac244a07878d0a369e9"
+              }
+            ]
+          }
+        ]
+      },
+      "local-cedar.pdf": {
+        "edition_sha256": "81a0455aeb317a1b44f64dc2bd3aa54da37aad1a2dc8a25d48077d2265bdc220",
+        "metadata_title": null,
+        "pages": [
+          {
+            "length": 29,
+            "normalized_sha256": "42fcdd5d51e837aaf7cea0a15e5195f0e7b86cf267db82bb6e9489c04134d65c",
+            "physical_page": 1,
+            "raw_sha256": "42fcdd5d51e837aaf7cea0a15e5195f0e7b86cf267db82bb6e9489c04134d65c",
+            "spans": [
+              {
+                "id": "ev1_8e6891a707bc3061624b8bc47b486da7a08fb76d48d5a9fd568dfc72fd1c84b1",
+                "locator": "p1:0-29",
+                "sha256": "42fcdd5d51e837aaf7cea0a15e5195f0e7b86cf267db82bb6e9489c04134d65c"
+              },
+              {
+                "id": "ev1_da51ec3e810b330800c5274a3096928e4f2fac09e8c0fb81647434d5911bc313",
+                "locator": "p1:2-29",
+                "sha256": "53d712e08c53194832e0f9e0f8c61067e461c9ad5f069db7a69c0d6be08804a1"
+              }
+            ]
+          }
+        ]
+      },
+      "ordinary.pdf": {
+        "edition_sha256": "2df93547153332e59628bad3be8503b624f71df5c7a1c8faaea1923e8a9a3da8",
+        "metadata_title": "Fictional résumé – café",
+        "pages": [
+          {
+            "length": 17,
+            "normalized_sha256": "3192090b879e6c0beafba8d501cd0078fa0f10a6acff2e33b2ba03d7b32321db",
+            "physical_page": 1,
+            "raw_sha256": "3192090b879e6c0beafba8d501cd0078fa0f10a6acff2e33b2ba03d7b32321db",
+            "spans": [
+              {
+                "id": "ev1_c475a42ccfdedcb217b7b2b4b921c32a942f6af3d7d356753051bb08638f76e6",
+                "locator": "p1:0-17",
+                "sha256": "3192090b879e6c0beafba8d501cd0078fa0f10a6acff2e33b2ba03d7b32321db"
+              },
+              {
+                "id": "ev1_83524d8ccc35bfd01af2a2762166e62ec4f31bdf495cdb1e4ff570c8ff100021",
+                "locator": "p1:2-17",
+                "sha256": "4f7b2cae540e0c7569054c94afd1a8e632cb2b20a1506c407ed518e973816d55"
+              }
+            ]
+          },
+          {
+            "length": 18,
+            "normalized_sha256": "d476fa2338472c6324595362b86143476ba617c10e3ce60dfc0ee00c2788dcd3",
+            "physical_page": 2,
+            "raw_sha256": "9e688244bec2ed6057269afb8b7bb4996307a9c5f3270896279637c3b4142bcb",
+            "spans": [
+              {
+                "id": "ev1_3b020647a1340f41c61e3073bc61a4b3273fd5879bb9112e6487cbc8fdc71497",
+                "locator": "p2:0-18",
+                "sha256": "d476fa2338472c6324595362b86143476ba617c10e3ce60dfc0ee00c2788dcd3"
+              },
+              {
+                "id": "ev1_c0d0416cc87b01d05cc18c7326729a7ec94dab27010307455310d8b599237c02",
+                "locator": "p2:2-18",
+                "sha256": "fa2407cf98d93c9d47528864e967a8f61246b2a4abaf9fd7d128c8f5650397ce"
+              }
+            ]
+          },
+          {
+            "length": 13,
+            "normalized_sha256": "11eb6df351d781e6393183e7104f8c4d5bb53fe0991f4ba2323100724c038221",
+            "physical_page": 3,
+            "raw_sha256": "4b3fd592acc062a8791982a0a3182cb4b17537c3d49cb2c952de8e200566f5a7",
+            "spans": [
+              {
+                "id": "ev1_80b1553ee67dd808abc799b81a37e980dfef0133a189370b51e89e371384e649",
+                "locator": "p3:0-13",
+                "sha256": "11eb6df351d781e6393183e7104f8c4d5bb53fe0991f4ba2323100724c038221"
+              },
+              {
+                "id": "ev1_65919cbf204467b81539e397cecc63689c6a7b2492fb4fb358338cde2f775493",
+                "locator": "p3:2-13",
+                "sha256": "3cd858632c0aa10d915db913efc2e7cb7fe9aec6d29eade4d1dd69a1cee84018"
+              }
+            ]
+          },
+          {
+            "length": 32,
+            "normalized_sha256": "1c7f1e767b85126c69abb8e3beeee80bf167b4cc1a9f14d2e3d12ea2f39a4199",
+            "physical_page": 4,
+            "raw_sha256": "1c7f1e767b85126c69abb8e3beeee80bf167b4cc1a9f14d2e3d12ea2f39a4199",
+            "spans": [
+              {
+                "id": "ev1_415f2cc4df00bd306c6f244b5281e7461a5561d0f55db6f07bb5273c2f5b9da8",
+                "locator": "p4:0-32",
+                "sha256": "1c7f1e767b85126c69abb8e3beeee80bf167b4cc1a9f14d2e3d12ea2f39a4199"
+              },
+              {
+                "id": "ev1_093709fdb241dbff7422c3507ca818abf37c09dba391e74688196b8861e6245a",
+                "locator": "p4:2-32",
+                "sha256": "d1a7f0ca6d82bdf07e06bc28f18c6cd61d78d48b35860c743359728140d05067"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "manifests": {
+      "host_manifest": "1e92cb2fd4197719306b575d779fc11dc6d1f4b8a6bfce4eb9a0458584afdfd7",
+      "local_manifest": "04cb249a9679efd645ffea78ce4c93098b030b2eb419b5e8bc10f158229cf1f2"
+    }
+  },
+  "fictional_only": true,
+  "legacy_extraction_profile": "pypdf-6.21.4-nfkc-v1",
+  "legacy_parser": "6.21.4",
+  "network_evidence_transfers": 0,
+  "physical_pages": 14,
+  "real_model_calls": 0,
+  "real_pdfs": 0,
+  "schema": "ecargo-fictional-parser-parity-v1",
+  "spans": 28
+}

@@ -1,0 +1,61 @@
+{
+  "advisory": "GHSA-vxwm-8m4v-3m2w / CVE-2026-150312",
+  "base_commit": "6334b3239ae8d845965bbaa48463d6cf856fbd3a",
+  "candidate": {
+    "duration_seconds": 201.184,
+    "qa_cli_commands": 3,
+    "qa_mcp_calls": 88,
+    "qa_scripted_model_calls": 50,
+    "regression_including_profile_controls_passed": 103,
+    "sdk_host_calls": 24,
+    "sdk_host_cli_commands": 23,
+    "starter_cli_commands": 47,
+    "starter_mcp_calls": 15,
+    "version": "7.2.0"
+  },
+  "candidate_lock_sha256": "0ea485034adab936b3f9a568d5083903edd55c823b748b476859d57caa3d0fd0",
+  "different_distributions": [
+    "pypdf"
+  ],
+  "external_real_evidence_transfer": 0,
+  "installed_distribution_count_each": 41,
+  "legacy": {
+    "corrected_sql_group_passed": 12,
+    "initial_runner_import_errors": 1,
+    "profile_controls_passed": 2,
+    "regression_passed": 101,
+    "version": "6.21.4"
+  },
+  "malicious_pdf_tests": 0,
+  "old_artifacts_updated": 0,
+  "osv_exact_candidate_ids": [],
+  "parity_fixture": {
+    "documents": 9,
+    "exact": true,
+    "physical_pages": 14,
+    "spans": 28
+  },
+  "parity_receipt_sha256": "77064a9cad63ce654b53daa0a9ce121fa831169a4fe51530597269ed8932074b",
+  "pip_check_both": "passed",
+  "platform": "Linux x86_64 CPython 3.12.16",
+  "production_changes": 0,
+  "profile_binding": {
+    "candidate_plan_digest_profile_bound": true,
+    "cross_profile_grants_denied": true,
+    "legacy_confirmation_denied_in_candidate": true,
+    "legacy_defaults_preserved": true
+  },
+  "public_wheel": {
+    "bytes": 428449,
+    "filename": "pypdf-7.2.0-py3-none-any.whl",
+    "sha256": "5edb9b033dd55cecead9303370e6854c1a3b979669bde1c46024cde0228405b1",
+    "yanked": false
+  },
+  "real_model_calls": 0,
+  "real_pdf_reads": 0,
+  "schema": "ecargo-local-parser-security-review-v1",
+  "scoped_ruff": "passed",
+  "severity": "HIGH 8.7",
+  "status": "candidate_passed_tested_scope",
+  "windows_candidate_tested": false
+}

@@ -17,6 +17,7 @@ from pathlib import Path
 
 from reviewed_manifest import (
     GRANTS,
+    LEGACY_EXTRACTION_PROFILE,
     MAX_ITEMS,
     MAX_METADATA,
     MAX_SOURCE,
@@ -26,6 +27,7 @@ from reviewed_manifest import (
     evidence_id,
     load_releases,
     parse_grants,
+    profiled_grants,
     parse_manifest,
     read_local,
     require,
@@ -107,7 +109,7 @@ def proposed_ids(action, selected, clear, current, allowed):
 
 
 def make_plan(manifest, source_directory, grants, manifest_confirmation, action, selected, clear):
-    require_runtime()
+    profile = require_runtime()
     # Read first through the original path to reject an untrusted final link.
     raw = read_local(manifest, MAX_METADATA)
     manifest = manifest.resolve()
@@ -130,10 +132,10 @@ def make_plan(manifest, source_directory, grants, manifest_confirmation, action,
     require({row.evidence.id for row in releases} == desired
             and all(row.external_transfer is False for row in releases),
             "Selected evidence did not validate")
-    payload = canonical({
+    payload = canonical(profiled_grants({
         "schema": GRANTS, "manifest_sha256": manifest_sha,
         "ids": sorted(desired), "external_transfer": False,
-    })
+    }))
     receipt = {
         "schema": PLAN_FORMAT, "manifest_sha256": manifest_sha,
         "path_binding_sha256": binding(manifest, directory, grants),
@@ -149,6 +151,8 @@ def make_plan(manifest, source_directory, grants, manifest_confirmation, action,
         },
         "next_grants_sha256": sha(payload), "external_transfer": False,
     }
+    if profile != LEGACY_EXTRACTION_PROFILE:
+        receipt["extraction_profile"] = profile
     token = "LOCAL-GRANT-PLAN:" + sha(canonical(receipt))
     return receipt, token, payload, manifest, grants, allowed, directory
 

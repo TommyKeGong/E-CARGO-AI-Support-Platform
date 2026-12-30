@@ -112,7 +112,11 @@ def read_local(path, limit):
 
 
 def confirmation(raw):
-    return "LOCAL-MANIFEST-ONLY:" + sha(raw)
+    profile = os.environ.get(EXTRACTION_PROFILE_ENV, LEGACY_EXTRACTION_PROFILE)
+    prefix = "LOCAL-MANIFEST-ONLY:" if profile == LEGACY_EXTRACTION_PROFILE else (
+        "LOCAL-MANIFEST-ONLY:" + profile + ":"
+    )
+    return prefix + sha(raw)
 
 
 def span(item):
@@ -163,7 +167,7 @@ def allowed_ids(sources, items):
 
 def parse_grants(raw, manifest_sha, allowed):
     doc = decode(raw)
-    require(exact(doc, {"schema", "manifest_sha256", "ids", "external_transfer"})
+    require(grant_profile_valid(doc)
             and doc["schema"] == GRANTS and doc["manifest_sha256"] == manifest_sha
             and doc["external_transfer"] is False and isinstance(doc["ids"], list)
             and len(doc["ids"]) <= MAX_ITEMS, "Invalid local grant snapshot")
@@ -244,10 +248,39 @@ def verify_cached_sources(directory, sources, items, granted):
         require(sha(raw) == sources[name]["edition"], "Wrong source edition")
 
 
+EXTRACTION_PROFILE_ENV = "ECARGO_LOCAL_EXTRACTION_PROFILE"
+LEGACY_EXTRACTION_PROFILE = "pypdf-6.21.4-nfkc-v1"
+CANDIDATE_EXTRACTION_PROFILE = "pypdf-7.2.0-nfkc-v1"
+EXTRACTION_PROFILES = {
+    LEGACY_EXTRACTION_PROFILE: "6.21.4",
+    CANDIDATE_EXTRACTION_PROFILE: "7.2.0",
+}
+
+
 def require_runtime():
+    # Historical packages retain their default. The new candidate requires
+    # an explicit process-local profile and a separately installed exact lock.
+    profile = os.environ.get(EXTRACTION_PROFILE_ENV, LEGACY_EXTRACTION_PROFILE)
     require(version("ecargo-evidence-local") == "1.0.0+git.d2b119bb1884"
-            and version("mcp") == "2.4.1" and pypdf.__version__ == "6.21.4",
-            "Pinned local runtime required")
+            and version("mcp") == "2.4.1"
+            and EXTRACTION_PROFILES.get(profile) == pypdf.__version__,
+            "Pinned local runtime and extraction profile required")
+    return profile
+
+
+def profiled_grants(doc):
+    profile = require_runtime()
+    if profile != LEGACY_EXTRACTION_PROFILE:
+        return {**doc, "extraction_profile": profile}
+    return doc
+
+
+def grant_profile_valid(doc):
+    profile = require_runtime()
+    fields = {"schema", "manifest_sha256", "ids", "external_transfer"}
+    if profile == LEGACY_EXTRACTION_PROFILE:
+        return exact(doc, fields)
+    return exact(doc, fields | {"extraction_profile"}) and doc.get("extraction_profile") == profile
 
 
 def trusted_source_directory(source_directory):

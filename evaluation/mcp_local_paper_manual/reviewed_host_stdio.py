@@ -21,7 +21,8 @@ from ecargo_evidence_local.stdio_pack import parse_pack
 from fictional_pdf import pdf_bytes
 from reviewed_grants import canonical, proposed_ids, writer_lock
 from reviewed_manifest import (
-    MAX_METADATA, MAX_SOURCE, decode, exact, evidence_id, normalized_page,
+    MAX_METADATA, MAX_SOURCE, EXTRACTION_PROFILE_ENV, LEGACY_EXTRACTION_PROFILE,
+    decode, evidence_id, grant_profile_valid, normalized_page, profiled_grants,
     read_local, require, require_runtime, sha,
 )
 from reviewed_starter import local_root, write_new
@@ -76,12 +77,16 @@ def fixture():
 
 
 def manifest_token(raw):
-    return "FICTIONAL-HOST-TRANSFER:" + sha(raw)
+    profile = os.environ.get(EXTRACTION_PROFILE_ENV, LEGACY_EXTRACTION_PROFILE)
+    prefix = "FICTIONAL-HOST-TRANSFER:" if profile == LEGACY_EXTRACTION_PROFILE else (
+        "FICTIONAL-HOST-TRANSFER:" + profile + ":"
+    )
+    return prefix + sha(raw)
 
 
 def grant_bytes(digest, ids):
-    return canonical({"schema": GRANTS, "manifest_sha256": digest,
-                      "external_transfer": True, "ids": sorted(ids)})
+    return canonical(profiled_grants({"schema": GRANTS, "manifest_sha256": digest,
+                      "external_transfer": True, "ids": sorted(ids)}))
 
 
 class ReviewedHostRepository:
@@ -108,7 +113,7 @@ class ReviewedHostRepository:
     def current(self):
         raw = read_local(self.root / "host-grants.json", MAX_METADATA)
         doc = decode(raw)
-        require(exact(doc, {"schema", "manifest_sha256", "external_transfer", "ids"})
+        require(grant_profile_valid(doc)
                 and doc["schema"] == GRANTS and doc["manifest_sha256"] == self.digest
                 and doc["external_transfer"] is True and isinstance(doc["ids"], list)
                 and len(doc["ids"]) <= len(self.allowed)
@@ -198,6 +203,9 @@ def plan(repo, action, selected, clear):
         "source_editions": {r.evidence.id: r.evidence.edition for r in releases},
         "next_grants_sha256": sha(payload),
     }
+    profile = require_runtime()
+    if profile != LEGACY_EXTRACTION_PROFILE:
+        receipt["extraction_profile"] = profile
     return receipt, "FICTIONAL-HOST-GRANT:" + sha(canonical(receipt)), payload
 
 
