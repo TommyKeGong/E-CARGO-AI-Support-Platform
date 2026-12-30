@@ -184,3 +184,62 @@ Tests generate and discard fictional PDFs. Actual in-process tool calls
 and the small direct-service multi-source fixture do not require Docker,
 a model, original research papers, a database or network. The real
 two-excerpt launcher has not been migrated to this prototype.
+
+### Local operator grant workflow (candidate, no actual corpus change)
+
+The separate reviewed_grants.py CLI manages only the reviewed local
+manifest's grant file. The ordinary MCP surface still has only search and
+fetch. Use an isolated trusted directory, the pinned Python environment, and
+fictional data to test the commands before reviewing a real source.
+
+1. Inspect without opening PDF files, to see candidate source/page/locator/ID
+   metadata and the exact manifest confirmation value:
+
+       python -B reviewed_grants.py inspect --manifest ABSOLUTE_MANIFEST_JSON
+
+   Its status is metadata_only_not_approved. A digest is not human review,
+   a licensing decision, or authentication. Independently review the
+   intended material and transfer restrictions before using the next step.
+
+2. Plan a complete explicit grant selection with one or more repeated
+   --id arguments. --clear explicitly empties the set. For withdrawal,
+   choose --action withdraw and the currently granted IDs to remove.
+   No implicit selection or empty replacement is allowed.
+
+       python -B reviewed_grants.py plan --manifest ABSOLUTE_MANIFEST_JSON --source-directory ABSOLUTE_PDF_DIR --grants ABSOLUTE_GRANT_JSON --manifest-confirmation LOCAL-MANIFEST-ONLY:REVIEWED_SHA --action set --id REVIEWED_EVIDENCE_ID
+
+   The dry-run checks the selected or retained PDFs and returns a metadata-only
+   receipt with the previous grant digest, exact intended new digest,
+   added/withdrawn IDs, verified source/excerpt digests and a target path
+   binding hash. It does not write the grant. Review the plan receipt and
+   save its explicit LOCAL-GRANT-PLAN confirmation.
+
+3. Apply the exact same selection, manifest and path with the additional
+   --confirm-plan LOCAL-GRANT-PLAN:APPROVED_PLAN_SHA argument and command apply.
+   The CLI takes a cooperative exclusive writer lock, recomputes the plan
+   and rejects stale or changed approval. It stages a same-directory file,
+   verifies the staged bytes, current source hashes, manifest and grant
+   bytes, then atomically replaces the grant and verifies read-back.
+   A failed validation before replacement or a simulated replace failure
+   preserves the old bytes. A changed source can be withdrawn without
+   parsing it; remaining granted source files must still validate.
+
+Do not edit this grant file concurrently outside the CLI. The lock serializes
+cooperating writers, not arbitrary privileged OS processes; a left-over lock
+after a crash needs deliberate operator inspection (never auto-removed).
+If a replacement happened but read-back could not be verified, exit code 3
+reports uncertainty rather than claiming the file is unchanged. A crashed
+writer may leave its own temporary file, and OS/filesystem crash durability
+is not guaranteed. The existing read-time hash/permission checks remain
+the retrieval gate. This is a local file operation, not a multi-user
+database transaction or external authorization.
+
+Actual Windows subprocess tests use only generated temporary fictional
+PDFs and check positive/negative CLI commands, stale snapshots, explicit
+clear/withdrawal, competing plans, duplicate arguments, metadata-only
+receipts and failure behavior:
+
+    python -B -m unittest -v test_reviewed_grants test_reviewed_manifest test_codex_qa
+
+No installed launcher, live website, regular Codex setup or real document
+permission has been changed.

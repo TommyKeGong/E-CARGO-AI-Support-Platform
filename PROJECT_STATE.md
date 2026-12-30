@@ -1,5 +1,49 @@
 # Project State ΓÇö Update After Every Session
 
+## Operator-reviewed local grant CLI (December 30)
+
+Continued from f3395d5. Added reviewed_grants.py and test_reviewed_grants.py
+to the isolated local-only manifest evaluation. The public/ordinary MCP
+surface remains read-only search/fetch; no launcher, service, DB, Codex
+registration or actual corpus changes.
+
+- Inspect reads only the manifest metadata and reports unapproved candidate
+  IDs, version/page/span hashes and exact manifest confirmation. Plan
+  requires that explicit confirmation, verifies the selected local-only
+  evidence, and emits a metadata-only digest-bound plan. Its receipt binds
+  the actual selected source and excerpt hashes, selected IDs, exact
+  manifest bytes, prior grant bytes (or explicit absence), intended new
+  bytes and destination path binding. The plan writes nothing.
+- Apply requires the exact plan confirmation, locks out cooperating
+  concurrent CLI writers, recomputes the plan, stages the same-directory
+  grant file, rechecks source/manifest/prior-grant digests, atomically
+  replaces, and verifies read-back. Validation and replacement failure
+  leave prior bytes unchanged. If a completed replacement cannot be read
+  back, the CLI reports uncertainty rather than claiming no change.
+  Post-commit read-back cannot prevent privileged/noncooperating writers;
+  this is not a distributed transaction. Stale locks are not auto-broken.
+- Set requires explicit IDs or --clear. Withdraw requires currently
+  granted IDs. Withdrawal can remove a changed source without reading it;
+  retained sources must validate. All external-transfer flags remain false.
+  No duplicate/ambiguous singleton arguments or unknown IDs are allowed.
+- Verified with generated temporary fictional PDFs on Windows Python
+  3.12.16. First 12 CLI tests passed in 51.121 s. Two added controls passed
+  together with the 26 prior tests (28/28); the final combined run passed
+  40/40 tests in 55.023 s, including 34 actual CLI subprocess invocations.
+  The new controls reject repeated flags and distinguish a post-replacement
+  verification fault. The CLI
+  tests exercise actual subprocess commands, concurrent distinct plans,
+  no-write dry run, intentional creation, explicit clear/withdrawal,
+  stale approvals, wrong target path, malformed and changed files,
+  locks, injected atomic replace failure, and live grant access checks.
+  No Qwen, Docker, existing paper, external service or model was invoked.
+
+Next: build an independent fictional-only operator starter kit and an
+offline manual search/fetch entry that uses reviewed manifest and grant
+workflow without exposing the local capability to arbitrary hosts. Then
+consider actual offline Qwen integration only with adequate memory and
+appropriate separate scope review.
+
 ## Local-only reviewed source manifest prototype (December 30)
 
 Continued from the published offline QA hardening commit 3bef54d on the

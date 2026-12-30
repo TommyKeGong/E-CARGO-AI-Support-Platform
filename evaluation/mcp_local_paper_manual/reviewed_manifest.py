@@ -231,20 +231,29 @@ def load_releases(directory, sources, items, granted):
     return releases
 
 
+def require_runtime():
+    require(version("ecargo-evidence-local") == "1.0.0+git.d2b119bb1884"
+            and version("mcp") == "2.4.1" and pypdf.__version__ == "6.21.4",
+            "Pinned local runtime required")
+
+
+def trusted_source_directory(source_directory):
+    directory = Path(source_directory)
+    require(directory.is_absolute() and not directory.anchor.startswith(("\\", "//"))
+            and directory.is_dir() and not directory.is_symlink(),
+            "Trusted source directory required")
+    directory = directory.resolve()
+    require(not directory.anchor.startswith(("\\", "//")),
+            "Remote source directory is not accepted")
+    return directory
+
+
 class ReviewedManifestRepository:
     """Per-operation local grants; never an external transferable pack."""
 
     def __init__(self, manifest, source_directory, grants, approved_confirmation):
-        require(version("ecargo-evidence-local") == "1.0.0+git.d2b119bb1884"
-                and version("mcp") == "2.4.1" and pypdf.__version__ == "6.21.4",
-                "Pinned local runtime required")
-        directory = Path(source_directory)
-        require(directory.is_absolute() and not directory.anchor.startswith(("\\", "//"))
-                and directory.is_dir() and not directory.is_symlink(),
-                "Trusted source directory required")
-        self.directory = directory.resolve()
-        require(not self.directory.anchor.startswith(("\\", "//")),
-                "Remote source directory is not accepted")
+        require_runtime()
+        self.directory = trusted_source_directory(source_directory)
         self.manifest, self.grants = Path(manifest), Path(grants)
         raw = read_local(self.manifest, MAX_METADATA)
         require(isinstance(approved_confirmation, str)
