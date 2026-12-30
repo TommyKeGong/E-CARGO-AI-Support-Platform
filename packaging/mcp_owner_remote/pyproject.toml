@@ -1,0 +1,19 @@
+[build-system]
+requires=["setuptools==80.9.0","wheel==0.45.1"]
+build-backend="setuptools.build_meta"
+[project]
+name="ecargo-owner-remote"
+dynamic=["version"]
+description="Single-use private owner E-CARGO SQLite retrieval-only canonical HTTPS candidate"
+requires-python=">=3.12,<3.13"
+dependencies=["mcp==2.4.1","anyio==4.16.0","pydantic==2.14.4","PyJWT==2.15.1","cryptography==51.0.1","uvicorn==0.58.0","starlette==1.11.2","httpx2==2.18.2"]
+[project.scripts]
+ecargo-owner-private-remote="ecargo_owner_remote.owner_private_remote:main"
+ecargo-owner-private-lease="ecargo_owner_remote.owner_private_operator:main"
+[tool.setuptools]
+packages=["ecargo_owner_remote"]
+include-package-data=false
+[tool.setuptools.dynamic]
+version={attr="ecargo_owner_remote._version.__version__"}
+[tool.setuptools.package-data]
+ecargo_owner_remote=["SOURCE_MANIFEST.json"]
