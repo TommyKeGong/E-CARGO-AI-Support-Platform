@@ -1,0 +1,812 @@
+[
+  {
+    "artifact_verification": [
+      {
+        "filename": "annotated_types-0.8.0-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "annotated_types-0.8.0-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [
+      "License :: OSI Approved :: MIT License"
+    ],
+    "license_expression": "MIT",
+    "name": "annotated-types",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/annotated-types/0.8.0/json",
+    "version": "0.8.0",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "anyio-4.16.0-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "anyio-4.16.0-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "MIT",
+    "name": "anyio",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/anyio/4.16.0/json",
+    "version": "4.16.0",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "attrs-26.1.0-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "attrs-26.1.0-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "MIT",
+    "name": "attrs",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/attrs/26.1.0/json",
+    "version": "26.1.0",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "cffi-2.1.1-cp312-cp312-win_amd64.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "MIT-0",
+    "name": "cffi",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/cffi/2.1.1/json",
+    "version": "2.1.1",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "click-8.5.1-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "click-8.5.1-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "BSD-3-Clause",
+    "name": "click",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/click/8.5.1/json",
+    "version": "8.5.1",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "cryptography-51.0.1-cp311-abi3-win_amd64.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "Apache-2.0 OR BSD-3-Clause",
+    "name": "cryptography",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/cryptography/51.0.1/json",
+    "version": "51.0.1",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "h11-0.16.0-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "h11-0.16.0-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [
+      "License :: OSI Approved :: MIT License"
+    ],
+    "license_expression": null,
+    "name": "h11",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/h11/0.16.0/json",
+    "version": "0.16.0",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "httpcore2-2.18.2-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "httpcore2-2.18.2-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [
+      "License :: OSI Approved :: BSD License"
+    ],
+    "license_expression": "BSD-3-Clause",
+    "name": "httpcore2",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/httpcore2/2.18.2/json",
+    "version": "2.18.2",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "httpx2-2.18.2-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "httpx2-2.18.2-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [
+      "License :: OSI Approved :: BSD License"
+    ],
+    "license_expression": "BSD-3-Clause",
+    "name": "httpx2",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/httpx2/2.18.2/json",
+    "version": "2.18.2",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "idna-3.22-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "idna-3.22-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "BSD-3-Clause",
+    "name": "idna",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/idna/3.22/json",
+    "version": "3.22",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "jsonschema-4.26.0-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "jsonschema-4.26.0-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "MIT",
+    "name": "jsonschema",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/jsonschema/4.26.0/json",
+    "version": "4.26.0",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "MIT",
+    "name": "jsonschema-specifications",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/jsonschema-specifications/2025.9.1/json",
+    "version": "2025.9.1",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "mcp-2.4.1-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "mcp-2.4.1-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [
+      "License :: OSI Approved :: MIT License"
+    ],
+    "license_expression": null,
+    "name": "mcp",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/mcp/2.4.1/json",
+    "version": "2.4.1",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "mcp_types-2.4.1-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "mcp_types-2.4.1-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [
+      "License :: OSI Approved :: MIT License"
+    ],
+    "license_expression": null,
+    "name": "mcp-types",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/mcp-types/2.4.1/json",
+    "version": "2.4.1",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "opentelemetry_api-1.46.2-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "opentelemetry_api-1.46.2-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "Apache-2.0",
+    "name": "opentelemetry-api",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/opentelemetry-api/1.46.2/json",
+    "version": "1.46.2",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "pgvector-0.5.1-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "MIT",
+    "name": "pgvector",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/pgvector/0.5.1/json",
+    "version": "0.5.1",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "psycopg-3.3.2-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "LGPL-3.0-only",
+    "name": "psycopg",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/psycopg/3.3.2/json",
+    "version": "3.3.2",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "psycopg_binary-3.3.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "LGPL-3.0-only",
+    "name": "psycopg-binary",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/psycopg-binary/3.3.2/json",
+    "version": "3.3.2",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "pycparser-3.12-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "pycparser-3.12-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "BSD-3-Clause",
+    "name": "pycparser",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/pycparser/3.12/json",
+    "version": "3.12",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "pydantic-2.14.4-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "pydantic-2.14.4-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "MIT",
+    "name": "pydantic",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/pydantic/2.14.4/json",
+    "version": "2.14.4",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "pydantic_core-2.50.5-cp312-cp312-win_amd64.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "MIT",
+    "name": "pydantic-core",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/pydantic-core/2.50.5/json",
+    "version": "2.50.5",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "pyjwt-2.15.1-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "pyjwt-2.15.1-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "MIT",
+    "name": "pyjwt",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/pyjwt/2.15.1/json",
+    "version": "2.15.1",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "pypdf-6.21.4-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "BSD-3-Clause",
+    "name": "pypdf",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/pypdf/6.21.4/json",
+    "version": "6.21.4",
+    "vulnerabilities": [
+      {
+        "aliases": [
+          "CVE-2026-150312"
+        ],
+        "fixed_in": [
+          "7.2.0"
+        ],
+        "id": "GHSA-vxwm-8m4v-3m2w",
+        "link": "https://osv.dev/vulnerability/GHSA-vxwm-8m4v-3m2w",
+        "source": "osv",
+        "summary": null,
+        "withdrawn": null
+      }
+    ],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "python_multipart-0.0.37-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "python_multipart-0.0.37-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [
+      "License :: OSI Approved :: Apache Software License"
+    ],
+    "license_expression": "Apache-2.0",
+    "name": "python-multipart",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/python-multipart/0.0.37/json",
+    "version": "0.0.37",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "pywin32-311-cp312-cp312-win_amd64.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [
+      "License :: OSI Approved :: Python Software Foundation License"
+    ],
+    "license_expression": null,
+    "name": "pywin32",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/pywin32/311/json",
+    "version": "311",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "referencing-0.37.0-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "referencing-0.37.0-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "MIT",
+    "name": "referencing",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/referencing/0.37.0/json",
+    "version": "0.37.0",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "rpds_py-2026.9.1-cp312-cp312-win_amd64.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "MIT",
+    "name": "rpds-py",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/rpds-py/2026.9.1/json",
+    "version": "2026.9.1",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "MIT",
+    "name": "sqlalchemy",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/sqlalchemy/2.1.10/json",
+    "version": "2.1.10",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "sse_starlette-4.0.1-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "sse_starlette-4.0.1-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "BSD-3-Clause",
+    "name": "sse-starlette",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/sse-starlette/4.0.1/json",
+    "version": "4.0.1",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "starlette-1.11.2-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "starlette-1.11.2-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "BSD-3-Clause",
+    "name": "starlette",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/starlette/1.11.2/json",
+    "version": "1.11.2",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "truststore-0.10.5-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "truststore-0.10.5-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "MIT",
+    "name": "truststore",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/truststore/0.10.5/json",
+    "version": "0.10.5",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "PSF-2.0",
+    "name": "typing-extensions",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/typing-extensions/4.16.0/json",
+    "version": "4.16.0",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "MIT",
+    "name": "typing-inspection",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/typing-inspection/0.4.5/json",
+    "version": "0.4.5",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  },
+  {
+    "artifact_verification": [
+      {
+        "filename": "uvicorn-0.58.0-py3-none-any.whl",
+        "matches": true,
+        "scope": "win",
+        "yanked": false
+      },
+      {
+        "filename": "uvicorn-0.58.0-py3-none-any.whl",
+        "matches": true,
+        "scope": "linux",
+        "yanked": false
+      }
+    ],
+    "license_classifiers": [],
+    "license_expression": "BSD-3-Clause",
+    "name": "uvicorn",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/uvicorn/0.58.0/json",
+    "version": "0.58.0",
+    "vulnerabilities": [],
+    "vulnerabilities_field_available": true
+  }
+]

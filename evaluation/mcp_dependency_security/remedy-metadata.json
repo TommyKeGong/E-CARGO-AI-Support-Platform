@@ -1,0 +1,106 @@
+{
+  "miniflare-latest": {
+    "dependencies": {
+      "ws": "8.23.1"
+    },
+    "engines": {
+      "node": ">=22.19.0"
+    },
+    "integrity": "sha512-xNIKST4w1j9IE/NVn+WCTErvaoPL7MhU+SWT/yEg04roRe7DhbwrS7dktBoX7RAMH5Sl4kdO/uX1edZnnQNAQQ==",
+    "license": "MIT",
+    "status": "ok",
+    "url": "https://registry.npmjs.org/miniflare/latest",
+    "version": "5.20261217.1"
+  },
+  "minimatch-11.0.8": {
+    "dependencies": {},
+    "engines": {
+      "node": "20 || >=22"
+    },
+    "integrity": "sha512-nFQuYSTVrGvysVBps5Ih+0BdnYFN/Cj3C816r6+p7yK+FHrVLGE4O4N9AFwykrlNlvM2HYt+Rad1Uiro6h88Ig==",
+    "license": "BlueOak-1.0.0",
+    "status": "ok",
+    "url": "https://registry.npmjs.org/minimatch/11.0.8",
+    "version": "11.0.8"
+  },
+  "pypdf-7.2.0": {
+    "license_expression": "BSD-3-Clause",
+    "requires_dist": [
+      "typing_extensions>=4.0; python_version < \"3.11\"",
+      "brotli>=1.2.0; extra == \"brotli\"",
+      "cryptography>=43; extra == \"crypto\"",
+      "pycryptodome; extra == \"cryptodome\"",
+      "flit; extra == \"dev\"",
+      "pip-tools; extra == \"dev\"",
+      "pre-commit; extra == \"dev\"",
+      "pytest-cov; extra == \"dev\"",
+      "pytest-socket; extra == \"dev\"",
+      "pytest-timeout; extra == \"dev\"",
+      "pytest-xdist; extra == \"dev\"",
+      "wheel; extra == \"dev\"",
+      "myst-parser; extra == \"docs\"",
+      "sphinx; extra == \"docs\"",
+      "sphinx-rtd-theme; extra == \"docs\"",
+      "fonttools; extra == \"fonts\"",
+      "arabic-reshaper; extra == \"full\"",
+      "brotli>=1.2.0; extra == \"full\"",
+      "cryptography>=43; extra == \"full\"",
+      "fonttools; extra == \"full\"",
+      "pillow>=8.0.0; extra == \"full\"",
+      "python-bidi; extra == \"full\"",
+      "pillow>=8.0.0; extra == \"image\"",
+      "arabic-reshaper; extra == \"rtl-text\"",
+      "python-bidi; extra == \"rtl-text\""
+    ],
+    "requires_python": ">=3.10",
+    "status": "ok",
+    "url": "https://pypi.org/pypi/pypdf/7.2.0/json",
+    "version": "7.2.0",
+    "vulnerabilities_ids": [],
+    "wheels": [
+      {
+        "filename": "pypdf-7.2.0-py3-none-any.whl",
+        "sha256": "5edb9b033dd55cecead9303370e6854c1a3b979669bde1c46024cde0228405b1",
+        "size": 428449,
+        "yanked": false
+      }
+    ]
+  },
+  "typescript-estree-latest": {
+    "dependencies": {
+      "minimatch": "^11.0.1"
+    },
+    "engines": {
+      "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
+    },
+    "integrity": "sha512-JYzf/Ahk387oBvDUlFSbHJP7b8C9aeEjWt1jRdKO9j9/mN9pb3A/TlhsKbjLKuYj+zWYDU57dXkSurNBamErkA==",
+    "license": "MIT",
+    "status": "ok",
+    "url": "https://registry.npmjs.org/%40typescript-eslint%2Ftypescript-estree/latest",
+    "version": "8.79.0"
+  },
+  "wrangler-latest": {
+    "dependencies": {
+      "miniflare": "5.20261217.1"
+    },
+    "engines": {
+      "node": ">=22.19.0"
+    },
+    "integrity": "sha512-VsIQ3DouDuQjOP2QoZJXFp4oSKqC0qT35qURLRTXcxlWQFx15ct70J+KyUCDxh1+oP8HeyKteG1qTH6o1fCpGA==",
+    "license": "MIT OR Apache-2.0",
+    "status": "ok",
+    "url": "https://registry.npmjs.org/wrangler/latest",
+    "version": "4.177.0"
+  },
+  "ws-8.23.0": {
+    "dependencies": {},
+    "engines": {
+      "node": ">=10.0.0"
+    },
+    "integrity": "sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==",
+    "license": "MIT",
+    "status": "ok",
+    "url": "https://registry.npmjs.org/ws/8.23.0",
+    "version": "8.23.0"
+  }
+}

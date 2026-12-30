@@ -1,5 +1,19 @@
 # Project State ΓÇö Update After Every Session
 
+## Independent dependency security review (December 30)
+
+Separate security review candidate from d9bebd8; exact PyPI+OSV 34
+unique Python versions / 62 registry distribution hash-size matches,
+all available; both identify pypdf6.21.4 HIGH (fixed7.2.0) on local
+PDF path, not Linux remote runtime. npm official bulk 418 lock entries,
+413 unique versions, 6 advisories on 3 dev packages. One compatible
+cross-spawn7.0.6→7.1.2 lock entry changed, registry rechecked, fixed
+version no returned match; lint/53 frontend tests/benign spawn and
+preview/Cloudflare build passed, artifacts byte-identical M23.
+Hold pypdf major until exact extraction/offset/edition compatibility,
+ws/minimatch parent tool upgrades separately. No old artifacts or
+website deployed. See evaluation/mcp_dependency_security/REPORT.zh.md.
+
 ## Combined independent review candidate (December 30)
 
 New review branch only: merge 4917459, parents f4746cc/cfe23c9,

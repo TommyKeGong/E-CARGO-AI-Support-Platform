@@ -1,0 +1,67 @@
+{
+  "audited_base": "d9bebd821c221918e90d8e878b2edc152df56b2c",
+  "base_npm_lock_sha256": "d8bafdd45d5717f9840a143359507411c3fc3b477dd36a9bbdfdc3c089e20499",
+  "candidate_npm_lock_sha256": "cedb684f26f1d5db787dc33eaff47bdd8baa01b347ea70707ec7a580e0b5803c",
+  "cross_spawn_candidate": {
+    "Windows_actual_vulnerability_test": "not_run; no exploit test or Windows browser/Node startup",
+    "after": "7.1.2",
+    "before": "7.0.6",
+    "benign_Linux_spawn": "pass",
+    "built_files_byte_identical_to_M23": true,
+    "dependencies_and_engine_unchanged": true,
+    "frontend_tests_passed": 53,
+    "lint": "pass",
+    "npm_ci_scripts_disabled": true,
+    "npm_lock_entries_changed": 1,
+    "preview_build_and_cloudflare_advisor_build": "pass",
+    "registry_identity_and_integrity_match": true,
+    "site_deployed": false,
+    "target_advisory_matches_after": 0
+  },
+  "first_party_artifacts": [
+    {
+      "name": "historical portable core wheel",
+      "not_queried_publicly": true,
+      "sha256": "dd54b84586a0339809e411a28b7b6e9aa3f90e311e1753e1bd87679c44f4e06e",
+      "version": "1.0.0+git.d2b119bb1884"
+    },
+    {
+      "name": "historical remote wheel",
+      "not_queried_publicly": true,
+      "sha256": "bfd0d4fc361a9f7284e00e1caa2c86b61f388aa193d508cc3bb55c5fe4e3ea78",
+      "version": "1.0.0+git.c1ad0f9de026"
+    }
+  ],
+  "license_metadata_missing_npm_rows": 50,
+  "license_notice_names_recorded_npm_rows": 294,
+  "license_notice_names_recorded_pypi_rows": 61,
+  "limitation": "Known-advisory snapshot and integrity/metadata inventory only; no exploit, native C library, interpreter, production Docker image, full app reachability or legal audit.",
+  "linux_remote_public_wheels_locally_rehashed": 32,
+  "model_calls": 0,
+  "npm_all_matches_dev_flag": true,
+  "npm_existing_linux_installed_metadata_matches": 313,
+  "npm_lock_entries": 418,
+  "npm_matching_advisories": 6,
+  "npm_matching_versions": 3,
+  "npm_public_unique_names": 377,
+  "npm_public_unique_versions": 413,
+  "osv_pagination_unresolved": 0,
+  "osv_pypi_unique_queries": 34,
+  "production_changes": 0,
+  "public_data_sent": "package names and versions only",
+  "pypi_and_osv_known_match": "pypdf 6.21.4 GHSA-vxwm-8m4v-3m2w",
+  "pypi_distribution_rows": 62,
+  "pypi_exact_metadata_returned": 34,
+  "pypi_not_yanked": 62,
+  "pypi_registry_hash_and_size_match": 62,
+  "pypi_unique_versions": 34,
+  "real_source_transfer": 0,
+  "remaining_high": [
+    "pypdf 6.21.4 fixed 7.2.0 (local PDF runtime, hold new untrusted PDFs; major parser compatibility pending)",
+    "ws 8.21.0 fixed 8.23.0, miniflare exact pin (dev tool)"
+  ],
+  "remaining_moderate": [
+    "minimatch 9.0.9, fixed >=11.0.8 after both current advisories, parent major upgrade (dev tool)"
+  ],
+  "sbom_rows": 480
+}

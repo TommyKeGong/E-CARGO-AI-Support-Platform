@@ -1,0 +1,16 @@
+{
+  "after": "7.1.2",
+  "before": "7.0.6",
+  "dependencies_unchanged": true,
+  "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+  "license": "MIT",
+  "public_advisory_recheck": "no cross-spawn match; ws and minimatch still match as expected",
+  "remaining_advisory_ids": [
+    "GHSA-37g9-w4hg-h9qr",
+    "GHSA-g3hv-75wg-m249",
+    "GHSA-c859-jr93-m5j4"
+  ],
+  "single_lock_entry_changed": true,
+  "tarball": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
+  "updated_name": "cross-spawn"
+}

@@ -1,0 +1,213 @@
+{
+  "query_count": 34,
+  "results": [
+    {
+      "ids": [],
+      "name": "annotated-types",
+      "pagination_unresolved": false,
+      "version": "0.8.0"
+    },
+    {
+      "ids": [],
+      "name": "anyio",
+      "pagination_unresolved": false,
+      "version": "4.16.0"
+    },
+    {
+      "ids": [],
+      "name": "attrs",
+      "pagination_unresolved": false,
+      "version": "26.1.0"
+    },
+    {
+      "ids": [],
+      "name": "cffi",
+      "pagination_unresolved": false,
+      "version": "2.1.1"
+    },
+    {
+      "ids": [],
+      "name": "click",
+      "pagination_unresolved": false,
+      "version": "8.5.1"
+    },
+    {
+      "ids": [],
+      "name": "cryptography",
+      "pagination_unresolved": false,
+      "version": "51.0.1"
+    },
+    {
+      "ids": [],
+      "name": "h11",
+      "pagination_unresolved": false,
+      "version": "0.16.0"
+    },
+    {
+      "ids": [],
+      "name": "httpcore2",
+      "pagination_unresolved": false,
+      "version": "2.18.2"
+    },
+    {
+      "ids": [],
+      "name": "httpx2",
+      "pagination_unresolved": false,
+      "version": "2.18.2"
+    },
+    {
+      "ids": [],
+      "name": "idna",
+      "pagination_unresolved": false,
+      "version": "3.22"
+    },
+    {
+      "ids": [],
+      "name": "jsonschema",
+      "pagination_unresolved": false,
+      "version": "4.26.0"
+    },
+    {
+      "ids": [],
+      "name": "jsonschema-specifications",
+      "pagination_unresolved": false,
+      "version": "2025.9.1"
+    },
+    {
+      "ids": [],
+      "name": "mcp",
+      "pagination_unresolved": false,
+      "version": "2.4.1"
+    },
+    {
+      "ids": [],
+      "name": "mcp-types",
+      "pagination_unresolved": false,
+      "version": "2.4.1"
+    },
+    {
+      "ids": [],
+      "name": "opentelemetry-api",
+      "pagination_unresolved": false,
+      "version": "1.46.2"
+    },
+    {
+      "ids": [],
+      "name": "pgvector",
+      "pagination_unresolved": false,
+      "version": "0.5.1"
+    },
+    {
+      "ids": [],
+      "name": "psycopg",
+      "pagination_unresolved": false,
+      "version": "3.3.2"
+    },
+    {
+      "ids": [],
+      "name": "psycopg-binary",
+      "pagination_unresolved": false,
+      "version": "3.3.2"
+    },
+    {
+      "ids": [],
+      "name": "pycparser",
+      "pagination_unresolved": false,
+      "version": "3.12"
+    },
+    {
+      "ids": [],
+      "name": "pydantic",
+      "pagination_unresolved": false,
+      "version": "2.14.4"
+    },
+    {
+      "ids": [],
+      "name": "pydantic-core",
+      "pagination_unresolved": false,
+      "version": "2.50.5"
+    },
+    {
+      "ids": [],
+      "name": "pyjwt",
+      "pagination_unresolved": false,
+      "version": "2.15.1"
+    },
+    {
+      "ids": [
+        "GHSA-vxwm-8m4v-3m2w"
+      ],
+      "name": "pypdf",
+      "pagination_unresolved": false,
+      "version": "6.21.4"
+    },
+    {
+      "ids": [],
+      "name": "python-multipart",
+      "pagination_unresolved": false,
+      "version": "0.0.37"
+    },
+    {
+      "ids": [],
+      "name": "pywin32",
+      "pagination_unresolved": false,
+      "version": "311"
+    },
+    {
+      "ids": [],
+      "name": "referencing",
+      "pagination_unresolved": false,
+      "version": "0.37.0"
+    },
+    {
+      "ids": [],
+      "name": "rpds-py",
+      "pagination_unresolved": false,
+      "version": "2026.9.1"
+    },
+    {
+      "ids": [],
+      "name": "sqlalchemy",
+      "pagination_unresolved": false,
+      "version": "2.1.10"
+    },
+    {
+      "ids": [],
+      "name": "sse-starlette",
+      "pagination_unresolved": false,
+      "version": "4.0.1"
+    },
+    {
+      "ids": [],
+      "name": "starlette",
+      "pagination_unresolved": false,
+      "version": "1.11.2"
+    },
+    {
+      "ids": [],
+      "name": "truststore",
+      "pagination_unresolved": false,
+      "version": "0.10.5"
+    },
+    {
+      "ids": [],
+      "name": "typing-extensions",
+      "pagination_unresolved": false,
+      "version": "4.16.0"
+    },
+    {
+      "ids": [],
+      "name": "typing-inspection",
+      "pagination_unresolved": false,
+      "version": "0.4.5"
+    },
+    {
+      "ids": [],
+      "name": "uvicorn",
+      "pagination_unresolved": false,
+      "version": "0.58.0"
+    }
+  ],
+  "status": "ok",
+  "url": "https://api.osv.dev/v1/querybatch"
+}
