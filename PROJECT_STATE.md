@@ -2206,3 +2206,15 @@ verified bibliographic metadata, Titan, Bedrock, and public-deployment security 
 - Recapture: 1 actual Qwen call and 1 search before host memory guard stopped the second request, no final answer or A/B/C recovery. No production changes.
 - Offline packing control: 60 fixed-candidate replays with common filtering, no new retrieval, embeddings or model calls. Previously recorded four-source validation retained 18/24 (whole-rank), 18/24 (balanced), and 15/24 (rank-coverage) anchors. Both candidates rejected; no product release or theory superiority.
 - Next: freeze fresh source-disjoint cases with genuine packing loss, preserve already-valid evidence, and compare ordinary targeted retrieval and same-constraint optimization against a genuinely different role strategy if qualified executors are available. Independent domain-answer and citation adjudication and an authorized fair stronger-model comparison remain pending. Preserve privacy, service health, and the existing local working tree.
+
+## 2026-12-30 — independent full-corpus remote bibliography review
+
+See [remote bibliography candidate](docs/mcp-remote-bibliography-candidate.md).
+The isolated owner-only local content covers 26/26 exact source editions and
+714 physical pages; distinct public DOI metadata discovery covers 26/26
+works in the new canonical HTTPS package. Explicit zero-passage mode does
+not open a database. External passage access is separately recipient-granted;
+the original corpus is not released to remote hosts. Existing site, main and
+the old exact-two remote pilot stay unchanged. New release candidate not
+publicly deployed; actual host/issuer/domain and any additional passage
+rights remain gating dependencies.

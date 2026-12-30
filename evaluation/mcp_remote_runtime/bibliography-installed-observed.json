@@ -1,0 +1,17 @@
+{
+  "public_metadata_rows": 26,
+  "sdk_tool_calls": 80,
+  "http_negative_controls": 6,
+  "authorization_discovery": true,
+  "mutated_catalog_denied": true,
+  "article_body_transfer": 0,
+  "database_calls": 0,
+  "canonical_issuer_posts": 86,
+  "config_controls": 7,
+  "cli_controls": 2,
+  "public_metadata_sha256": "44f9d32895e3ae2ada380ed079161f874eeacbd879c2ed8ea0fbe67ed14ae36d",
+  "installed_runtime": true,
+  "actual_public_listener": false,
+  "actual_model_calls": 0,
+  "sql_path_tested": false
+}

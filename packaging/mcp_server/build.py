@@ -19,6 +19,7 @@ VSTAMP1_COMMIT = "73cf201762f61ac0df4193b637dc128cb47ecd4e"
 MR_RUNTIME1_COMMIT = "e407699ef3db483ab311fa16e3da1ebb7819562d"
 MR_ADMISSION1_COMMIT = "09e46d787781fd713616ff5308bc1e2f6920fdb5"
 MR_REMOTE1_COMMIT = "c1ad0f9de02600f6d5301e9b0e7fbc70e6fd3a7f"
+MR_REMOTE_BIB1_COMMIT = "8ef9546de5ea2164e1ed509c208865a0d27f0803"
 PACKAGE = "ecargo_evidence_server"
 FILES = {
     **{
@@ -55,12 +56,13 @@ def sha(data):
 
 
 def build(repo, out, python, *, m1=False, vstamp1=False, mr_runtime1=False,
-          mr_admission1=False, mr_remote1=False):
-    if sum((m1, vstamp1, mr_runtime1, mr_admission1, mr_remote1)) > 1:
+          mr_admission1=False, mr_remote1=False, mr_remote_bibliography1=False):
+    if sum((m1, vstamp1, mr_runtime1, mr_admission1, mr_remote1, mr_remote_bibliography1)) > 1:
         raise ValueError("Select exactly one snapshot profile")
-    managed = mr_runtime1 or mr_admission1 or mr_remote1
+    managed = mr_runtime1 or mr_admission1 or mr_remote1 or mr_remote_bibliography1
     commit = (
-        MR_REMOTE1_COMMIT if mr_remote1
+        MR_REMOTE_BIB1_COMMIT if mr_remote_bibliography1
+        else MR_REMOTE1_COMMIT if mr_remote1
         else MR_ADMISSION1_COMMIT if mr_admission1
         else MR_RUNTIME1_COMMIT if mr_runtime1
         else VSTAMP1_COMMIT if vstamp1
@@ -74,8 +76,11 @@ def build(repo, out, python, *, m1=False, vstamp1=False, mr_runtime1=False,
     if managed:
         files["backend/app/evidence/issuer_introspection.py"] = "issuer_introspection.py"
         files["backend/app/evidence/managed_runtime.py"] = "managed_runtime.py"
-    if mr_remote1:
+    if mr_remote1 or mr_remote_bibliography1:
         files["backend/app/evidence/remote_pilot_runtime.py"] = "remote_pilot_runtime.py"
+    if mr_remote_bibliography1:
+        for module in ("public_bibliography", "remote_bibliography_runtime"):
+            files[f"backend/app/evidence/{module}.py"] = module + ".py"
 
     def git(*args):
         return subprocess.check_output(
@@ -103,6 +108,7 @@ def build(repo, out, python, *, m1=False, vstamp1=False, mr_runtime1=False,
         pkg.mkdir()
         entries = {}
         template = Path(__file__).with_name(
+            "pyproject-managed-bibliography.toml" if mr_remote_bibliography1 else
             "pyproject-managed-remote.toml" if mr_remote1 else
             "pyproject-managed-local.toml" if managed else "pyproject.toml"
         ).read_bytes()
@@ -167,8 +173,10 @@ def build(repo, out, python, *, m1=False, vstamp1=False, mr_runtime1=False,
                 "[console_scripts]\n"
                 + ("ecargo-evidence-managed-local = ecargo_evidence_server.managed_runtime:main\n"
                    if managed else "")
+                + ("ecargo-evidence-remote-bibliography = ecargo_evidence_server.remote_bibliography_runtime:main\n"
+                   if mr_remote_bibliography1 else "")
                 + ("ecargo-evidence-remote-pilot = ecargo_evidence_server.remote_pilot_runtime:main\n"
-                   if mr_remote1 else "")
+                   if mr_remote1 or mr_remote_bibliography1 else "")
                 + "ecargo-evidence-server = ecargo_evidence_server.candidate_runtime:main"
             )
             assert z.read(dist + "/entry_points.txt").decode().strip() == expected_entrypoints
@@ -207,6 +215,7 @@ if __name__ == "__main__":
     mode.add_argument("--mr-runtime1", action="store_true")
     mode.add_argument("--mr-admission1", action="store_true")
     mode.add_argument("--mr-remote1", action="store_true")
+    mode.add_argument("--mr-remote-bibliography1", action="store_true")
     a = p.parse_args()
     build(
         a.repo.resolve(),
@@ -217,4 +226,5 @@ if __name__ == "__main__":
         mr_runtime1=a.mr_runtime1,
         mr_admission1=a.mr_admission1,
         mr_remote1=a.mr_remote1,
+        mr_remote_bibliography1=a.mr_remote_bibliography1,
     )

@@ -104,6 +104,16 @@ def run(input_path,report):
         try:runtime.read_settings(config)
         except ValueError:checks+=1
         else:raise AssertionError("Activation not explicit")
+        installed=os.environ.get("ECARGO_TEST_INSTALLED_BIBLIOGRAPHY")=="1"
+        command=([str(Path(sys.executable).with_name("ecargo-evidence-remote-bibliography"))] if installed
+                 else [sys.executable,"-m","app.evidence.remote_bibliography_runtime"])
+        cmd=command+["--config",str(config),"--validate-config-only"]
+        env={"PATH":os.defpath,"PYTHONDONTWRITEBYTECODE":"1"}
+        if not installed:env["PYTHONPATH"]=str(Path(__file__).resolve().parents[2]/"backend")
+        off=subprocess.run(cmd,capture_output=True,text=True,env=env,cwd=root,timeout=15)
+        on=subprocess.run(cmd+["--enable-remote-bibliography"],capture_output=True,text=True,env=env,cwd=root,timeout=15)
+        assert off.returncode==1 and on.returncode==0
+        assert json.loads(on.stdout)=={"status":"reviewed_configuration_not_started","metadata_only":True}
         secret=secrets.token_hex(32);authority=CanonicalAuthority(doc,secret)
         original=anyio.connect_tcp
         with socket.socket() as issuer_sock,socket.socket() as rsock:
@@ -127,7 +137,7 @@ def run(input_path,report):
                     result=asyncio.run(verify(f"https://127.0.0.1:{port}/mcp",trust(root/"issuer-ca.pem"),authority,path,expected,path))
                 finally:server.should_exit=True;thread.join(10)
                 assert not thread.is_alive()
-        result.update(config_controls=checks,public_metadata_sha256=hashlib.sha256(raw).hexdigest(),installed_runtime=os.environ.get("ECARGO_TEST_INSTALLED_BIBLIOGRAPHY")=="1",actual_public_listener=False,actual_model_calls=0,sql_path_tested=False)
+        result.update(config_controls=checks,cli_controls=2,public_metadata_sha256=hashlib.sha256(raw).hexdigest(),installed_runtime=os.environ.get("ECARGO_TEST_INSTALLED_BIBLIOGRAPHY")=="1",actual_public_listener=False,actual_model_calls=0,sql_path_tested=False)
         report.write_text(json.dumps(result,indent=2)+"\n")
         print(json.dumps(result))
 if __name__=="__main__":
