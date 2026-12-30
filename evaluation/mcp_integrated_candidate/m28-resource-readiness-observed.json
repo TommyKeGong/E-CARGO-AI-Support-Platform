@@ -1,0 +1,85 @@
+{
+  "anonymous_current_site": {
+    "authenticated_state_verified": false,
+    "method": "HEAD",
+    "redirect_followed": false,
+    "status": 403,
+    "url": "https://ecargoragdev.kegong.dev/"
+  },
+  "frozen_package_sha256": "bfd0d4fc361a9f7284e00e1caa2c86b61f388aa193d508cc3bb55c5fe4e3ea78",
+  "frozen_package_source": "c1ad0f9de02600f6d5301e9b0e7fbc70e6fd3a7f",
+  "new_remote_measurements": 0,
+  "planned_remote_test": {
+    "aggregate_rss_or_pss": null,
+    "client_counts": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "latency_p50": null,
+    "latency_p95": null,
+    "status": "not_run",
+    "synthetic_allowlisted_records": 2
+  },
+  "prior_evidence": {
+    "F4_bm25": {
+      "after": {
+        "median_peak_rss_mib": 107.375,
+        "median_startup_readiness_seconds": 2.088,
+        "n": 3
+      },
+      "before": {
+        "median_peak_rss_mib": 1244.9453125,
+        "median_startup_readiness_seconds": 5.618,
+        "n": 3
+      },
+      "scope": "Linux worker only; 3 observations each"
+    },
+    "H1_serial": {
+      "excludes": [
+        "postgresql",
+        "client",
+        "issuer",
+        "OS"
+      ],
+      "expected_cap_refusals": 90,
+      "success": 360,
+      "timed_calls": 450,
+      "worker_peak_rss_kib_max": 131804,
+      "worker_peak_rss_kib_min": 117032
+    },
+    "M12_local_500_synthetic": {
+      "baseline_broad_median_ms": 318.09,
+      "cached_broad_median_ms": 95.65,
+      "no_concurrency_claim": true
+    },
+    "M15_native_catalog": {
+      "largest_child_peak_rss_kib": 117388,
+      "not_aggregate_memory": true,
+      "parent_peak_rss_kib": 117516
+    },
+    "prior_capacity_profile_concurrently_scheduled_calls": [
+      {
+        "concurrently_scheduled_calls": 4,
+        "receipt": "observed.json",
+        "same_lexical": true,
+        "success": 4
+      },
+      {
+        "concurrently_scheduled_calls": 4,
+        "receipt": "clean-install-replay.json",
+        "same_lexical": true,
+        "success": 4
+      }
+    ]
+  },
+  "production_changes": 0,
+  "real_model_calls": 0,
+  "real_pdfs": 0,
+  "reason": "fresh isolated cloud volume no longer contained exact native PostgreSQL/pgvector, installed frozen package or validated wheelhouse; recovery of reviewed public source succeeded, exact source build and environment reconstruction not undertaken",
+  "recovered_remote_source": "cfe23c999247b15273a359b82c8270c36cd055d3",
+  "schema": "ecargo-resource-readiness-audit-m28-v1",
+  "status": "exact_remote_concurrency_not_run",
+  "windows_new_stress_tests": 0
+}
