@@ -1,5 +1,33 @@
 # Project State ΓÇö Update After Every Session
 
+## Actual 26-source catalog batch capacity/authority audit (December 30)
+
+Predeclared 26 distinct fictional sources, split20+6. Existing L1 20-source
+catalog guard is static review bound, not proven resource ceiling. Single
+26-source catalog refused; existing L2 rotation requires all retained
+releases covered by the new catalog. Disjoint six-source rotation into
+existing A20 with no retirement refused, correct dry-run computed all 20
+retire IDs, wrong plan digest apply denied. Correct retirement plan never
+applied. Separate independent target DBs 20+6 approved scopes tested actual
+PG16.16/pgvector0.8.7: first 22 and repeat tightened 23 checks, each 12
+operator CLI/139 official SDK (total24/278). Exact search/fetch across
+each separate service, all26 canonical IDs, recipient isolation, cross-target
+unknown denied, B artifact changed after plan refused leaving both unchanged,
+historical replays no-op, explicit B one-source grant revoke and same live
+SDK denies only that grant. Final A 20/20/20/21/0/1/0/1; B6/6/6/6/0/2/1/2
+papers/chunks/releases/grants/vectors/events/tombs/generation. Both
+temporary clusters stopped. No unified search, cap change, real papers,
+model, production site or public endpoint. New metadata-only cross-batch
+checker denies duplicate identity/version/artifact. See
+evaluation/mcp_local_paper_manual/CATALOG_BATCH_REPORT.md.
+For 26 known docs, recommend independent explicitly bounded wider
+single-catalog profile only if approved, profile bound to target policy,
+default20 unchanged, tested metadata/strict caps/resources and authority;
+multi-catalog active authority single DB materially more complex. 1687 old
+chunks are not 1687 approved excerpts; if all independently released,
+minimum six operator changes under 300 actions, still need 512KiB metadata
+and per-source300/total2000 checks. No artificial federation.
+
 ## Actual native SQL handoff verification (December 30)
 
 Independent cloud public branch b9df54d, pinned core rebuilt from exact
