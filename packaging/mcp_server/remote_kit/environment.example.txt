@@ -1,0 +1,5 @@
+# Documentation only. Never source this example as deployment configuration.
+# Use the private operator secret mechanism to supply these two variables.
+# Both are intentionally blank; no default credentials.
+ECARGO_MCP_REMOTE_PILOT_DATABASE_URL=
+ECARGO_MCP_REMOTE_PILOT_INTROSPECTION_SECRET=

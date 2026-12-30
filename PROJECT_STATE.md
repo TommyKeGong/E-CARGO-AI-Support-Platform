@@ -1,5 +1,28 @@
 # Project State ΓÇö Update After Every Session
 
+## MRRemote1 installed operator package (December 30)
+
+Minimal pinned build profile from c1ad0f9, exact 19 source module
+closure and three console entries (old two preserved). Two pinned
+standard builds byte-identical 66,873 B SHA bfd0d4fc361a9f7284e00e1caa2c86b61f388aa193d508cc3bb55c5fe4e3ea78.
+Historical managed 09e46d7 wheel rebuilt byte-identical. Manual kit
+77,147 B SHA 11d9932145f4405ab491a55244cf71fc6f98b85f9e6cbf3037b7305cea835aaf,
+two byte-identical builds, 10 members + manifest, five integrity
+controls, no configured real data/credentials/binaries. Two fresh Linux
+CPython3.12 offline hash installs with 32 verified public runtime
+wheels plus exact source wheel; pip check good; source fallback and
+model dependencies absent. Actual installed remote console with
+fixture-only dial mapping, native PG/TLS/official SDK: identical
+receipts across both runs, final 84 assertions, 38 SDK, 20 receipts,
+15 raw controls, 71 introspection posts, 2 actual console starts,
+9 direct CLI checks, 5 invalid configs; all stopped. Exact package
+version seen on wire, old console help commands pass. Actual installed
+managed-local legacy native regression 17 checks, 20 SDK, 10 receipts,
+45 actual issuer TLS posts and 2 real CLI starts, all stopped.
+See packaging/mcp_server/MRRemotePilotWheel1.md. Manual pilot only:
+actual host eligibility/issuer/gateway/source review remain gated;
+no website or production changes.
+
 ## Reconciled original protected remote pilot (December 30, separate branch)
 
 Reconciled six exact 38e422a files from verified bundle on separate

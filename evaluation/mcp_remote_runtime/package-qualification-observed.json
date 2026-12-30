@@ -1,0 +1,44 @@
+{
+  "archive": {
+    "archive": "ecargo-remote-operator-kit-v1-c1ad0f9de026.zip",
+    "bytes": 77147,
+    "files": 10,
+    "manifest_sha256": "2908deb9b30ea129a371240356ca248ff3cc017300b2130f2f1cdf7540ab4aa0",
+    "sha256": "11d9932145f4405ab491a55244cf71fc6f98b85f9e6cbf3037b7305cea835aaf",
+    "source_commit": "c1ad0f9de02600f6d5301e9b0e7fbc70e6fd3a7f",
+    "two_independent_builds_byte_identical": true,
+    "wheel_sha256": "bfd0d4fc361a9f7284e00e1caa2c86b61f388aa193d508cc3bb55c5fe4e3ea78"
+  },
+  "bootstrap_pip": "26.3",
+  "exact_installed_versions": true,
+  "external_service_fixture_calls": 0,
+  "fresh_runtime_envs": 2,
+  "historical_managed_artifact_rebuild": {
+    "byte_identical": true,
+    "bytes": 62929,
+    "sha256": "1b5492c197ac860b687cab496a591ffd25b0f977e10aa0375d35e5cc82990457"
+  },
+  "installed_distributions_excluding_bootstrap_pip": 33,
+  "installed_legacy_receipt_sha256": "f9b8856b0df73e3cd1b77e9ac5bf0b00b743e1f1eee353cd8f679439ab4a5659",
+  "kit_negative_controls": 5,
+  "offline_require_hashes": true,
+  "package_registry_publish": false,
+  "pip_check": "pass",
+  "production_changes": false,
+  "public_hash_verified_runtime_wheels": 32,
+  "public_listeners": 0,
+  "python": "3.12.16",
+  "real_model_calls": 0,
+  "real_remote_installed_receipt_sha256": "6767511dc7f86aa24f07d933b91ecab46fcb094f55b931e15d34935a15d46e2d",
+  "real_source_reads": 0,
+  "schema": "ecargo-remote-operator-package-m18",
+  "separate_installs_remote_receipts_identical": true,
+  "source_commit": "c1ad0f9de02600f6d5301e9b0e7fbc70e6fd3a7f",
+  "wheel": {
+    "bytes": 66873,
+    "sha256": "bfd0d4fc361a9f7284e00e1caa2c86b61f388aa193d508cc3bb55c5fe4e3ea78",
+    "source_manifest_sha256": "552b065fa6a0355576ae191cdccaaa20356118aee6778df5168cb05b5516ffe3",
+    "source_modules": 19,
+    "two_pinned_standard_builds_identical": true
+  }
+}

@@ -26,6 +26,8 @@ The next development track exposes authorized E-CARGO literature through a read-
 
 - **Independent remote pilot review branch:** [recovered original remote runtime and native requalification](evaluation/mcp_remote_runtime/NATIVE_REQUALIFICATION_REPORT.md). Linux native synthetic SQL and actual loopback TLS/official SDK passed; the gateway, real issuer and commercial host remain unverified. The two-excerpt pilot is not a deployed or packaged general-corpus service.
 
+- **New protected remote operator kit:** [MRRemote1 frozen wheel and manual Linux package](packaging/mcp_server/MRRemotePilotWheel1.md). Fresh offline install and actual protected two-fictional-source native SQL/TLS/official SDK passed; independent eligibility, issuer and public gateway remain unverified. No website deployment.
+
 ## Project vision
 
 The platform is intended to support E-CARGO learning and academic research, help new users explore where E-CARGO may fit real problems, and connect domain knowledge with LLM reasoning. Its long-term goal is to make research assistance and problem formulation more transparent, evidence-based, and verifiable. The system must be able to identify missing evidence or requirements instead of presenting unsupported conclusions.
