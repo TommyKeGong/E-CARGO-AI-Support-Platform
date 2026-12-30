@@ -1,5 +1,18 @@
 # Project State ΓÇö Update After Every Session
 
+## Educational host evaluation receipt extension (December 30)
+
+Reuses the old three-arm recorder and balanced order; optional per-question
+oracle subset, independently frozen contract/manifest digest, retrieved
+versus delivered necessary-point coverage, exact source/edition/citation
+locator/hash/current-turn subject and authority checks. Offline fixture,
+model-double and unobserved executions cannot contribute real answer
+correctness. 12 English non-formula question drafts, 36 not-run slots;
+23 pure unit tests and explicit CLI replay/wrong-pin controls passed.
+No model, live retrieval or source grant; observed answer correctness null.
+See evaluation/mcp_host_pilot_recorder/EDUCATIONAL_EVALUATION.zh.md.
+Original recorder usage unchanged; no deployment.
+
 ## Scholarly foundation source plan (December 30)
 
 Crossref metadata audit of 27 public DOI records, 25 shortlisted

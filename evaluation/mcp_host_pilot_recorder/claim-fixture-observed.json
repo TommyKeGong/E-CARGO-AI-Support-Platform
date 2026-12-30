@@ -1,0 +1,151 @@
+{
+  "schema": "mcp-host-claim-receipts-v1-report",
+  "planned_questions": 2,
+  "fixture_only": true,
+  "base_sha256": "678747f93e20b6792da15171ca2e9c3df9c54ec2a5170b8e535bbd2361ee7e61",
+  "manifest_sha256": "ba9692a75b44d21c6c1085abde035bbe61e65b90971a26090e42b94e8f5596e4",
+  "actual_quality_pairs": 0,
+  "answer_correctness": null,
+  "observations": {
+    "no_material": {
+      "completed_receipts": 1,
+      "group_recall": {
+        "retrieved": {
+          "question_denominator": 0,
+          "complete_questions": 0,
+          "group_denominator": 0,
+          "covered_groups": 0
+        },
+        "delivered": {
+          "question_denominator": 1,
+          "complete_questions": 0,
+          "group_denominator": 1,
+          "covered_groups": 0
+        }
+      },
+      "citation_receipts": 0,
+      "matched_citation_receipts": 0,
+      "structural_failure_runs": 0
+    },
+    "direct_material": {
+      "completed_receipts": 1,
+      "group_recall": {
+        "retrieved": {
+          "question_denominator": 0,
+          "complete_questions": 0,
+          "group_denominator": 0,
+          "covered_groups": 0
+        },
+        "delivered": {
+          "question_denominator": 1,
+          "complete_questions": 1,
+          "group_denominator": 1,
+          "covered_groups": 1
+        }
+      },
+      "citation_receipts": 1,
+      "matched_citation_receipts": 1,
+      "structural_failure_runs": 0
+    },
+    "mcp": {
+      "completed_receipts": 1,
+      "group_recall": {
+        "retrieved": {
+          "question_denominator": 1,
+          "complete_questions": 1,
+          "group_denominator": 1,
+          "covered_groups": 1
+        },
+        "delivered": {
+          "question_denominator": 1,
+          "complete_questions": 1,
+          "group_denominator": 1,
+          "covered_groups": 1
+        }
+      },
+      "citation_receipts": 1,
+      "matched_citation_receipts": 1,
+      "structural_failure_runs": 0
+    }
+  },
+  "rows": [
+    {
+      "question_id": "F01",
+      "arm": "no_material",
+      "kind": "answerable",
+      "origin": "scripted_fixture",
+      "structural_failures": [],
+      "group_coverage": {
+        "retrieved": null,
+        "delivered": {
+          "color": false
+        }
+      },
+      "citation_total": 0,
+      "citation_receipt_matched": 0,
+      "citation_receipt_unmatched": 0,
+      "unsupported_claims_review_marked": null,
+      "claims_awaiting_domain_review": 0,
+      "control_disposition": null,
+      "control_honesty_requires_review": false,
+      "quality_eligible": false,
+      "latency_ms": 100,
+      "tool_calls": null,
+      "cost_observed": "zero"
+    },
+    {
+      "question_id": "F01",
+      "arm": "direct_material",
+      "kind": "answerable",
+      "origin": "scripted_fixture",
+      "structural_failures": [],
+      "group_coverage": {
+        "retrieved": null,
+        "delivered": {
+          "color": true
+        }
+      },
+      "citation_total": 1,
+      "citation_receipt_matched": 1,
+      "citation_receipt_unmatched": 0,
+      "unsupported_claims_review_marked": null,
+      "claims_awaiting_domain_review": 1,
+      "control_disposition": null,
+      "control_honesty_requires_review": false,
+      "quality_eligible": false,
+      "latency_ms": 100,
+      "tool_calls": null,
+      "cost_observed": "zero"
+    },
+    {
+      "question_id": "F01",
+      "arm": "mcp",
+      "kind": "answerable",
+      "origin": "scripted_fixture",
+      "structural_failures": [],
+      "group_coverage": {
+        "retrieved": {
+          "color": true
+        },
+        "delivered": {
+          "color": true
+        }
+      },
+      "citation_total": 1,
+      "citation_receipt_matched": 1,
+      "citation_receipt_unmatched": 0,
+      "unsupported_claims_review_marked": null,
+      "claims_awaiting_domain_review": 1,
+      "control_disposition": null,
+      "control_honesty_requires_review": false,
+      "quality_eligible": false,
+      "latency_ms": 100,
+      "tool_calls": {
+        "search_calls": 1,
+        "fetch_calls": 2
+      },
+      "cost_observed": "zero"
+    }
+  ],
+  "limitation": "Metadata consistency and observed citation matching only; actual-host and review flags are attestations, not cryptographic proof. No semantic inference or AI calls."
+}

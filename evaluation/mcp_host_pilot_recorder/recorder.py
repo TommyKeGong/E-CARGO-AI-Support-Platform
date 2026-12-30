@@ -88,7 +88,7 @@ def selection(items, universe):
     unique(ids)
 
 
-def report(doc):
+def report(doc, *, oracle_ids_by_question=None):
     keys(doc, ("schema", "pilot_id", "fixture_only", "preregistered", "runs"))
     if doc["schema"] != "mcp-host-pilot-v1" or type(doc["fixture_only"]) is not bool:
         raise ValueError("schema")
@@ -309,7 +309,12 @@ def report(doc):
             if (
                 a == "direct_material"
                 and e is not None
-                and {x["id"] for x in e["seen"]} != set(expected["pool"])
+                and {x["id"] for x in e["seen"]}
+                != set(
+                    expected["pool"]
+                    if oracle_ids_by_question is None
+                    else oracle_ids_by_question[q]
+                )
             ):
                 reasons.append(a + ":direct_material_incomplete")
             if a == "mcp" and r["tool_trace"] is None:

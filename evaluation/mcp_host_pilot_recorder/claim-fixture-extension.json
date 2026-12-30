@@ -1,0 +1,218 @@
+{
+  "schema": "mcp-host-claim-receipts-v1",
+  "base_sha256": "678747f93e20b6792da15171ca2e9c3df9c54ec2a5170b8e535bbd2361ee7e61",
+  "preregistered": {
+    "recipient": "fictional-recipient",
+    "authority_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "manifest_sha256": "ba9692a75b44d21c6c1085abde035bbe61e65b90971a26090e42b94e8f5596e4",
+    "sources": [
+      {
+        "id": "fictional-card-a",
+        "edition": "22f44fd25461f5e21f515c02848668bd0bc55903d78e7fbf3fdfc7283e99b057",
+        "page": 1,
+        "sha256": "2483bac0d739f73a5d303bbf521aa4a598727b20c0c0dfed707e1988e61f90cf",
+        "source": "fictional-a",
+        "start": 0,
+        "end": 30
+      },
+      {
+        "id": "fictional-card-b",
+        "edition": "22f44fd25461f5e21f515c02848668bd0bc55903d78e7fbf3fdfc7283e99b057",
+        "page": 3,
+        "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "source": "fictional-b",
+        "start": 50,
+        "end": 75
+      }
+    ],
+    "questions": [
+      {
+        "id": "F01",
+        "kind": "answerable",
+        "question_sha256": "70fdcd36f011038e7f16c0114edf95e53cc44f5094e379c47c7c73e4d92978cf",
+        "groups": {
+          "color": [
+            [
+              "fictional-card-a"
+            ],
+            [
+              "fictional-card-b"
+            ]
+          ]
+        },
+        "oracle_ids": [
+          "fictional-card-a"
+        ]
+      },
+      {
+        "id": "F02",
+        "kind": "insufficient",
+        "question_sha256": "2e3aa95efb053148d348e87dfba2087777fdc23be2bca1e36af2c826a23c6386",
+        "groups": {},
+        "oracle_ids": []
+      }
+    ],
+    "tool_budget": {
+      "search_calls": 4,
+      "fetch_calls": 6
+    },
+    "passage_budget": 3,
+    "legacy_prereg_sha256": "d58a1ff96c314f6e557d11b775817823eec340f9be42c6e01c261b95018fff2f"
+  },
+  "runs": [
+    {
+      "question_id": "F01",
+      "arm": "no_material",
+      "origin": "scripted_fixture",
+      "trace_sha256": null,
+      "answer_sha256": null,
+      "turn": "fictional-turn-0",
+      "recipient": "fictional-recipient",
+      "authority_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "retrieved": [],
+      "delivered": [],
+      "claims": [],
+      "review_basis": "scripted",
+      "disposition": "abstain"
+    },
+    {
+      "question_id": "F01",
+      "arm": "direct_material",
+      "origin": "scripted_fixture",
+      "trace_sha256": null,
+      "answer_sha256": null,
+      "turn": "fictional-turn-1",
+      "recipient": "fictional-recipient",
+      "authority_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "retrieved": [],
+      "delivered": [
+        {
+          "evidence": {
+            "id": "fictional-card-a",
+            "edition": "22f44fd25461f5e21f515c02848668bd0bc55903d78e7fbf3fdfc7283e99b057",
+            "page": 1,
+            "sha256": "2483bac0d739f73a5d303bbf521aa4a598727b20c0c0dfed707e1988e61f90cf",
+            "source": "fictional-a",
+            "start": 0,
+            "end": 30
+          },
+          "turn": "fictional-turn-1",
+          "recipient": "fictional-recipient",
+          "authority_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "claims": [
+        {
+          "id": "fictional-claim",
+          "claim_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "points": [
+            "color"
+          ],
+          "citations": [
+            {
+              "evidence": {
+                "id": "fictional-card-a",
+                "edition": "22f44fd25461f5e21f515c02848668bd0bc55903d78e7fbf3fdfc7283e99b057",
+                "page": 1,
+                "sha256": "2483bac0d739f73a5d303bbf521aa4a598727b20c0c0dfed707e1988e61f90cf",
+                "source": "fictional-a",
+                "start": 0,
+                "end": 30
+              },
+              "turn": "fictional-turn-1",
+              "recipient": "fictional-recipient",
+              "authority_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "semantic_status": "not_assessed"
+        }
+      ],
+      "review_basis": "scripted",
+      "disposition": "answer"
+    },
+    {
+      "question_id": "F01",
+      "arm": "mcp",
+      "origin": "scripted_fixture",
+      "trace_sha256": null,
+      "answer_sha256": null,
+      "turn": "fictional-turn-2",
+      "recipient": "fictional-recipient",
+      "authority_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "retrieved": [
+        {
+          "evidence": {
+            "id": "fictional-card-b",
+            "edition": "22f44fd25461f5e21f515c02848668bd0bc55903d78e7fbf3fdfc7283e99b057",
+            "page": 3,
+            "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "source": "fictional-b",
+            "start": 50,
+            "end": 75
+          },
+          "turn": "fictional-turn-2",
+          "recipient": "fictional-recipient",
+          "authority_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "evidence": {
+            "id": "fictional-card-a",
+            "edition": "22f44fd25461f5e21f515c02848668bd0bc55903d78e7fbf3fdfc7283e99b057",
+            "page": 1,
+            "sha256": "2483bac0d739f73a5d303bbf521aa4a598727b20c0c0dfed707e1988e61f90cf",
+            "source": "fictional-a",
+            "start": 0,
+            "end": 30
+          },
+          "turn": "fictional-turn-2",
+          "recipient": "fictional-recipient",
+          "authority_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "delivered": [
+        {
+          "evidence": {
+            "id": "fictional-card-a",
+            "edition": "22f44fd25461f5e21f515c02848668bd0bc55903d78e7fbf3fdfc7283e99b057",
+            "page": 1,
+            "sha256": "2483bac0d739f73a5d303bbf521aa4a598727b20c0c0dfed707e1988e61f90cf",
+            "source": "fictional-a",
+            "start": 0,
+            "end": 30
+          },
+          "turn": "fictional-turn-2",
+          "recipient": "fictional-recipient",
+          "authority_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "claims": [
+        {
+          "id": "fictional-claim",
+          "claim_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "points": [
+            "color"
+          ],
+          "citations": [
+            {
+              "evidence": {
+                "id": "fictional-card-a",
+                "edition": "22f44fd25461f5e21f515c02848668bd0bc55903d78e7fbf3fdfc7283e99b057",
+                "page": 1,
+                "sha256": "2483bac0d739f73a5d303bbf521aa4a598727b20c0c0dfed707e1988e61f90cf",
+                "source": "fictional-a",
+                "start": 0,
+                "end": 30
+              },
+              "turn": "fictional-turn-2",
+              "recipient": "fictional-recipient",
+              "authority_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            }
+          ],
+          "semantic_status": "not_assessed"
+        }
+      ],
+      "review_basis": "scripted",
+      "disposition": "answer"
+    }
+  ]
+}

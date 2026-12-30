@@ -1,3 +1,7 @@
 # Byte-exact trust anchor and derived offline pip lock must survive Windows checkout.
 /evaluation/mcp_local_paper_manual/portable-wheelhouse-win-amd64.json text eol=lf
 /evaluation/mcp_local_paper_manual/portable-wheelhouse-win-amd64.txt text eol=lf
+# Exact synthetic claim fixture and draft question bytes are preregistration inputs.
+/evaluation/mcp_host_pilot_recorder/claim-fixture-base.json text eol=lf
+/evaluation/mcp_host_pilot_recorder/claim-fixture-extension.json text eol=lf
+/evaluation/mcp_host_pilot_recorder/educational-question-draft.jsonl text eol=lf

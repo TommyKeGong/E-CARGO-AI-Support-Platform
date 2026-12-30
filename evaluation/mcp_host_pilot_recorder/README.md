@@ -1,5 +1,7 @@
 # Paired three-arm pilot recorder (offline)
 
+See the later [educational evaluation protocol](EDUCATIONAL_EVALUATION.zh.md) and claim-level receipt extension: same legacy schema plus a frozen per-question oracle, retrieval/delivery stage coverage, current-turn authority and actual host/human-review provenance. Existing commands remain valid.
+
 This is a metadata-only recording and descriptive scoring tool, **not a host
 connection, AI runner or evidence release authorization**. See the
 [connection guide](../../docs/mcp-first-connection.md) and

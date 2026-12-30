@@ -1,0 +1,20 @@
+{
+  "new_unittests": 10,
+  "legacy_recorder_unittests": 10,
+  "legacy_order_unittests": 3,
+  "total_passed": 23,
+  "failed": 0,
+  "cli_replay_byte_identical": true,
+  "wrong_external_pin_exit": 2,
+  "ruff_f_class": "pass",
+  "draft_questions": 12,
+  "planned_not_run": 36,
+  "actual_host_calls": 0,
+  "actual_quality_pairs": 0,
+  "actual_answer_correctness": null,
+  "private_papers_or_sources_transferred": 0,
+  "deployment_changes": 0,
+  "fixture_prereg_sha256": "ba9692a75b44d21c6c1085abde035bbe61e65b90971a26090e42b94e8f5596e4",
+  "draft_sha256": "0ab81ba87fa8bdaf0bb1de824ea497ecd8a3dcb2979a29ae5b8effd9b549969c",
+  "scope": "offline synthetic receipt/schema/scoring test; no live model or scholarly accuracy"
+}
