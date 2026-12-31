@@ -1,0 +1,270 @@
+[
+  {
+    "CE1-review-A": {
+      "body-bm25": {
+        "median_rank_ms": 15.441,
+        "p95_rank_ms": 24.083
+      },
+      "char-tfidf": {
+        "median_rank_ms": 83.321,
+        "p95_rank_ms": 135.741
+      },
+      "current-bm25": {
+        "median_rank_ms": 14.47,
+        "p95_rank_ms": 18.091
+      },
+      "field-bm25f": {
+        "median_rank_ms": 14.826,
+        "p95_rank_ms": 17.053
+      },
+      "field-char-rrf": {
+        "median_rank_ms": 120.77,
+        "p95_rank_ms": 189.11
+      }
+    },
+    "CE1-review-B": {
+      "body-bm25": {
+        "median_rank_ms": 16.589,
+        "p95_rank_ms": 31.224
+      },
+      "char-tfidf": {
+        "median_rank_ms": 88.206,
+        "p95_rank_ms": 125.132
+      },
+      "current-bm25": {
+        "median_rank_ms": 19.968,
+        "p95_rank_ms": 27.449
+      },
+      "field-bm25f": {
+        "median_rank_ms": 12.278,
+        "p95_rank_ms": 18.828
+      },
+      "field-char-rrf": {
+        "median_rank_ms": 99.817,
+        "p95_rank_ms": 145.897
+      }
+    },
+    "E2": {
+      "body-bm25": {
+        "median_rank_ms": 15.169,
+        "p95_rank_ms": 19.012
+      },
+      "char-tfidf": {
+        "median_rank_ms": 100.842,
+        "p95_rank_ms": 129.764
+      },
+      "current-bm25": {
+        "median_rank_ms": 15.353,
+        "p95_rank_ms": 32.474
+      },
+      "field-bm25f": {
+        "median_rank_ms": 16.418,
+        "p95_rank_ms": 22.327
+      },
+      "field-char-rrf": {
+        "median_rank_ms": 93.598,
+        "p95_rank_ms": 138.428
+      }
+    },
+    "E3": {
+      "body-bm25": {
+        "median_rank_ms": 10.975,
+        "p95_rank_ms": 13.506
+      },
+      "char-tfidf": {
+        "median_rank_ms": 96.621,
+        "p95_rank_ms": 155.395
+      },
+      "current-bm25": {
+        "median_rank_ms": 13.612,
+        "p95_rank_ms": 22.71
+      },
+      "field-bm25f": {
+        "median_rank_ms": 11.409,
+        "p95_rank_ms": 15.118
+      },
+      "field-char-rrf": {
+        "median_rank_ms": 105.511,
+        "p95_rank_ms": 202.775
+      }
+    },
+    "P1": {
+      "body-bm25": {
+        "median_rank_ms": 14.7,
+        "p95_rank_ms": 18.486
+      },
+      "char-tfidf": {
+        "median_rank_ms": 82.435,
+        "p95_rank_ms": 113.887
+      },
+      "current-bm25": {
+        "median_rank_ms": 13.149,
+        "p95_rank_ms": 19.315
+      },
+      "field-bm25f": {
+        "median_rank_ms": 13.345,
+        "p95_rank_ms": 20.714
+      },
+      "field-char-rrf": {
+        "median_rank_ms": 108.0,
+        "p95_rank_ms": 184.744
+      }
+    },
+    "P2-narrow": {
+      "body-bm25": {
+        "median_rank_ms": 2.354,
+        "p95_rank_ms": 5.359
+      },
+      "char-tfidf": {
+        "median_rank_ms": 3.901,
+        "p95_rank_ms": 5.588
+      },
+      "current-bm25": {
+        "median_rank_ms": 4.774,
+        "p95_rank_ms": 7.405
+      },
+      "field-bm25f": {
+        "median_rank_ms": 2.398,
+        "p95_rank_ms": 4.927
+      },
+      "field-char-rrf": {
+        "median_rank_ms": 2.444,
+        "p95_rank_ms": 5.434
+      }
+    }
+  },
+  {
+    "CE1-review-A": {
+      "body-bm25": {
+        "median_rank_ms": 12.923,
+        "p95_rank_ms": 26.828
+      },
+      "char-tfidf": {
+        "median_rank_ms": 110.713,
+        "p95_rank_ms": 156.257
+      },
+      "current-bm25": {
+        "median_rank_ms": 20.941,
+        "p95_rank_ms": 44.333
+      },
+      "field-bm25f": {
+        "median_rank_ms": 14.804,
+        "p95_rank_ms": 19.703
+      },
+      "field-char-rrf": {
+        "median_rank_ms": 126.696,
+        "p95_rank_ms": 168.037
+      }
+    },
+    "CE1-review-B": {
+      "body-bm25": {
+        "median_rank_ms": 11.134,
+        "p95_rank_ms": 17.138
+      },
+      "char-tfidf": {
+        "median_rank_ms": 90.07,
+        "p95_rank_ms": 162.269
+      },
+      "current-bm25": {
+        "median_rank_ms": 10.617,
+        "p95_rank_ms": 11.696
+      },
+      "field-bm25f": {
+        "median_rank_ms": 12.032,
+        "p95_rank_ms": 17.459
+      },
+      "field-char-rrf": {
+        "median_rank_ms": 107.495,
+        "p95_rank_ms": 237.981
+      }
+    },
+    "E2": {
+      "body-bm25": {
+        "median_rank_ms": 28.436,
+        "p95_rank_ms": 59.733
+      },
+      "char-tfidf": {
+        "median_rank_ms": 86.862,
+        "p95_rank_ms": 125.024
+      },
+      "current-bm25": {
+        "median_rank_ms": 16.536,
+        "p95_rank_ms": 31.776
+      },
+      "field-bm25f": {
+        "median_rank_ms": 13.794,
+        "p95_rank_ms": 18.962
+      },
+      "field-char-rrf": {
+        "median_rank_ms": 100.932,
+        "p95_rank_ms": 149.909
+      }
+    },
+    "E3": {
+      "body-bm25": {
+        "median_rank_ms": 12.944,
+        "p95_rank_ms": 16.452
+      },
+      "char-tfidf": {
+        "median_rank_ms": 89.846,
+        "p95_rank_ms": 134.904
+      },
+      "current-bm25": {
+        "median_rank_ms": 15.319,
+        "p95_rank_ms": 18.394
+      },
+      "field-bm25f": {
+        "median_rank_ms": 13.691,
+        "p95_rank_ms": 27.139
+      },
+      "field-char-rrf": {
+        "median_rank_ms": 122.274,
+        "p95_rank_ms": 170.693
+      }
+    },
+    "P1": {
+      "body-bm25": {
+        "median_rank_ms": 13.7,
+        "p95_rank_ms": 29.447
+      },
+      "char-tfidf": {
+        "median_rank_ms": 96.536,
+        "p95_rank_ms": 183.157
+      },
+      "current-bm25": {
+        "median_rank_ms": 15.585,
+        "p95_rank_ms": 30.315
+      },
+      "field-bm25f": {
+        "median_rank_ms": 16.164,
+        "p95_rank_ms": 24.893
+      },
+      "field-char-rrf": {
+        "median_rank_ms": 81.996,
+        "p95_rank_ms": 115.07
+      }
+    },
+    "P2-narrow": {
+      "body-bm25": {
+        "median_rank_ms": 3.298,
+        "p95_rank_ms": 5.933
+      },
+      "char-tfidf": {
+        "median_rank_ms": 2.602,
+        "p95_rank_ms": 5.484
+      },
+      "current-bm25": {
+        "median_rank_ms": 4.189,
+        "p95_rank_ms": 8.795
+      },
+      "field-bm25f": {
+        "median_rank_ms": 2.652,
+        "p95_rank_ms": 5.904
+      },
+      "field-char-rrf": {
+        "median_rank_ms": 3.232,
+        "p95_rank_ms": 4.483
+      }
+    }
+  }
+]

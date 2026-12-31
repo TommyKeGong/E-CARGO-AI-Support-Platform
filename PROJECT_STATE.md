@@ -2257,3 +2257,10 @@ rights remain gating dependencies.
   of client receipt/model use. Two deterministic actual local TLS runs
   each 15 SDK/12 CLI/1 exact B passage/1 HTTP401, prior regression 39 SDK/13
   auth refusals/9 CLI. No live activation or actual invitee activity.
+
+- Fixed B ranking comparison: five predeclared arms, E2 selection field BM25F,
+  E3 no adoption (baseline pack7/24, candidate5/24; Top5 both8/24).
+  495 rank/pack +40 broad location records reproducible under PYTHONHASHSEED
+  0/1. E3 oracle cause split: complete7, missing public pool9, pack budget1,
+  rank missing packable set6, packing order1. No default production change,
+  no answer quality or blind/gold benchmark claim.
