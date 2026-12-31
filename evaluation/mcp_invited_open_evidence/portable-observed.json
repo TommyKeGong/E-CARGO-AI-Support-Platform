@@ -1,0 +1,22 @@
+{
+  "source_commit": "0e6093bbf4a4d36650c6f2b2ad3dce22bd61e509",
+  "archive_sha256": "bb97d2540551b9512d0d03c61254448f53f03af841390c2c90982e6a6f6b1d93",
+  "manifest_sha256": "a95945ffa2a881cebc294ed89ddd34f3a9a669cdb7b1b70f3aa2893b53be57b9",
+  "archive_bytes": 238715,
+  "members": 40,
+  "independent_byte_identical_builds": 2,
+  "runtime": "Linux x86_64 CPython 3.12.16",
+  "fresh_offline_hash_locked_dependencies": 28,
+  "pip_check": "pass",
+  "installed_actual_sdk_tool_attempts": 26,
+  "installed_operator_cli_subprocesses": 23,
+  "installed_raw_auth_401_controls": 3,
+  "installed_exact_public_evidence_fetches": 5,
+  "installed_wire_receipt_exact": true,
+  "installed_rank_pack_rows_exact": 201,
+  "sdk_harness_max_child_rss_kib": 91236,
+  "sdk_harness_elapsed_seconds": 43.55,
+  "rss_scope": "maximum child process high-water mark; not aggregate server or production capacity",
+  "actual_invitees": false,
+  "live_deployment_changed": false
+}
