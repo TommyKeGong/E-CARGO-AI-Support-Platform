@@ -119,6 +119,33 @@ def _software_version() -> str:
         raise ValueError("Software version unavailable") from None
 
 
+# A host-facing behavioral contract rather than a static answer or classifier.
+# Enabled only for the invited pilot; all existing tools/return schemas remain.
+RELATED_EVIDENCE_GUIDANCE = (
+    " A nonempty search result also does not establish answerability. Fetch only "
+    "the relevant candidate IDs and compare the actual text with what the user "
+    "asked; distinguish direct supporting evidence, partial/adjacent material, "
+    "and an unanswered part. If the requested claim is not supported, keep the "
+    "conversation natural: state the specific evidence gap, summarize only useful "
+    "related material actually fetched (with citations and clearly marked as "
+    "related rather than a direct answer), and ask a focused next question "
+    "when it would help. Public publication metadata can suggest papers to "
+    "investigate but is not evidence of their content. Do not invent a citation, "
+    "treat an empty search as proof of absence in the literature, or repeatedly "
+    "fetch already-consumed IDs. Never disclose unauthorized material. Do not "
+    "use a fixed refusal for every unsupported question; adapt the response to "
+    "the user's question and the actual retrieved evidence. For greetings or "
+    "a request about capabilities, respond conversationally without fabricating "
+    "a literature search; for a new question search using a standalone query."
+)
+RELATED_SEARCH_DESCRIPTION = (
+    "Discover authorized candidate excerpts related to a query, not verified "
+    "answers. Fetch the exact relevant IDs and read the passages before claiming "
+    "support. Even a nonempty list may contain only adjacent material. Label "
+    "related evidence separately from a direct answer; an empty list indicates "
+    "only the currently visible search scope, not absence in the literature."
+)
+
 def make_server(
     service: EvidenceService,
     resolve_principal: Callable[[], object | None],
@@ -128,6 +155,7 @@ def make_server(
     read_available_sources=None,
     read_listing_locations=None,
     public_bibliography=None,
+    related_evidence_guidance=False,
 ):
     """Caller identity must come from trusted ASGI context, never tool arguments."""
     if read_available_sources is not None and auth is None:
@@ -136,6 +164,8 @@ def make_server(
         raise ValueError("Listing locations requires protected resource")
     if public_bibliography is not None and auth is None:
         raise ValueError("Publication catalog requires protected resource")
+    if related_evidence_guidance and (auth is None or public_bibliography is None):
+        raise ValueError("Related evidence guidance requires protected public catalog profile")
     if (auth is None) != (token_verifier is None):
         raise ValueError("Verifier and authorization settings must be supplied together")
     # Optional HTTP-only resource imports: the default and stdio path must not
@@ -177,7 +207,7 @@ def make_server(
             "topic into a standalone search query, rather than merely adding a DOI. "
             "Do not inherit context for a new chat or explicit topic change; clarify "
             "ambiguous follow-ups and do not treat a DOI as an edition identifier."
-        ),
+        ) + (RELATED_EVIDENCE_GUIDANCE if related_evidence_guidance else ""),
         log_level="WARNING",
         auth=auth,
         token_verifier=token_verifier,
@@ -223,7 +253,7 @@ def make_server(
 
     if read_listing_locations is None:
 
-        @server.tool(annotations=annotations, meta=tool_auth_metadata())
+        @server.tool(annotations=annotations, meta=tool_auth_metadata(), description=RELATED_SEARCH_DESCRIPTION if related_evidence_guidance else None)
         async def search(query: Annotated[str, Field(min_length=1, max_length=512)]) -> Results:
             """Discover authorized candidate excerpts; fetch relevant IDs before citing.
 
@@ -238,7 +268,7 @@ def make_server(
         # default/stdio, including the source-only portable wheel.
         from .listing_locations import META_KEY
 
-        @server.tool(annotations=annotations, meta=tool_auth_metadata())
+        @server.tool(annotations=annotations, meta=tool_auth_metadata(), description=RELATED_SEARCH_DESCRIPTION if related_evidence_guidance else None)
         async def search(
             query: Annotated[str, Field(min_length=1, max_length=512)],
         ) -> Annotated[CallToolResult, Results]:

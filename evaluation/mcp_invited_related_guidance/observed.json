@@ -1,0 +1,18 @@
+{
+  "actual_invitee_grants": 0,
+  "checks": [
+    "legacy-profile-contract-unmodified",
+    "nonempty-related-control-not-answerability-standard-wire-unchanged",
+    "legacy-auto-host-instructions-tool-description-received",
+    "public-metadata-not-body-replay-cross-user-revocation-denied"
+  ],
+  "counts": {
+    "auth_401": 1,
+    "exact_fetch": 2,
+    "handshakes": 3,
+    "sdk": 14
+  },
+  "fixture_identity_only": true,
+  "host_generation_tested": false,
+  "live_changed": false
+}

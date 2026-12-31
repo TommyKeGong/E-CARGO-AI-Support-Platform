@@ -137,6 +137,7 @@ def protected_app(
     access_context=None,
     listing_locations=None,
     public_bibliography=None,
+    related_evidence_guidance=False,
 ):
     policy = verifier.policy
     if listing_locations is not None and access_context is None:
@@ -213,6 +214,7 @@ def protected_app(
         read_available_sources=read_catalog if available_sources is not None else None,
         read_listing_locations=read_locations if listing_locations is not None else None,
         **({"public_bibliography": public_bibliography} if public_bibliography is not None else {}),
+        **({"related_evidence_guidance": True} if related_evidence_guidance else {}),
     )
     # Factory only; no built-in token issuer, login, raw corpus routes, or public listener.
     # A deployment must configure HTTPS proxy, canonical trusted host/origins and issuer.

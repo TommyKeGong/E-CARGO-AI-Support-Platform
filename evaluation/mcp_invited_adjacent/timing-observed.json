@@ -1,0 +1,34 @@
+[
+  {
+    "B": {
+      "E2": 16.187,
+      "E3": 16.826,
+      "interface": 18.274,
+      "prospective-full": 16.285,
+      "prospective-primary": 15.961
+    },
+    "D": {
+      "E2": 18.665,
+      "E3": 18.581,
+      "interface": 18.747,
+      "prospective-full": 17.755,
+      "prospective-primary": 19.363
+    }
+  },
+  {
+    "B": {
+      "E2": 12.741,
+      "E3": 16.191,
+      "interface": 16.233,
+      "prospective-full": 16.691,
+      "prospective-primary": 17.534
+    },
+    "D": {
+      "E2": 16.624,
+      "E3": 18.188,
+      "interface": 19.33,
+      "prospective-full": 17.793,
+      "prospective-primary": 15.915
+    }
+  }
+]

@@ -319,7 +319,7 @@ def assemble(s,store,rows,catalog,*,key_loader=None):
     def resolve(token):
         if token is None or token.client_id!="invited-access-identity" or token.resource!=s.resource:return None
         return (token.claims or {}).get("evidence_principal")
-    app=protected_app(service,Verifier(s),access_context=resolve,public_bibliography=service)
+    app=protected_app(service,Verifier(s),access_context=resolve,public_bibliography=service,related_evidence_guidance=True)
     app.add_middleware(Admission)
     assets=GuideAssets(app,s)
     return GuideRoutes(RemoteOriginGuard(Gate(assets,s,key_loader or Keys(s.issuer),store),s.resource),bool(assets.assets))

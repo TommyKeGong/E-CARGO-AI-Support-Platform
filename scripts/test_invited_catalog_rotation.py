@@ -17,7 +17,7 @@ from app.evidence.owner_private_scope import canonical,sha
 from app.evidence.public_bibliography import PublicBibliography
 from app.evidence.remote_transport import server_config
 
-def run(a,b):
+def run(a,b,old_count=215,new_count=284,new_doi="10.26599/tst.2023.9010145"):
     counts={"cli":0,"sdk":0,"exact_fetch":0,"raw_401":0};checks=[]
     with tempfile.TemporaryDirectory(prefix="oa-catalog-rotation-") as td:
         root=Path(td);private_dir(root);ca,res,_=certs(root)
@@ -26,7 +26,7 @@ def run(a,b):
         aa=root/"catalog-a.json";bb=root/"catalog-b.json";ha=write(aa,(a/"catalog.json").read_bytes());hb=write(bb,(b/"catalog.json").read_bytes());merged=root/"catalog-merged.json"
         ra=root/"release-a.json";rb=root/"release-b.json";rasha=write(ra,(a/"release.json").read_bytes());rbsha=write(rb,(b/"release.json").read_bytes())
         arows,brows=read_release(ra,rasha),read_release(rb,rbsha)
-        assert len(arows)==215 and len(brows)==284 and all(arows[k]==brows[k] for k in arows)
+        assert len(arows)==old_count and len(brows)==new_count and all(arows[k]==brows[k] for k in arows)
         def cli(module,*args,ok=True):
             counts["cli"]+=1
             p=subprocess.run([sys.executable,"-B","-m","app.evidence."+module,*map(str,args)],env=os.environ|{"PYTHONPATH":str(Path(__file__).resolve().parents[1]/"backend")},capture_output=True,text=True,timeout=30)
@@ -68,7 +68,7 @@ def run(a,b):
         changed=read_config(cat_only);store=Store(changed.database,changed.authority,arows)
         assert all(store.status(x)==start[x] for x in (A,B))
         svc=Service(store,arows,PublicBibliography(changed.catalog,changed.catalog_sha256))
-        doi="10.26599/tst.2023.9010145"
+        doi=new_doi
         assert svc.describe(principal,doi)["publication"]["doi"]==doi and svc.search(principal,doi)=={"results":[]}
         state={x:store.status(x) for x in (A,B)}
         p=act(cat_only,initial);assert p["catalog_removals"]==1 and p["scope_rows_to_preserve"]==1
@@ -112,6 +112,7 @@ def run(a,b):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for n in ("a","b","out"):p.add_argument("--"+n,type=Path,required=True)
-    a=p.parse_args();r=run(a.a,a.b)
+    p.add_argument("--old-count",type=int,default=215);p.add_argument("--new-count",type=int,default=284);p.add_argument("--new-doi",default="10.26599/tst.2023.9010145")
+    a=p.parse_args();r=run(a.a,a.b,a.old_count,a.new_count,a.new_doi)
     with a.out.open("x") as f:json.dump(r,f,indent=2,sort_keys=True);f.write("\n")
     print(json.dumps(r))

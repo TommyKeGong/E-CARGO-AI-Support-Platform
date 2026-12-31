@@ -2272,3 +2272,14 @@ rights remain gating dependencies.
   identical 81 rank/pack rows and vector bytes. BM25/dense/RRF primary
   Top5 complete11/8/11, packed complete9/8/9, RRF partial groups11→12 but
   all controls nonempty. Gate fails; no default adoption or live mutation.
+
+- D adjacent candidate: B +33 double-reviewed public CC BY4 MDPI interface
+  design spans (not foundational GRA), 317 total/7 articles/185 pages.
+  D two byte-identical builds SHA5b34ccc8; 226 scope-frozen BM25 rank/pack
+  parity; E2 pack7 unchanged, E3 Top5 8→9 pack7 unchanged, prospective
+  primary pack9→10, new interface6/8 complete from 0. Optional adjacent
+  scope only, no actual grants. Actual local B→D 15 CLI/5 SDK/1 exact/401.
+  Invited-only related evidence host guidance verified twice local TLS
+  legacy/auto (3 handshakes/14 calls/2 exact/401 each), existing default
+  wire unchanged, old invitation+usage tests pass; actual host generation
+  unverified. No live modifications.

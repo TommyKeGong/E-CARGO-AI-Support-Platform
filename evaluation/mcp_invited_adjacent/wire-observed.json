@@ -1,0 +1,18 @@
+{
+  "actual_invitee_grants": 0,
+  "checks": [
+    "public-catalog-addition-preserves-conflicting-base-rows",
+    "metadata-only-add-and-reverse-preserves-scope-and-counters",
+    "combined-body-and-public-catalog-rotation-with-exact-wire-and-replay-denial"
+  ],
+  "counts": {
+    "cli": 15,
+    "exact_fetch": 1,
+    "raw_401": 1,
+    "sdk": 5
+  },
+  "fixture_identity_only": true,
+  "live_changed": false,
+  "model_calls": 0,
+  "private_corpus_read": false
+}
