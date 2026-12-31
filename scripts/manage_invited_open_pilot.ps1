@@ -3,13 +3,15 @@ param(
  [Parameter(Mandatory=$true)][string]$RepoRoot,
  [Parameter(Mandatory=$true)][string]$PythonExe,
  [ValidateSet('Check','Start','Stop')][string]$Action='Check',
- [switch]$DisableStreamCompat
+ [switch]$DisableStreamCompat,
+ [ValidatePattern("^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")][string]$ConfigName="config-open-D-connect.json",
+ [ValidatePattern("^[a-f0-9]{64}$")][string]$ExpectedRelease="5b34ccc81ce74eb14e82410a1b33abe4fde310f887e58345a60b4cfb5348d5a8"
 )
 $ErrorActionPreference='Stop'
 $state=(Resolve-Path -LiteralPath $StateDir).Path
 $repo=(Resolve-Path -LiteralPath $RepoRoot).Path
 if(-not (Test-Path -LiteralPath $PythonExe -PathType Leaf)){throw 'Pinned Python missing'}
-$config=Join-Path $state 'config-open-D-connect.json'
+$config=Join-Path $state $ConfigName
 if($Action -eq 'Start' -and (Test-Path -LiteralPath (Join-Path $state 'retired-origin.json'))){throw 'Retired origin state; refuse start'}
 $token=Join-Path $state 'tunnel-token.txt'
 $env:PYTHONDONTWRITEBYTECODE='1'; $env:PYTHONPATH=Join-Path $repo 'backend'
@@ -21,9 +23,9 @@ from cryptography import x509
 from app.evidence.invited_cf_access import read_config, read_release
 from app.evidence.owner_cf_access import secure_path
 from app.evidence.public_bibliography import PublicBibliography
-p=Path(sys.argv[1]);s=read_config(p/"config-open-D-connect.json");secure_path(p/"tunnel-token.txt")
+p=Path(sys.argv[1]);s=read_config(p/sys.argv[2]);secure_path(p/"tunnel-token.txt")
 rows=read_release(s.release,s.release_sha256)
-if len(rows)!=317 or s.release_sha256!="5b34ccc81ce74eb14e82410a1b33abe4fde310f887e58345a60b4cfb5348d5a8":raise SystemExit("Expected exact explicitly approved public release")
+if not rows or s.release_sha256!=sys.argv[3]:raise SystemExit("Expected exact explicitly approved release")
 PublicBibliography(s.catalog,s.catalog_sha256).ready()
 c=sqlite3.connect(s.database.resolve().as_uri()+"?mode=ro",uri=True)
 if c.execute("SELECT authority FROM deployment").fetchall()!=[(s.authority,)]:raise SystemExit("Wrong deployment")
@@ -31,7 +33,7 @@ n=c.execute("SELECT count(*) FROM invitations WHERE enabled=1 AND expires>?",(in
 cert=x509.load_pem_x509_certificate(s.server_certificate.read_bytes())
 print(json.dumps(dict(resource=s.resource,port=s.listen_port,active_invites=n,certificate_expiry=cert.not_valid_after_utc.isoformat(),certificate_valid=cert.not_valid_after_utc>datetime.now(timezone.utc))))
 '@
-$raw=& $PythonExe -B -c $inspect $state
+$raw=& $PythonExe -B -c $inspect $state $ConfigName $ExpectedRelease
 if($LASTEXITCODE -ne 0){throw 'Exact public evidence state refused'}
 $info=$raw | ConvertFrom-Json
 if($Action -eq 'Start' -and $info.active_invites -lt 1){throw 'All invitations expired or revoked'}

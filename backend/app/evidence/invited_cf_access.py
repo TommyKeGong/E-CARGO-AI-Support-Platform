@@ -48,12 +48,18 @@ def email_valid(s):
 def read_release(path, expected):
     # This is a separate reviewed pack, NOT any of the owner's index formats.
     secure_path(path)
-    if path.stat().st_size > 1024*1024 or not digest(expected):
+    from .invited_limited_release import SCHEMA,SIZE,parse
+    if path.stat().st_size > SIZE or not digest(expected):
         raise ValueError("Release exceeds bounds")
     raw = path.read_bytes()
-    if len(raw)>1024*1024 or sha(raw)!=expected:
+    if len(raw)>SIZE or sha(raw)!=expected:
         raise ValueError("Release changed")
     doc=json.loads(raw,object_pairs_hook=strict_pairs)
+    if doc.get("schema")==SCHEMA:return parse(doc,parse_public_release,email_valid)
+    if len(raw)>1024*1024:raise ValueError("Public release exceeds bounds")
+    return parse_public_release(doc)
+
+def parse_public_release(doc):
     if set(doc)!={"schema","review_reference","excerpts"} or doc["schema"]!=RELEASE_SCHEMA or not identity(doc["review_reference"]) or not isinstance(doc["excerpts"],list) or len(doc["excerpts"])>500:
         raise ValueError("Explicit independent excerpt review required")
     out={}
@@ -84,6 +90,8 @@ class Store:
         self.path=Path(path)
         self.authority=authority
         self.release_ids=frozenset(release_ids)
+        self.recipient_emails=getattr(release_ids,"recipients",None)
+        self.recipient_review=getattr(release_ids,"review_reference",None)
         if not self.path.is_file():
             raise ValueError("Initialize the dedicated invitation database first")
         secure_path(self.path)
@@ -139,6 +147,7 @@ class Store:
             c.execute("INSERT INTO invitations(id,email,expires,enabled,approval) VALUES(?,?,?,1,?)",(p,email,expires,approval))
         return p
     def enroll(self,email,subject):
+        if self.recipient_emails is not None and email not in self.recipient_emails:return None
         if not email_valid(email) or not identity(subject):
             return None
         with self.tx() as c:
@@ -158,6 +167,7 @@ class Store:
                     c.execute("DELETE FROM pending_released WHERE id=?",(r[0],))
             return (r[0],r[2])
     def set_scope(self,email,subject,review,ids):
+        if self.recipient_emails is not None and (email not in self.recipient_emails or review!=self.recipient_review):raise ValueError("Exact recipient-reviewed scope required")
         if not email_valid(email) or not identity(subject) or not identity(review) or len(ids)!=len(set(ids)) or not set(ids)<=self.release_ids:
             raise ValueError("Exact reviewed release IDs and verified subject required")
         with self.tx() as c:
@@ -171,6 +181,7 @@ class Store:
         # Approved exact email invitations may be granted this independently
         # reviewed pack before enrollment. No subject is fabricated or changed;
         # Store.active still requires a genuine signed-identity enrollment.
+        if self.recipient_emails is not None and (not set(emails)<=self.recipient_emails or review!=self.recipient_review):raise ValueError("Exact recipient-reviewed scope required")
         if not 1<=len(emails)<=10 or len(set(emails))!=len(emails) or not all(email_valid(e) for e in emails) or not identity(review) or not self.release_ids:
             raise ValueError("Exact approved invitations and nonempty reviewed release required")
         with self.tx() as c:
@@ -218,6 +229,11 @@ class Service:
         self.store=store
         self.rows=rows
         self.catalog=catalog
+    def decorate(self,item):
+        result=item.document()
+        if item.id in getattr(self.rows,"limited_ids",()):
+            result["metadata"]["sharing_basis"]="recipient_authorized_limited_excerpt_not_open_license"
+        return result
     def search(self,p,query):
         with self.store.tx() as c:
             if not self.store.active(c,p) or not self.store.charge(c,p,"searches"):
@@ -243,7 +259,7 @@ class Service:
                 result=None
             else:
                 c.execute("UPDATE discovered SET fetched=1 WHERE id=? AND evidence=?",(p,item_id))
-                result=item.document() if self.store.active(c,p) else None
+                result=self.decorate(item) if self.store.active(c,p) else None
                 if result is not None:record_success(c,p,"evidence_fetch")
         if result is None:raise LookupError("Evidence unavailable")
         if self.receipt_resource:
@@ -260,7 +276,7 @@ class Service:
             ok=self.store.active(c,p) and c.execute("SELECT 1 FROM discovered d JOIN released r ON r.id=d.id AND r.evidence=d.evidence WHERE d.id=? AND d.evidence=? AND d.fetched=1",(p,item_id)).fetchone()
             item=self.rows.get(item_id)
             if not ok or item is None:raise LookupError("Evidence unavailable")
-            return item.document()
+            return self.decorate(item)
     def discover(self,p,query):
         with self.store.tx() as c:
             if not self.store.active(c,p) or not self.store.charge(c,p,"metadata"):
@@ -412,6 +428,7 @@ def require_not_retired(config):
 
 
 def assemble(s,store,rows,catalog,*,key_loader=None,bounded_queue=False,inline_receipts=False,stream_compat=False,transport_diagnostics=None):
+    if getattr(rows,"limited_ids",None) and not inline_receipts:raise ValueError("Private excerpts require inline citation route")
     service=Service(store,rows,catalog,receipt_resource=s.resource if inline_receipts else None)
     def resolve(token):
         if token is None or token.client_id!="invited-access-identity" or token.resource!=s.resource:return None

@@ -52,7 +52,7 @@ def render(doc: dict, *, publisher_link: bool = True) -> str:
             ("DOI", meta.get("doi") or "Not recorded"),
             ("ISBN", meta.get("isbn") or "Not recorded"),
             ("Attribution", meta.get("attribution") or "Not recorded"),
-            ("License", meta.get("license_url") or "Not recorded"),
+            ("License", meta.get("license_url") or ("Not an open license; only recipient-authorized limited excerpt" if meta.get("sharing_basis") else "Not recorded")),
         )
     )
     # Canonical citation URLs are validated by Evidence; render as escaped HTTPS
