@@ -31,7 +31,7 @@ def peak_mib():
     assert ctypes.windll.psapi.GetProcessMemoryInfo(ctypes.c_void_p(ctypes.windll.kernel32.GetCurrentProcess()),ctypes.byref(m),m.cb)
     return m.peak/2**20
 
-def run(config,n,mode):
+def run(config,n,mode,probe_sections=False):
     if os.name!="nt":raise ValueError("Native Windows fixture")
     headroom=free_gib()
     if headroom<1.5:raise ValueError("Stop capacity fixture: insufficient memory headroom")
@@ -82,6 +82,13 @@ def run(config,n,mode):
                             if f.is_error:return result
                             result["ops"]+=1;result["times"].append((time.perf_counter()-t)*1000)
                             assert f.structured_content["text"]==rows[item].text and f.structured_content["url"]==RESOURCE+"/receipts/"+item
+                            if probe_sections:
+                                nav=await client.call_tool("navigate_sections",{"query":"role assignment","source_identifier":"10.1002/9781119693123"})
+                                assert not nav.is_error and nav.structured_content["accessible_verified_sections"]==99
+                                entries=nav.structured_content["sections"];assert entries
+                                ref=next(e["heading_evidence"] for e in entries if e["heading_evidence"]["id"]!=item)
+                                z=await client.call_tool("fetch",{"id":ref["id"]});assert not z.is_error and z.structured_content["text"]==rows[ref["id"]].text and z.structured_content["metadata"]["pdf_page"]==ref["physical_page"]
+                                result["ops"]+=2
                             result["ok"]=True
                 except Exception:
                     result["error"]="transport_or_protocol_failure"
@@ -93,10 +100,10 @@ def run(config,n,mode):
         anomaly=0
         for r,(email,_) in zip(results,identities):
             st=store.status(email)
-            if r["ok"] and (st["searches"]!=5 or st["fetches"]!=1 or not 1<=st["characters"]<=520):anomaly+=1
-            if st["searches"]>5 or st["fetches"]>1:anomaly+=1
-        return dict(mode=mode,clients=n,successful_sessions=sum(x["ok"] for x in results),successful_tools=sum(x["ops"] for x in results),budget_anomalies=anomaly,http_statuses=dict(counts),wall_ms=round(elapsed,1),median_tool_ms=round(median([v for x in results for v in x["times"]]),1) if any(x["times"] for x in results) else None,setup_ms=round(setup_ms,1),peak_process_mib=round(peak_mib(),1),free_before_gib=round(headroom,2),free_after_gib=round(free_gib(),2),actual_invitees=False,external_transfer=False,model_calls=0)
+            if r["ok"] and (st["searches"]!=(6 if probe_sections else 5) or st["fetches"]!=(2 if probe_sections else 1) or not 1<=st["characters"]<=(1040 if probe_sections else 520)):anomaly+=1
+            if st["searches"]>(6 if probe_sections else 5) or st["fetches"]>(2 if probe_sections else 1):anomaly+=1
+        return dict(mode=mode,section_probe=probe_sections,clients=n,successful_sessions=sum(x["ok"] for x in results),successful_tools=sum(x["ops"] for x in results),budget_anomalies=anomaly,http_statuses=dict(counts),wall_ms=round(elapsed,1),median_tool_ms=round(median([v for x in results for v in x["times"]]),1) if any(x["times"] for x in results) else None,setup_ms=round(setup_ms,1),peak_process_mib=round(peak_mib(),1),free_before_gib=round(headroom,2),free_after_gib=round(free_gib(),2),actual_invitees=False,external_transfer=False,model_calls=0)
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--config",required=True,type=Path);p.add_argument("--n",type=int,choices=(1,3,5,10),required=True);p.add_argument("--mode",choices=("cached","uncached"),required=True);a=p.parse_args()
-    print(json.dumps(run(a.config,a.n,a.mode),sort_keys=True))
+    p=argparse.ArgumentParser();p.add_argument("--config",required=True,type=Path);p.add_argument("--n",type=int,choices=(1,3,5,10),required=True);p.add_argument("--mode",choices=("cached","uncached"),required=True);p.add_argument("--probe-sections",action="store_true");a=p.parse_args()
+    print(json.dumps(run(a.config,a.n,a.mode,a.probe_sections),sort_keys=True))
 if __name__=="__main__":main()

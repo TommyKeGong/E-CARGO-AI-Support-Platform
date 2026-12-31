@@ -67,6 +67,23 @@ class CandidateTerms(BaseModel):
     truncated: bool
     scope: Literal["candidate_written_acronyms_not_verified_taxonomy"]
 
+class SourceSection(BaseModel):
+    section_number: str
+    section_title: str
+    printed_page: int
+    physical_page: int
+    toc_evidence: CandidateEvidence
+    heading_evidence: CandidateEvidence
+    verification: Literal["exact_contents_entry_and_unique_body_heading"]
+
+class SectionNavigation(BaseModel):
+    sections: list[SourceSection]
+    matched_sections: int
+    accessible_verified_sections: int
+    offset: int
+    next_offset: int | None = None
+    coverage: Literal["partial_verified_contents_navigation_not_exhaustive"]
+
 class GroupedEvidence(BaseModel):
     query: str
     results: list[Listing]
@@ -244,7 +261,7 @@ def make_server(
             "topic into a standalone search query, rather than merely adding a DOI. "
             "Do not inherit context for a new chat or explicit topic change; clarify "
             "ambiguous follow-ups and do not treat a DOI as an edition identifier."
-        ) + (RELATED_EVIDENCE_GUIDANCE if related_evidence_guidance else "") + (" For broad enumeration requests (all models, variants, submodels), evidence may span multiple sections. Check invitation usage; discover candidate written acronym labels by family anchor, not a certified taxonomy, then search individual labels or grouped standalone subqueries, fetch the supporting passages, and distinguish formal models from named variants or OCR aliases. Never claim exhaustiveness from the top five alone. Continue in bounded batches if the user asks for comprehensive coverage and allowance permits; if a quota is exhausted, explain the remaining evidence gap and do not retry failed IDs." if getattr(service,"research_workflow",False) and hasattr(service,"search_many") else ""),
+        ) + (RELATED_EVIDENCE_GUIDANCE if related_evidence_guidance else "") + (" For broad enumeration requests (all models, variants, submodels), evidence may span multiple sections. Check invitation usage; navigate verified source headings where available (partial, not exhaustive), then discover candidate written acronym labels by family anchor, not a certified taxonomy, then search individual labels or grouped standalone subqueries, fetch the supporting passages, and distinguish formal models from named variants or OCR aliases. Never claim exhaustiveness from the top five alone. Continue in bounded batches if the user asks for comprehensive coverage and allowance permits; if a quota is exhausted, explain the remaining evidence gap and do not retry failed IDs." if getattr(service,"research_workflow",False) and hasattr(service,"search_many") else ""),
         log_level="WARNING",
         auth=auth,
         token_verifier=token_verifier,
@@ -365,6 +382,11 @@ def make_server(
             async def discover_model_terms(anchor: Annotated[str,Field(min_length=2,max_length=24)],offset: Annotated[int,Field(ge=0,le=10000)]=0) -> CandidateTerms:
                 """For an acronym family such as an optimization-model prefix, discover repeated written candidate acronyms in authorized excerpts. Each term may have an exact actionable evidence candidate ID plus page/DOI, not a verified definition. Fetch relevant IDs, confirm meanings and relationships in source text, distinguish variants/aliases, and never assume the list is complete. If next_offset is set, request the next page using that value. Costs one search per page."""
                 return CandidateTerms.model_validate(await run(service.discover_model_terms,(anchor,offset)))
+        if getattr(service,"research_workflow",False) and hasattr(service,"navigate_sections"):
+            @server.tool(annotations=annotations, meta=tool_auth_metadata())
+            async def navigate_sections(query: Annotated[str,Field(min_length=1,max_length=512)],source_identifier: Annotated[str|None,Field(max_length=256)]=None,offset: Annotated[int,Field(ge=0,le=10000)]=0) -> SectionNavigation:
+                """Find verified numbered source sections from the accessible extracted table of contents and exact matching body headings. Optional exact DOI or ISBN limits the source. Returns title, physical page, and two actionable protected evidence IDs, not passage bodies. This index is partial; combine with search for unindexed sections or articles. Costs one search; follow next_offset for more."""
+                return SectionNavigation.model_validate(await run(service.navigate_sections,(query,source_identifier,offset)))
         if getattr(service,"research_workflow",False) and hasattr(service,"search_many"):
             @server.tool(annotations=annotations, meta=tool_auth_metadata())
             async def search_many(queries: Annotated[list[str],Field(min_length=1,max_length=4)]) -> GroupedResults:

@@ -237,6 +237,8 @@ class Service:
         if self.research_workflow:
             from .invited_lexical_cache import ScopedLexicalCache
             self.lexical_cache=ScopedLexicalCache(rows.values())
+            from .invited_sections import build_sections
+            self.sections=build_sections([rows[i] for i in rows.limited_ids])
     def decorate(self,item):
         result=item.document()
         if item.id in getattr(self.rows,"limited_ids",()):
@@ -273,6 +275,18 @@ class Service:
             self.issue(c,p,issued)
             next_offset=offset+len(candidates) if offset+len(candidates)<total else None
             return {"candidates":candidates,"candidate_total":total,"offset":offset,"next_offset":next_offset,"truncated":next_offset is not None,"scope":"candidate_written_acronyms_not_verified_taxonomy"}
+    def navigate_sections(self,p,args):
+        from .invited_sections import rank_sections,section_listing
+        query,source_hint,offset=args
+        with self.store.tx() as c:
+            if not self.store.active(c,p):raise SafeEvidenceError("INVITATION_UNAVAILABLE: current invitation is unavailable.")
+            if not self.store.charge(c,p,"searches"):raise SafeEvidenceError("SEARCH_LIMIT_REACHED: no searches remaining.")
+            allowed={x[0] for x in c.execute("SELECT evidence FROM released WHERE id=?",(p,))}
+            sections,matched,visible=rank_sections(self.sections,query,allowed,source_hint,offset)
+            records=[section_listing(v) for v in sections]
+            self.issue(c,p,[r[k] for r in records for k in ("toc_evidence","heading_evidence")])
+            next_offset=offset+len(records) if offset+len(records)<matched else None
+            return {"sections":records,"matched_sections":matched,"accessible_verified_sections":visible,"offset":offset,"next_offset":next_offset,"coverage":"partial_verified_contents_navigation_not_exhaustive"}
     def search_many(self,p,queries):
         from .invited_concepts import diversify
         if not 1<=len(queries)<=4 or len(set(queries))!=len(queries) or not all(isinstance(q,str) and 1<=len(q.strip())<=512 for q in queries):raise ValueError("Use one to four distinct standalone queries")
