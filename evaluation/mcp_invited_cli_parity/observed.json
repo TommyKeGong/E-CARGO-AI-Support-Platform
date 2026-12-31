@@ -1,0 +1,13 @@
+{
+  "actual_invitees": false,
+  "cli_subprocess": 8,
+  "exact_match": 7,
+  "live_deployment_changed": false,
+  "local_stdio_durable_budget_equivalent": false,
+  "model_calls": 0,
+  "public_pack_total": 317,
+  "rights_controls": 6,
+  "same_retrieval_engine": true,
+  "scope_parity_test_only": true,
+  "sdk_read_calls": 7
+}

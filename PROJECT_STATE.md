@@ -2336,3 +2336,14 @@ rights remain gating dependencies.
   real OAuth flow, client binding not proven; no live requests.
 - Ordered Windows metadata-only cutover/rollback and Linux migration handoff
   added; existing live metadata invitation state remains untouched.
+
+- Shared retrieval architecture audit: local STDIO CLI, invited remote search,
+  owner and managed MCP already share EvidenceService/BM25 with independent
+  scoped repositories; legacy Research Copilot full private SQL chunks remain
+  separate. Additive source JSON CLI only calls existing official MCP STDIO,
+  reusable read_once supports an already-authenticated SDK Client; no other
+  ranking, database reader, auth/grant path or model. D scope-matched real
+  run 8 CLI subprocesses,7 exact HTTP SDK operation comparisons,2 exact
+  document payloads,6 rights controls incl scope withdrawal and mismatched
+  local subject. Local packs have NO durable remote invitation budget and
+  are not an export of actual invitation state. Existing live unchanged.
