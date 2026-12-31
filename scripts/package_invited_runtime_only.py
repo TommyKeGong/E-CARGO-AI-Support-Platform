@@ -2,10 +2,11 @@
 from __future__ import annotations
 import argparse,hashlib,json,subprocess,zipfile
 from pathlib import Path
-COMMIT="a00ea7d35e8301d4b7cf9e055338b8f09d07a323"
+COMMIT="ffc6e15a8cb19add699b60ebd2f29f72afb35b88"
 MODULES=("__init__","invited_cf_access","invited_release_rotation","invited_catalog_merge","invited_usage","invited_admission","invited_linux_preflight","owner_cf_access","owner_private_remote","owner_private_scope","owner_corpus","protected","public_bibliography","remote_transport","service","identifiers","mcp_adapter","issuer_introspection")
 LOCK="packaging/mcp_owner_remote/requirements-linux-py312-runtime.txt"
 SRC=["backend/app/__init__.py",*["backend/app/evidence/"+n+".py" for n in MODULES],LOCK,"scripts/render_invited_linux_unit.py","scripts/test_invited_linux_preflight.py","scripts/test_owner_private_remote.py","scripts/test_invited_cf_access.py","scripts/test_invited_open_evidence.py","docs/mcp-invited-linux-aws-readiness.md","docs/mcp-invited-bounded-queue.md","docs/mcp-invited-usage.md","docs/mcp-invited-open-expansion.md","docs/mcp-invited-adjacent.md","evaluation/mcp_invited_linux/REPORT.zh.md","evaluation/mcp_invited_linux/observed.json"]
+SRC += ["docs/mcp-invited-host-compatibility.md","docs/mcp-invited-windows-cutover.md","scripts/check_invited_managed_oauth_metadata.py","scripts/test_invited_managed_oauth_metadata.py","scripts/probe_mcp_remote_readiness.py","scripts/audit_mcp_remote_pilot.py","scripts/test_invited_authority_migration.py","evaluation/mcp_invited_migration/observed.json","evaluation/mcp_invited_migration/local-retirement-guard.json","scripts/manage_invited_metadata_pilot.ps1"]
 def sha(b):return hashlib.sha256(b).hexdigest()
 def main():
     p=argparse.ArgumentParser(allow_abbrev=False);p.add_argument("--repo",required=True,type=Path);p.add_argument("--out",required=True,type=Path);a=p.parse_args()
@@ -40,9 +41,11 @@ hashes and run if that exact fixture is legitimately available:
 ```
 PYTHONPATH=backend .venv/bin/python -B scripts/test_invited_linux_preflight.py --candidate /path/to/explicitly-authorized-D-fixture --out local-preflight.json
 ```
-This runs only local preflight and systemd-analyze static verification;
+This runs local preflight, retirement-guard direct startup refusal, and systemd-analyze static verification;
 not a systemd install or origin start. Actual cloud resource creation,
 identity data transfer and host reachability remain unapproved/unverified.
+See docs/mcp-invited-windows-cutover.md and docs/mcp-invited-host-compatibility.md.
+Optional fictional offline metadata checks: `python -B scripts/test_invited_managed_oauth_metadata.py`.
 """).encode()
     manifest={"source_commit":COMMIT,"profile":"invited-linux-data-free-runtime-only-v1","included_body_or_catalog":False,"actual_invitee_data":False,"actual_grants":0,"files":{n:{"bytes":len(v),"sha256":sha(v)} for n,v in sorted(files.items())}}
     files["MANIFEST.json"]=(json.dumps(manifest,sort_keys=True,indent=2)+"\n").encode()
