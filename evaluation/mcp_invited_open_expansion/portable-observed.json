@@ -1,0 +1,28 @@
+{
+  "actual_invitee_grants": 0,
+  "archive_sha256": "5030653a45324cb0c1f685afb910b48547ca7e72be6b47c720e95adb22e25548",
+  "byte_identical_independent_builds": true,
+  "bytes": 445185,
+  "catalog_rotation_exact_receipt": true,
+  "checks": [
+    "public-catalog-addition-preserves-conflicting-base-rows",
+    "metadata-only-add-and-reverse-preserves-scope-and-counters",
+    "combined-body-and-public-catalog-rotation-with-exact-wire-and-replay-denial"
+  ],
+  "counts": {
+    "cli": 15,
+    "exact_fetch": 1,
+    "raw_401": 1,
+    "sdk": 5
+  },
+  "fixture_identity_only": true,
+  "fresh_linux_python312_offline_install": true,
+  "live_changed": false,
+  "manifest_sha256": "f292cc4d64a488c3ad92fcab20003b11e1322d6fc10142c0cf0ed99e8c6ecbe7",
+  "members": 54,
+  "model_calls": 0,
+  "pip_check": true,
+  "private_corpus_read": false,
+  "runtime_dependencies_hash_verified": 28,
+  "source_commit": "09cf4101b0c4206bd29987b7e7c32f8822eeeaec"
+}
