@@ -1,0 +1,13 @@
+{
+  "actual_grants": 0,
+  "archive_sha256": "3cc7794705a34c4af496d4c12d223566226f7b42011403c7a2ff69526170907d",
+  "byte_identical_builds": true,
+  "bytes": 577977,
+  "exact_catalog_and_body_rotation_receipt": true,
+  "exact_related_guidance_wire_receipt": true,
+  "fresh_linux_cp312_hash_install": true,
+  "manifest_sha256": "4e8a3fbe34c6ef0bcdb66044a13a47cc91af5bb39f2795102c8ca9e983e646f5",
+  "members": 78,
+  "pip_check": true,
+  "source_commit": "9e12e5af66e73b262428ead46e820fe4fa6a96d1"
+}
