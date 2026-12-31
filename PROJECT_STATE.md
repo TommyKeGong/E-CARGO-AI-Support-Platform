@@ -2249,3 +2249,11 @@ the original corpus is not released to remote hosts. Existing site, main and
 the old exact-two remote pilot stay unchanged. New release candidate not
 publicly deployed; actual host/issuer/domain and any additional passage
 rights remain gating dependencies.
+
+- 2026-12-31 optional invited usage diagnostics: private aggregate nonempty
+  response commits only (metadata discover/describe, evidence search/fetch),
+  explicit migration with fresh state plan and stopped origin; preserve
+  lifetime attempts/identity/scope/revoke/replay. Never retroactive or a proof
+  of client receipt/model use. Two deterministic actual local TLS runs
+  each 15 SDK/12 CLI/1 exact B passage/1 HTTP401, prior regression 39 SDK/13
+  auth refusals/9 CLI. No live activation or actual invitee activity.

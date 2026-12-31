@@ -1,0 +1,42 @@
+{
+  "actual_invitee_grants": 0,
+  "checks": [
+    "migration-stale-active-origin-repeated-refused-and-lifetime-state-preserved",
+    "successful-nonempty-only-replay-and-revocation-retained-without-query-body-or-identity-output",
+    "body-rollback-preserves-usage-epoch-counts-and-revocation"
+  ],
+  "counts": {
+    "cli": 12,
+    "exact_fetch": 1,
+    "raw_401": 1,
+    "sdk": 15
+  },
+  "fixture_identity_only": true,
+  "live_changed": false,
+  "summary": {
+    "bound_active_invitations": 1,
+    "bound_invitations": 2,
+    "client_receipt_or_model_usage_verified": false,
+    "distinct_invitation_response_commits": {
+      "evidence_fetch": 1,
+      "evidence_search": 1,
+      "metadata_describe": 2,
+      "metadata_discover": 2
+    },
+    "invitation_total": 2,
+    "lifetime_charged_attempts_and_characters": {
+      "characters": 98,
+      "evidence_fetch": 3,
+      "evidence_search": 5,
+      "metadata": 10
+    },
+    "response_commits": {
+      "evidence_fetch": 1,
+      "evidence_search": 1,
+      "metadata_describe": 2,
+      "metadata_discover": 2
+    },
+    "schema": "invited-usage-v1",
+    "tracking_available": true
+  }
+}

@@ -30,6 +30,7 @@ from .protected import protected_app
 from .public_bibliography import PublicBibliography
 from .remote_transport import RemoteOriginGuard, _dns_https, server_config
 from .service import Evidence, EvidenceService, MemoryRepository, Release
+from .invited_usage import record as record_success
 
 PROFILE = "invited-cloudflare-mcp-v1"
 RELEASE_SCHEMA = "independently-reviewed-excerpts-v1"
@@ -191,6 +192,7 @@ class Service:
             result=EvidenceService(repo,retrieval_mode="bm25").search(p,query)
             if not self.store.active(c,p):return {"results":[]}
             c.executemany("INSERT OR IGNORE INTO discovered(id,evidence) VALUES (?,?)",[(p,r["id"]) for r in result["results"]])
+            if result["results"]:record_success(c,p,"evidence_search")
             return result
     def fetch(self,p,item_id):
         with self.store.tx() as c:
@@ -204,18 +206,23 @@ class Service:
             else:
                 c.execute("UPDATE discovered SET fetched=1 WHERE id=? AND evidence=?",(p,item_id))
                 result=item.document() if self.store.active(c,p) else None
+                if result is not None:record_success(c,p,"evidence_fetch")
         if result is None:raise LookupError("Evidence unavailable")
         return result
     def discover(self,p,query):
         with self.store.tx() as c:
             if not self.store.active(c,p) or not self.store.charge(c,p,"metadata"):
                 return {"scope":"public_metadata_only","publications":[]}
-            return self.catalog.discover(p,query)
+            result=self.catalog.discover(p,query)
+            if result["publications"] and self.store.active(c,p):record_success(c,p,"metadata_discover")
+            return result
     def describe(self,p,doi):
         with self.store.tx() as c:
             if not self.store.active(c,p) or not self.store.charge(c,p,"metadata"):
                 return {"scope":"public_metadata_only","publication":None}
-            return self.catalog.describe(p,doi)
+            result=self.catalog.describe(p,doi)
+            if result["publication"] is not None and self.store.active(c,p):record_success(c,p,"metadata_describe")
+            return result
 
 class Verifier:
     def __init__(self,s):self.policy=SimpleNamespace(issuer=s.issuer,resource=s.resource)
