@@ -109,6 +109,16 @@ def native():
                     r=await call(a,solve_tool,{"draft":d,"confirmation":{"input_digest":dig,"user_confirmed":False}});assert r.structured_content["status"]=="confirmation_required"
                     r=await call(b,assess_tool,{"draft":d}); assert r.is_error
                     r=await call(b,solve_tool,{"draft":d,"confirmation":{"input_digest":dig,"user_confirmed":True}});assert r.is_error
+                    # Versioned conflict model: conflict workers may share distinct roles,
+                    # never the same role. No assumption is converted to a new Q.
+                    gd=base(schema_version="assignment-v2",agents=4,roles=2,agent_role_caps=[1]*4,exact_role_demands=[2,2],q_units=[[9000,1000],[8000,1000],[1000,8000],[1000,9000]],same_role_conflicts=[{"agent_a":0,"agent_b":1}]).model_dump(mode="json")
+                    g=await call(a,assess_tool,{"draft":gd});assert not g.is_error and g.structured_content["candidate"]=="GRACAR" and g.structured_content["schema_version"]=="assignment-v2"
+                    gc={"input_digest":g.structured_content["input_digest"],"user_confirmed":True}
+                    x=await call(a,solve_tool,{"draft":gd,"confirmation":gc});assert not x.is_error and x.structured_content["status"]=="optimal" and x.structured_content["qualification_sum_units"]==20000
+                    assert x.structured_content["solver"]=="bounded-conflict-role-subset-dp-v2"
+                    changed=dict(gd);changed["same_role_conflicts"]=[{"agent_a":0,"agent_b":2}]
+                    x=await call(a,solve_tool,{"draft":changed,"confirmation":gc});assert x.structured_content["status"]=="confirmation_required"
+                    x=await call(b,solve_tool,{"draft":gd,"confirmation":gc});assert x.is_error
                     assert store.status(A)["usage"]==before
                     r=await call(b,"search",{"query":"fictional evidence"});assert not r.is_error
                     id=r.structured_content["results"][0]["id"]

@@ -1,5 +1,15 @@
 # Project State ΓÇö Update After Every Session
 
+## Staged GRACAR Advisor extension (December 31)
+
+Published official reference confirms hard same-role conflicting agents.
+assignment-v2 explicit pair scope, original v1 digest retained; bounded
+exact subset DP, 12 agents/6 roles, no weighted/multi-role or other conflict
+interpretation. Independent per-agent exhaustive oracle 157/157, 87 optimal,
+70 infeasible; original 300 oracle cases and native 17 SDK passed.
+See docs/mcp-solution-advisor-gracar.md. Not deployed.
+
+
 ## MCP Solution Advisor candidate (December 31)
 
 Separate opt-in invitation capability; two typed tools for exact-demand GRA,
