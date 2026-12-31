@@ -1,0 +1,110 @@
+[
+  {
+    "id": "HX01",
+    "question": "What prevents the adaptive role scheduler from continuing indefinitely, and what upper limit on the number of rounds follows from that argument?"
+  },
+  {
+    "id": "HX02",
+    "question": "Which four dispatch priorities did the project-duration researchers try for their constant-duration comparison, and how was one of their schedules selected as the reference?"
+  },
+  {
+    "id": "HX03",
+    "question": "What professional development does the construction workforce study recommend for practitioners outside the decision-maker and frontline-worker categories?"
+  },
+  {
+    "id": "HX04",
+    "question": "Why does the workforce training study connect continuing education to the technological transformation of construction?"
+  },
+  {
+    "id": "HX05",
+    "question": "What behavioral premise from the privacy-calculus literature explains why someone with serious privacy concerns might nevertheless share information?"
+  },
+  {
+    "id": "HX06",
+    "question": "How does Liu and colleagues' cloud service study recommend choosing services with different disclosure demands for someone focused solely on privacy versus someone seeking advantages from personalization?"
+  },
+  {
+    "id": "HX07",
+    "question": "How does the equipment-maintenance paper suggest packaging resources with different specialties into units that can be scheduled?"
+  },
+  {
+    "id": "HX08",
+    "question": "Why do Wu and colleagues regard fuzzy methods as useful for bringing accumulated practitioner experience into an engineering model?"
+  },
+  {
+    "id": "HX09",
+    "question": "Which three considerations feed the edge-cloud paper's preliminary recommendation for how much redundancy a particular job should receive?"
+  },
+  {
+    "id": "HX10",
+    "question": "What three objectives does the task-offloading paper identify as insufficiently addressed together in earlier edge and fog computing research?"
+  },
+  {
+    "id": "HX11",
+    "question": "Which commercially relevant indicators did Yang and colleagues identify as absent from the earlier historical-sales-based ratings of automakers?"
+  },
+  {
+    "id": "HX12",
+    "question": "In the vehicle-distribution experiment, how did adding collaborative filtering and semantic correction affect computation time compared with using relationship completion alone, and within what time could a plan be produced?"
+  },
+  {
+    "id": "HX13",
+    "question": "What future extension does AGRA propose for companies sharing staff across projects, and what type of simultaneous repair situation does the maintenance paper say still needs study?"
+  },
+  {
+    "id": "HX14",
+    "question": "When the project-duration study describes its sample job workload and the edge-cloud paper describes its small illustrative offloading scenario, how does each distinguish different amounts of work?"
+  },
+  {
+    "id": "HX15",
+    "question": "What two distinct organizational mechanisms do the construction training and vehicle distribution papers identify alongside intrinsic worker or manufacturer capability: one involving learning, the other involving existing business ties?"
+  },
+  {
+    "id": "HX16",
+    "question": "How does AGRA handle the duration of an activity after it begins, unlike its fixed-duration comparators, and what does the construction training study report about whether professional development affects all industrial roles equally?"
+  },
+  {
+    "id": "HX17",
+    "question": "Two papers use S-shaped relationships in their models. What two quantities are related by the personalized cloud-service benefit model, and what quantities are linked by the equipment-repair pricing model?"
+  },
+  {
+    "id": "HX18",
+    "question": "If a high evaluation score is supposed to indicate a faster activity or service, what interpretation does the project scheduling study give a high individual role qualification, and how does the maintenance study construct its score for short repair time?"
+  },
+  {
+    "id": "HX19",
+    "question": "How do the privacy service-selection and edge-cloud offloading papers differ in whether their described mechanisms already respond to changing operating conditions or leave adaptive behavior to future development?"
+  },
+  {
+    "id": "HX20",
+    "question": "What economic effect of supplier–dealer partnership scale is discussed in the vehicle paper, and what practical price guidance does the equipment-maintenance article propose showing customers before they select a service?"
+  },
+  {
+    "id": "HX21",
+    "question": "What expenses and time unit does the training model use to account for instruction, and how does the equipment-repair pricing paper classify the inputs to maintenance?"
+  },
+  {
+    "id": "HX22",
+    "question": "In terms of computation and solution quality, what downside was found for the two rapid offloading heuristics, and what comparison did the privacy selection researchers make between their balanced algorithm and risk-only or benefit-only alternatives?"
+  },
+  {
+    "id": "HX23",
+    "question": "What hourly overtime pay schedule does AGRA use to price staffing changes made outside employees' ordinary shifts?"
+  },
+  {
+    "id": "HX24",
+    "question": "What proportion of construction trainees withdrew from the educational programs before their scheduled training ended?"
+  },
+  {
+    "id": "HX25",
+    "question": "What warranty period for completed repairs does the cloud manufacturing scheduling paper assume when computing customer satisfaction?"
+  },
+  {
+    "id": "HX26",
+    "question": "Which encryption protocol and negotiated key length does the edge-cloud offloading scheme use for data returned from a cloud server?"
+  },
+  {
+    "id": "HX27",
+    "question": "What carbon dioxide emissions per shipped vehicle did the distribution model use to adjust the manufacturer qualification score?"
+  }
+]

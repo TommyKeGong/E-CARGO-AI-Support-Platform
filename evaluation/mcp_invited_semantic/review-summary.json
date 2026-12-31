@@ -1,0 +1,184 @@
+{
+  "author_bank_sha256": "7d52ec9b99c47a193060d1e7d1695f4249db6467fbb079bbea8c5222226c05b4",
+  "excluded_primary": [
+    "HX16",
+    "HX17",
+    "HX19",
+    "HX20",
+    "HX21",
+    "HX22"
+  ],
+  "notes": [
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "related mechanism CX07; bound is distinct.",
+      "id": "HX01"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "no close duplication identified.",
+      "id": "HX02"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "related T02 contrasts other occupations.",
+      "id": "HX03"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "related I03 sustainability, distinct technological rationale.",
+      "id": "HX04"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "related NT05 and P08 in multisource retrieval; distinct privacy calculus attribution.",
+      "id": "HX05"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "related N08 and P08 in multisource retrieval; specific disclosure-demand recommendation distinct.",
+      "id": "HX06"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "related earlier M04 grouping constraint, different question.",
+      "id": "HX07"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "no close duplication identified.",
+      "id": "HX08"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "related T213 asks missing field calibration; distinct.",
+      "id": "HX09"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "related previous P03 offload constraints; distinct literature gap.",
+      "id": "HX10"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "related CX10 and T211, but different named omissions.",
+      "id": "HX11"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "no close duplication identified.",
+      "id": "HX12"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "maintenance half related M09; pair not identical.",
+      "id": "HX13"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "related NT17 different resource demands; distinct comparison.",
+      "id": "HX14"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "related P09/CX10 but particular claims distinguish.",
+      "id": "HX15"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "partial direct V104 (occupation effect), and NT01/CX07 adaptive assignment.",
+      "id": "HX16"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "I05 directly overlaps the privacy half; maintenance N10 broad.",
+      "id": "HX17"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "related ED04 and N10 broadly; cross-source specific pair distinct.",
+      "id": "HX18"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": true,
+      "history_note": "direct recombination of T210 and multisource P06: hold from strict fresh-family evaluation.",
+      "id": "HX19"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "I08 overlaps maintenance half (expectation from maintenance information), CX10 broader partnership.",
+      "id": "HX20"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": true,
+      "history_note": "direct recombination of I08 training time unit and multisource M03 physical/virtual classification: hold from strict fresh-family evaluation.",
+      "id": "HX21"
+    },
+    {
+      "evidence_status": "accepted_designated",
+      "fresh_family_hold": false,
+      "history_note": "I09 directly overlaps privacy comparison half; T209 related heuristic comparators.",
+      "id": "HX22"
+    },
+    {
+      "evidence_status": "accepted_excerpt_bounded_no_answer",
+      "fresh_family_hold": false,
+      "history_note": "No close duplicate detected.",
+      "id": "HX23"
+    },
+    {
+      "evidence_status": "accepted_excerpt_bounded_no_answer",
+      "fresh_family_hold": false,
+      "history_note": "No close duplicate detected.",
+      "id": "HX24"
+    },
+    {
+      "evidence_status": "accepted_excerpt_bounded_no_answer",
+      "fresh_family_hold": false,
+      "history_note": "No close duplicate detected.",
+      "id": "HX25"
+    },
+    {
+      "evidence_status": "accepted_excerpt_bounded_no_answer",
+      "fresh_family_hold": false,
+      "history_note": "No close duplicate detected.",
+      "id": "HX26"
+    },
+    {
+      "evidence_status": "accepted_excerpt_bounded_no_answer",
+      "fresh_family_hold": false,
+      "history_note": "Related V110 carbon-emissions theme but different absent measure and scope.",
+      "id": "HX27"
+    }
+  ],
+  "review_sha256": "e8490fdbb426a600daa235ca439c2d1c0c1189e083b2f1844f35de81d37f69f3",
+  "summary": {
+    "accepted_negative_release_bounded": 5,
+    "accepted_positive_designated": 22,
+    "additional_alternative_count": 1,
+    "checked": 27,
+    "held_evidence": 0,
+    "held_from_strict_fresh_family_claim": 2
+  }
+}

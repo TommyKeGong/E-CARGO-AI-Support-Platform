@@ -1,0 +1,513 @@
+{
+  "author_bank_sha256": "7d52ec9b99c47a193060d1e7d1695f4249db6467fbb079bbea8c5222226c05b4",
+  "excluded_primary": [
+    "HX16",
+    "HX17",
+    "HX19",
+    "HX20",
+    "HX21",
+    "HX22"
+  ],
+  "labels": [
+    {
+      "answerable": true,
+      "category": "single-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_65b8bf77cac257ccbdfe0eab582633264ddd9c0d396d53828707f782a7e3a547"
+          ]
+        ]
+      ],
+      "id": "HX01",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": [
+        "agra"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "single-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_4367051c418d8e7b3cadc46a008aaf23346319fa813d8169c815faf8ec4ecace"
+          ]
+        ]
+      ],
+      "id": "HX02",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": [
+        "agra"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "single-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_9782ba340e9ff6ef653cce0e3530ea30052ed3928b62b61285ca88fdbaec071e"
+          ]
+        ]
+      ],
+      "id": "HX03",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": [
+        "training"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "single-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_5cab0437cfd18c641346e33f2a4de60e777d69b5e26abaa07acb7e8a0e943872"
+          ]
+        ]
+      ],
+      "id": "HX04",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": [
+        "training"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "single-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_245ac16642adfc4abdefb12351b1e97006b507ecfafe1e868d62c7b39045365e"
+          ]
+        ]
+      ],
+      "id": "HX05",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": [
+        "privacy"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "single-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_b0b12876b84ff69f69418adac9c0d280667abe747391cc8165ee46c88cc054ab"
+          ]
+        ]
+      ],
+      "id": "HX06",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": [
+        "privacy"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "single-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_cf76827431d04942ea6f3d00b7c3ad85f08f9bfdec2cadf8298ba96a992b21ea"
+          ]
+        ]
+      ],
+      "id": "HX07",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": [
+        "maintenance"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "single-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_8482f964a04298fcb4609c13b14e7cf5a447a1b63eaf2092b3aebb2ac4551d58"
+          ]
+        ]
+      ],
+      "id": "HX08",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": [
+        "maintenance"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "single-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_d5889c487bc50857db33b3028716c249c35625ee516b97fecafd6f33387b735f"
+          ]
+        ]
+      ],
+      "id": "HX09",
+      "limit": "The excerpt describes a proposed estimation procedure, not measurement on a deployed network.",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": [
+        "offload"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "single-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_456ba8874f50cfd69ce047a869f4d7f88929cea61e238bd2b6e334f096795dfb"
+          ]
+        ]
+      ],
+      "id": "HX10",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": [
+        "offload"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "single-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_d8e3e3a61b493f962da4e7c978a9fa12cbc48b937578f28b97db5ffbeeb5e370"
+          ]
+        ]
+      ],
+      "id": "HX11",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": [
+        "gmraccf"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "single-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_f8e2c608a67644497b066245645cd95c46bd799f4c03fc59898aeb02190739af"
+          ]
+        ]
+      ],
+      "id": "HX12",
+      "limit": "This refers to the reported scenario, not every deployment.",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": [
+        "gmraccf"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "cross-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_4ba2ea4adf47da2ab4442b1b4b70904a3c9589d6cb712608522bbd7f97d69783"
+          ]
+        ],
+        [
+          [
+            "ev1_c1140a403a33ac273c0a6fa03518afa675ba6b676192bf22621de19388e0b31c"
+          ]
+        ]
+      ],
+      "id": "HX13",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": [
+        "agra",
+        "maintenance"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "cross-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_ef004c143665459ad8419d1a7d261ea1a5a1369eaa96f2a10ea20dfb51f66fa9"
+          ]
+        ],
+        [
+          [
+            "ev1_4372b9b222b9b17534075204ab39b0627e803d6353f3449e7b2adc68296ce83f"
+          ]
+        ]
+      ],
+      "id": "HX14",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": [
+        "agra",
+        "offload"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "cross-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_5c624cdb35e34421aed803a45eae47b75cececd71807dfe4e4cc02eda03cf714"
+          ],
+          [
+            "ev1_14c412d417b85c9422b638a7e50edd1a5148488e1eabd318483dd333104323e3"
+          ]
+        ],
+        [
+          [
+            "ev1_ff8ef5c7c4bc0e03cecacae52102306f2efe65f344f04f315ebae1882a05e5bb"
+          ]
+        ]
+      ],
+      "id": "HX15",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": [
+        "gmraccf",
+        "training"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "cross-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_84a23bedf4a3ac476899b841c8c87d6c5ee951ad030d1368bcdafda4894fd7d3"
+          ]
+        ],
+        [
+          [
+            "ev1_4f80a995a1bfb28faeceef5f2f843ccee2688e61749dc03e74204cd4320fe68b"
+          ]
+        ]
+      ],
+      "id": "HX16",
+      "primary": false,
+      "reviewed_designated": true,
+      "sources": [
+        "agra",
+        "training"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "cross-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_f9677dad70ad500ca03709658fb633db0b69af3ff88c5b9d4f52aa4bd71da1f3"
+          ]
+        ],
+        [
+          [
+            "ev1_fe5e034bab0d203717a6539d3319a9e5b755087697d58d67461fc6f0a6d74353"
+          ]
+        ]
+      ],
+      "id": "HX17",
+      "primary": false,
+      "reviewed_designated": true,
+      "sources": [
+        "maintenance",
+        "privacy"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "cross-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_5bb317b6c6737bdd92e48757a2788427ee7afc8d43ccaa43cc0e2b92cfd92481"
+          ]
+        ],
+        [
+          [
+            "ev1_b8647c4df1ace739d2f82d64554bf2fc127f258466bbbb2831de1ef09845bcfa"
+          ]
+        ]
+      ],
+      "id": "HX18",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": [
+        "agra",
+        "maintenance"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "cross-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_04a2bca5258bdeb20ab709646b1e33af908d6d4294bba8b28628a8432ff3fe73"
+          ]
+        ],
+        [
+          [
+            "ev1_ea30c3e9e5eb04acfc89574ce8bf29ca1314629e251a15beaf00c750a1feae84"
+          ],
+          [
+            "ev1_6635f432abbd76e3a70124296dabddaf6dba34b2be03bbe65fafb60d28cb2818"
+          ]
+        ]
+      ],
+      "id": "HX19",
+      "limit": "No claim that the offloading method handles every environmental change.",
+      "primary": false,
+      "reviewed_designated": true,
+      "sources": [
+        "offload",
+        "privacy"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "cross-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_37db0e7fa0f8da2a9cf88f6beb53443b68c2bff8d4bf1f6b2b2d2705293c4aec"
+          ]
+        ],
+        [
+          [
+            "ev1_309f5830ab0bcb72c3e99fe264176da15aa9ac4f123029612d9e5bae34555c2c"
+          ],
+          [
+            "ev1_ce2aff6dfc91683e171d3652b45d1bdf31bac98f5692c46b62d06f74518b0926"
+          ]
+        ]
+      ],
+      "id": "HX20",
+      "primary": false,
+      "reviewed_designated": true,
+      "sources": [
+        "gmraccf",
+        "maintenance"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "cross-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_323d6c671c233ba07c2cd7049d663db2802e4a0def516ccbce7964339a340d13"
+          ]
+        ],
+        [
+          [
+            "ev1_13122d6ded47617530074954f4c653eb2f342e1fd1f9f2b9232d66f9edef1f0a"
+          ]
+        ]
+      ],
+      "id": "HX21",
+      "primary": false,
+      "reviewed_designated": true,
+      "sources": [
+        "maintenance",
+        "training"
+      ]
+    },
+    {
+      "answerable": true,
+      "category": "cross-paper",
+      "evidence_groups": [
+        [
+          [
+            "ev1_ead26fce77fc3602995ad2054f24f383608d3cc46e63bfe47681a3af07bf1392"
+          ]
+        ],
+        [
+          [
+            "ev1_4c93794d97ec5e8ac3d519651e66b9df9b1cced0081a5b2c54721aa1be9cae22"
+          ]
+        ]
+      ],
+      "id": "HX22",
+      "limit": "The studies report different metrics in different scenarios, not a common quantitative head-to-head comparison.",
+      "primary": false,
+      "reviewed_designated": true,
+      "sources": [
+        "offload",
+        "privacy"
+      ]
+    },
+    {
+      "answerable": false,
+      "category": "no-answer",
+      "evidence_groups": [],
+      "id": "HX23",
+      "limit": "Absence is limited to the released 284 excerpts; do not infer absence from the whole paper or wider literature.",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": []
+    },
+    {
+      "answerable": false,
+      "category": "no-answer",
+      "evidence_groups": [],
+      "id": "HX24",
+      "limit": "Absence is limited to the released 284 excerpts; do not infer absence from the whole paper or wider literature.",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": []
+    },
+    {
+      "answerable": false,
+      "category": "no-answer",
+      "evidence_groups": [],
+      "id": "HX25",
+      "limit": "Absence is limited to the released 284 excerpts; do not infer absence from the whole paper or wider literature.",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": []
+    },
+    {
+      "answerable": false,
+      "category": "no-answer",
+      "evidence_groups": [],
+      "id": "HX26",
+      "limit": "Absence is limited to the released 284 excerpts; do not infer absence from the whole paper or wider literature.",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": []
+    },
+    {
+      "answerable": false,
+      "category": "no-answer",
+      "evidence_groups": [],
+      "id": "HX27",
+      "limit": "Absence is limited to the released 284 excerpts; do not infer absence from the whole paper or wider literature.",
+      "primary": true,
+      "reviewed_designated": true,
+      "sources": []
+    }
+  ],
+  "not_exhaustive_or_expert_gold": true,
+  "release_sha256": "62f586aec3334733a12563f7a54c2d4031f0264236dd08659d6dfc03abb9cb4c",
+  "review_sha256": "e8490fdbb426a600daa235ca439c2d1c0c1189e083b2f1844f35de81d37f69f3"
+}
