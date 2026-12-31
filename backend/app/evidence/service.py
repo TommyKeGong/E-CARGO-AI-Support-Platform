@@ -22,6 +22,10 @@ from .identifiers import (
 )
 
 
+class SafeEvidenceError(Exception):
+    """Fixed non-sensitive error safe for AI host display."""
+
+
 @dataclass(frozen=True)
 class Evidence:
     source: str
@@ -218,6 +222,7 @@ class EvidenceService:
         *,
         scoped_dense: Callable[[str | None, str, Sequence[Evidence]], Sequence[str]] | None = None,
         retrieval_mode: str = "hybrid",
+        lexical_ranker=None,
     ):
         # Configuration chosen by the operator for comparable evaluation; never a tool argument.
         if retrieval_mode not in {"bm25", "dense", "hybrid"} or (
@@ -225,6 +230,7 @@ class EvidenceService:
         ):
             raise ValueError("Invalid retrieval mode or missing dense ranker")
         self.retrieval_mode = retrieval_mode
+        self.lexical_ranker = lexical_ranker or lexical
         if dense is not None and scoped_dense is not None:
             raise ValueError("Supply only one dense ranker")
         self.scoped_dense = scoped_dense
@@ -254,7 +260,7 @@ class EvidenceService:
         by_id = {r.id: r for r in rows}
         if not rows:
             return {"results": []}
-        rankings = [] if self.retrieval_mode == "dense" else [lexical(query, rows)]
+        rankings = [] if self.retrieval_mode == "dense" else [self.lexical_ranker(query, rows)]
         if self.retrieval_mode != "bm25" and self.dense is not None:
             rankings.append(list(self.dense(query, rows)))
         if self.retrieval_mode != "bm25" and self.scoped_dense is not None:

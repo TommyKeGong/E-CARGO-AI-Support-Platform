@@ -36,7 +36,7 @@ PROFILE = "invited-cloudflare-mcp-v1"
 RELEASE_SCHEMA = "independently-reviewed-excerpts-v1"
 REQUEST = contextvars.ContextVar("invited_mcp_request", default=None)
 MAX_DAYS = 7
-LIMITS = {"searches": 30, "fetches": 12, "characters": 6240, "metadata": 100}
+from .invited_budget import DEFAULT as LIMITS, SafeEvidenceError, charge as budget_charge, usage as budget_usage, override as budget_override
 LICENSES = {"https://creativecommons.org/licenses/by/4.0/", "https://creativecommons.org/publicdomain/zero/1.0/"}
 FIELDS = {"profile","resource","issuer","audience","listen_port","catalog","catalog_sha256",
           "release","release_sha256","database","server_certificate","server_private_key"}
@@ -212,7 +212,12 @@ class Store:
             result=dict(zip(("id","email","subject","expires","enabled","searches","fetches","characters","metadata"),r))
             result["scope_count"]=c.execute("SELECT COUNT(*) FROM released WHERE id=?",(r[0],)).fetchone()[0]
             if has_pending(c):result["pending_scope_count"]=c.execute("SELECT COUNT(*) FROM pending_released WHERE id=?",(r[0],)).fetchone()[0]
+            result["usage"]=budget_usage(c,r[0])
             return result
+    def set_limits(self,emails,review,limits):
+        if not 1<=len(emails)<=10 or len(set(emails))!=len(emails) or not all(email_valid(e) for e in emails) or not identity(review):raise ValueError("Explicit exact invitation review required")
+        if self.recipient_emails is not None and not set(emails)<=self.recipient_emails:raise ValueError("Recipient scope mismatch")
+        with self.tx() as c:return budget_override(c,emails,review,limits)
     @staticmethod
     def active(c,p):
         if not isinstance(p,str) or not digest(p):return False
@@ -220,8 +225,7 @@ class Store:
         return bool(row and row[0] and row[2] and row[1]>time.time())
     @staticmethod
     def charge(c,p,kind,n=1):
-        assert kind in LIMITS and type(n) is int and n>=0
-        return c.execute(f"UPDATE invitations SET {kind}={kind}+? WHERE id=? AND enabled=1 AND expires>? AND {kind}+?<=?",(n,p,time.time(),n,LIMITS[kind])).rowcount==1
+        return budget_charge(c,p,kind,n)
 
 class Service:
     def __init__(self,store,rows,catalog,*,receipt_resource=None):
@@ -229,26 +233,53 @@ class Service:
         self.store=store
         self.rows=rows
         self.catalog=catalog
+        self.research_workflow=bool(getattr(rows,"limited_ids",None))
     def decorate(self,item):
         result=item.document()
         if item.id in getattr(self.rows,"limited_ids",()):
             result["metadata"]["sharing_basis"]="recipient_authorized_limited_excerpt_not_open_license"
         return result
+    def usage(self,p,_unused=None):
+        with self.store.tx() as c:
+            if not self.store.active(c,p):raise SafeEvidenceError("INVITATION_UNAVAILABLE: current invitation is unavailable.")
+            return budget_usage(c,p)
+    def scoped_rows(self,c,p):
+        ids=[x[0] for x in c.execute("SELECT evidence FROM released WHERE id=?",(p,))]
+        return [self.rows[i] for i in ids if i in self.rows]
+    def rank(self,p,rows,query):
+        from .invited_concepts import acronym_lexical
+        repo=MemoryRepository(tuple(Release(x,frozenset({p}),True) for x in rows))
+        return EvidenceService(repo,retrieval_mode="bm25",lexical_ranker=acronym_lexical if self.research_workflow else None).search(p,query)["results"]
+    def issue(self,c,p,results):
+        if not self.store.active(c,p):raise SafeEvidenceError("INVITATION_UNAVAILABLE: current invitation is unavailable.")
+        c.executemany("INSERT OR IGNORE INTO discovered(id,evidence) VALUES (?,?)",[(p,r["id"]) for r in results])
+        if results:record_success(c,p,"evidence_search")
+        if self.receipt_resource:
+            for listing in results:listing["url"]=self.receipt_resource+"/receipts/"+listing["id"]
+        return results
+    def discover_model_terms(self,p,anchor):
+        from .invited_concepts import candidate_terms
+        with self.store.tx() as c:
+            if not self.store.active(c,p):raise SafeEvidenceError("INVITATION_UNAVAILABLE: current invitation is unavailable.")
+            if not self.store.charge(c,p,"searches"):raise SafeEvidenceError("SEARCH_LIMIT_REACHED: no searches remaining.")
+            candidates=candidate_terms(anchor,self.scoped_rows(c,p))
+            return {"candidates":candidates,"scope":"candidate_written_acronyms_not_verified_taxonomy"}
+    def search_many(self,p,queries):
+        from .invited_concepts import diversify
+        if not 1<=len(queries)<=4 or len(set(queries))!=len(queries) or not all(isinstance(q,str) and 1<=len(q.strip())<=512 for q in queries):raise ValueError("Use one to four distinct standalone queries")
+        with self.store.tx() as c:
+            if not self.store.active(c,p):raise SafeEvidenceError("INVITATION_UNAVAILABLE: current invitation is unavailable.")
+            if not self.store.charge(c,p,"searches",len(queries)):raise SafeEvidenceError("SEARCH_LIMIT_REACHED: insufficient search allowance for this batch; check invite usage.")
+            rows=self.scoped_rows(c,p)
+            groups=diversify([self.rank(p,rows,q) for q in queries],cap=5)
+            self.issue(c,p,[r for g in groups for r in g])
+            return {"groups":[{"query":q,"results":g} for q,g in zip(queries,groups)],"coverage":"bounded_diversified_candidates_not_complete_evidence"}
     def search(self,p,query):
         with self.store.tx() as c:
-            if not self.store.active(c,p) or not self.store.charge(c,p,"searches"):
-                return {"results":[]}
-            ids=[x[0] for x in c.execute("SELECT evidence FROM released WHERE id=?",(p,))]
-            repo=MemoryRepository(tuple(Release(self.rows[i],frozenset({p}),True) for i in ids if i in self.rows))
-            result=EvidenceService(repo,retrieval_mode="bm25").search(p,query)
-            if not self.store.active(c,p):return {"results":[]}
-            c.executemany("INSERT OR IGNORE INTO discovered(id,evidence) VALUES (?,?)",[(p,r["id"]) for r in result["results"]])
-            if result["results"]:record_success(c,p,"evidence_search")
-            if self.receipt_resource:
-                for listing in result["results"]:
-                    listing["url"]=self.receipt_resource+"/receipts/"+listing["id"]
-            return result
-    def fetch(self,p,item_id):
+            if not self.store.active(c,p):raise SafeEvidenceError("INVITATION_UNAVAILABLE: current invitation is unavailable.")
+            if not self.store.charge(c,p,"searches"):raise SafeEvidenceError("SEARCH_LIMIT_REACHED: no searches remaining; use already fetched evidence or request an allowance review.")
+            return {"results":self.issue(c,p,self.rank(p,self.scoped_rows(c,p),query))}
+    def legacy_fetch(self,p,item_id):
         with self.store.tx() as c:
             if not self.store.active(c,p) or not self.store.charge(c,p,"fetches"):
                 raise LookupError("Evidence unavailable")
@@ -262,6 +293,28 @@ class Service:
                 result=self.decorate(item) if self.store.active(c,p) else None
                 if result is not None:record_success(c,p,"evidence_fetch")
         if result is None:raise LookupError("Evidence unavailable")
+        if self.receipt_resource:
+            result["url"]=self.receipt_resource+"/receipts/"+result["id"]
+            if result["metadata"].get("doi"):
+                result["metadata"]["publisher_doi_url"]="https://doi.org/"+result["metadata"]["doi"]
+        return result
+    def fetch(self,p,item_id):
+        if not getattr(self.rows,"limited_ids",None):return self.legacy_fetch(p,item_id)
+        with self.store.tx() as c:
+            if not self.store.active(c,p):raise SafeEvidenceError("INVITATION_UNAVAILABLE: current invitation is unavailable.")
+            remaining=budget_usage(c,p)["remaining"]
+            if remaining["fetches"]<=0:raise SafeEvidenceError("FETCH_LIMIT_REACHED: no fetches remaining; do not retry IDs. Use existing evidence or request an allowance review.")
+            row=c.execute("SELECT d.fetched FROM discovered d JOIN released r ON r.id=d.id AND r.evidence=d.evidence WHERE d.id=? AND d.evidence=?",(p,item_id)).fetchone()
+            item=self.rows.get(item_id)
+            if not row or item is None:raise SafeEvidenceError("EVIDENCE_UNAVAILABLE: use an ID from your latest authorized search; no unsupported claim.")
+            if row[0]:raise SafeEvidenceError("ALREADY_FETCHED: reuse the previously read excerpt or its protected receipt; no new transfer was charged.")
+            if remaining["characters"]<len(item.text):raise SafeEvidenceError("CHARACTER_LIMIT_REACHED: this bounded excerpt exceeds the remaining character allowance; do not retry the same ID.")
+            if not self.store.charge(c,p,"fetches") or not self.store.charge(c,p,"characters",len(item.text)):
+                raise SafeEvidenceError("INVITATION_UNAVAILABLE: no transfer was charged; try again only if still authorized.")
+            c.execute("UPDATE discovered SET fetched=1 WHERE id=? AND evidence=?",(p,item_id))
+            result=self.decorate(item) if self.store.active(c,p) else None
+            if result is None:raise SafeEvidenceError("INVITATION_UNAVAILABLE: current invitation is unavailable.")
+            record_success(c,p,"evidence_fetch")
         if self.receipt_resource:
             result["url"]=self.receipt_resource+"/receipts/"+result["id"]
             if result["metadata"].get("doi"):
@@ -467,6 +520,7 @@ def main():
     apr=sub.add_parser("approve-existing-release",allow_abbrev=False);apr.add_argument("--email",action="append",required=True);apr.add_argument("--review",required=True);apr.add_argument("--expect-release-sha256",required=True);apr.add_argument("--confirm",required=True)
     rv=sub.add_parser("revoke");rv.add_argument("--email",required=True);rv.add_argument("--confirm",required=True)
     st=sub.add_parser("status");st.add_argument("--email",required=True)
+    lim=sub.add_parser("set-invitation-limits",allow_abbrev=False);lim.add_argument("--email",action="append",required=True);lim.add_argument("--searches",type=int,required=True);lim.add_argument("--fetches",type=int,required=True);lim.add_argument("--characters",type=int,required=True);lim.add_argument("--review",required=True);lim.add_argument("--confirm",required=True)
     a=p.parse_args()
     try:
         if not a.enable_invited_origin:raise ValueError("Explicit opt-in required")
@@ -488,6 +542,9 @@ def main():
             if a.confirm!="REVOKE INVITATION":raise ValueError("Confirmation required")
             store.revoke(a.email)
         elif a.action=="status":print(json.dumps(store.status(a.email)))
+        elif a.action=="set-invitation-limits":
+            if a.confirm!="APPROVE EXACT INVITATION LIMITS":raise ValueError("Exact explicit allowance approval required")
+            print(json.dumps(store.set_limits(a.email,a.review,dict(searches=a.searches,fetches=a.fetches,characters=a.characters,metadata=100))))
         elif a.action=="serve":
             ctx=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);ctx.load_cert_chain(str(s.server_certificate),str(s.server_private_key),password="")
             from uvicorn import Server

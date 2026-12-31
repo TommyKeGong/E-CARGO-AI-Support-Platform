@@ -18,7 +18,7 @@ from mcp.types import CallToolResult, TextContent, ToolAnnotations
 from pydantic import BaseModel, ConfigDict, Field
 
 from .identifiers import GUIDANCE, IdentifierGuidance
-from .service import EvidenceService
+from .service import EvidenceService, SafeEvidenceError
 
 
 class Listing(BaseModel):
@@ -37,6 +37,33 @@ class Document(Listing):
     text: str
     metadata: dict[str, str | int]
 
+
+
+class InvitationUsage(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    used: dict[str,int]
+    limits: dict[str,int]
+    remaining: dict[str,int]
+    expires_epoch: int
+
+
+class CandidateTerm(BaseModel):
+    term: str
+    sources: int
+    pages: int
+    windows: int
+
+class CandidateTerms(BaseModel):
+    candidates: list[CandidateTerm]
+    scope: Literal["candidate_written_acronyms_not_verified_taxonomy"]
+
+class GroupedEvidence(BaseModel):
+    query: str
+    results: list[Listing]
+
+class GroupedResults(BaseModel):
+    groups: list[GroupedEvidence]
+    coverage: Literal["bounded_diversified_candidates_not_complete_evidence"]
 
 
 class PublicPublication(BaseModel):
@@ -207,7 +234,7 @@ def make_server(
             "topic into a standalone search query, rather than merely adding a DOI. "
             "Do not inherit context for a new chat or explicit topic change; clarify "
             "ambiguous follow-ups and do not treat a DOI as an edition identifier."
-        ) + (RELATED_EVIDENCE_GUIDANCE if related_evidence_guidance else ""),
+        ) + (RELATED_EVIDENCE_GUIDANCE if related_evidence_guidance else "") + (" For broad enumeration requests (all models, variants, submodels), evidence may span multiple sections. Check invitation usage; discover candidate written acronym labels by family anchor, not a certified taxonomy, then search individual labels or grouped standalone subqueries, fetch the supporting passages, and distinguish formal models from named variants or OCR aliases. Never claim exhaustiveness from the top five alone. Continue in bounded batches if the user asks for comprehensive coverage and allowance permits; if a quota is exhausted, explain the remaining evidence gap and do not retry failed IDs." if getattr(service,"research_workflow",False) and hasattr(service,"search_many") else ""),
         log_level="WARNING",
         auth=auth,
         token_verifier=token_verifier,
@@ -242,6 +269,8 @@ def make_server(
                 if after is None:
                     return result
                 return result, await after(principal, result)
+            except SafeEvidenceError as exc:
+                raise ToolError(str(exc)) from None
             except IdentifierGuidance:
                 raise ToolError(GUIDANCE) from None
             except LookupError:
@@ -315,6 +344,22 @@ def make_server(
 
     if public_bibliography is not None:
 
+        if getattr(service,"research_workflow",False) and hasattr(service,"usage"):
+            @server.tool(annotations=annotations, meta=tool_auth_metadata())
+            async def get_invitation_usage() -> InvitationUsage:
+                """Check your remaining search/fetch/character allowances and expiry before a broad research question or after a limit error. No evidence, identity or query is revealed; no quota is charged."""
+                return InvitationUsage.model_validate(await run(service.usage,None))
+
+        if getattr(service,"research_workflow",False) and hasattr(service,"discover_model_terms"):
+            @server.tool(annotations=annotations, meta=tool_auth_metadata())
+            async def discover_model_terms(anchor: Annotated[str,Field(min_length=2,max_length=24)]) -> CandidateTerms:
+                """For an acronym family such as an optimization-model prefix, discover repeated written candidate acronyms in authorized excerpts. Counts are not a complete or verified taxonomy; fetch supporting source passages before explaining each term. Costs one search."""
+                return CandidateTerms.model_validate(await run(service.discover_model_terms,anchor))
+        if getattr(service,"research_workflow",False) and hasattr(service,"search_many"):
+            @server.tool(annotations=annotations, meta=tool_auth_metadata())
+            async def search_many(queries: Annotated[list[str],Field(min_length=1,max_length=4)]) -> GroupedResults:
+                """Search up to four distinct standalone subqueries and return at most five unique candidates across them. Use for broad enumeration/comparison, then fetch relevant IDs. Each subquery costs one search. Fragments may not cover every submodel."""
+                return GroupedResults.model_validate(await run(service.search_many,queries))
         @server.tool(annotations=annotations, meta=tool_auth_metadata())
         async def discover_publications(query: Annotated[str, Field(min_length=1, max_length=512)]) -> PublicPublicationResults:
             """Search reviewed PUBLIC bibliographic metadata only; not article evidence.

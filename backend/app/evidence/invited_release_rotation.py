@@ -14,6 +14,7 @@ import socket
 from contextlib import contextmanager
 
 from .invited_cf_access import has_pending,read_config,read_release,Store
+from .invited_budget import has_overrides
 from .owner_cf_access import secure_path
 from .owner_private_remote import digest,identity,safe_filename,strict_pairs
 from .owner_private_scope import canonical,sha
@@ -78,11 +79,12 @@ def snapshot(c,old,new,oldraw,newraw,old_rows,new_rows,review):
     rel=c.execute("SELECT id,evidence FROM released ORDER BY id,evidence").fetchall()
     discovered=c.execute("SELECT id,evidence,fetched FROM discovered ORDER BY id,evidence").fetchall()
     pending=c.execute("SELECT id,evidence FROM pending_released ORDER BY id,evidence").fetchall() if has_pending(c) else []
+    overrides=c.execute("SELECT id,searches,fetches,characters,metadata,review FROM invitation_limits ORDER BY id").fetchall() if has_overrides(c) else []
     # Digest only, never serialize private rows, query or contents to output.
     # State binding refuses stale approval if any invitation/counter changes.
     cat_added,cat_removed=compatible(frozen(old.catalog,old.catalog_sha256),frozen(new.catalog,new.catalog_sha256))
     release_changed=old.release_sha256!=new.release_sha256
-    return {"schema":PROFILE,"review":review,"catalog_additions":cat_added,"catalog_removals":cat_removed,"release_changed":release_changed,"source_config_sha256":sha(oldraw),"target_config_sha256":sha(newraw),"source_authority":old.authority,"target_authority":new.authority,"source_release_sha256":old.release_sha256,"target_release_sha256":new.release_sha256,"source_excerpts":len(old_rows),"target_excerpts":len(new_rows),"state_sha256":sha(canonical([inv,rel,discovered,pending])),"invitations":len(inv),"scope_rows_to_withdraw":len(rel) if release_changed else 0,"pending_rows_to_withdraw":len(pending) if release_changed else 0,"scope_rows_to_preserve":0 if release_changed else len(rel),"unfetched_discoveries_to_clear":sum(not v[2] for v in discovered) if release_changed else 0,"prior_fetched_ids_preserved":sum(bool(v[2]) for v in discovered),"counters_preserved":True,"invitation_identity_expiry_revocation_preserved":True,"creates_new_grants":False}
+    return {"schema":PROFILE,"review":review,"catalog_additions":cat_added,"catalog_removals":cat_removed,"release_changed":release_changed,"source_config_sha256":sha(oldraw),"target_config_sha256":sha(newraw),"source_authority":old.authority,"target_authority":new.authority,"source_release_sha256":old.release_sha256,"target_release_sha256":new.release_sha256,"source_excerpts":len(old_rows),"target_excerpts":len(new_rows),"state_sha256":sha(canonical([inv,rel,discovered,pending,overrides])),"invitations":len(inv),"scope_rows_to_withdraw":len(rel) if release_changed else 0,"pending_rows_to_withdraw":len(pending) if release_changed else 0,"scope_rows_to_preserve":0 if release_changed else len(rel),"unfetched_discoveries_to_clear":sum(not v[2] for v in discovered) if release_changed else 0,"prior_fetched_ids_preserved":sum(bool(v[2]) for v in discovered),"counters_preserved":True,"invitation_identity_expiry_revocation_preserved":True,"creates_new_grants":False}
 
 @contextmanager
 def retired_origin_port(port):
