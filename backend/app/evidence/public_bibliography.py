@@ -42,6 +42,25 @@ def _stamp(info):
 
 
 def _read_file(path):
+    # Windows may briefly expose inconsistent change timestamps after close.
+    # Never accept the unstable read. Retry with a new handle and the full
+    # original stable-read requirements; callers still check the reviewed SHA.
+    for attempt in range(3 if os.name == "nt" else 1):
+        try:
+            return _read_file_once(path)
+        except _TransientCatalogTimestamp:
+            if attempt == 2 or os.name != "nt":
+                raise ValueError("Catalog changed during read") from None
+            import time
+            time.sleep(0.05)
+    raise ValueError("Catalog changed during read")
+
+
+class _TransientCatalogTimestamp(ValueError):
+    pass
+
+
+def _read_file_once(path):
     # Same bounded stable read policy as other protected operator files, but no
     # dependency on the local stdio evidence pack or its transfer entrypoint.
     if path.is_symlink():raise ValueError("Invalid catalog file")
@@ -54,7 +73,14 @@ def _read_file(path):
         data=stream.read(MAX_BYTES+1)
         last=os.fstat(stream.fileno())
         current=path.stat(follow_symlinks=False)
-        if len(data)!=first.st_size or len(data)>MAX_BYTES or _stamp(first)!=_stamp(last) or _stamp(last)!=_stamp(current):
+        stamps=tuple(_stamp(x) for x in (first,last,current))
+        if len(data)!=first.st_size or len(data)>MAX_BYTES:
+            raise ValueError("Catalog changed during read")
+        if not stamps[0]==stamps[1]==stamps[2]:
+            # Only isolated st_ctime_ns disagreement can trigger a fresh read.
+            # No other metadata change is retried; no mismatch is accepted.
+            if os.name == "nt" and len({s[:4]+s[5:] for s in stamps})==1:
+                raise _TransientCatalogTimestamp("Catalog timestamp unsettled")
             raise ValueError("Catalog changed during read")
     return data
 

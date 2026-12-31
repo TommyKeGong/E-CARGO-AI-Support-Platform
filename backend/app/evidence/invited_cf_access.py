@@ -179,7 +179,8 @@ class Store:
         return c.execute(f"UPDATE invitations SET {kind}={kind}+? WHERE id=? AND enabled=1 AND expires>? AND {kind}+?<=?",(n,p,time.time(),n,LIMITS[kind])).rowcount==1
 
 class Service:
-    def __init__(self,store,rows,catalog):
+    def __init__(self,store,rows,catalog,*,receipt_resource=None):
+        self.receipt_resource=receipt_resource
         self.store=store
         self.rows=rows
         self.catalog=catalog
@@ -193,6 +194,9 @@ class Service:
             if not self.store.active(c,p):return {"results":[]}
             c.executemany("INSERT OR IGNORE INTO discovered(id,evidence) VALUES (?,?)",[(p,r["id"]) for r in result["results"]])
             if result["results"]:record_success(c,p,"evidence_search")
+            if self.receipt_resource:
+                for listing in result["results"]:
+                    listing["url"]=self.receipt_resource+"/receipts/"+listing["id"]
             return result
     def fetch(self,p,item_id):
         with self.store.tx() as c:
@@ -208,7 +212,21 @@ class Service:
                 result=item.document() if self.store.active(c,p) else None
                 if result is not None:record_success(c,p,"evidence_fetch")
         if result is None:raise LookupError("Evidence unavailable")
+        if self.receipt_resource:
+            result["url"]=self.receipt_resource+"/receipts/"+result["id"]
+            if result["metadata"].get("doi"):
+                result["metadata"]["publisher_doi_url"]="https://doi.org/"+result["metadata"]["doi"]
         return result
+    def view_receipt(self,p,item_id):
+        # Browser readback is limited to the same authenticated principal and
+        # its previously delivered, still-granted excerpt. Never marks fetched,
+        # extends scope, consumes another LLM fetch, or exposes a neighboring row.
+        if not self.receipt_resource:raise LookupError("Evidence unavailable")
+        with self.store.tx() as c:
+            ok=self.store.active(c,p) and c.execute("SELECT 1 FROM discovered d JOIN released r ON r.id=d.id AND r.evidence=d.evidence WHERE d.id=? AND d.evidence=? AND d.fetched=1",(p,item_id)).fetchone()
+            item=self.rows.get(item_id)
+            if not ok or item is None:raise LookupError("Evidence unavailable")
+            return item.document()
     def discover(self,p,query):
         with self.store.tx() as c:
             if not self.store.active(c,p) or not self.store.charge(c,p,"metadata"):
@@ -232,10 +250,11 @@ class Verifier:
         return AccessToken(token=token,client_id="invited-access-identity",subject=x["sub"],scopes=["evidence:read"],resource=self.policy.resource,expires_at=x["exp"],claims={"evidence_principal":x["id"]})
 
 class Gate:
-    def __init__(self,app,s,keys,store):
-        self.app=app;self.s=s;self.keys=keys;self.store=store
+    def __init__(self,app,s,keys,store,*,inline_receipts=False):
+        self.app=app;self.s=s;self.keys=keys;self.store=store;self.inline_receipts=inline_receipts
     async def __call__(self,scope,receive,send):
-        if scope["type"]!="http" or scope.get("path")!="/mcp":
+        path=scope.get("path","")
+        if scope["type"]!="http" or not (path=="/mcp" or self.inline_receipts and re.fullmatch(r"/mcp/receipts/ev1_[0-9a-f]{64}",path)):
             return await self.app(scope,receive,send)
         h=scope.get("headers",())
         try:
@@ -257,9 +276,43 @@ class Gate:
             mark=REQUEST.set(dict(token=internal,sub=x["sub"],id=p[0],exp=min(x["exp"],p[1])))
             scope=dict(scope,headers=[(k,v) for k,v in h if k.lower()!=b"authorization"]+[(b"authorization",("Bearer "+internal).encode("ascii"))])
         except Exception:
+            if self.inline_receipts and path.startswith("/mcp/receipts/"):
+                from .receipts import STANDARD
+                from starlette.responses import PlainTextResponse
+                return await PlainTextResponse("Sign in with your invited account to view this excerpt.",status_code=401,headers=STANDARD)(scope,receive,send)
             return await JSONResponse({"status":"unauthorized"},status_code=401,headers={"Cache-Control":"no-store, private"})(scope,receive,send)
         try:await self.app(scope,receive,send)
         finally:REQUEST.reset(mark)
+
+class InlineReceipts:
+    def __init__(self,app,service):
+        from threading import BoundedSemaphore
+        self.app=app;self.service=service;self.slots=BoundedSemaphore(4)
+    async def __call__(self,scope,receive,send):
+        from .receipts import STANDARD,render
+        from starlette.responses import HTMLResponse,PlainTextResponse
+        import anyio
+        match=re.fullmatch(r"/mcp/receipts/(ev1_[0-9a-f]{64})",scope.get("path",""))
+        if not match:return await self.app(scope,receive,send)
+        ctx=REQUEST.get()
+        if scope.get("method")!="GET" or scope.get("query_string"):
+            out=PlainTextResponse("Evidence unavailable",status_code=404,headers=STANDARD)
+        elif not ctx or ctx["exp"]<=time.time():
+            out=PlainTextResponse("Evidence unavailable",status_code=401,headers=STANDARD)
+        elif not self.slots.acquire(blocking=False):
+            out=PlainTextResponse("Service unavailable",status_code=503,headers=STANDARD)
+        else:
+            try:
+                doc=await anyio.to_thread.run_sync(self.service.view_receipt,ctx["id"],match.group(1))
+                if ctx["exp"]<=time.time():raise LookupError("Evidence unavailable")
+                out=HTMLResponse(render(doc,publisher_link=False),headers=STANDARD)
+            except LookupError:
+                out=PlainTextResponse("Evidence unavailable or permission expired. Sign in with the original invited account.",status_code=404,headers=STANDARD)
+            except Exception:
+                out=PlainTextResponse("Service unavailable",status_code=503,headers=STANDARD)
+            finally:self.slots.release()
+        return await out(scope,receive,send)
+
 
 class GuideAssets:
     """Only two hash-pinned static files behind the same invitation identity."""
@@ -324,8 +377,8 @@ def require_not_retired(config):
         raise ValueError("Retired origin directory must not be started")
 
 
-def assemble(s,store,rows,catalog,*,key_loader=None,bounded_queue=False):
-    service=Service(store,rows,catalog)
+def assemble(s,store,rows,catalog,*,key_loader=None,bounded_queue=False,inline_receipts=False):
+    service=Service(store,rows,catalog,receipt_resource=s.resource if inline_receipts else None)
     def resolve(token):
         if token is None or token.client_id!="invited-access-identity" or token.resource!=s.resource:return None
         return (token.claims or {}).get("evidence_principal")
@@ -343,13 +396,14 @@ def assemble(s,store,rows,catalog,*,key_loader=None,bounded_queue=False):
         app.add_middleware(BoundedQueuedAdmission,check_active=check_active)
     else:app.add_middleware(Admission)
     assets=GuideAssets(app,s)
-    return GuideRoutes(RemoteOriginGuard(Gate(assets,s,key_loader or Keys(s.issuer),store),s.resource),bool(assets.assets))
+    inner=InlineReceipts(assets,service) if inline_receipts else assets
+    return GuideRoutes(RemoteOriginGuard(Gate(inner,s,key_loader or Keys(s.issuer),store,inline_receipts=inline_receipts),s.resource),bool(assets.assets))
 
 def main():
     p=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     p.add_argument("--config",required=True,type=Path);p.add_argument("--enable-invited-origin",action="store_true")
     sub=p.add_subparsers(dest="action",required=True)
-    sub.add_parser("init");serve=sub.add_parser("serve",allow_abbrev=False);serve.add_argument("--enable-bounded-invited-queue",action="store_true")
+    sub.add_parser("init");serve=sub.add_parser("serve",allow_abbrev=False);serve.add_argument("--enable-bounded-invited-queue",action="store_true");serve.add_argument("--enable-inline-receipts",action="store_true")
     inv=sub.add_parser("invite");inv.add_argument("--email",required=True);inv.add_argument("--approval",required=True);inv.add_argument("--hours",type=int,required=True);inv.add_argument("--confirm",required=True)
     sc=sub.add_parser("scope");sc.add_argument("--email",required=True);sc.add_argument("--subject",required=True);sc.add_argument("--review",required=True);sc.add_argument("--evidence-id",action="append",default=[]);sc.add_argument("--confirm",required=True)
     rv=sub.add_parser("revoke");rv.add_argument("--email",required=True);rv.add_argument("--confirm",required=True)
@@ -375,7 +429,7 @@ def main():
         elif a.action=="serve":
             ctx=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);ctx.load_cert_chain(str(s.server_certificate),str(s.server_private_key),password="")
             from uvicorn import Server
-            Server(server_config(assemble(s,store,rows,catalog,bounded_queue=a.enable_bounded_invited_queue),SimpleNamespace(managed=s,listen_port=s.listen_port))).run()
+            Server(server_config(assemble(s,store,rows,catalog,bounded_queue=a.enable_bounded_invited_queue,inline_receipts=a.enable_inline_receipts),SimpleNamespace(managed=s,listen_port=s.listen_port))).run()
         return 0
     except Exception:p.exit(1,"Invited origin or operator action refused.\n")
 if __name__=="__main__":raise SystemExit(main())

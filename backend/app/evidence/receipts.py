@@ -35,7 +35,7 @@ STANDARD = {
 }
 
 
-def render(doc: dict) -> str:
+def render(doc: dict, *, publisher_link: bool = True) -> str:
     meta = doc["metadata"]
 
     def e(value):
@@ -64,6 +64,8 @@ def render(doc: dict) -> str:
         if urlsplit(publish).scheme == "https"
         else "No public publisher link."
     )
+    if not publisher_link:
+        source = "This page displays only the retrieved excerpt; bibliographic DOI is listed above."
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
