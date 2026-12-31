@@ -32,3 +32,26 @@ dedicated origin is stopped, preserve current database authority/counters, and
 grant only the approved exact existing invite identities. Reverse rotation uses
 current state, not a previous backup. The existing public website and separate
 owner-only reader do not change.
+
+## Actual independent pilot deployment
+
+After explicit confirmation of rights for named recipients and their AI
+hosts, the separately protected pilot was upgraded to 26 original documents,
+714 pages, 6,467 bounded recipient-authorized windows plus 317 unchanged
+public excerpts (6,784 total). Identity, expiry, existing quotas, prior
+fetched IDs and original source hash were preserved. Signed identity binding
+remains mandatory before pending recipient grants become active.
+
+The actual ChatGPT host subsequently performed a successful foundational
+E-CARGO literature search (five results) and one fetch (520 characters) with
+recipient-specific sharing-basis metadata and a protected receipt URL. The
+origin aggregate independently confirmed one new search and one new fetch.
+Anonymous GET/POST remained 401 and OAuth discovery 200. No whole PDF,
+private source body, recipient identity, exact evidence ID, credential or
+operator authorization record is committed here. Native browser receipt
+click-through is not asserted by this protocol verification.
+
+The original launcher defaults to public-only; the alternate exact-pinned
+configuration is required for this recipient release. The updated protected
+guide is staged under the same current authority and loaded on next safe
+startup; no interruption of ongoing user tests is necessary.
