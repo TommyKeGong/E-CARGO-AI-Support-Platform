@@ -19,6 +19,7 @@ class Strict(BaseModel):
 
 class Draft(Strict):
     schema_version: Version
+    data_basis: Literal["fictional_test","real_or_uncertain"] = "real_or_uncertain"
     agents: Annotated[int, Field(strict=True,ge=1,le=50)] | None = None
     roles: Annotated[int, Field(strict=True,ge=1,le=20)] | None = None
     agent_role_caps: Annotated[list[Count],Field(max_length=50)] | None = None
@@ -67,6 +68,8 @@ def digest(d):
     return sha256(json.dumps(d.model_dump(mode="json"),sort_keys=True,separators=(",",":")).encode()).hexdigest()
 
 def assess(d: Draft) -> Assessment:
+    if d.data_basis != "fictional_test":
+        return Assessment(status="unsupported",questions=["This owner pilot accepts fictional test data only. Use a fictional example after confirming it contains no real business records."])
     if d.domain != "civilian_business_assignment":
         return Assessment(status="unsupported",questions=["Is this a civilian business role assignment?"])
     if d.other_constraints=="present" or d.objective=="other":

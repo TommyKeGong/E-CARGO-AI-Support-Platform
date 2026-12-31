@@ -17,7 +17,7 @@ from app.evidence.service import Evidence
 from app.evidence.solution_advisor_mcp import Draft,Confirmation,assess,solve,digest
 
 def base(**kw):
-    x=dict(schema_version="assignment-v1",agents=3,roles=2,agent_role_caps=[1,1,1],exact_role_demands=[1,1],objective="maximize_total_qualification",q_units=[[9000,8000],[7000,1000],[0,6000]],other_constraints="explicitly_none",domain="civilian_business_assignment")
+    x=dict(schema_version="assignment-v1",data_basis="fictional_test",agents=3,roles=2,agent_role_caps=[1,1,1],exact_role_demands=[1,1],objective="maximize_total_qualification",q_units=[[9000,8000],[7000,1000],[0,6000]],other_constraints="explicitly_none",domain="civilian_business_assignment")
     x.update(kw)
     return Draft.model_validate(x)
 
@@ -92,6 +92,9 @@ def native():
                     listed=await a.list_tools()
                     names={t.name for t in listed.tools} if hasattr(listed,"tools") else {t.name for t in listed}
                     assert {assess_tool,solve_tool,"search","fetch"}<=names
+                    other=await b.list_tools()
+                    other_names={t.name for t in other.tools} if hasattr(other,"tools") else {t.name for t in other}
+                    assert {"search","fetch"}<=other_names and not {assess_tool,solve_tool}&other_names
                     d=base().model_dump(mode="json"); r=await call(a,assess_tool,{"draft":d})
                     assert not r.is_error,r.content
                     assert r.structured_content["status"]=="ready_for_confirmation"
@@ -99,12 +102,13 @@ def native():
                     result=await call(a,solve_tool,{"draft":d,"confirmation":{"input_digest":dig,"user_confirmed":True}})
                     assert not result.is_error,result.content
                     assert result.structured_content["qualification_sum_units"]==15000 and result.structured_content["verified_feasible"]
-                    for dd, status in ((base(q_units=None),"needs_information"),(base(other_constraints="present"),"unsupported"),(base(exact_role_demands=[3,3]),"infeasible_count")):
+                    for dd, status in ((base(q_units=None),"needs_information"),(base(other_constraints="present"),"unsupported"),(base(data_basis="real_or_uncertain"),"unsupported"),(base(exact_role_demands=[3,3]),"infeasible_count")):
                         r=await call(a,assess_tool,{"draft":dd.model_dump(mode="json")});assert not r.is_error and r.structured_content["status"]==status
                     changed=base(q_units=[[1000,8000],[7000,1000],[0,6000]]).model_dump(mode="json")
                     r=await call(a,solve_tool,{"draft":changed,"confirmation":{"input_digest":dig,"user_confirmed":True}});assert r.structured_content["status"]=="confirmation_required"
                     r=await call(a,solve_tool,{"draft":d,"confirmation":{"input_digest":dig,"user_confirmed":False}});assert r.structured_content["status"]=="confirmation_required"
                     r=await call(b,assess_tool,{"draft":d}); assert r.is_error
+                    r=await call(b,solve_tool,{"draft":d,"confirmation":{"input_digest":dig,"user_confirmed":True}});assert r.is_error
                     assert store.status(A)["usage"]==before
                     r=await call(b,"search",{"query":"fictional evidence"});assert not r.is_error
                     id=r.structured_content["results"][0]["id"]

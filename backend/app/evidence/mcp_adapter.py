@@ -242,7 +242,28 @@ def make_server(
         }
     # Installed project's distribution version or explicit source declaration,
     # never the SDK protocol version or a deployment receipt.
-    server = MCPServer(
+    server_class=MCPServer
+    if advisor_enabled:
+        from mcp.server.caching import CacheHint
+        advisor_names=frozenset({"advisor_assess_assignment","advisor_solve_assignment"})
+        class AdvisorScopedServer(MCPServer):
+            async def list_tools(self):
+                tools=await super().list_tools()
+                try:
+                    await anyio.to_thread.run_sync(service.advisor_authorize,resolve_principal())
+                except Exception:
+                    return [tool for tool in tools if tool.name not in advisor_names]
+                return tools
+            async def call_tool(self,name,arguments,context=None):
+                if name in advisor_names:
+                    try:
+                        await anyio.to_thread.run_sync(service.advisor_authorize,resolve_principal())
+                    except Exception:
+                        raise ToolError("Tool unavailable") from None
+                return await super().call_tool(name,arguments,context)
+        server_class=AdvisorScopedServer
+        optional.setdefault("cache_hints",{})["tools/list"]=CacheHint(ttl_ms=0,scope="private")
+    server = server_class(
         "E-CARGO Evidence",
         version=_software_version(),
         instructions=(
@@ -412,12 +433,12 @@ def make_server(
     if advisor_enabled:
         from .solution_advisor_mcp import Draft, Assessment, Confirmation, Solution
         async def advisor_assess_assignment(draft: Draft) -> Assessment:
-            """Solution Advisor: use only for user-requested civilian role assignment. The host converses naturally, extracts only user-stated/confirmed data, retains missing values as null, and asks material questions. Use anonymous ordered indices, not real names. Qualification values must be confirmed normalized integer units 0-10000. Zero is a genuine score, not unknown or ineligible. Exact demands only, no extra constraints assumed. This separate permission is required and does not grant evidence. Show results and ask explicit user confirmation before solve. For other variants use research tools without representing them as executable."""
+            """Solution Advisor pilot: use only for fictional civilian role assignment examples. Require the user to confirm that data are fictional, then set data_basis=fictional_test. The host converses naturally, extracts only user-stated/confirmed data, retains missing values as null, and asks material questions. Use anonymous ordered indices, not real names. Qualification values must be confirmed normalized integer units 0-10000. Zero is a genuine score, not unknown or ineligible. Exact demands only, no extra constraints assumed. This separate permission is required and does not grant evidence. Show results and ask explicit user confirmation before solve. For other variants use research tools without representing them as executable."""
             return Assessment.model_validate(await run(service.advisor_assess,draft))
         advisor_assess_assignment.__annotations__={"draft":Draft,"return":Assessment}
         server.tool(annotations=annotations,meta=tool_auth_metadata())(advisor_assess_assignment)
         async def advisor_solve_assignment(draft: Draft, confirmation: Confirmation) -> Solution:
-            """Compute a bounded verified assignment only after the user explicitly confirmed every input and current assessment digest. Never call using invented qualifications, unstated assumptions, or unsupported constraints. Returns advisory zero-based agent/role indices; no decisions executed or saved. User confirmation is host-attested, not a separately authenticated signature."""
+            """Compute a bounded fictional-test verified assignment only after the user explicitly confirmed every input and current assessment digest. Never call using invented qualifications, unstated assumptions, or unsupported constraints. Returns advisory zero-based agent/role indices; no decisions executed or saved. User confirmation is host-attested, not a separately authenticated signature."""
             return Solution.model_validate(await run(service.advisor_solve,(draft,confirmation)))
 
         advisor_solve_assignment.__annotations__={"draft":Draft,"confirmation":Confirmation,"return":Solution}

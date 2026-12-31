@@ -2,7 +2,7 @@
 
 This is an additive, separately authorized experiment on the invited MCP
 transport, not a change to the live Research Copilot or a claim of complete
-E-CARGO modeling. The user's own AI host controls the natural conversation.
+E-CARGO modeling. The user's own AI host controls the natural conversation. Initial pilot is restricted to fictional test data: the user must explicitly confirm data_basis=fictional_test; the server cannot independently establish whether numbers are fictional.
 Two tools, advisor_assess_assignment and advisor_solve_assignment, perform
 deterministic validation and calculation. No Qwen, Docker, API key, solver
 package, or external network call is required by these tools.
@@ -54,12 +54,12 @@ any additional constraints exist rather than assuming they do not.
 ## Scope and deployment
 
 Default is unchanged: no Advisor tools. A separate explicit configuration
-pair advisor_principals (1â€“3 exact existing invitation IDs) and advisor_review
+pair advisor_principals (1Ã¢â‚¬â€œ3 exact existing invitation IDs) and advisor_review
 (operator review identifier) opt in. The service requires authenticated
 evidence:read transport **plus** this independent app-level capability
 permission and active invitation on every Advisor call (again after solve).
-No additional OAuth scopes are inferred. Other invitees are denied at
-invocation. The operator must ensure exact identities and authorization;
+No additional OAuth scopes are inferred. Other invitees are excluded from authenticated tool discovery and denied
+at direct invocation, even if they guess a tool name. The operator must ensure exact identities and authorization;
 do not place the allowlist in GitHub or share actual business data.
 
 Stateless, input bounded to 50 agents, 20 roles, 100 assignments; no private
@@ -78,14 +78,16 @@ An independent exhaustive binary enumeration matched solver objective or
 infeasibility on 300 deterministic 3x3 cases: GRA 59 feasible/41 infeasible,
 WGRA 55/45, GMRA 81/19. The maximum supported 50x20, 100-assignment
 synthetic case used ~20 ms on test Windows. Feasibility is checked after
-solve. Eleven actual local HTTPS/TLS official MCP SDK calls included
+solve. Thirteen actual local HTTPS/TLS official MCP SDK calls included
 assessment, optimal result, unknown/unsupported/impossible data, altered
 digest and false confirmation refusals, separate authorization, and unchanged
 evidence search/fetch. Both anonymous and revoked HTTP calls returned 401.
-No real invitees, live business inputs, or external transfers tested.
+No real invitees, live business inputs, or external transfers tested. Separate authenticated tool discovery proved the synthetic research-only identity received no Advisor tools; both direct Advisor calls were denied. Non-fictional declaration refused.
 
 Run scripts/test_solution_advisor_mcp.py in the reviewed compatible MCP venv
 with PYTHONPATH=backend. The solver benchmark is not an AI extraction-quality
 test, nor a guarantee of usefulness in all real-world assignments.
 
 Actual approved full 6,784-window release regression (local synthetic identity, no actual user quota) passed all 7 operations, including exact book and article section fetches; 0 quota anomalies, 0 external transfers, 141 MiB peak process, 726 ms exercise wall time. Advisor remained disabled for this regression.
+
+Combined full current approved 6,784-window release and Advisor via same isolated TLS instance: 9/9 actual SDK operations, including exact literature fetches and assessment/optimal solving, 0 quota anomalies, 141.3 MiB peak, 706 ms exercise time. No real users or external transfers.
