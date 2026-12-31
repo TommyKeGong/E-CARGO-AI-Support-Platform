@@ -2315,3 +2315,24 @@ rights remain gating dependencies.
   receipts each13 preflight CLI (11 negative),5 renderer (3 negative),2
   systemd-analyze static verify,2 manual readonly ExecStartPre; DB hashes
   unchanged, no service install/start or cloud provisioning/real auth.
+
+- Synthetic authority relocation: actual official SDK2.4.1, three sequential
+  isolated TLS origins, 14 SDK calls/4 exact reviewed public D fetches/4 raw
+  401, two stopped-source SQLite backups. Exact current grants, expiry,
+  subject, attempts/characters, optional response-commit epoch, replay and
+  revoked identity carried across both forward and fresh reverse relocation;
+  old source bytes unchanged; wrong authority refused. Same digest is NOT a
+  distributed fencing lease; old copy must stay retired. Local marker guard
+  now refuses any retired-origin.json entry in direct serve and Linux preflight,
+  Windows manager Start checks marker; Linux preflight15/renderer5,2 static
+  systemd,2 manual preflight and1 direct serve rejection passed.
+- Host interoperability: official Cloudflare managed DCR/PKCE documented;
+  provider-specific root-resource challenge and scope metadata do not match
+  independent RFC7662 profile. New offline fixture checker distinguishes exact
+  host resource pin, code/S256/registration/callback, actual external scope
+  absent vs advertised, refuses asserted client-specific body scope.
+  Seven tests incl13 negative cases and duplicate JSON CLI. Actual prior
+  Codex owner receipt separate; future invited ChatGPT/Claude entitlement,
+  real OAuth flow, client binding not proven; no live requests.
+- Ordered Windows metadata-only cutover/rollback and Linux migration handoff
+  added; existing live metadata invitation state remains untouched.

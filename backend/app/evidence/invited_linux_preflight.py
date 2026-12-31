@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from datetime import datetime,timezone
 from cryptography import x509
 from cryptography.x509.oid import ExtendedKeyUsageOID
-from .invited_cf_access import read_config,read_release
+from .invited_cf_access import read_config,read_release,require_not_retired
 from .owner_cf_access import secure_path
 from .owner_private_remote import digest
 from .public_bibliography import PublicBibliography
@@ -65,7 +65,7 @@ def db_check(cfg,rows):
     finally:c.close()
 def preflight(a):
     if platform.system()!="Linux" or platform.machine().lower() not in ("x86_64","amd64") or platform.python_implementation()!="CPython" or sys.version_info[:2]!=(3,12):raise ValueError("Qualified Linux x86_64 CPython3.12 only")
-    checked_bytes(a.config,a.config_sha256,16384);cfg=read_config(a.config)
+    checked_bytes(a.config,a.config_sha256,16384);cfg=read_config(a.config);require_not_retired(a.config)
     if urlsplit(cfg.issuer).hostname==urlsplit(cfg.resource).hostname:raise ValueError("Distinct resource and identity issuer required")
     if cfg.release_sha256!=a.release_sha256 or cfg.catalog_sha256!=a.catalog_sha256:raise ValueError("Config authority differs from reviewed deployment")
     rows=read_release(cfg.release,cfg.release_sha256);catalog=PublicBibliography(cfg.catalog,cfg.catalog_sha256);catalog.ready()

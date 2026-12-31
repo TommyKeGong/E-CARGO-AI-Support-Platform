@@ -1,0 +1,20 @@
+{
+  "aws_provisioned": false,
+  "checks": [
+    "wrong-authority-refused",
+    "stopped-source-backup-preserves-identity-grants-budget-usage-epoch-and-revoke",
+    "target-replay-denied-fresh-ids-work-and-source-remains-unchanged",
+    "reverse-migration-uses-current-state-not-stale-retired-snapshot",
+    "authority-alone-is-not-fencing-lease-stale-source-must-stay-retired"
+  ],
+  "exact_fetch": 4,
+  "identity_mode": "synthetic",
+  "live_deployment": false,
+  "model_calls": 0,
+  "private_corpus_read": false,
+  "raw_401": 4,
+  "real_tls_origins": 3,
+  "reviewed_public_excerpts": 317,
+  "sdk_calls": 14,
+  "sqlite_backups": 2
+}

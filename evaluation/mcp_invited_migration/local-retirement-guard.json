@@ -1,0 +1,23 @@
+{
+  "actual_grants_created": false,
+  "actual_service_started": false,
+  "aws_provisioned": false,
+  "body_excerpts": 317,
+  "checks": [
+    "metadata-only-and-reviewed-evidence-distinct-private-authority-and-tls-offline",
+    "retired_marker_and_dangling_link_refused_preflight_and_direct_serve",
+    "wrong-profile-digest-dependency-san-listener-and-database-authority-refused",
+    "actual-static-systemd-verify-and-only-execstartpre-default-queue-draft"
+  ],
+  "counts": {
+    "preflight_cli": 15,
+    "preflight_execstartpre": 2,
+    "renderer_cli": 5,
+    "retired_direct_serve": 1,
+    "static_unit_verify": 2
+  },
+  "external_endpoint_verified": false,
+  "metadata_excerpts": 0,
+  "private_actual_corpus_read": false,
+  "runtime_versions": 28
+}

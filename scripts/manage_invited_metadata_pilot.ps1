@@ -9,6 +9,7 @@ $state=(Resolve-Path -LiteralPath $StateDir).Path
 $repo=(Resolve-Path -LiteralPath $RepoRoot).Path
 if(-not (Test-Path -LiteralPath $PythonExe -PathType Leaf)){throw 'Pinned Python missing'}
 $config=Join-Path $state 'config.json'
+if($Action -eq 'Start' -and (Test-Path -LiteralPath (Join-Path $state 'retired-origin.json'))){throw 'Retired origin state; refuse start'}
 $token=Join-Path $state 'tunnel-token.txt'
 $env:PYTHONDONTWRITEBYTECODE='1'; $env:PYTHONPATH=Join-Path $repo 'backend'
 $inspect=@'

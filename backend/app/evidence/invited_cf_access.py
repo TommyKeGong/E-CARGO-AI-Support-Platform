@@ -314,6 +314,16 @@ def read_config(path):
         raise ValueError("Distinct files required")
     return SimpleNamespace(**doc,authority=authority)
 
+def require_not_retired(config):
+    """Local accidental-start guard, NOT a distributed lease.
+
+    Any marker directory entry (even a dangling link or malformed file) blocks
+    starts. Never implicitly remove it or restore a retired state snapshot.
+    """
+    if os.path.lexists(Path(config).parent/"retired-origin.json"):
+        raise ValueError("Retired origin directory must not be started")
+
+
 def assemble(s,store,rows,catalog,*,key_loader=None,bounded_queue=False):
     service=Service(store,rows,catalog)
     def resolve(token):
@@ -348,6 +358,7 @@ def main():
     try:
         if not a.enable_invited_origin:raise ValueError("Explicit opt-in required")
         s=read_config(a.config)
+        if a.action=="serve":require_not_retired(a.config)
         rows=read_release(s.release,s.release_sha256);catalog=PublicBibliography(s.catalog,s.catalog_sha256);catalog.ready()
         if a.action=="init":Store.initialize(s.database,s.authority);return 0
         store=Store(s.database,s.authority,rows)

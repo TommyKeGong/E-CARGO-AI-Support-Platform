@@ -60,6 +60,19 @@ def run(candidate):
         doc=json.loads(d["config"].read_bytes());doc["audience"]="1"*64
         altered=state/"other-config.json";write(altered,canonical(doc))
         pre(d,"reviewed-evidence",{"--config":altered,"--config-sha256":H(altered)},ok=False)
+        # Local accidental-start guard rejects any retirement marker without
+        # reading it; cannot be mistaken for a distributed fence.
+        marker=state/"retired-origin.json"
+        write(marker,b"malformed-marker-still-blocks")
+        pre(d,"reviewed-evidence",ok=False)
+        rr=subprocess.run([sys.executable,"-B","-m","app.evidence.invited_cf_access","--config",str(d["config"]),"--enable-invited-origin","serve"],env=os.environ|{"PYTHONPATH":str(ROOT/"backend")},capture_output=True,text=True,timeout=15)
+        assert rr.returncode!=0
+        counts["retired_direct_serve"]=1
+        marker.unlink()
+        marker.symlink_to(state/"nonexistent")
+        pre(d,"reviewed-evidence",ok=False)
+        marker.unlink()
+        checks.append("retired_marker_and_dangling_link_refused_preflight_and_direct_serve")
         assert all(H(path)==h for path,h in before.items())
         checks.append("wrong-profile-digest-dependency-san-listener-and-database-authority-refused")
         def render(x,profile,out,queue=False,over=None,ok=True):
