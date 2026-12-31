@@ -1,0 +1,55 @@
+{
+  "actual_invitees": false,
+  "actual_operator_cli_subprocesses": 23,
+  "actual_sdk_tool_attempts": 26,
+  "checks": [
+    "all-release-span-pins-verified",
+    "stage-without-grants-and-negative-controls",
+    "old-origin-config-refused-after-atomic-rotation",
+    "rotation-preserved-identities-counters-no-grants",
+    "actual-five-paper-exact-wire-fetch-and-isolation",
+    "rollback-preserved-counters-and-revocation-and-withdrew-grants",
+    "reactivation-cannot-replay-consumed-evidence"
+  ],
+  "exact_public_evidence_fetches": 5,
+  "five_doi_receipts": {
+    "10.3390/app132212483": {
+      "edition": "f90dcdd6b50a2faf09bd623d8ac7b841ef024a499dda73672da487f3b8367dfc",
+      "id": "ev1_da8377c5ca429ac4653f34bebf10ec50ff2b48492d06dc8f2e68510a99a85aaf",
+      "physical_page": 5,
+      "span_sha256": "b3f852271fa8d8d6a4512f56e2b658f6b7491475f8e71b6b65d2d2a2e8a03b97"
+    },
+    "10.3390/app162010298": {
+      "edition": "758cb987c81a620ca589cf6eb49fc70cd55d0f5c419993b0ba3d630a2a1a8d14",
+      "id": "ev1_e96046c8d51c31e05bd3d09e714b196a5a92acb5a24948860a4d549abdd16cae",
+      "physical_page": 26,
+      "span_sha256": "b613b87b73cd390f8a5cf912e36dd8a2286aba901245b3c85d275d0781c66518"
+    },
+    "10.3390/buildings13020482": {
+      "edition": "c35926967506fa6c9d8968c07bb3d0a5e8632fa556cf2a9f0a8878ea0cb99be3",
+      "id": "ev1_b327440d21a02b3dd1e7fe6fa58bcd0bf3e38e39491400bca713e1138a340d84",
+      "physical_page": 8,
+      "span_sha256": "3fc3ab75c4db8b5f1251aaaf4b3b1a58af1e70d1b16da73273cc582ea4ae1c21"
+    },
+    "10.3390/electronics13020313": {
+      "edition": "eb7b903406b28c4a9e2a6d3e60c1381af7247532936667ee7f1339540cb5da5a",
+      "id": "ev1_16955ce509c5205b80375a2ce277832c18e88155bc667d34169dadfeb6fb4214",
+      "physical_page": 21,
+      "span_sha256": "fe244f47cdeb5248d841929ecc186f2cf6a4bd2e912617199f50d474dc91711d"
+    },
+    "10.3390/math10101675": {
+      "edition": "aa97a57e7f6bd7002dace816e49303ed0a7b436fc73f06f593dc4fe14384625a",
+      "id": "ev1_7758ff4a7e0bc1217fb866bc7c3c301e3efa12cdc40afae339cc09b33070837d",
+      "physical_page": 3,
+      "span_sha256": "f1a06c597c2259a8dc9eda3e6abe15487509ac50516a3a7a147bf7b2d74a0072"
+    }
+  },
+  "live_deployment_changed": false,
+  "mock_identity": true,
+  "model_calls": 0,
+  "private_corpus_read": false,
+  "raw_auth_401_controls": 3,
+  "real_tls_loopback": true,
+  "release_sha256": "302ec99c0b72a8c3ab9e1b33db1d8cb904ae5aceece25cf7dbb5096a1e37dc63",
+  "source_count": 5
+}

@@ -1,5 +1,21 @@
 # Project State ΓÇö Update After Every Session
 
+## Public evidence invited MCP review candidate (December 31)
+
+Five official CC BY 4.0 PDFs independently reacquired, exact prior edition
+SHA (140 pages; AGRA updated 35-page VOR), patched pypdf7.2.0. 215/315
+unique same-page bounded author prose spans, 66584 chars, 100 held.
+Two builds exact SHA 302ec99c0b72a8c3ab9e1b33db1d8cb904ae5aceece25cf7dbb5096a1e37dc63.
+New explicit staged offline release rotation retains one durable DB and
+withdraws scopes without resetting counts, expiry, subject, revocation or
+fetched IDs. Real local TLS/official SDK with simulated two invitees: 26
+tool calls, 23 CLI calls, 5 exact paper fetches, 3 401 controls, rollback and
+replay tested. E2/E3/P1 historical 67 questions, 201 rank rows exact repeat;
+no stable RRF improvement, default BM25 unchanged. No live grants, private
+source reads, real recipient, model, Windows or Cloudflare changes. See
+docs/mcp-invited-open-evidence.md and evaluation/mcp_invited_open_evidence.
+
+
 ## Actual fixed guided Windows Codex host (December 30)
 
 One actual existing ChatGPT-account Codex CLI0.180.0-alpha.5.1 ephemeral
