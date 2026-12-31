@@ -1,5 +1,15 @@
 # Project State ΓÇö Update After Every Session
 
+## MCP Solution Advisor candidate (December 31)
+
+Separate opt-in invitation capability; two typed tools for exact-demand GRA,
+WGRA and GMRA assessment and confirmed solves. No local LLM or business
+persistence, no change to existing Research Copilot. All 300 independent
+binary exhaustive oracle cases matched. Native local TLS SDK 11 calls;
+full original 6,784-window evidence regression 7/7 calls, no quota anomalies.
+See [scope and results](docs/mcp-solution-advisor.md). Not deployed or real-host tested.
+
+
 ## Sixth public-source and additive catalog invited candidate (December 31)
 
 Independent SciOpen GMRACCF exact official CC BY 4.0 PDF, 15 pages,

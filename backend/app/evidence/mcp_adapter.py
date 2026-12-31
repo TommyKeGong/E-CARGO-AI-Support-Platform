@@ -222,6 +222,8 @@ def make_server(
         raise ValueError("Related evidence guidance requires protected public catalog profile")
     if (auth is None) != (token_verifier is None):
         raise ValueError("Verifier and authorization settings must be supplied together")
+    advisor_enabled=bool(getattr(service,"advisor_principals",()))
+    if advisor_enabled and auth is None:raise ValueError("Advisor requires protected recipient policy")
     # Optional HTTP-only resource imports: the default and stdio path must not
     # depend on private catalog modules or configuration.
     optional = {}
@@ -406,6 +408,20 @@ def make_server(
         async def describe_publication(doi: Annotated[str, Field(min_length=1, max_length=256)]) -> PublicPublicationDetail:
             """Describe one public DOI record; no article text or passage grant."""
             return PublicPublicationDetail.model_validate(await run(public_bibliography.describe, doi))
+
+    if advisor_enabled:
+        from .solution_advisor_mcp import Draft, Assessment, Confirmation, Solution
+        async def advisor_assess_assignment(draft: Draft) -> Assessment:
+            """Solution Advisor: use only for user-requested civilian role assignment. The host converses naturally, extracts only user-stated/confirmed data, retains missing values as null, and asks material questions. Use anonymous ordered indices, not real names. Qualification values must be confirmed normalized integer units 0-10000. Zero is a genuine score, not unknown or ineligible. Exact demands only, no extra constraints assumed. This separate permission is required and does not grant evidence. Show results and ask explicit user confirmation before solve. For other variants use research tools without representing them as executable."""
+            return Assessment.model_validate(await run(service.advisor_assess,draft))
+        advisor_assess_assignment.__annotations__={"draft":Draft,"return":Assessment}
+        server.tool(annotations=annotations,meta=tool_auth_metadata())(advisor_assess_assignment)
+        async def advisor_solve_assignment(draft: Draft, confirmation: Confirmation) -> Solution:
+            """Compute a bounded verified assignment only after the user explicitly confirmed every input and current assessment digest. Never call using invented qualifications, unstated assumptions, or unsupported constraints. Returns advisory zero-based agent/role indices; no decisions executed or saved. User confirmation is host-attested, not a separately authenticated signature."""
+            return Solution.model_validate(await run(service.advisor_solve,(draft,confirmation)))
+
+        advisor_solve_assignment.__annotations__={"draft":Draft,"confirmation":Confirmation,"return":Solution}
+        server.tool(annotations=annotations,meta=tool_auth_metadata())(advisor_solve_assignment)
 
     if read_available_sources is not None:
 

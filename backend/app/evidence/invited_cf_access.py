@@ -42,6 +42,7 @@ FIELDS = {"profile","resource","issuer","audience","listen_port","catalog","cata
           "release","release_sha256","database","server_certificate","server_private_key"}
 GUIDE_FIELDS={"guide","guide_sha256","guide_qr","guide_qr_sha256"}
 ARTICLE_FIELDS={"article_navigation","article_navigation_sha256"}
+ADVISOR_FIELDS={"advisor_principals","advisor_review"}
 
 def email_valid(s):
     return isinstance(s, str) and s == s.casefold() and s.isascii() and bool(re.fullmatch(r"[^\s@]{1,128}@[^\s@]{1,128}", s))
@@ -240,6 +241,21 @@ class Service:
             self.lexical_cache=ScopedLexicalCache(rows.values())
             from .invited_sections import build_sections
             self.sections=build_sections([rows[i] for i in rows.limited_ids])+tuple(article_sections)
+    def advisor_authorize(self,p):
+        if p not in getattr(self,"advisor_principals",()):
+            raise SafeEvidenceError("ADVISOR_UNAVAILABLE: no separate advisor permission.")
+        with self.store.tx() as c:
+            if not self.store.active(c,p):raise SafeEvidenceError("ADVISOR_UNAVAILABLE: no active invitation.")
+    def advisor_assess(self,p,draft):
+        self.advisor_authorize(p)
+        from .solution_advisor_mcp import assess
+        return assess(draft)
+    def advisor_solve(self,p,args):
+        self.advisor_authorize(p)
+        from .solution_advisor_mcp import solve
+        result=solve(*args)
+        self.advisor_authorize(p)
+        return result
     def decorate(self,item):
         result=item.document()
         if item.id in getattr(self.rows,"limited_ids",()):
@@ -476,7 +492,10 @@ def read_config(path):
     root=secure_path(path.parent,directory=True);secure_path(path)
     if path.stat().st_size>16384:raise ValueError("Config too large")
     doc=json.loads(path.read_bytes(),object_pairs_hook=strict_pairs)
-    if set(doc) not in (FIELDS,FIELDS|GUIDE_FIELDS,FIELDS|ARTICLE_FIELDS,FIELDS|GUIDE_FIELDS|ARTICLE_FIELDS) or doc["profile"]!=PROFILE:raise ValueError("Exact invited profile required")
+    if set(doc) not in tuple(FIELDS|g|a|v for g in (set(),GUIDE_FIELDS) for a in (set(),ARTICLE_FIELDS) for v in (set(),ADVISOR_FIELDS)) or doc["profile"]!=PROFILE:raise ValueError("Exact invited profile required")
+    if "advisor_principals" in doc:
+        p=doc["advisor_principals"]
+        if not isinstance(p,list) or not 1<=len(p)<=3 or not all(digest(x) for x in p) or len(set(p))!=len(p) or not identity(doc["advisor_review"]):raise ValueError("Explicit advisor scope review required")
     _dns_https(doc["resource"],resource=True)
     if not re.fullmatch(r"https://[a-z0-9][a-z0-9-]{0,62}\.cloudflareaccess\.com",doc["issuer"]):
         raise ValueError("Exact Access issuer required")
@@ -514,6 +533,11 @@ def assemble(s,store,rows,catalog,*,key_loader=None,bounded_queue=False,inline_r
         from .invited_article_structure import read_article_structure
         article_sections=read_article_structure(s.article_navigation,s.article_navigation_sha256,rows,s.release_sha256)
     service=Service(store,rows,catalog,receipt_resource=s.resource if inline_receipts else None,article_sections=article_sections)
+    if hasattr(s,"advisor_principals"):
+        service.advisor_principals=frozenset(s.advisor_principals)
+        with store.tx() as c:
+            known={x[0] for x in c.execute("SELECT id FROM invitations")}
+        if not service.advisor_principals<=known:raise ValueError("Advisor permission requires exact existing invitation IDs")
     def resolve(token):
         if token is None or token.client_id!="invited-access-identity" or token.resource!=s.resource:return None
         return (token.claims or {}).get("evidence_principal")
