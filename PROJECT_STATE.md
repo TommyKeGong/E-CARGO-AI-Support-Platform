@@ -2283,3 +2283,14 @@ rights remain gating dependencies.
   legacy/auto (3 handshakes/14 calls/2 exact/401 each), existing default
   wire unchanged, old invitation+usage tests pass; actual host generation
   unverified. No live modifications.
+
+- Generic reviewed public VOR intake CLI: exact publisher/CC BY4 or CC0
+  first-page notice plus positive Crossref VOR deposit required, two explicit
+  reviewed manifest references (assessment not automatic), approved intersection,
+  no duplicate edition, bounded exact unique same-page prose and prior source
+  preservation. Read-only target-bound plan, lock/revalidation, atomic fresh
+  directory staged write; actual activation remains independent release rotation
+  and per-recipient grant. B→D equivalent 317 objects and catalog byte parity,
+  generic release hash0c2ca7cd... (different bound review receipt), independent
+  repeated 16 CLI each/11 negative +1 injected failure, actual TLS 15 CLI/5
+  SDK/1 exact/401 equal previous D wire. No private PDF/live state read/changes.

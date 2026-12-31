@@ -1,0 +1,44 @@
+{
+  "article_url": "https://www.mdpi.com/1424-8220/25/6/1760",
+  "authors": [
+    "Xiaoxi Du",
+    "Menglian Yu",
+    "Zichen Zhang",
+    "Mu Tong",
+    "Yanfei Zhu",
+    "Chengqi Xue"
+  ],
+  "citation_pdf_url": "https://www.mdpi.com/1424-8220/25/6/1760/pdf",
+  "doi": "10.3390/s25061760",
+  "key": "interface",
+  "license_class": "cc-by-4.0-vor-metadata",
+  "license_deposit": [
+    {
+      "URL": "https://creativecommons.org/licenses/by/4.0/",
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            3,
+            12
+          ]
+        ],
+        "date-time": "2025-03-12T00:00:00Z",
+        "timestamp": 1741737600000
+      }
+    }
+  ],
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "pages": 30,
+  "pdf_bytes": 5951523,
+  "pdf_sha256": "793ffd7eed7c30370e0335453c053ff902a699df8dbfdf903541904eb2da278f",
+  "publisher": "MDPI AG",
+  "publisher_vor_license_reviewed": true,
+  "resolved_pdf_url": "https://mdpi-res.com/d_attachment/sensors/sensors-25-01760/article_deploy/sensors-25-01760.pdf?version=1741784214",
+  "schema": "reviewed-public-vor-source-intake-v1",
+  "source_review": "interface-mdpi-vor-20261231",
+  "title": "A Task- and Role-Oriented Design Method for Multi-User Collaborative Interfaces",
+  "year": 2025
+}

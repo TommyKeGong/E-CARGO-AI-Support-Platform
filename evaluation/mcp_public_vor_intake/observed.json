@@ -1,0 +1,15 @@
+{
+  "actual_grants": 0,
+  "base_unchanged": true,
+  "checks": [
+    "read-only-plan-target-bound-approval-stale-refused-atomic-publish-no-overwrite",
+    "two-publishes-identical-and-exact-D-evidence-catalog-identity-parity",
+    "fresh-source-rights-review-binding-and-span-geometry-fail-closed",
+    "cooperative-writer-lock-and-failed-staging-leave-no-partial-candidate"
+  ],
+  "cli_processes": 16,
+  "exact_D_evidence_parity": true,
+  "generic_candidate_sha256": "0c2ca7cd21ed4530ac86f6f788cf4d87f7dd48ec5ba343eb228e1f0047f20832",
+  "injected_staging_failure_controls": 1,
+  "negative_cli_controls": 11
+}
