@@ -36,9 +36,10 @@ def quoted(s):
 class Section:
     number:str
     title:str
-    printed:int
-    toc:Evidence
+    printed:int|None
+    toc:Evidence|None
     target:Evidence
+    verification:str="exact_contents_entry_and_unique_body_heading"
 
 def build_sections(rows):
     groups=defaultdict(lambda:defaultdict(list))
@@ -106,7 +107,7 @@ def rank_sections(sections,query,allowed,source_hint=None,offset=0,limit=10):
     if not isinstance(query,str) or not 1<=len(query.strip())<=512 or type(offset) is not int or not 0<=offset<=10000 or not 1<=limit<=10:
         raise ValueError("Invalid bounded navigation query")
     if source_hint is not None and (not isinstance(source_hint,str) or not 1<=len(source_hint)<=256):raise ValueError("Use exact DOI or ISBN")
-    visible=[x for x in sections if x.toc.id in allowed and x.target.id in allowed and source_matches(x,source_hint)]
+    visible=[x for x in sections if (x.toc is None or x.toc.id in allowed) and x.target.id in allowed and source_matches(x,source_hint)]
     terms=words(query)-STOP-words(" ".join(STOP))
     score=[]
     for v in visible:
@@ -115,9 +116,14 @@ def rank_sections(sections,query,allowed,source_hint=None,offset=0,limit=10):
         # Generic term/family matching only; no predeclared case names.
         hit=terms&title_words
         family={t for t in terms if 2<=len(t)<=12 and any(t.upper() in a for a in acronyms)}
-        value=3*len(hit)+2*len(family-hit)
+        source_words=words(v.target.title)
+        value=3*len(hit)+2*len(family-hit)+len(terms&source_words)
+        if not hit and not family and source_hint is None:value=0
         if not terms or value>0:score.append((-value,v))
-    score.sort(key=lambda x:(x[0],x[1].target.source,tuple(map(int,x[1].number.split(".")))))
+    def order(v):
+        if v.number.isalpha():return (v.target.page,v.number)
+        return (v.target.page,v.number)
+    score.sort(key=lambda x:(x[0],x[1].target.source,order(x[1])))
     result=[v for _,v in score[offset:offset+limit]]
     return result,len(score),len(visible)
 
@@ -125,4 +131,4 @@ def listing(row):
     return row.listing()|{"physical_page":row.page or 0,"doi":row.doi or "","isbn":row.isbn or ""}
 
 def section_listing(v):
-    return {"section_number":v.number,"section_title":v.title,"printed_page":v.printed,"physical_page":v.target.page,"toc_evidence":listing(v.toc),"heading_evidence":listing(v.target),"verification":"exact_contents_entry_and_unique_body_heading"}
+    return {"section_number":v.number,"section_title":v.title,"printed_page":v.printed,"physical_page":v.target.page,"toc_evidence":listing(v.toc) if v.toc else None,"heading_evidence":listing(v.target),"verification":v.verification}

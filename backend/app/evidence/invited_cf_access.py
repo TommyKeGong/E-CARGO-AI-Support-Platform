@@ -41,6 +41,7 @@ LICENSES = {"https://creativecommons.org/licenses/by/4.0/", "https://creativecom
 FIELDS = {"profile","resource","issuer","audience","listen_port","catalog","catalog_sha256",
           "release","release_sha256","database","server_certificate","server_private_key"}
 GUIDE_FIELDS={"guide","guide_sha256","guide_qr","guide_qr_sha256"}
+ARTICLE_FIELDS={"article_navigation","article_navigation_sha256"}
 
 def email_valid(s):
     return isinstance(s, str) and s == s.casefold() and s.isascii() and bool(re.fullmatch(r"[^\s@]{1,128}@[^\s@]{1,128}", s))
@@ -228,7 +229,7 @@ class Store:
         return budget_charge(c,p,kind,n)
 
 class Service:
-    def __init__(self,store,rows,catalog,*,receipt_resource=None):
+    def __init__(self,store,rows,catalog,*,receipt_resource=None,article_sections=()):
         self.receipt_resource=receipt_resource
         self.store=store
         self.rows=rows
@@ -238,7 +239,7 @@ class Service:
             from .invited_lexical_cache import ScopedLexicalCache
             self.lexical_cache=ScopedLexicalCache(rows.values())
             from .invited_sections import build_sections
-            self.sections=build_sections([rows[i] for i in rows.limited_ids])
+            self.sections=build_sections([rows[i] for i in rows.limited_ids])+tuple(article_sections)
     def decorate(self,item):
         result=item.document()
         if item.id in getattr(self.rows,"limited_ids",()):
@@ -284,7 +285,7 @@ class Service:
             allowed={x[0] for x in c.execute("SELECT evidence FROM released WHERE id=?",(p,))}
             sections,matched,visible=rank_sections(self.sections,query,allowed,source_hint,offset)
             records=[section_listing(v) for v in sections]
-            self.issue(c,p,[r[k] for r in records for k in ("toc_evidence","heading_evidence")])
+            self.issue(c,p,[r[k] for r in records for k in ("toc_evidence","heading_evidence") if r[k] is not None])
             next_offset=offset+len(records) if offset+len(records)<matched else None
             return {"sections":records,"matched_sections":matched,"accessible_verified_sections":visible,"offset":offset,"next_offset":next_offset,"coverage":"partial_verified_contents_navigation_not_exhaustive"}
     def search_many(self,p,queries):
@@ -475,7 +476,7 @@ def read_config(path):
     root=secure_path(path.parent,directory=True);secure_path(path)
     if path.stat().st_size>16384:raise ValueError("Config too large")
     doc=json.loads(path.read_bytes(),object_pairs_hook=strict_pairs)
-    if set(doc) not in (FIELDS,FIELDS|GUIDE_FIELDS) or doc["profile"]!=PROFILE:raise ValueError("Exact invited profile required")
+    if set(doc) not in (FIELDS,FIELDS|GUIDE_FIELDS,FIELDS|ARTICLE_FIELDS,FIELDS|GUIDE_FIELDS|ARTICLE_FIELDS) or doc["profile"]!=PROFILE:raise ValueError("Exact invited profile required")
     _dns_https(doc["resource"],resource=True)
     if not re.fullmatch(r"https://[a-z0-9][a-z0-9-]{0,62}\.cloudflareaccess\.com",doc["issuer"]):
         raise ValueError("Exact Access issuer required")
@@ -484,7 +485,9 @@ def read_config(path):
     authority=sha(canonical({k:doc[k] for k in ("profile","resource","issuer","audience","catalog_sha256","release_sha256")}))
     guide_keys=("guide","guide_qr") if "guide" in doc else ()
     if guide_keys and not all(digest(doc[k]) for k in ("guide_sha256","guide_qr_sha256")):raise ValueError("Pinned guide hashes required")
-    file_keys=("catalog","release","database","server_certificate","server_private_key")+guide_keys
+    article_keys=("article_navigation",) if "article_navigation" in doc else ()
+    if article_keys and not digest(doc["article_navigation_sha256"]):raise ValueError("Pinned article structure hash required")
+    file_keys=("catalog","release","database","server_certificate","server_private_key")+guide_keys+article_keys
     for k in file_keys:
         if not safe_filename(doc[k]):raise ValueError("Exact dedicated filenames required")
         doc[k]=root/doc[k]
@@ -505,7 +508,12 @@ def require_not_retired(config):
 
 def assemble(s,store,rows,catalog,*,key_loader=None,bounded_queue=False,inline_receipts=False,stream_compat=False,transport_diagnostics=None):
     if getattr(rows,"limited_ids",None) and not inline_receipts:raise ValueError("Private excerpts require inline citation route")
-    service=Service(store,rows,catalog,receipt_resource=s.resource if inline_receipts else None)
+    article_sections=()
+    if hasattr(s,"article_navigation"):
+        if not getattr(rows,"limited_ids",None):raise ValueError("Recipient-specific structure requires limited release")
+        from .invited_article_structure import read_article_structure
+        article_sections=read_article_structure(s.article_navigation,s.article_navigation_sha256,rows,s.release_sha256)
+    service=Service(store,rows,catalog,receipt_resource=s.resource if inline_receipts else None,article_sections=article_sections)
     def resolve(token):
         if token is None or token.client_id!="invited-access-identity" or token.resource!=s.resource:return None
         return (token.claims or {}).get("evidence_principal")

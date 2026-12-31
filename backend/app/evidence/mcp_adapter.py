@@ -70,11 +70,11 @@ class CandidateTerms(BaseModel):
 class SourceSection(BaseModel):
     section_number: str
     section_title: str
-    printed_page: int
+    printed_page: int | None = None
     physical_page: int
-    toc_evidence: CandidateEvidence
+    toc_evidence: CandidateEvidence | None = None
     heading_evidence: CandidateEvidence
-    verification: Literal["exact_contents_entry_and_unique_body_heading"]
+    verification: Literal["exact_contents_entry_and_unique_body_heading","numbered_layout_exact_body"]
 
 class SectionNavigation(BaseModel):
     sections: list[SourceSection]
@@ -385,7 +385,7 @@ def make_server(
         if getattr(service,"research_workflow",False) and hasattr(service,"navigate_sections"):
             @server.tool(annotations=annotations, meta=tool_auth_metadata())
             async def navigate_sections(query: Annotated[str,Field(min_length=1,max_length=512)],source_identifier: Annotated[str|None,Field(max_length=256)]=None,offset: Annotated[int,Field(ge=0,le=10000)]=0) -> SectionNavigation:
-                """Find verified numbered source sections from the accessible extracted table of contents and exact matching body headings. Optional exact DOI or ISBN limits the source. Returns title, physical page, and two actionable protected evidence IDs, not passage bodies. This index is partial; combine with search for unindexed sections or articles. Costs one search; follow next_offset for more."""
+                """Find verified numbered source sections from exact matching body headings and, when available, a contents entry. Optional exact DOI or ISBN limits the source. Returns title, physical page, verification basis and actionable protected evidence IDs; article layout records omit unverified printed page/TOC. No passage bodies. This index is partial; combine with search for unindexed sections or articles. Costs one search; follow next_offset for more."""
                 return SectionNavigation.model_validate(await run(service.navigate_sections,(query,source_identifier,offset)))
         if getattr(service,"research_workflow",False) and hasattr(service,"search_many"):
             @server.tool(annotations=annotations, meta=tool_auth_metadata())

@@ -45,6 +45,12 @@ def run(config,n,mode,probe_sections=False):
         with socket.socket() as sock:sock.bind(("127.0.0.1",0));port=sock.getsockname()[1]
         authority=sha(canonical([actual.release_sha256,review,n,mode]))
         cfg=SimpleNamespace(resource=RESOURCE,issuer=ISSUER,audience=AUD,listen_port=port,authority=authority,database=root/"test.sqlite",server_certificate=res[0],server_private_key=res[1])
+        article_probe=None
+        if hasattr(actual,"article_navigation"):
+            from app.evidence.invited_article_structure import read_article_structure
+            ar=read_article_structure(actual.article_navigation,actual.article_navigation_sha256,rows,actual.release_sha256)
+            cfg.article_navigation=actual.article_navigation;cfg.article_navigation_sha256=actual.article_navigation_sha256;cfg.release_sha256=actual.release_sha256
+            article_probe=next(v.target.doi for v in ar if v.target.doi)
         Store.initialize(cfg.database,authority);store=Store(cfg.database,authority,rows)
         for email,sub in identities:store.invite(email,review,int(time.time())+3600)
         grant=store.approve_existing_release([x[0] for x in identities],review);assert grant["excerpts_per_invitee"]==len(rows)
@@ -89,6 +95,12 @@ def run(config,n,mode,probe_sections=False):
                                 ref=next(e["heading_evidence"] for e in entries if e["heading_evidence"]["id"]!=item)
                                 z=await client.call_tool("fetch",{"id":ref["id"]});assert not z.is_error and z.structured_content["text"]==rows[ref["id"]].text and z.structured_content["metadata"]["pdf_page"]==ref["physical_page"]
                                 result["ops"]+=2
+                                if article_probe:
+                                    art=await client.call_tool("navigate_sections",{"query":"all sections","source_identifier":article_probe})
+                                    assert not art.is_error and art.structured_content["sections"]
+                                    v=art.structured_content["sections"][0];assert v["verification"]=="numbered_layout_exact_body" and v["toc_evidence"] is None and v["printed_page"] is None
+                                    ref=v["heading_evidence"];af=await client.call_tool("fetch",{"id":ref["id"]});assert not af.is_error and af.structured_content["text"]==rows[ref["id"]].text
+                                    result["ops"]+=2
                             result["ok"]=True
                 except Exception:
                     result["error"]="transport_or_protocol_failure"
@@ -100,9 +112,10 @@ def run(config,n,mode,probe_sections=False):
         anomaly=0
         for r,(email,_) in zip(results,identities):
             st=store.status(email)
-            if r["ok"] and (st["searches"]!=(6 if probe_sections else 5) or st["fetches"]!=(2 if probe_sections else 1) or not 1<=st["characters"]<=(1040 if probe_sections else 520)):anomaly+=1
-            if st["searches"]>(6 if probe_sections else 5) or st["fetches"]>(2 if probe_sections else 1):anomaly+=1
-        return dict(mode=mode,section_probe=probe_sections,clients=n,successful_sessions=sum(x["ok"] for x in results),successful_tools=sum(x["ops"] for x in results),budget_anomalies=anomaly,http_statuses=dict(counts),wall_ms=round(elapsed,1),median_tool_ms=round(median([v for x in results for v in x["times"]]),1) if any(x["times"] for x in results) else None,setup_ms=round(setup_ms,1),peak_process_mib=round(peak_mib(),1),free_before_gib=round(headroom,2),free_after_gib=round(free_gib(),2),actual_invitees=False,external_transfer=False,model_calls=0)
+            expected_searches=7 if probe_sections and article_probe else 6 if probe_sections else 5;expected_fetches=3 if probe_sections and article_probe else 2 if probe_sections else 1
+            if r["ok"] and (st["searches"]!=expected_searches or st["fetches"]!=expected_fetches or not 1<=st["characters"]<=520*expected_fetches):anomaly+=1
+            if st["searches"]>expected_searches or st["fetches"]>expected_fetches:anomaly+=1
+        return dict(mode=mode,section_probe=probe_sections,article_probe=bool(probe_sections and article_probe),clients=n,successful_sessions=sum(x["ok"] for x in results),successful_tools=sum(x["ops"] for x in results),budget_anomalies=anomaly,http_statuses=dict(counts),wall_ms=round(elapsed,1),median_tool_ms=round(median([v for x in results for v in x["times"]]),1) if any(x["times"] for x in results) else None,setup_ms=round(setup_ms,1),peak_process_mib=round(peak_mib(),1),free_before_gib=round(headroom,2),free_after_gib=round(free_gib(),2),actual_invitees=False,external_transfer=False,model_calls=0)
 def main():
     p=argparse.ArgumentParser();p.add_argument("--config",required=True,type=Path);p.add_argument("--n",type=int,choices=(1,3,5,10),required=True);p.add_argument("--mode",choices=("cached","uncached"),required=True);p.add_argument("--probe-sections",action="store_true");a=p.parse_args()
     print(json.dumps(run(a.config,a.n,a.mode,a.probe_sections),sort_keys=True))
