@@ -1,0 +1,178 @@
+{
+  "approval_metadata_sha256": "2fab6be0919fb2b27c7f7ae3072830ffe3f9ed1340176a4a447f755cff6b7c3a",
+  "labels": [
+    {
+      "answerable": true,
+      "category": "broad",
+      "evidence_groups": [
+        [
+          [
+            "interface-p06-s07"
+          ]
+        ]
+      ],
+      "id": "IF01"
+    },
+    {
+      "answerable": true,
+      "category": "broad",
+      "evidence_groups": [
+        [
+          [
+            "interface-p09-s09"
+          ]
+        ],
+        [
+          [
+            "interface-p09-s10"
+          ]
+        ]
+      ],
+      "id": "IF02"
+    },
+    {
+      "answerable": true,
+      "category": "broad",
+      "evidence_groups": [
+        [
+          [
+            "interface-p04-s05"
+          ]
+        ],
+        [
+          [
+            "interface-p05-s06"
+          ]
+        ]
+      ],
+      "id": "IF03"
+    },
+    {
+      "answerable": true,
+      "category": "broad",
+      "evidence_groups": [
+        [
+          [
+            "interface-p14-s17"
+          ]
+        ]
+      ],
+      "id": "IF04"
+    },
+    {
+      "answerable": true,
+      "category": "specific",
+      "evidence_groups": [
+        [
+          [
+            "interface-p03-s04"
+          ]
+        ],
+        [
+          [
+            "interface-p18-s23"
+          ]
+        ]
+      ],
+      "id": "IF05"
+    },
+    {
+      "answerable": true,
+      "category": "specific",
+      "evidence_groups": [
+        [
+          [
+            "interface-p20-s29"
+          ]
+        ]
+      ],
+      "id": "IF06"
+    },
+    {
+      "answerable": true,
+      "category": "specific",
+      "evidence_groups": [
+        [
+          [
+            "interface-p23-s32"
+          ]
+        ]
+      ],
+      "id": "IF07"
+    },
+    {
+      "answerable": true,
+      "category": "specific",
+      "evidence_groups": [
+        [
+          [
+            "interface-p23-s34"
+          ]
+        ],
+        [
+          [
+            "interface-p23-s35"
+          ]
+        ]
+      ],
+      "id": "IF08"
+    },
+    {
+      "answerable": false,
+      "category": "no-answer",
+      "evidence_groups": [],
+      "id": "IF09"
+    },
+    {
+      "answerable": false,
+      "category": "no-answer",
+      "evidence_groups": [],
+      "id": "IF10"
+    }
+  ],
+  "query_only": [
+    {
+      "id": "IF01",
+      "question": "When investigating the work context before designing a collaborative application, what five categories of information does the method recommend examining?"
+    },
+    {
+      "id": "IF02",
+      "question": "How should a design team identify the roles needed for a collaborative task and classify the relationships between those roles?"
+    },
+    {
+      "id": "IF03",
+      "question": "Why combine a user-centered interface design process with a model that represents both the people\u2019s responsibilities and the sequence of work?"
+    },
+    {
+      "id": "IF04",
+      "question": "What are the main dimensions of team awareness that designers should support when people work together in a digital workspace?"
+    },
+    {
+      "id": "IF05",
+      "question": "Why might static role-based access permissions be insufficient for rapidly changing collaborative tasks, and when does the interface method suggest assigning access manually rather than automatically?"
+    },
+    {
+      "id": "IF06",
+      "question": "When evaluating a collaborative interface on completion speed, what extra time component must be considered beyond how long each team member takes to finish their own work?"
+    },
+    {
+      "id": "IF07",
+      "question": "What should an interface make visible about an intelligent AI teammate in order to address concerns about trust and interpretability?"
+    },
+    {
+      "id": "IF08",
+      "question": "Has the proposed collaborative interface method already undergone practical controlled evaluation, and what follow-up studies are proposed to test it?"
+    },
+    {
+      "id": "IF09",
+      "question": "By how many percentage points did task accuracy improve in the controlled before-and-after experiment implementing this collaborative interface method?"
+    },
+    {
+      "id": "IF10",
+      "question": "What exact number of milliseconds does the interface\u2019s shared-object locking implementation permit before an operation lock automatically expires?"
+    }
+  ],
+  "schema": "interface-source-coverage-diagnostic-v1",
+  "scope": "Bounded to the nominated 33 approved interface-design excerpts; source-informed author labels, not independent gold. Absence claims are confined to approved excerpts. No retrieval or model runs. All groups required, any complete alternative bundle in a group sufficient.",
+  "source_key": "interface"
+}

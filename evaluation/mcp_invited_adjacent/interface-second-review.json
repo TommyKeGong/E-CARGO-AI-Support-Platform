@@ -1,0 +1,66 @@
+{
+  "schema": "adjacent-interface-second-review-v1",
+  "source_key": "interface",
+  "doi": "10.3390/s25061760",
+  "pdf_sha256": "793ffd7eed7c30370e0335453c053ff902a699df8dbfdf903541904eb2da278f",
+  "source_pin_sha256": "2171d31d36114e164e0507b23ecbe30de57a39f1c27ae33fc87a50560275f82c",
+  "metadata_sha256": "2fab6be0919fb2b27c7f7ae3072830ffe3f9ed1340176a4a447f755cff6b7c3a",
+  "screen_sha256": "daf9dd521492fedb362e8ddc08e7188285cd48456b7f1e46c73b200669817552",
+  "parser_profile": "pypdf-7.2.0-nfkc-v1",
+  "pages": 30,
+  "license_notice_match": true,
+  "scope": "Adjacent role- and task-oriented interface design. Secondary literature descriptions are not primary E-CARGO foundations, formal definitions, assignment solver or empirical validation evidence. The proposed interface method has explicitly pending practical and controlled validation.",
+  "mechanical_checks": "All 33 exact unique same-page span matches; punctuation/space boundaries and 60-520 character limits; original normalization and screen executed; source metadata and notice binding; no overlapping ranges.",
+  "manual_review": "Read all 33 spans and neighboring sentence context. No direct third-party quotation, table/figure reproduction, formula, contact, administrative text or reference-list material. Authored prose with citation or figure callout remains authored prose; interface-p12-s15 has a figure cross-reference but no figure material, and its procedural statement is independently understandable. Authors\u2019 synthesis rather than underlying cited works is approved.",
+  "counts": {
+    "incoming_candidate_spans": 33,
+    "accepted": 33,
+    "additional_holds": 0,
+    "prior_holds_not_reopened": 2
+  },
+  "approved_aliases": [
+    "interface-p02-s01",
+    "interface-p03-s02",
+    "interface-p03-s03",
+    "interface-p03-s04",
+    "interface-p04-s05",
+    "interface-p05-s06",
+    "interface-p06-s07",
+    "interface-p06-s08",
+    "interface-p09-s09",
+    "interface-p09-s10",
+    "interface-p10-s11",
+    "interface-p12-s14",
+    "interface-p12-s15",
+    "interface-p12-s16",
+    "interface-p14-s17",
+    "interface-p15-s18",
+    "interface-p15-s19",
+    "interface-p16-s20",
+    "interface-p16-s21",
+    "interface-p16-s22",
+    "interface-p18-s23",
+    "interface-p18-s24",
+    "interface-p18-s25",
+    "interface-p19-s26",
+    "interface-p20-s27",
+    "interface-p20-s28",
+    "interface-p20-s29",
+    "interface-p22-s30",
+    "interface-p22-s31",
+    "interface-p23-s32",
+    "interface-p23-s33",
+    "interface-p23-s34",
+    "interface-p23-s35"
+  ],
+  "held_reasons": [
+    {
+      "alias": "interface-p10-s12",
+      "reason": "Prior content-screen hold, not part of this candidate set or reopened for transfer."
+    },
+    {
+      "alias": "interface-p10-s13",
+      "reason": "Prior content-screen hold, not part of this candidate set or reopened for transfer."
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "accepted": 33,
+  "doi": "10.3390/s25061760",
+  "held": 2,
+  "held_metadata": [
+    {
+      "characters": 203,
+      "id": "interface-p10-s12",
+      "page": 10,
+      "reason": "content_hold"
+    },
+    {
+      "characters": 404,
+      "id": "interface-p10-s13",
+      "page": 10,
+      "reason": "content_hold"
+    }
+  ],
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "noncandidate_exclusions": "Nonselected prose, tables/figures, contact and administration, references, third-party quotations and tangential examples were not exhaustively counted.",
+  "pages": 30,
+  "pdf_author_rights_notice_verified": true,
+  "pdf_bytes": 5951523,
+  "pdf_ccby_notice_verified": true,
+  "pdf_doi_notice_verified": true,
+  "pdf_sha256": "793ffd7eed7c30370e0335453c053ff902a699df8dbfdf903541904eb2da278f",
+  "profile": "pypdf-7.2.0-nfkc-v1",
+  "reference_and_admin_pages_excluded": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "review": "One independent reviewer, metadata only, no model tests or ranking consulted.",
+  "reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "scope": "Adjacent task- and role-oriented interface design methodology; secondary E-CARGO background, not foundational exposition or solver evidence.",
+  "screen_sha256": "daf9dd521492fedb362e8ddc08e7188285cd48456b7f1e46c73b200669817552",
+  "source_key": "interface"
+}
