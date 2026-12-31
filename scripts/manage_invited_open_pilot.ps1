@@ -2,7 +2,8 @@ param(
  [Parameter(Mandatory=$true)][string]$StateDir,
  [Parameter(Mandatory=$true)][string]$RepoRoot,
  [Parameter(Mandatory=$true)][string]$PythonExe,
- [ValidateSet('Check','Start','Stop')][string]$Action='Check'
+ [ValidateSet('Check','Start','Stop')][string]$Action='Check',
+ [switch]$DisableStreamCompat
 )
 $ErrorActionPreference='Stop'
 $state=(Resolve-Path -LiteralPath $StateDir).Path
@@ -71,7 +72,9 @@ if($Action -eq 'Start'){
   $startedOrigin=$true
   $listener=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,[int]$info.port)
   try{$listener.Start()}finally{$listener.Stop()}
-  $origin=Start-Process -FilePath $PythonExe -WorkingDirectory $repo -ArgumentList @('-B','-m','app.evidence.invited_cf_access','--config',('"'+$config+'"'),'--enable-invited-origin','serve','--enable-inline-receipts','--enable-bounded-invited-queue') -WindowStyle Hidden -PassThru
+  $originArgs=@('-B','-m','app.evidence.invited_cf_access','--config',('"'+$config+'"'),'--enable-invited-origin','serve','--enable-inline-receipts','--enable-bounded-invited-queue')
+  if(-not $DisableStreamCompat){$originArgs+='--enable-stream-compat'}
+  $origin=Start-Process -FilePath $PythonExe -WorkingDirectory $repo -ArgumentList $originArgs -WindowStyle Hidden -PassThru
   SaveProcess 'origin' $origin
  }
  if(-not $tunnel){

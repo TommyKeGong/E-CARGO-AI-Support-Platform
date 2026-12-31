@@ -411,33 +411,40 @@ def require_not_retired(config):
         raise ValueError("Retired origin directory must not be started")
 
 
-def assemble(s,store,rows,catalog,*,key_loader=None,bounded_queue=False,inline_receipts=False):
+def assemble(s,store,rows,catalog,*,key_loader=None,bounded_queue=False,inline_receipts=False,stream_compat=False,transport_diagnostics=None):
     service=Service(store,rows,catalog,receipt_resource=s.resource if inline_receipts else None)
     def resolve(token):
         if token is None or token.client_id!="invited-access-identity" or token.resource!=s.resource:return None
         return (token.claims or {}).get("evidence_principal")
-    app=protected_app(service,Verifier(s),access_context=resolve,public_bibliography=service,related_evidence_guidance=True)
+    app=protected_app(service,Verifier(s),access_context=resolve,public_bibliography=service,related_evidence_guidance=True,streaming_post=stream_compat)
+    import anyio
+    async def check_active():
+        ctx=REQUEST.get()
+        if not ctx or ctx["exp"]<=time.time():return False
+        def current():
+            with store.tx() as c:return store.active(c,ctx["id"])
+        try:return await anyio.to_thread.run_sync(current)
+        except Exception:return False
     if bounded_queue:
-        import anyio
         from .invited_admission import BoundedQueuedAdmission
-        async def check_active():
-            ctx=REQUEST.get()
-            if not ctx or ctx["exp"]<=time.time():return False
-            def current():
-                with store.tx() as c:return store.active(c,ctx["id"])
-            try:return await anyio.to_thread.run_sync(current)
-            except Exception:return False
         app.add_middleware(BoundedQueuedAdmission,check_active=check_active)
     else:app.add_middleware(Admission)
+    if stream_compat:
+        from .invited_stream_compat import StandaloneGetStream
+        app=StandaloneGetStream(app,s.resource,check_active)
     assets=GuideAssets(app,s)
     inner=InlineReceipts(assets,service) if inline_receipts else assets
-    return GuideRoutes(RemoteOriginGuard(Gate(inner,s,key_loader or Keys(s.issuer),store,inline_receipts=inline_receipts),s.resource),bool(assets.assets))
+    outer=GuideRoutes(RemoteOriginGuard(Gate(inner,s,key_loader or Keys(s.issuer),store,inline_receipts=inline_receipts),s.resource),bool(assets.assets))
+    if transport_diagnostics is not None:
+        from .invited_stream_compat import AggregateTransportDiagnostics
+        outer=AggregateTransportDiagnostics(outer,transport_diagnostics)
+    return outer
 
 def main():
     p=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     p.add_argument("--config",required=True,type=Path);p.add_argument("--enable-invited-origin",action="store_true")
     sub=p.add_subparsers(dest="action",required=True)
-    sub.add_parser("init");serve=sub.add_parser("serve",allow_abbrev=False);serve.add_argument("--enable-bounded-invited-queue",action="store_true");serve.add_argument("--enable-inline-receipts",action="store_true")
+    sub.add_parser("init");serve=sub.add_parser("serve",allow_abbrev=False);serve.add_argument("--enable-bounded-invited-queue",action="store_true");serve.add_argument("--enable-inline-receipts",action="store_true");serve.add_argument("--enable-stream-compat",action="store_true")
     inv=sub.add_parser("invite");inv.add_argument("--email",required=True);inv.add_argument("--approval",required=True);inv.add_argument("--hours",type=int,required=True);inv.add_argument("--confirm",required=True)
     sc=sub.add_parser("scope");sc.add_argument("--email",required=True);sc.add_argument("--subject",required=True);sc.add_argument("--review",required=True);sc.add_argument("--evidence-id",action="append",default=[]);sc.add_argument("--confirm",required=True)
     apr=sub.add_parser("approve-existing-release",allow_abbrev=False);apr.add_argument("--email",action="append",required=True);apr.add_argument("--review",required=True);apr.add_argument("--expect-release-sha256",required=True);apr.add_argument("--confirm",required=True)
@@ -467,7 +474,7 @@ def main():
         elif a.action=="serve":
             ctx=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);ctx.load_cert_chain(str(s.server_certificate),str(s.server_private_key),password="")
             from uvicorn import Server
-            Server(server_config(assemble(s,store,rows,catalog,bounded_queue=a.enable_bounded_invited_queue,inline_receipts=a.enable_inline_receipts),SimpleNamespace(managed=s,listen_port=s.listen_port))).run()
+            Server(server_config(assemble(s,store,rows,catalog,bounded_queue=a.enable_bounded_invited_queue,inline_receipts=a.enable_inline_receipts,stream_compat=a.enable_stream_compat,transport_diagnostics=a.config.parent/"transport-diagnostics.json" if a.enable_stream_compat else None),SimpleNamespace(managed=s,listen_port=s.listen_port))).run()
         return 0
     except Exception:p.exit(1,"Invited origin or operator action refused.\n")
 if __name__=="__main__":raise SystemExit(main())

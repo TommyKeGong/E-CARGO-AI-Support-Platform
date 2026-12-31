@@ -138,6 +138,7 @@ def protected_app(
     listing_locations=None,
     public_bibliography=None,
     related_evidence_guidance=False,
+    streaming_post=False,
 ):
     policy = verifier.policy
     if listing_locations is not None and access_context is None:
@@ -226,7 +227,7 @@ def protected_app(
     )
     app = sdk.streamable_http_app(
         stateless_http=True,
-        json_response=True,
+        json_response=not streaming_post,
         max_request_body_size=32768,
         host=uri.hostname,
         transport_security=transport,
