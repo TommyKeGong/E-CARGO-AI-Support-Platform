@@ -1,0 +1,20 @@
+{
+  "actual_grants": 0,
+  "asgi_task_cancellation_all_slots_recovered": true,
+  "counts": {
+    "active_peak": 2,
+    "admitted_searches": 12,
+    "bounded_body_413": 1,
+    "cancelled_client_no_debit": 1,
+    "overflow_503": 1,
+    "post_recovery_success": 1,
+    "queued_assertion_expiry_401": 1,
+    "queued_revocation_401": 1,
+    "raw_disconnect_no_debit": 1,
+    "raw_requests": 18,
+    "timeout_503": 1
+  },
+  "live_changed": false,
+  "model_calls": 0,
+  "test_only_blocking_seam": true
+}

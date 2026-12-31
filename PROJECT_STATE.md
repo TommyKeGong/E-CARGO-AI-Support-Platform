@@ -2294,3 +2294,14 @@ rights remain gating dependencies.
   generic release hash0c2ca7cd... (different bound review receipt), independent
   repeated 16 CLI each/11 negative +1 injected failure, actual TLS 15 CLI/5
   SDK/1 exact/401 equal previous D wire. No private PDF/live state read/changes.
+
+- Capacity opt-in queue: real packaged D baseline and candidate TLS/SDK
+  32 matched tier/shape repetitions +2 final10 burst. Old10 burst6/7
+  completions with 18 HTTP503 each, final new queue10/10 twice30 tools,
+  correct20 search/10 fetch, zero503/overcharge, wall1.903/1.563s,
+  combined process peak~90.6MiB. Diagnosis tools/list503 after search200;
+  retry only same-tool503 with no 200. Active cap2 unchanged, total10/3s
+  queue; actual raw TLS controls repeated (18 each, peak2, overflow/
+  timeout/body413/disconnect/cancel/queued revoke+assertion expiry/no debit,
+  recovery), direct ASGI cancellation all slots back. Existing default
+  regression 39 SDK/13 auth/9 CLI passed. Opt-in flag only, no live changes.

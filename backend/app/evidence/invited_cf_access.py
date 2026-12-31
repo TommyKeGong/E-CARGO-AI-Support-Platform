@@ -314,13 +314,24 @@ def read_config(path):
         raise ValueError("Distinct files required")
     return SimpleNamespace(**doc,authority=authority)
 
-def assemble(s,store,rows,catalog,*,key_loader=None):
+def assemble(s,store,rows,catalog,*,key_loader=None,bounded_queue=False):
     service=Service(store,rows,catalog)
     def resolve(token):
         if token is None or token.client_id!="invited-access-identity" or token.resource!=s.resource:return None
         return (token.claims or {}).get("evidence_principal")
     app=protected_app(service,Verifier(s),access_context=resolve,public_bibliography=service,related_evidence_guidance=True)
-    app.add_middleware(Admission)
+    if bounded_queue:
+        import anyio
+        from .invited_admission import BoundedQueuedAdmission
+        async def check_active():
+            ctx=REQUEST.get()
+            if not ctx or ctx["exp"]<=time.time():return False
+            def current():
+                with store.tx() as c:return store.active(c,ctx["id"])
+            try:return await anyio.to_thread.run_sync(current)
+            except Exception:return False
+        app.add_middleware(BoundedQueuedAdmission,check_active=check_active)
+    else:app.add_middleware(Admission)
     assets=GuideAssets(app,s)
     return GuideRoutes(RemoteOriginGuard(Gate(assets,s,key_loader or Keys(s.issuer),store),s.resource),bool(assets.assets))
 
@@ -328,7 +339,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     p.add_argument("--config",required=True,type=Path);p.add_argument("--enable-invited-origin",action="store_true")
     sub=p.add_subparsers(dest="action",required=True)
-    sub.add_parser("init");sub.add_parser("serve")
+    sub.add_parser("init");serve=sub.add_parser("serve",allow_abbrev=False);serve.add_argument("--enable-bounded-invited-queue",action="store_true")
     inv=sub.add_parser("invite");inv.add_argument("--email",required=True);inv.add_argument("--approval",required=True);inv.add_argument("--hours",type=int,required=True);inv.add_argument("--confirm",required=True)
     sc=sub.add_parser("scope");sc.add_argument("--email",required=True);sc.add_argument("--subject",required=True);sc.add_argument("--review",required=True);sc.add_argument("--evidence-id",action="append",default=[]);sc.add_argument("--confirm",required=True)
     rv=sub.add_parser("revoke");rv.add_argument("--email",required=True);rv.add_argument("--confirm",required=True)
@@ -353,7 +364,7 @@ def main():
         elif a.action=="serve":
             ctx=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);ctx.load_cert_chain(str(s.server_certificate),str(s.server_private_key),password="")
             from uvicorn import Server
-            Server(server_config(assemble(s,store,rows,catalog),SimpleNamespace(managed=s,listen_port=s.listen_port))).run()
+            Server(server_config(assemble(s,store,rows,catalog,bounded_queue=a.enable_bounded_invited_queue),SimpleNamespace(managed=s,listen_port=s.listen_port))).run()
         return 0
     except Exception:p.exit(1,"Invited origin or operator action refused.\n")
 if __name__=="__main__":raise SystemExit(main())
