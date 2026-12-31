@@ -70,6 +70,10 @@ def read_release(path, expected):
         out[obj.id]=obj
     return out
 
+def has_pending(c):
+    return bool(c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='pending_released'").fetchone())
+
+
 class Store:
     """Durable per-invitation budgets; all modifying operations serialized by SQLite.
 
@@ -144,7 +148,14 @@ class Store:
             if r[1] is None:
                 if c.execute("SELECT id FROM invitations WHERE subject=?",(subject,)).fetchone():
                     return None
+                pending=[]
+                if has_pending(c):
+                    pending=[x[0] for x in c.execute("SELECT evidence FROM pending_released WHERE id=?",(r[0],))]
+                    if not set(pending)<=self.release_ids:return None
                 c.execute("UPDATE invitations SET subject=? WHERE id=?",(subject,r[0]))
+                if pending:
+                    c.executemany("INSERT INTO released VALUES (?,?)",[(r[0],i) for i in pending])
+                    c.execute("DELETE FROM pending_released WHERE id=?",(r[0],))
             return (r[0],r[2])
     def set_scope(self,email,subject,review,ids):
         if not email_valid(email) or not identity(subject) or not identity(review) or len(ids)!=len(set(ids)) or not set(ids)<=self.release_ids:
@@ -156,17 +167,40 @@ class Store:
             c.execute("DELETE FROM released WHERE id=?",(row[0],))
             c.executemany("INSERT INTO released VALUES (?,?)",[(row[0],i) for i in ids])
             c.execute("UPDATE invitations SET scope_review=? WHERE id=?",(review,row[0]))
+    def approve_existing_release(self,emails,review):
+        # Approved exact email invitations may be granted this independently
+        # reviewed pack before enrollment. No subject is fabricated or changed;
+        # Store.active still requires a genuine signed-identity enrollment.
+        if not 1<=len(emails)<=10 or len(set(emails))!=len(emails) or not all(email_valid(e) for e in emails) or not identity(review) or not self.release_ids:
+            raise ValueError("Exact approved invitations and nonempty reviewed release required")
+        with self.tx() as c:
+            selected=[]
+            for email in emails:
+                row=c.execute("SELECT id,subject,expires,enabled FROM invitations WHERE email=?",(email,)).fetchone()
+                if not row or row[2]<=time.time() or not row[3]:raise ValueError("No active exact invitation")
+                selected.append((row[0],row[1]))
+            # Distinct pending table: preauthorization is NOT a released grant.
+            c.execute("CREATE TABLE IF NOT EXISTS pending_released(id TEXT NOT NULL,evidence TEXT NOT NULL,PRIMARY KEY(id,evidence),FOREIGN KEY(id) REFERENCES invitations(id))")
+            for pid,sub in selected:
+                c.execute("DELETE FROM pending_released WHERE id=?",(pid,))
+                c.execute("DELETE FROM released WHERE id=?",(pid,))
+                table="released" if sub else "pending_released"
+                c.executemany(f"INSERT INTO {table} VALUES (?,?)",[(pid,i) for i in sorted(self.release_ids)])
+                c.execute("UPDATE invitations SET scope_review=? WHERE id=?",(review,pid))
+        return {"existing_invitees":len(selected),"pending_invitees":sum(sub is None for _,sub in selected),"excerpts_per_invitee":len(self.release_ids),"identity_or_budget_changed":False}
     def revoke(self,email):
         if not email_valid(email):raise ValueError("Exact email required")
         with self.tx() as c:
             if c.execute("UPDATE invitations SET enabled=0 WHERE email=?",(email,)).rowcount!=1:
                 raise ValueError("Unknown invitation")
+            if has_pending(c):c.execute("DELETE FROM pending_released WHERE id IN (SELECT id FROM invitations WHERE email=?)",(email,))
     def status(self,email):
         with self.tx() as c:
             r=c.execute("SELECT id,email,subject,expires,enabled,searches,fetches,characters,metadata FROM invitations WHERE email=?",(email,)).fetchone()
             if not r:raise ValueError("Unknown invitation")
             result=dict(zip(("id","email","subject","expires","enabled","searches","fetches","characters","metadata"),r))
             result["scope_count"]=c.execute("SELECT COUNT(*) FROM released WHERE id=?",(r[0],)).fetchone()[0]
+            if has_pending(c):result["pending_scope_count"]=c.execute("SELECT COUNT(*) FROM pending_released WHERE id=?",(r[0],)).fetchone()[0]
             return result
     @staticmethod
     def active(c,p):
@@ -406,6 +440,7 @@ def main():
     sub.add_parser("init");serve=sub.add_parser("serve",allow_abbrev=False);serve.add_argument("--enable-bounded-invited-queue",action="store_true");serve.add_argument("--enable-inline-receipts",action="store_true")
     inv=sub.add_parser("invite");inv.add_argument("--email",required=True);inv.add_argument("--approval",required=True);inv.add_argument("--hours",type=int,required=True);inv.add_argument("--confirm",required=True)
     sc=sub.add_parser("scope");sc.add_argument("--email",required=True);sc.add_argument("--subject",required=True);sc.add_argument("--review",required=True);sc.add_argument("--evidence-id",action="append",default=[]);sc.add_argument("--confirm",required=True)
+    apr=sub.add_parser("approve-existing-release",allow_abbrev=False);apr.add_argument("--email",action="append",required=True);apr.add_argument("--review",required=True);apr.add_argument("--expect-release-sha256",required=True);apr.add_argument("--confirm",required=True)
     rv=sub.add_parser("revoke");rv.add_argument("--email",required=True);rv.add_argument("--confirm",required=True)
     st=sub.add_parser("status");st.add_argument("--email",required=True)
     a=p.parse_args()
@@ -422,6 +457,9 @@ def main():
         elif a.action=="scope":
             if a.confirm!="APPROVE EXCERPT SCOPE":raise ValueError("Confirmation required")
             store.set_scope(a.email,a.subject,a.review,a.evidence_id)
+        elif a.action=="approve-existing-release":
+            if a.confirm!="APPROVE EXISTING INVITED RELEASE" or a.expect_release_sha256!=s.release_sha256:raise ValueError("Exact release approval required")
+            print(json.dumps(store.approve_existing_release(a.email,a.review)))
         elif a.action=="revoke":
             if a.confirm!="REVOKE INVITATION":raise ValueError("Confirmation required")
             store.revoke(a.email)
