@@ -1,0 +1,28 @@
+{
+  "doi": "10.26599/tst.2023.9010145",
+  "title": "Improve GMRACCF Qualifications via Collaborative Filtering in Vehicle Sales Chain",
+  "authors": [
+    "Beiteng Yang",
+    "Haibin Zhu",
+    "Dongning Liu"
+  ],
+  "year": 2025,
+  "publisher": "Tsinghua University Press",
+  "license_class": "other-or-unverified",
+  "crossref_license_deposit": [],
+  "pdf_sha256": "774f4991be07f83bc3fb10902b75150a19920ae159fa4d0d32fb8cbf59ed7167",
+  "pdf_bytes": 1603104,
+  "pdf_url": "https://www.sciopen.com/local/article_pdf/10.26599/TST.2023.9010145.pdf",
+  "article_url": "https://www.sciopen.com/article/10.26599/TST.2023.9010145",
+  "pages": 15,
+  "license_pages": [
+    1
+  ],
+  "parser": "pypdf-7.2.0-nfkc-v1",
+  "publication_doi_on_page1": true,
+  "pdf_created": "2024-09-03 14:29:25+08:00",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_review": "Official SciOpen article page and exact publisher PDF page 1 both explicitly state the Creative Commons Attribution 4.0 International License. Crossref DOI and public identity independently corroborated; license deposit absent, not treated as positive or contradictory.",
+  "review_date": "2026-12-31",
+  "edition_note": "2025 issue pp.247–261 with publication date September 11, 2024; exact publisher PDF hash and physical page count."
+}

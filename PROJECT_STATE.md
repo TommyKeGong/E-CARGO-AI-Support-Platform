@@ -1,5 +1,20 @@
 # Project State ΓÇö Update After Every Session
 
+## Sixth public-source and additive catalog invited candidate (December 31)
+
+Independent SciOpen GMRACCF exact official CC BY 4.0 PDF, 15 pages,
+explicit publisher/PDF rights (Crossref deposit absent). B exact V1 215
+plus 69, 284 items/6 works/155 pages, SHA 62f586ae; C diagnostic only
+adds 46, 330 items, no complete-query improvement. Two independent exact
+builds and 321 local rank/source rows replayed. B source discovery 7/8
+vs 0/8, P2 narrow complete 0/6; E3 Top5 loses one, pack gains one.
+Actual B/C TLS 17 SDK/10 CLI/3 exact fetch/1 401. Optional additive
+public catalog merge and catalog-only/combined authority rotations preserve
+original rows, no implicit rights, 15 CLI/5 SDK/1 exact/1 denial; V1 full
+wire regression exact. No actual invitees, live deployment or private
+corpus read. See docs/mcp-invited-open-expansion.md.
+
+
 ## Public evidence invited MCP review candidate (December 31)
 
 Five official CC BY 4.0 PDFs independently reacquired, exact prior edition
