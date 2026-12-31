@@ -2305,3 +2305,13 @@ rights remain gating dependencies.
   timeout/body413/disconnect/cancel/queued revoke+assertion expiry/no debit,
   recovery), direct ASGI cancellation all slots back. Existing default
   regression 39 SDK/13 auth/9 CLI passed. Opt-in flag only, no live changes.
+
+- Future Linux x86_64/no-model deployment: offline preflight verifies
+  config/catalog/release hashes, 28 runtime versions, private TLS key/chain
+  exact SAN+expiry, separate resource/issuer, read-only DB integrity/authority,
+  metadata-only zero body/scope vs evidence profile, stopped loopback socket.
+  Pure draft systemd renderer unprivileged role and exact digest ExecStartPre,
+  default immediate or explicit bounded queue. Two identical synthetic test
+  receipts each13 preflight CLI (11 negative),5 renderer (3 negative),2
+  systemd-analyze static verify,2 manual readonly ExecStartPre; DB hashes
+  unchanged, no service install/start or cloud provisioning/real auth.
