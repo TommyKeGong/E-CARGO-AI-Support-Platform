@@ -1,0 +1,14 @@
+{
+  "actual_service_started": false,
+  "archive_sha256": "0b7344249349ced852bca639f1e81d8a5bfaec9cfb547f3d9bcec6fa7b419c78",
+  "aws_provisioned": false,
+  "bytes": 96341,
+  "data_free": true,
+  "exact_offline_preflight_receipt": true,
+  "fresh_linux_cp312_offline_hash_install": true,
+  "independent_identical_builds": true,
+  "manifest_sha256": "f734464c10a0239964ee68666e2e3f83529b1f11d96b155068f23d2f658ba60f",
+  "members": 35,
+  "pip_check": true,
+  "source_commit": "a00ea7d35e8301d4b7cf9e055338b8f09d07a323"
+}
