@@ -47,14 +47,24 @@ class InvitationUsage(BaseModel):
     expires_epoch: int
 
 
+class CandidateEvidence(Listing):
+    physical_page: int
+    doi: str
+    isbn: str
+
 class CandidateTerm(BaseModel):
     term: str
     sources: int
     pages: int
     windows: int
+    evidence_candidate: CandidateEvidence | None = None
 
 class CandidateTerms(BaseModel):
     candidates: list[CandidateTerm]
+    candidate_total: int
+    offset: int
+    next_offset: int | None = None
+    truncated: bool
     scope: Literal["candidate_written_acronyms_not_verified_taxonomy"]
 
 class GroupedEvidence(BaseModel):
@@ -352,9 +362,9 @@ def make_server(
 
         if getattr(service,"research_workflow",False) and hasattr(service,"discover_model_terms"):
             @server.tool(annotations=annotations, meta=tool_auth_metadata())
-            async def discover_model_terms(anchor: Annotated[str,Field(min_length=2,max_length=24)]) -> CandidateTerms:
-                """For an acronym family such as an optimization-model prefix, discover repeated written candidate acronyms in authorized excerpts. Counts are not a complete or verified taxonomy; fetch supporting source passages before explaining each term. Costs one search."""
-                return CandidateTerms.model_validate(await run(service.discover_model_terms,anchor))
+            async def discover_model_terms(anchor: Annotated[str,Field(min_length=2,max_length=24)],offset: Annotated[int,Field(ge=0,le=10000)]=0) -> CandidateTerms:
+                """For an acronym family such as an optimization-model prefix, discover repeated written candidate acronyms in authorized excerpts. Each term may have an exact actionable evidence candidate ID plus page/DOI, not a verified definition. Fetch relevant IDs, confirm meanings and relationships in source text, distinguish variants/aliases, and never assume the list is complete. If next_offset is set, request the next page using that value. Costs one search per page."""
+                return CandidateTerms.model_validate(await run(service.discover_model_terms,(anchor,offset)))
         if getattr(service,"research_workflow",False) and hasattr(service,"search_many"):
             @server.tool(annotations=annotations, meta=tool_auth_metadata())
             async def search_many(queries: Annotated[list[str],Field(min_length=1,max_length=4)]) -> GroupedResults:

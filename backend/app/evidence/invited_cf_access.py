@@ -234,6 +234,9 @@ class Service:
         self.rows=rows
         self.catalog=catalog
         self.research_workflow=bool(getattr(rows,"limited_ids",None))
+        if self.research_workflow:
+            from .invited_lexical_cache import ScopedLexicalCache
+            self.lexical_cache=ScopedLexicalCache(rows.values())
     def decorate(self,item):
         result=item.document()
         if item.id in getattr(self.rows,"limited_ids",()):
@@ -249,7 +252,9 @@ class Service:
     def rank(self,p,rows,query):
         from .invited_concepts import acronym_lexical
         repo=MemoryRepository(tuple(Release(x,frozenset({p}),True) for x in rows))
-        return EvidenceService(repo,retrieval_mode="bm25",lexical_ranker=acronym_lexical if self.research_workflow else None).search(p,query)["results"]
+        from functools import partial
+        ranker=partial(acronym_lexical,ranker=self.lexical_cache) if self.research_workflow else None
+        return EvidenceService(repo,retrieval_mode="bm25",lexical_ranker=ranker).search(p,query)["results"]
     def issue(self,c,p,results):
         if not self.store.active(c,p):raise SafeEvidenceError("INVITATION_UNAVAILABLE: current invitation is unavailable.")
         c.executemany("INSERT OR IGNORE INTO discovered(id,evidence) VALUES (?,?)",[(p,r["id"]) for r in results])
@@ -259,11 +264,15 @@ class Service:
         return results
     def discover_model_terms(self,p,anchor):
         from .invited_concepts import candidate_terms
+        anchor,offset=anchor if isinstance(anchor,tuple) else (anchor,0)
         with self.store.tx() as c:
             if not self.store.active(c,p):raise SafeEvidenceError("INVITATION_UNAVAILABLE: current invitation is unavailable.")
             if not self.store.charge(c,p,"searches"):raise SafeEvidenceError("SEARCH_LIMIT_REACHED: no searches remaining.")
-            candidates=candidate_terms(anchor,self.scoped_rows(c,p))
-            return {"candidates":candidates,"scope":"candidate_written_acronyms_not_verified_taxonomy"}
+            candidates,total=candidate_terms(anchor,self.scoped_rows(c,p),with_links=True,with_total=True,offset=offset)
+            issued=[v["evidence_candidate"] for v in candidates]
+            self.issue(c,p,issued)
+            next_offset=offset+len(candidates) if offset+len(candidates)<total else None
+            return {"candidates":candidates,"candidate_total":total,"offset":offset,"next_offset":next_offset,"truncated":next_offset is not None,"scope":"candidate_written_acronyms_not_verified_taxonomy"}
     def search_many(self,p,queries):
         from .invited_concepts import diversify
         if not 1<=len(queries)<=4 or len(set(queries))!=len(queries) or not all(isinstance(q,str) and 1<=len(q.strip())<=512 for q in queries):raise ValueError("Use one to four distinct standalone queries")

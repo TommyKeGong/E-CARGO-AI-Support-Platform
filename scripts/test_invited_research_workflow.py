@@ -26,7 +26,7 @@ def run(candidate):
         cat=root/"catalog.json";catsha=write(cat,(candidate/"catalog.json").read_bytes())
         public=json.loads((candidate/"release.json").read_bytes())
         sample_text="Fictional amber lattice ALGA++ and ALGACAR document used only for synthetic protocol verification."
-        other_text="Fictional adjacent violet ALGA++ passage not returned by the receipt."
+        other_text="Fictional adjacent violet assignment problem (ALGA++) is defined here; not returned by the receipt."
         def row(text,start):
             return dict(source="fictional-owner",edition="synthetic-edition",locator=f"p{1 if start==0 else 2}:{start}-{start+len(text)}",title="Fictional Amber Lattice",text=text,url=f"https://owner-local.invalid/document/fictional-owner#page={1 if start==0 else 2}",page=(1 if start==0 else 2),doi="10.99999/fictional-lattice",isbn=None)
         pack=dict(schema=SCHEMA,review_reference="fixture-review",recipient_emails=[A,B],owner_index_sha256="1"*64,public_release_sha256=sha(canonical(public)),public_release=public,limited_excerpts=[row(sample_text,0),row(other_text,100)])
@@ -76,7 +76,18 @@ def run(candidate):
                     assert store.status(A)["expires"]==x["expires"] and store.status(B)==b_before
                     usage=await c.call_tool("get_invitation_usage",{});counts["sdk"]+=1;assert usage.structured_content["remaining"]["fetches"]==60
                     terms=await c.call_tool("discover_model_terms",{"anchor":"ALGA"});counts["sdk"]+=1
-                    assert any(v["term"]=="ALGA++" and v["pages"]==2 for v in terms.structured_content["candidates"])
+                    term=next(v for v in terms.structured_content["candidates"] if v["term"]=="ALGA++");assert term["pages"]==2
+                    linked=term["evidence_candidate"]; assert linked["url"]==RESOURCE+"/receipts/"+linked["id"] and linked["physical_page"] in (1,2)
+                    assert terms.structured_content["candidate_total"]>=len(terms.structured_content["candidates"])
+                    assert terms.structured_content["offset"]==0
+                    page2=await c.call_tool("discover_model_terms",{"anchor":"ALGA","offset":terms.structured_content["candidate_total"]});counts["sdk"]+=1
+                    assert page2.structured_content["candidates"]==[] and page2.structured_content["next_offset"] is None
+                    # Direct candidate fetch is authorized by this term
+                    # discovery without a separate query or invented ID.
+                    assert linked["id"]==other.id
+                    direct=await c.call_tool("fetch",{"id":linked["id"]});counts["sdk"]+=1
+                    assert not direct.is_error and direct.structured_content["text"]==rows[linked["id"]].text
+                    direct_id=linked["id"]
                     multi=await c.call_tool("search_many",{"queries":["ALGA++","ALGA-CAR"]});counts["sdk"]+=1
                     groups=multi.structured_content["groups"]; found=[x for g in groups for x in g["results"]];assert 1<=len(found)<=5 and len(set(x["id"] for x in found))==len(found)
 

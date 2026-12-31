@@ -9,6 +9,7 @@ import re
 from collections import Counter
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
+from functools import cached_property
 from typing import Protocol
 from urllib.parse import urlsplit
 
@@ -84,7 +85,7 @@ class Evidence:
             if value is not None and len(value) > 256:
                 raise ValueError("Invalid provenance")
 
-    @property
+    @cached_property
     def id(self) -> str:
         # Include bibliographic metadata as well as passage material. Reuses across
         # immutable snapshots are fine; reassignment to different material is not.
