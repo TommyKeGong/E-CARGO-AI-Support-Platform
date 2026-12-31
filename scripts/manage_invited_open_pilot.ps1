@@ -48,7 +48,19 @@ function VerifiedProcess([string]$role) {
  return $p
 }
 function SaveProcess([string]$role,$p){
- $o=[ordered]@{pid=$p.Id;started_ticks=$p.StartTime.ToUniversalTime().Ticks;path=$p.Path}
+ # Start-Process can return before Windows exposes the executable Path.
+ # Obtain a fresh Process object and require the identical start ticks; never
+ # persist an empty path or accept a reused PID as a dedicated process.
+ $id=$p.Id; $ticks=$p.StartTime.ToUniversalTime().Ticks
+ $fresh=$null
+ for($i=0;$i -lt 30;$i++){
+  $fresh=Get-Process -Id $id -ErrorAction SilentlyContinue
+  if(-not $fresh -or $fresh.StartTime.ToUniversalTime().Ticks -ne $ticks){throw "$role exited or PID changed before identity was recorded"}
+  if(-not [string]::IsNullOrWhiteSpace($fresh.Path)){break}
+  Start-Sleep -Milliseconds 100
+ }
+ if(-not $fresh -or [string]::IsNullOrWhiteSpace($fresh.Path)){throw "$role executable identity unavailable; inspect manually"}
+ $o=[ordered]@{pid=$id;started_ticks=$ticks;path=$fresh.Path}
  [IO.File]::WriteAllText((Join-Path $state "$role-process.json"),($o|ConvertTo-Json -Compress),[Text.UTF8Encoding]::new($false))
 }
 $origin=VerifiedProcess 'origin'; $tunnel=VerifiedProcess 'tunnel'; $worker=VerifiedProcess 'origin-worker'

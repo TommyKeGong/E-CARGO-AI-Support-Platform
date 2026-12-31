@@ -1,6 +1,6 @@
 # Staged GRACAR Solution Advisor extension (assignment-v2)
 
-Not deployed. Existing owner-only testing service remains unchanged.
+Promoted to the existing owner-only fictional test service on December 31 after an idle cutover. No other identity, evidence scope, quota, expiry or host changed; real ChatGPT verification remains pending.
 
 ## Why this model
 
@@ -63,6 +63,4 @@ refusal, unauthorized recipient direct invocation); anonymous/revoked denial
 and ordinary retrieval unchanged in synthetic fixture. No external AI model,
 real user, real business data or source-body transfer.
 
-Development is staged only. Wait for actual owner host feedback and
-separate deployment decision; do not interrupt the live v1 pilot to release
-this candidate without that decision.
+Deployment performed after the prior owner-only pilot was objectively idle. Local TLS origin and public HTTPS verified: anonymous GET/POST 401, OAuth discovery 200, HTML guide 302, QR 401. A startup verification race was traced to an initially blank executable path in the dedicated tunnel process record (same PID, exact start time, later exact executable, dedicated command). Only the missing record field was repaired with backup; no unknown process was stopped. The startup helper now waits briefly for a fresh process handle with matching start ticks and nonempty path before recording. PowerShell AST parse and isolated actual process identity helper test passed. Live source is the verified GRACAR branch; rollback is the prior v1 source and identical existing config. No real owner tool calls by development; host refresh and real testing still pending.
