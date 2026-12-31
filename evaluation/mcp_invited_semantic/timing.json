@@ -1,0 +1,78 @@
+[
+  {
+    "performance": {
+      "encoder_init_s": 0.396,
+      "index_s": 3.755,
+      "max_rss_kib": 162320,
+      "vector_bytes": 436224
+    },
+    "query": {
+      "full": {
+        "current-bm25": {
+          "median_warm_query_rank_ms": 15.018,
+          "p95_warm_query_rank_ms": 19.405
+        },
+        "dense-minilm": {
+          "median_warm_query_rank_ms": 12.593,
+          "p95_warm_query_rank_ms": 14.738
+        },
+        "hybrid-rrf": {
+          "median_warm_query_rank_ms": 24.799,
+          "p95_warm_query_rank_ms": 29.278
+        }
+      },
+      "primary": {
+        "current-bm25": {
+          "median_warm_query_rank_ms": 14.494,
+          "p95_warm_query_rank_ms": 17.106
+        },
+        "dense-minilm": {
+          "median_warm_query_rank_ms": 12.244,
+          "p95_warm_query_rank_ms": 14.565
+        },
+        "hybrid-rrf": {
+          "median_warm_query_rank_ms": 23.738,
+          "p95_warm_query_rank_ms": 27.705
+        }
+      }
+    }
+  },
+  {
+    "performance": {
+      "encoder_init_s": 0.33,
+      "index_s": 4.348,
+      "max_rss_kib": 162568,
+      "vector_bytes": 436224
+    },
+    "query": {
+      "full": {
+        "current-bm25": {
+          "median_warm_query_rank_ms": 14.28,
+          "p95_warm_query_rank_ms": 16.067
+        },
+        "dense-minilm": {
+          "median_warm_query_rank_ms": 11.776,
+          "p95_warm_query_rank_ms": 13.889
+        },
+        "hybrid-rrf": {
+          "median_warm_query_rank_ms": 23.873,
+          "p95_warm_query_rank_ms": 51.587
+        }
+      },
+      "primary": {
+        "current-bm25": {
+          "median_warm_query_rank_ms": 14.099,
+          "p95_warm_query_rank_ms": 16.067
+        },
+        "dense-minilm": {
+          "median_warm_query_rank_ms": 11.535,
+          "p95_warm_query_rank_ms": 13.502
+        },
+        "hybrid-rrf": {
+          "median_warm_query_rank_ms": 22.555,
+          "p95_warm_query_rank_ms": 32.941
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,2206 @@
+{
+  "actual_invitee_grants": 0,
+  "adopted": false,
+  "generation_calls": 0,
+  "model_asset_manifest_sha256": "0728b001cac56eaf76e786255c0c1e43f666cac62b088c635535153b65ff2cc9",
+  "paired_primary": {
+    "dense-minilm": {
+      "pack_groups": {
+        "complete_losses": [
+          "HX03",
+          "HX13"
+        ],
+        "complete_wins": [
+          "HX04"
+        ],
+        "group_delta": {
+          "HX03": -1,
+          "HX04": 1,
+          "HX13": -2,
+          "HX14": 1,
+          "HX15": 1,
+          "HX18": -1
+        }
+      },
+      "top5_groups": {
+        "complete_losses": [
+          "HX03",
+          "HX09",
+          "HX13",
+          "HX18"
+        ],
+        "complete_wins": [
+          "HX04"
+        ],
+        "group_delta": {
+          "HX03": -1,
+          "HX04": 1,
+          "HX09": -1,
+          "HX13": -2,
+          "HX15": 1,
+          "HX18": -2
+        }
+      }
+    },
+    "hybrid-rrf": {
+      "pack_groups": {
+        "complete_losses": [
+          "HX03",
+          "HX13"
+        ],
+        "complete_wins": [
+          "HX04",
+          "HX09"
+        ],
+        "group_delta": {
+          "HX03": -1,
+          "HX04": 1,
+          "HX09": 1,
+          "HX13": -1,
+          "HX14": 1
+        }
+      },
+      "top5_groups": {
+        "complete_losses": [
+          "HX18"
+        ],
+        "complete_wins": [
+          "HX04"
+        ],
+        "group_delta": {
+          "HX04": 1,
+          "HX15": 1,
+          "HX18": -1
+        }
+      }
+    }
+  },
+  "rank_pack_and_embedding_bytes_repeated_identical": true,
+  "release_sha256": "62f586aec3334733a12563f7a54c2d4031f0264236dd08659d6dfc03abb9cb4c",
+  "release_vectors_sha256": "bb28a1bfcb49a0550297bdc44861fbb3032da0208df48c63a6aea3d58a64516a",
+  "rows": [
+    {
+      "arm": "current-bm25",
+      "category": "single-paper",
+      "first_rank": null,
+      "groups": 1,
+      "id": "HX01",
+      "pack_groups": 0,
+      "packed_characters": 935,
+      "packed_ids": [
+        "ev1_7850e2541da2ec4173c9bd630adbd48228de01b0989a0c38ea4dd63d8fa9a0c7",
+        "ev1_b3abcd009c81e0268ca1db2f3cdd2cfb95851b9eabb1bd7713068c09f07298b3",
+        "ev1_0d89c19b5f7da63089bec8702a9af824171b89093824d802fcc1d9fe7d73f27f"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_7850e2541da2ec4173c9bd630adbd48228de01b0989a0c38ea4dd63d8fa9a0c7",
+        "ev1_b3abcd009c81e0268ca1db2f3cdd2cfb95851b9eabb1bd7713068c09f07298b3",
+        "ev1_0d89c19b5f7da63089bec8702a9af824171b89093824d802fcc1d9fe7d73f27f",
+        "ev1_17e852ce3ee79919868a829aaf01c739db46a58537353ef159a475dbbbd41330",
+        "ev1_e96046c8d51c31e05bd3d09e714b196a5a92acb5a24948860a4d549abdd16cae"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "single-paper",
+      "first_rank": null,
+      "groups": 1,
+      "id": "HX01",
+      "pack_groups": 0,
+      "packed_characters": 1128,
+      "packed_ids": [
+        "ev1_84a23bedf4a3ac476899b841c8c87d6c5ee951ad030d1368bcdafda4894fd7d3",
+        "ev1_2132b035dfad60fcdddbe942de8f303acd34a7a55c550d52a6566b1eb909e2fd",
+        "ev1_bc783fd852c42f04d4553514639c4114961da17328a6ac08c0be8af742986069"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_84a23bedf4a3ac476899b841c8c87d6c5ee951ad030d1368bcdafda4894fd7d3",
+        "ev1_2132b035dfad60fcdddbe942de8f303acd34a7a55c550d52a6566b1eb909e2fd",
+        "ev1_bc783fd852c42f04d4553514639c4114961da17328a6ac08c0be8af742986069",
+        "ev1_0b051c4cc33aa6552cd284b821600ddb1ace47055213eadafe8a78beee4d46dd",
+        "ev1_e607d39a3fc9a996fdc5b8bcbe1a2175b30e421adb8168188a66bff230b173b9"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "single-paper",
+      "first_rank": null,
+      "groups": 1,
+      "id": "HX01",
+      "pack_groups": 0,
+      "packed_characters": 1223,
+      "packed_ids": [
+        "ev1_6c1d00115b4469cfd02812a80ac4ec115ad011df9ad11d2c2bffc24a798d2a15",
+        "ev1_75c8c34fc4e2258fe7aa372f8ef41cb4e19a918f4159a76920489f8ae6dbfd50",
+        "ev1_2132b035dfad60fcdddbe942de8f303acd34a7a55c550d52a6566b1eb909e2fd"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_6c1d00115b4469cfd02812a80ac4ec115ad011df9ad11d2c2bffc24a798d2a15",
+        "ev1_75c8c34fc4e2258fe7aa372f8ef41cb4e19a918f4159a76920489f8ae6dbfd50",
+        "ev1_2132b035dfad60fcdddbe942de8f303acd34a7a55c550d52a6566b1eb909e2fd",
+        "ev1_0d89c19b5f7da63089bec8702a9af824171b89093824d802fcc1d9fe7d73f27f",
+        "ev1_84a23bedf4a3ac476899b841c8c87d6c5ee951ad030d1368bcdafda4894fd7d3"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "current-bm25",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX02",
+      "pack_groups": 1,
+      "packed_characters": 1017,
+      "packed_ids": [
+        "ev1_4367051c418d8e7b3cadc46a008aaf23346319fa813d8169c815faf8ec4ecace",
+        "ev1_bb5591c8963db4377025290c3b2d499bae6f2f898529a210eb0487e978f32447",
+        "ev1_c139db4472663e04c0c1a6a0e355adc04665312fcf7d26da5b5c007ee6411943"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_4367051c418d8e7b3cadc46a008aaf23346319fa813d8169c815faf8ec4ecace",
+        "ev1_bb5591c8963db4377025290c3b2d499bae6f2f898529a210eb0487e978f32447",
+        "ev1_c139db4472663e04c0c1a6a0e355adc04665312fcf7d26da5b5c007ee6411943",
+        "ev1_f6484305fa90ac20adc48330ff3f10eab8d9deec48782a0672c2d36731c01057",
+        "ev1_532849f5e9496e6cacc6f630b8c0fb5ade9c65209bf9a595263500b301411239"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX02",
+      "pack_groups": 1,
+      "packed_characters": 867,
+      "packed_ids": [
+        "ev1_4367051c418d8e7b3cadc46a008aaf23346319fa813d8169c815faf8ec4ecace",
+        "ev1_0dd4396e4f88c041d9fe188bdc02705d0f3441479d383c724d83d7027e6995e4",
+        "ev1_ea0b42936c2d16228a1ee276316fc497102b3425ee0c5d6228d5a16d67759cb9"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_4367051c418d8e7b3cadc46a008aaf23346319fa813d8169c815faf8ec4ecace",
+        "ev1_0dd4396e4f88c041d9fe188bdc02705d0f3441479d383c724d83d7027e6995e4",
+        "ev1_ea0b42936c2d16228a1ee276316fc497102b3425ee0c5d6228d5a16d67759cb9",
+        "ev1_8a463720277f601821c9443d62c809c931e87040d93ef01a540183b8cc1142e2",
+        "ev1_bb5591c8963db4377025290c3b2d499bae6f2f898529a210eb0487e978f32447"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX02",
+      "pack_groups": 1,
+      "packed_characters": 1005,
+      "packed_ids": [
+        "ev1_4367051c418d8e7b3cadc46a008aaf23346319fa813d8169c815faf8ec4ecace",
+        "ev1_bb5591c8963db4377025290c3b2d499bae6f2f898529a210eb0487e978f32447",
+        "ev1_532849f5e9496e6cacc6f630b8c0fb5ade9c65209bf9a595263500b301411239"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_4367051c418d8e7b3cadc46a008aaf23346319fa813d8169c815faf8ec4ecace",
+        "ev1_bb5591c8963db4377025290c3b2d499bae6f2f898529a210eb0487e978f32447",
+        "ev1_532849f5e9496e6cacc6f630b8c0fb5ade9c65209bf9a595263500b301411239",
+        "ev1_84a23bedf4a3ac476899b841c8c87d6c5ee951ad030d1368bcdafda4894fd7d3",
+        "ev1_f6484305fa90ac20adc48330ff3f10eab8d9deec48782a0672c2d36731c01057"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "current-bm25",
+      "category": "single-paper",
+      "first_rank": 3,
+      "groups": 1,
+      "id": "HX03",
+      "pack_groups": 1,
+      "packed_characters": 1121,
+      "packed_ids": [
+        "ev1_14d4840dfafeaa40fb08a71754051b46b8a1985a5dc453acb7b1f030447cb769",
+        "ev1_05c1aeb4305aad7efea624bb97d1fd3a657f7a30f7e3a4322ce0836be036fef0",
+        "ev1_9782ba340e9ff6ef653cce0e3530ea30052ed3928b62b61285ca88fdbaec071e"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_14d4840dfafeaa40fb08a71754051b46b8a1985a5dc453acb7b1f030447cb769",
+        "ev1_05c1aeb4305aad7efea624bb97d1fd3a657f7a30f7e3a4322ce0836be036fef0",
+        "ev1_9782ba340e9ff6ef653cce0e3530ea30052ed3928b62b61285ca88fdbaec071e",
+        "ev1_5cab0437cfd18c641346e33f2a4de60e777d69b5e26abaa07acb7e8a0e943872",
+        "ev1_ef87269795a9c0ae6d322dfaed0a45104895fe0b44691e6a1c0a979d09f686aa"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "single-paper",
+      "first_rank": null,
+      "groups": 1,
+      "id": "HX03",
+      "pack_groups": 0,
+      "packed_characters": 1340,
+      "packed_ids": [
+        "ev1_14d4840dfafeaa40fb08a71754051b46b8a1985a5dc453acb7b1f030447cb769",
+        "ev1_5cab0437cfd18c641346e33f2a4de60e777d69b5e26abaa07acb7e8a0e943872",
+        "ev1_05c1aeb4305aad7efea624bb97d1fd3a657f7a30f7e3a4322ce0836be036fef0"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_14d4840dfafeaa40fb08a71754051b46b8a1985a5dc453acb7b1f030447cb769",
+        "ev1_5cab0437cfd18c641346e33f2a4de60e777d69b5e26abaa07acb7e8a0e943872",
+        "ev1_05c1aeb4305aad7efea624bb97d1fd3a657f7a30f7e3a4322ce0836be036fef0",
+        "ev1_b327440d21a02b3dd1e7fe6fa58bcd0bf3e38e39491400bca713e1138a340d84",
+        "ev1_4f80a995a1bfb28faeceef5f2f843ccee2688e61749dc03e74204cd4320fe68b"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "single-paper",
+      "first_rank": 5,
+      "groups": 1,
+      "id": "HX03",
+      "pack_groups": 0,
+      "packed_characters": 1340,
+      "packed_ids": [
+        "ev1_14d4840dfafeaa40fb08a71754051b46b8a1985a5dc453acb7b1f030447cb769",
+        "ev1_05c1aeb4305aad7efea624bb97d1fd3a657f7a30f7e3a4322ce0836be036fef0",
+        "ev1_5cab0437cfd18c641346e33f2a4de60e777d69b5e26abaa07acb7e8a0e943872"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_14d4840dfafeaa40fb08a71754051b46b8a1985a5dc453acb7b1f030447cb769",
+        "ev1_05c1aeb4305aad7efea624bb97d1fd3a657f7a30f7e3a4322ce0836be036fef0",
+        "ev1_5cab0437cfd18c641346e33f2a4de60e777d69b5e26abaa07acb7e8a0e943872",
+        "ev1_ef87269795a9c0ae6d322dfaed0a45104895fe0b44691e6a1c0a979d09f686aa",
+        "ev1_9782ba340e9ff6ef653cce0e3530ea30052ed3928b62b61285ca88fdbaec071e"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "current-bm25",
+      "category": "single-paper",
+      "first_rank": null,
+      "groups": 1,
+      "id": "HX04",
+      "pack_groups": 0,
+      "packed_characters": 1013,
+      "packed_ids": [
+        "ev1_b327440d21a02b3dd1e7fe6fa58bcd0bf3e38e39491400bca713e1138a340d84",
+        "ev1_08cfd83c229373ae240fff9d35312e6737832566650bb91a9a9fdcf73bcc0548",
+        "ev1_05c1aeb4305aad7efea624bb97d1fd3a657f7a30f7e3a4322ce0836be036fef0"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_b327440d21a02b3dd1e7fe6fa58bcd0bf3e38e39491400bca713e1138a340d84",
+        "ev1_08cfd83c229373ae240fff9d35312e6737832566650bb91a9a9fdcf73bcc0548",
+        "ev1_05c1aeb4305aad7efea624bb97d1fd3a657f7a30f7e3a4322ce0836be036fef0",
+        "ev1_ef87269795a9c0ae6d322dfaed0a45104895fe0b44691e6a1c0a979d09f686aa",
+        "ev1_5c624cdb35e34421aed803a45eae47b75cececd71807dfe4e4cc02eda03cf714"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX04",
+      "pack_groups": 1,
+      "packed_characters": 929,
+      "packed_ids": [
+        "ev1_5cab0437cfd18c641346e33f2a4de60e777d69b5e26abaa07acb7e8a0e943872",
+        "ev1_9782ba340e9ff6ef653cce0e3530ea30052ed3928b62b61285ca88fdbaec071e",
+        "ev1_5c624cdb35e34421aed803a45eae47b75cececd71807dfe4e4cc02eda03cf714"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_5cab0437cfd18c641346e33f2a4de60e777d69b5e26abaa07acb7e8a0e943872",
+        "ev1_9782ba340e9ff6ef653cce0e3530ea30052ed3928b62b61285ca88fdbaec071e",
+        "ev1_5c624cdb35e34421aed803a45eae47b75cececd71807dfe4e4cc02eda03cf714",
+        "ev1_b327440d21a02b3dd1e7fe6fa58bcd0bf3e38e39491400bca713e1138a340d84",
+        "ev1_4f80a995a1bfb28faeceef5f2f843ccee2688e61749dc03e74204cd4320fe68b"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "single-paper",
+      "first_rank": 3,
+      "groups": 1,
+      "id": "HX04",
+      "pack_groups": 1,
+      "packed_characters": 855,
+      "packed_ids": [
+        "ev1_b327440d21a02b3dd1e7fe6fa58bcd0bf3e38e39491400bca713e1138a340d84",
+        "ev1_5c624cdb35e34421aed803a45eae47b75cececd71807dfe4e4cc02eda03cf714",
+        "ev1_5cab0437cfd18c641346e33f2a4de60e777d69b5e26abaa07acb7e8a0e943872"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_b327440d21a02b3dd1e7fe6fa58bcd0bf3e38e39491400bca713e1138a340d84",
+        "ev1_5c624cdb35e34421aed803a45eae47b75cececd71807dfe4e4cc02eda03cf714",
+        "ev1_5cab0437cfd18c641346e33f2a4de60e777d69b5e26abaa07acb7e8a0e943872",
+        "ev1_05c1aeb4305aad7efea624bb97d1fd3a657f7a30f7e3a4322ce0836be036fef0",
+        "ev1_ef87269795a9c0ae6d322dfaed0a45104895fe0b44691e6a1c0a979d09f686aa"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "current-bm25",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX05",
+      "pack_groups": 1,
+      "packed_characters": 1039,
+      "packed_ids": [
+        "ev1_245ac16642adfc4abdefb12351b1e97006b507ecfafe1e868d62c7b39045365e",
+        "ev1_6c6b711fc197c40b09e92830df43c9188ba15881f375a63206811a31400da17f",
+        "ev1_cd1e67eb9ecf61a3f66a1db6cfc6a49492081af3f5f3da1d71abf68cf3f19313"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_245ac16642adfc4abdefb12351b1e97006b507ecfafe1e868d62c7b39045365e",
+        "ev1_6c6b711fc197c40b09e92830df43c9188ba15881f375a63206811a31400da17f",
+        "ev1_cd1e67eb9ecf61a3f66a1db6cfc6a49492081af3f5f3da1d71abf68cf3f19313",
+        "ev1_11bd00b4a299f350d256e390c2d3d4377eb7eff3971494ef317e5da7ad974eb8",
+        "ev1_2a897abee5f75933f01939e96ebdc15dafb74ff130f894c35eeee3899acb60d1"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX05",
+      "pack_groups": 1,
+      "packed_characters": 1071,
+      "packed_ids": [
+        "ev1_245ac16642adfc4abdefb12351b1e97006b507ecfafe1e868d62c7b39045365e",
+        "ev1_ea3d08b23fda9e89a79a4b5ce7ae8ddd191863c06e6246682acbe5458cecc258",
+        "ev1_7b5bb8d81af76df0bff21dd08119372221bbfbc797fe39326a8b694ca0b631c5"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_245ac16642adfc4abdefb12351b1e97006b507ecfafe1e868d62c7b39045365e",
+        "ev1_ea3d08b23fda9e89a79a4b5ce7ae8ddd191863c06e6246682acbe5458cecc258",
+        "ev1_7b5bb8d81af76df0bff21dd08119372221bbfbc797fe39326a8b694ca0b631c5",
+        "ev1_7758ff4a7e0bc1217fb866bc7c3c301e3efa12cdc40afae339cc09b33070837d",
+        "ev1_a9070754d09735f538baa9cf389f18201e85937d1eb088b9854b3cbc66209448"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX05",
+      "pack_groups": 1,
+      "packed_characters": 1303,
+      "packed_ids": [
+        "ev1_245ac16642adfc4abdefb12351b1e97006b507ecfafe1e868d62c7b39045365e",
+        "ev1_6c6b711fc197c40b09e92830df43c9188ba15881f375a63206811a31400da17f",
+        "ev1_a9070754d09735f538baa9cf389f18201e85937d1eb088b9854b3cbc66209448"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_245ac16642adfc4abdefb12351b1e97006b507ecfafe1e868d62c7b39045365e",
+        "ev1_6c6b711fc197c40b09e92830df43c9188ba15881f375a63206811a31400da17f",
+        "ev1_a9070754d09735f538baa9cf389f18201e85937d1eb088b9854b3cbc66209448",
+        "ev1_2a897abee5f75933f01939e96ebdc15dafb74ff130f894c35eeee3899acb60d1",
+        "ev1_11bd00b4a299f350d256e390c2d3d4377eb7eff3971494ef317e5da7ad974eb8"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "current-bm25",
+      "category": "single-paper",
+      "first_rank": null,
+      "groups": 1,
+      "id": "HX06",
+      "pack_groups": 0,
+      "packed_characters": 1002,
+      "packed_ids": [
+        "ev1_c44629a207d0a424386f12898791377ec182414049781df2d9098fdfc713fca4",
+        "ev1_11bd00b4a299f350d256e390c2d3d4377eb7eff3971494ef317e5da7ad974eb8",
+        "ev1_567af89863e8c199fda2efd5d8214a1f1eb96972482b38b1fe573341686a93b8"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_c44629a207d0a424386f12898791377ec182414049781df2d9098fdfc713fca4",
+        "ev1_11bd00b4a299f350d256e390c2d3d4377eb7eff3971494ef317e5da7ad974eb8",
+        "ev1_567af89863e8c199fda2efd5d8214a1f1eb96972482b38b1fe573341686a93b8",
+        "ev1_b994b7f0593a2d95873594426dcaa9faacded807fc01522dc94c6bd6e860ca0f",
+        "ev1_245ac16642adfc4abdefb12351b1e97006b507ecfafe1e868d62c7b39045365e"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "single-paper",
+      "first_rank": null,
+      "groups": 1,
+      "id": "HX06",
+      "pack_groups": 0,
+      "packed_characters": 1191,
+      "packed_ids": [
+        "ev1_6c6b711fc197c40b09e92830df43c9188ba15881f375a63206811a31400da17f",
+        "ev1_245ac16642adfc4abdefb12351b1e97006b507ecfafe1e868d62c7b39045365e",
+        "ev1_04a2bca5258bdeb20ab709646b1e33af908d6d4294bba8b28628a8432ff3fe73"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_6c6b711fc197c40b09e92830df43c9188ba15881f375a63206811a31400da17f",
+        "ev1_245ac16642adfc4abdefb12351b1e97006b507ecfafe1e868d62c7b39045365e",
+        "ev1_04a2bca5258bdeb20ab709646b1e33af908d6d4294bba8b28628a8432ff3fe73",
+        "ev1_7758ff4a7e0bc1217fb866bc7c3c301e3efa12cdc40afae339cc09b33070837d",
+        "ev1_42f0f5f7ce05ef6ac9715a0de567bfa3dbbe63f2f47afdae5a9d39047c6ab8fb"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "single-paper",
+      "first_rank": null,
+      "groups": 1,
+      "id": "HX06",
+      "pack_groups": 0,
+      "packed_characters": 1202,
+      "packed_ids": [
+        "ev1_6c6b711fc197c40b09e92830df43c9188ba15881f375a63206811a31400da17f",
+        "ev1_245ac16642adfc4abdefb12351b1e97006b507ecfafe1e868d62c7b39045365e",
+        "ev1_11bd00b4a299f350d256e390c2d3d4377eb7eff3971494ef317e5da7ad974eb8"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_6c6b711fc197c40b09e92830df43c9188ba15881f375a63206811a31400da17f",
+        "ev1_245ac16642adfc4abdefb12351b1e97006b507ecfafe1e868d62c7b39045365e",
+        "ev1_11bd00b4a299f350d256e390c2d3d4377eb7eff3971494ef317e5da7ad974eb8",
+        "ev1_04a2bca5258bdeb20ab709646b1e33af908d6d4294bba8b28628a8432ff3fe73",
+        "ev1_7758ff4a7e0bc1217fb866bc7c3c301e3efa12cdc40afae339cc09b33070837d"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "current-bm25",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX07",
+      "pack_groups": 1,
+      "packed_characters": 1202,
+      "packed_ids": [
+        "ev1_cf76827431d04942ea6f3d00b7c3ad85f08f9bfdec2cadf8298ba96a992b21ea",
+        "ev1_2a93e8bcfc95287c7a8b0c8542eeb3a564aa3d3a917192d13d8f7b8d4ef0c58f",
+        "ev1_9eee29d4137ade4c58927960e45c6a95aa84fcb6f8d9cfebe0bcec5ec4189e10"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_cf76827431d04942ea6f3d00b7c3ad85f08f9bfdec2cadf8298ba96a992b21ea",
+        "ev1_2a93e8bcfc95287c7a8b0c8542eeb3a564aa3d3a917192d13d8f7b8d4ef0c58f",
+        "ev1_9eee29d4137ade4c58927960e45c6a95aa84fcb6f8d9cfebe0bcec5ec4189e10",
+        "ev1_8482f964a04298fcb4609c13b14e7cf5a447a1b63eaf2092b3aebb2ac4551d58",
+        "ev1_5da4617375fdefdc57abec39e5d59014f280f272ca1958ddbad51acbda0e4f7c"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "single-paper",
+      "first_rank": 2,
+      "groups": 1,
+      "id": "HX07",
+      "pack_groups": 1,
+      "packed_characters": 974,
+      "packed_ids": [
+        "ev1_473112fb1a194e98fb4e56843dd70a272a184bca2219bf521441c0a68a9b190f",
+        "ev1_cf76827431d04942ea6f3d00b7c3ad85f08f9bfdec2cadf8298ba96a992b21ea",
+        "ev1_6540092c88ea12ee711ea65779583d82b9d70d3d51939b0eda2370bfb2434416"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_473112fb1a194e98fb4e56843dd70a272a184bca2219bf521441c0a68a9b190f",
+        "ev1_cf76827431d04942ea6f3d00b7c3ad85f08f9bfdec2cadf8298ba96a992b21ea",
+        "ev1_6540092c88ea12ee711ea65779583d82b9d70d3d51939b0eda2370bfb2434416",
+        "ev1_2a93e8bcfc95287c7a8b0c8542eeb3a564aa3d3a917192d13d8f7b8d4ef0c58f",
+        "ev1_211b02d51e6e6846de26ee86d971e2ed08f1d308f69d2e406eac129f252ed0b4"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX07",
+      "pack_groups": 1,
+      "packed_characters": 1016,
+      "packed_ids": [
+        "ev1_cf76827431d04942ea6f3d00b7c3ad85f08f9bfdec2cadf8298ba96a992b21ea",
+        "ev1_2a93e8bcfc95287c7a8b0c8542eeb3a564aa3d3a917192d13d8f7b8d4ef0c58f",
+        "ev1_473112fb1a194e98fb4e56843dd70a272a184bca2219bf521441c0a68a9b190f"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_cf76827431d04942ea6f3d00b7c3ad85f08f9bfdec2cadf8298ba96a992b21ea",
+        "ev1_2a93e8bcfc95287c7a8b0c8542eeb3a564aa3d3a917192d13d8f7b8d4ef0c58f",
+        "ev1_473112fb1a194e98fb4e56843dd70a272a184bca2219bf521441c0a68a9b190f",
+        "ev1_13122d6ded47617530074954f4c653eb2f342e1fd1f9f2b9232d66f9edef1f0a",
+        "ev1_1175208c396d4e3d5b6a4fc21009d8472f6bebf9f1bb9eb44088af0ea034b7de"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "current-bm25",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX08",
+      "pack_groups": 1,
+      "packed_characters": 1065,
+      "packed_ids": [
+        "ev1_8482f964a04298fcb4609c13b14e7cf5a447a1b63eaf2092b3aebb2ac4551d58",
+        "ev1_48e09dfc3377b8b9db69a69b1ca2a458097374ea24298b85900d00f1394edcf6",
+        "ev1_3a2cfc72e93b3eb14bf4f075e79a6556894b1ace3955652effb93cda62c5625d"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_8482f964a04298fcb4609c13b14e7cf5a447a1b63eaf2092b3aebb2ac4551d58",
+        "ev1_48e09dfc3377b8b9db69a69b1ca2a458097374ea24298b85900d00f1394edcf6",
+        "ev1_3a2cfc72e93b3eb14bf4f075e79a6556894b1ace3955652effb93cda62c5625d",
+        "ev1_9cdd01ed9922d60953b6e0d1641fc3b9e2707f2a0202f9a4ce4d9f69e7323151",
+        "ev1_14d4840dfafeaa40fb08a71754051b46b8a1985a5dc453acb7b1f030447cb769"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX08",
+      "pack_groups": 1,
+      "packed_characters": 961,
+      "packed_ids": [
+        "ev1_8482f964a04298fcb4609c13b14e7cf5a447a1b63eaf2092b3aebb2ac4551d58",
+        "ev1_48e09dfc3377b8b9db69a69b1ca2a458097374ea24298b85900d00f1394edcf6",
+        "ev1_6521c0e648e005b74260e3bd4a682ada80ae5cd2885a57d45843db9b3e8b12b8"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_8482f964a04298fcb4609c13b14e7cf5a447a1b63eaf2092b3aebb2ac4551d58",
+        "ev1_48e09dfc3377b8b9db69a69b1ca2a458097374ea24298b85900d00f1394edcf6",
+        "ev1_6521c0e648e005b74260e3bd4a682ada80ae5cd2885a57d45843db9b3e8b12b8",
+        "ev1_ade50aad3ffc93406d5d7d0fc8c775dabd44892dae7931a77b918c366818c2cf",
+        "ev1_3a2cfc72e93b3eb14bf4f075e79a6556894b1ace3955652effb93cda62c5625d"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX08",
+      "pack_groups": 1,
+      "packed_characters": 1065,
+      "packed_ids": [
+        "ev1_8482f964a04298fcb4609c13b14e7cf5a447a1b63eaf2092b3aebb2ac4551d58",
+        "ev1_48e09dfc3377b8b9db69a69b1ca2a458097374ea24298b85900d00f1394edcf6",
+        "ev1_3a2cfc72e93b3eb14bf4f075e79a6556894b1ace3955652effb93cda62c5625d"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_8482f964a04298fcb4609c13b14e7cf5a447a1b63eaf2092b3aebb2ac4551d58",
+        "ev1_48e09dfc3377b8b9db69a69b1ca2a458097374ea24298b85900d00f1394edcf6",
+        "ev1_3a2cfc72e93b3eb14bf4f075e79a6556894b1ace3955652effb93cda62c5625d",
+        "ev1_9cdd01ed9922d60953b6e0d1641fc3b9e2707f2a0202f9a4ce4d9f69e7323151",
+        "ev1_14d4840dfafeaa40fb08a71754051b46b8a1985a5dc453acb7b1f030447cb769"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "current-bm25",
+      "category": "single-paper",
+      "first_rank": 4,
+      "groups": 1,
+      "id": "HX09",
+      "pack_groups": 0,
+      "packed_characters": 805,
+      "packed_ids": [
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d",
+        "ev1_7c6bbce314fbab0747fd81d7538bcf755258d08930b0fa5e79cc29eae4167c54",
+        "ev1_b327440d21a02b3dd1e7fe6fa58bcd0bf3e38e39491400bca713e1138a340d84"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d",
+        "ev1_7c6bbce314fbab0747fd81d7538bcf755258d08930b0fa5e79cc29eae4167c54",
+        "ev1_b327440d21a02b3dd1e7fe6fa58bcd0bf3e38e39491400bca713e1138a340d84",
+        "ev1_d5889c487bc50857db33b3028716c249c35625ee516b97fecafd6f33387b735f",
+        "ev1_6c6b711fc197c40b09e92830df43c9188ba15881f375a63206811a31400da17f"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "single-paper",
+      "first_rank": null,
+      "groups": 1,
+      "id": "HX09",
+      "pack_groups": 0,
+      "packed_characters": 792,
+      "packed_ids": [
+        "ev1_3927362cd61c5f3fa582280cbe2e033d888211361419cc4dec4cbe0fc1a477ce",
+        "ev1_aa4c8da7814324e04f9252972f2326298793f20b7f556d1f22731328035ec29f",
+        "ev1_456ba8874f50cfd69ce047a869f4d7f88929cea61e238bd2b6e334f096795dfb"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_3927362cd61c5f3fa582280cbe2e033d888211361419cc4dec4cbe0fc1a477ce",
+        "ev1_aa4c8da7814324e04f9252972f2326298793f20b7f556d1f22731328035ec29f",
+        "ev1_456ba8874f50cfd69ce047a869f4d7f88929cea61e238bd2b6e334f096795dfb",
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d",
+        "ev1_3a911e6550154c2ea497839a32e4bd92b6442e04a200d526fde0a4b115929a35"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "single-paper",
+      "first_rank": 3,
+      "groups": 1,
+      "id": "HX09",
+      "pack_groups": 1,
+      "packed_characters": 714,
+      "packed_ids": [
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d",
+        "ev1_3927362cd61c5f3fa582280cbe2e033d888211361419cc4dec4cbe0fc1a477ce",
+        "ev1_d5889c487bc50857db33b3028716c249c35625ee516b97fecafd6f33387b735f"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d",
+        "ev1_3927362cd61c5f3fa582280cbe2e033d888211361419cc4dec4cbe0fc1a477ce",
+        "ev1_d5889c487bc50857db33b3028716c249c35625ee516b97fecafd6f33387b735f",
+        "ev1_456ba8874f50cfd69ce047a869f4d7f88929cea61e238bd2b6e334f096795dfb",
+        "ev1_2a93e8bcfc95287c7a8b0c8542eeb3a564aa3d3a917192d13d8f7b8d4ef0c58f"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "current-bm25",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX10",
+      "pack_groups": 1,
+      "packed_characters": 789,
+      "packed_ids": [
+        "ev1_456ba8874f50cfd69ce047a869f4d7f88929cea61e238bd2b6e334f096795dfb",
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d",
+        "ev1_2fa6890771d84b5c4e3e42508b1b884f919665c4c3d4140403945b318ae085cf"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_456ba8874f50cfd69ce047a869f4d7f88929cea61e238bd2b6e334f096795dfb",
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d",
+        "ev1_2fa6890771d84b5c4e3e42508b1b884f919665c4c3d4140403945b318ae085cf",
+        "ev1_0437814b176627b41424b4523abed5a75fb3bec7914e3eafe27598e4da989877",
+        "ev1_4afc680f42739dde89844c1c562de2f751ca80d9de76b7ea7b5ab5c84dd80ee3"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX10",
+      "pack_groups": 1,
+      "packed_characters": 900,
+      "packed_ids": [
+        "ev1_456ba8874f50cfd69ce047a869f4d7f88929cea61e238bd2b6e334f096795dfb",
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d",
+        "ev1_ea30c3e9e5eb04acfc89574ce8bf29ca1314629e251a15beaf00c750a1feae84"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_456ba8874f50cfd69ce047a869f4d7f88929cea61e238bd2b6e334f096795dfb",
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d",
+        "ev1_ea30c3e9e5eb04acfc89574ce8bf29ca1314629e251a15beaf00c750a1feae84",
+        "ev1_2fa6890771d84b5c4e3e42508b1b884f919665c4c3d4140403945b318ae085cf",
+        "ev1_aa4c8da7814324e04f9252972f2326298793f20b7f556d1f22731328035ec29f"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX10",
+      "pack_groups": 1,
+      "packed_characters": 789,
+      "packed_ids": [
+        "ev1_456ba8874f50cfd69ce047a869f4d7f88929cea61e238bd2b6e334f096795dfb",
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d",
+        "ev1_2fa6890771d84b5c4e3e42508b1b884f919665c4c3d4140403945b318ae085cf"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_456ba8874f50cfd69ce047a869f4d7f88929cea61e238bd2b6e334f096795dfb",
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d",
+        "ev1_2fa6890771d84b5c4e3e42508b1b884f919665c4c3d4140403945b318ae085cf",
+        "ev1_0437814b176627b41424b4523abed5a75fb3bec7914e3eafe27598e4da989877",
+        "ev1_ea30c3e9e5eb04acfc89574ce8bf29ca1314629e251a15beaf00c750a1feae84"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "current-bm25",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX11",
+      "pack_groups": 1,
+      "packed_characters": 466,
+      "packed_ids": [
+        "ev1_d8e3e3a61b493f962da4e7c978a9fa12cbc48b937578f28b97db5ffbeeb5e370",
+        "ev1_02c859e5601239221f9098a6e185622e9ae56b951a04581e4b91e92efb2f2387",
+        "ev1_e4cd513813cfbf15987f4a6b2bc348fa116cc0ad28d6fbf33e1948730fe981d2"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_d8e3e3a61b493f962da4e7c978a9fa12cbc48b937578f28b97db5ffbeeb5e370",
+        "ev1_02c859e5601239221f9098a6e185622e9ae56b951a04581e4b91e92efb2f2387",
+        "ev1_e4cd513813cfbf15987f4a6b2bc348fa116cc0ad28d6fbf33e1948730fe981d2",
+        "ev1_c3ceb78d75169ac6ec750ff8167087f9fe6fdc2c194c749d8162ecf0727c9386",
+        "ev1_7b2a833565102b6e82d323c906f71bc67ce8a7766b533cb455208efe1efbe06c"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX11",
+      "pack_groups": 1,
+      "packed_characters": 471,
+      "packed_ids": [
+        "ev1_d8e3e3a61b493f962da4e7c978a9fa12cbc48b937578f28b97db5ffbeeb5e370",
+        "ev1_ff65409c10b453fd8dbbe0b2a953505e7b377b939cbd8325535b0753ee11da19",
+        "ev1_7b2a833565102b6e82d323c906f71bc67ce8a7766b533cb455208efe1efbe06c"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_d8e3e3a61b493f962da4e7c978a9fa12cbc48b937578f28b97db5ffbeeb5e370",
+        "ev1_ff65409c10b453fd8dbbe0b2a953505e7b377b939cbd8325535b0753ee11da19",
+        "ev1_7b2a833565102b6e82d323c906f71bc67ce8a7766b533cb455208efe1efbe06c",
+        "ev1_c6be093127e859fd289f11ecfe7f47eb537b597281acad1b6a326e16fa51cba7",
+        "ev1_02c859e5601239221f9098a6e185622e9ae56b951a04581e4b91e92efb2f2387"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX11",
+      "pack_groups": 1,
+      "packed_characters": 519,
+      "packed_ids": [
+        "ev1_d8e3e3a61b493f962da4e7c978a9fa12cbc48b937578f28b97db5ffbeeb5e370",
+        "ev1_02c859e5601239221f9098a6e185622e9ae56b951a04581e4b91e92efb2f2387",
+        "ev1_7b2a833565102b6e82d323c906f71bc67ce8a7766b533cb455208efe1efbe06c"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_d8e3e3a61b493f962da4e7c978a9fa12cbc48b937578f28b97db5ffbeeb5e370",
+        "ev1_02c859e5601239221f9098a6e185622e9ae56b951a04581e4b91e92efb2f2387",
+        "ev1_7b2a833565102b6e82d323c906f71bc67ce8a7766b533cb455208efe1efbe06c",
+        "ev1_a8079d88f7c25d1ca09c3cfd077cb85c9f61550d70ec76d4c896b409551600e4",
+        "ev1_e4cd513813cfbf15987f4a6b2bc348fa116cc0ad28d6fbf33e1948730fe981d2"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "current-bm25",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX12",
+      "pack_groups": 1,
+      "packed_characters": 669,
+      "packed_ids": [
+        "ev1_f8e2c608a67644497b066245645cd95c46bd799f4c03fc59898aeb02190739af",
+        "ev1_ae09e57a68336fb60592b396c6cedfcd64c462f4b1d36bbb093ef18ead3d6e5a",
+        "ev1_4628ff33f6802cc8cb0e86387db7b470ba8697dda16372780cb9147bc07231da"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_f8e2c608a67644497b066245645cd95c46bd799f4c03fc59898aeb02190739af",
+        "ev1_ae09e57a68336fb60592b396c6cedfcd64c462f4b1d36bbb093ef18ead3d6e5a",
+        "ev1_4628ff33f6802cc8cb0e86387db7b470ba8697dda16372780cb9147bc07231da",
+        "ev1_95e05f94612b297bf1cd45c502cc734dabfc0fbbcd2e6b43f2314b2adc412642",
+        "ev1_9eee29d4137ade4c58927960e45c6a95aa84fcb6f8d9cfebe0bcec5ec4189e10"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX12",
+      "pack_groups": 1,
+      "packed_characters": 648,
+      "packed_ids": [
+        "ev1_f8e2c608a67644497b066245645cd95c46bd799f4c03fc59898aeb02190739af",
+        "ev1_e051a248f912406a5c0fdc0fdd5da78b14d17668e1a2c3e00269741342ea5fbb",
+        "ev1_5d3aaa46b86da5f898df9e15dbda2c1e6035375937cd06fce0b3f1cc16090c0a"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_f8e2c608a67644497b066245645cd95c46bd799f4c03fc59898aeb02190739af",
+        "ev1_e051a248f912406a5c0fdc0fdd5da78b14d17668e1a2c3e00269741342ea5fbb",
+        "ev1_5d3aaa46b86da5f898df9e15dbda2c1e6035375937cd06fce0b3f1cc16090c0a",
+        "ev1_c3ceb78d75169ac6ec750ff8167087f9fe6fdc2c194c749d8162ecf0727c9386",
+        "ev1_5e07922f9c9d4f97d573bdfdf4e503ea3e29253959ec4572e78113cce5c3bbca"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "single-paper",
+      "first_rank": 1,
+      "groups": 1,
+      "id": "HX12",
+      "pack_groups": 1,
+      "packed_characters": 453,
+      "packed_ids": [
+        "ev1_f8e2c608a67644497b066245645cd95c46bd799f4c03fc59898aeb02190739af",
+        "ev1_5d3aaa46b86da5f898df9e15dbda2c1e6035375937cd06fce0b3f1cc16090c0a",
+        "ev1_95e05f94612b297bf1cd45c502cc734dabfc0fbbcd2e6b43f2314b2adc412642"
+      ],
+      "pool_groups": 1,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_f8e2c608a67644497b066245645cd95c46bd799f4c03fc59898aeb02190739af",
+        "ev1_5d3aaa46b86da5f898df9e15dbda2c1e6035375937cd06fce0b3f1cc16090c0a",
+        "ev1_95e05f94612b297bf1cd45c502cc734dabfc0fbbcd2e6b43f2314b2adc412642",
+        "ev1_5e07922f9c9d4f97d573bdfdf4e503ea3e29253959ec4572e78113cce5c3bbca",
+        "ev1_c3ceb78d75169ac6ec750ff8167087f9fe6fdc2c194c749d8162ecf0727c9386"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "current-bm25",
+      "category": "cross-paper",
+      "first_rank": 1,
+      "groups": 2,
+      "id": "HX13",
+      "pack_groups": 2,
+      "packed_characters": 832,
+      "packed_ids": [
+        "ev1_4ba2ea4adf47da2ab4442b1b4b70904a3c9589d6cb712608522bbd7f97d69783",
+        "ev1_c1140a403a33ac273c0a6fa03518afa675ba6b676192bf22621de19388e0b31c",
+        "ev1_c972901386c812d559510c2eb0ed5122ac933a032275d603a72b27fa632466e7"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_4ba2ea4adf47da2ab4442b1b4b70904a3c9589d6cb712608522bbd7f97d69783",
+        "ev1_c1140a403a33ac273c0a6fa03518afa675ba6b676192bf22621de19388e0b31c",
+        "ev1_c972901386c812d559510c2eb0ed5122ac933a032275d603a72b27fa632466e7",
+        "ev1_473112fb1a194e98fb4e56843dd70a272a184bca2219bf521441c0a68a9b190f",
+        "ev1_0bf81dd7efe97269333ff0c4e4a7bcc228e4a57b8db4dd2e53aecfa3f6172055"
+      ],
+      "top5_groups": 2
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "cross-paper",
+      "first_rank": null,
+      "groups": 2,
+      "id": "HX13",
+      "pack_groups": 0,
+      "packed_characters": 1263,
+      "packed_ids": [
+        "ev1_b9b0b2171c24f23e4e0b088a9575517c0f3ab034498c42d1738ff1b269a348d8",
+        "ev1_caaf0ced22b14ff67eafe2aad98a63eee6d7a98d9f2a1168b9e3a785c881edbb",
+        "ev1_564001c3a09986aa433eb73c24d40e4c6aff804a9b5dffc31120e77daf69a291"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_b9b0b2171c24f23e4e0b088a9575517c0f3ab034498c42d1738ff1b269a348d8",
+        "ev1_caaf0ced22b14ff67eafe2aad98a63eee6d7a98d9f2a1168b9e3a785c881edbb",
+        "ev1_564001c3a09986aa433eb73c24d40e4c6aff804a9b5dffc31120e77daf69a291",
+        "ev1_50cf1756f4e3dae8d930b7280dc088f2cb19bc9f85da6245f5a60c6f8eb9b757",
+        "ev1_ea0b42936c2d16228a1ee276316fc497102b3425ee0c5d6228d5a16d67759cb9"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "cross-paper",
+      "first_rank": 3,
+      "groups": 2,
+      "id": "HX13",
+      "pack_groups": 1,
+      "packed_characters": 844,
+      "packed_ids": [
+        "ev1_6147236d71220c466a8c913f9d85aaad7b1033730ddd67c6699816063c5f75ff",
+        "ev1_473112fb1a194e98fb4e56843dd70a272a184bca2219bf521441c0a68a9b190f",
+        "ev1_4ba2ea4adf47da2ab4442b1b4b70904a3c9589d6cb712608522bbd7f97d69783"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_6147236d71220c466a8c913f9d85aaad7b1033730ddd67c6699816063c5f75ff",
+        "ev1_473112fb1a194e98fb4e56843dd70a272a184bca2219bf521441c0a68a9b190f",
+        "ev1_4ba2ea4adf47da2ab4442b1b4b70904a3c9589d6cb712608522bbd7f97d69783",
+        "ev1_c1140a403a33ac273c0a6fa03518afa675ba6b676192bf22621de19388e0b31c",
+        "ev1_ff95b683d277e59a8935607b77e61a20bf8571837842ba1123e0d14cb37c9dd0"
+      ],
+      "top5_groups": 2
+    },
+    {
+      "arm": "current-bm25",
+      "category": "cross-paper",
+      "first_rank": 5,
+      "groups": 2,
+      "id": "HX14",
+      "pack_groups": 0,
+      "packed_characters": 827,
+      "packed_ids": [
+        "ev1_c58117c7bbb5fe4ae990cea3dbda486857be5027b08d57ffb76451ed578bce8b",
+        "ev1_479f90d2df9104b5b2d675cdf8ca01ca19c58f2acffd1fe6a5322278be60ed82",
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_c58117c7bbb5fe4ae990cea3dbda486857be5027b08d57ffb76451ed578bce8b",
+        "ev1_479f90d2df9104b5b2d675cdf8ca01ca19c58f2acffd1fe6a5322278be60ed82",
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d",
+        "ev1_ff95b683d277e59a8935607b77e61a20bf8571837842ba1123e0d14cb37c9dd0",
+        "ev1_4372b9b222b9b17534075204ab39b0627e803d6353f3449e7b2adc68296ce83f"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "cross-paper",
+      "first_rank": 2,
+      "groups": 2,
+      "id": "HX14",
+      "pack_groups": 1,
+      "packed_characters": 801,
+      "packed_ids": [
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d",
+        "ev1_4372b9b222b9b17534075204ab39b0627e803d6353f3449e7b2adc68296ce83f",
+        "ev1_456ba8874f50cfd69ce047a869f4d7f88929cea61e238bd2b6e334f096795dfb"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d",
+        "ev1_4372b9b222b9b17534075204ab39b0627e803d6353f3449e7b2adc68296ce83f",
+        "ev1_456ba8874f50cfd69ce047a869f4d7f88929cea61e238bd2b6e334f096795dfb",
+        "ev1_ea30c3e9e5eb04acfc89574ce8bf29ca1314629e251a15beaf00c750a1feae84",
+        "ev1_aa4c8da7814324e04f9252972f2326298793f20b7f556d1f22731328035ec29f"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "cross-paper",
+      "first_rank": 2,
+      "groups": 2,
+      "id": "HX14",
+      "pack_groups": 1,
+      "packed_characters": 844,
+      "packed_ids": [
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d",
+        "ev1_4372b9b222b9b17534075204ab39b0627e803d6353f3449e7b2adc68296ce83f",
+        "ev1_ff95b683d277e59a8935607b77e61a20bf8571837842ba1123e0d14cb37c9dd0"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d",
+        "ev1_4372b9b222b9b17534075204ab39b0627e803d6353f3449e7b2adc68296ce83f",
+        "ev1_ff95b683d277e59a8935607b77e61a20bf8571837842ba1123e0d14cb37c9dd0",
+        "ev1_456ba8874f50cfd69ce047a869f4d7f88929cea61e238bd2b6e334f096795dfb",
+        "ev1_5da4617375fdefdc57abec39e5d59014f280f272ca1958ddbad51acbda0e4f7c"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "current-bm25",
+      "category": "cross-paper",
+      "first_rank": null,
+      "groups": 2,
+      "id": "HX15",
+      "pack_groups": 0,
+      "packed_characters": 882,
+      "packed_ids": [
+        "ev1_9782ba340e9ff6ef653cce0e3530ea30052ed3928b62b61285ca88fdbaec071e",
+        "ev1_1ac396cce35f92c094fe857f25289141eeac9e38b684a948f49422f638bc63c6",
+        "ev1_08cfd83c229373ae240fff9d35312e6737832566650bb91a9a9fdcf73bcc0548"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_9782ba340e9ff6ef653cce0e3530ea30052ed3928b62b61285ca88fdbaec071e",
+        "ev1_1ac396cce35f92c094fe857f25289141eeac9e38b684a948f49422f638bc63c6",
+        "ev1_08cfd83c229373ae240fff9d35312e6737832566650bb91a9a9fdcf73bcc0548",
+        "ev1_5e07922f9c9d4f97d573bdfdf4e503ea3e29253959ec4572e78113cce5c3bbca",
+        "ev1_b327440d21a02b3dd1e7fe6fa58bcd0bf3e38e39491400bca713e1138a340d84"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "cross-paper",
+      "first_rank": 1,
+      "groups": 2,
+      "id": "HX15",
+      "pack_groups": 1,
+      "packed_characters": 1165,
+      "packed_ids": [
+        "ev1_5c624cdb35e34421aed803a45eae47b75cececd71807dfe4e4cc02eda03cf714",
+        "ev1_14c412d417b85c9422b638a7e50edd1a5148488e1eabd318483dd333104323e3",
+        "ev1_ef87269795a9c0ae6d322dfaed0a45104895fe0b44691e6a1c0a979d09f686aa"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_5c624cdb35e34421aed803a45eae47b75cececd71807dfe4e4cc02eda03cf714",
+        "ev1_14c412d417b85c9422b638a7e50edd1a5148488e1eabd318483dd333104323e3",
+        "ev1_ef87269795a9c0ae6d322dfaed0a45104895fe0b44691e6a1c0a979d09f686aa",
+        "ev1_b327440d21a02b3dd1e7fe6fa58bcd0bf3e38e39491400bca713e1138a340d84",
+        "ev1_05c1aeb4305aad7efea624bb97d1fd3a657f7a30f7e3a4322ce0836be036fef0"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "cross-paper",
+      "first_rank": 5,
+      "groups": 2,
+      "id": "HX15",
+      "pack_groups": 0,
+      "packed_characters": 613,
+      "packed_ids": [
+        "ev1_b327440d21a02b3dd1e7fe6fa58bcd0bf3e38e39491400bca713e1138a340d84",
+        "ev1_9782ba340e9ff6ef653cce0e3530ea30052ed3928b62b61285ca88fdbaec071e",
+        "ev1_1ac396cce35f92c094fe857f25289141eeac9e38b684a948f49422f638bc63c6"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_b327440d21a02b3dd1e7fe6fa58bcd0bf3e38e39491400bca713e1138a340d84",
+        "ev1_9782ba340e9ff6ef653cce0e3530ea30052ed3928b62b61285ca88fdbaec071e",
+        "ev1_1ac396cce35f92c094fe857f25289141eeac9e38b684a948f49422f638bc63c6",
+        "ev1_08cfd83c229373ae240fff9d35312e6737832566650bb91a9a9fdcf73bcc0548",
+        "ev1_5c624cdb35e34421aed803a45eae47b75cececd71807dfe4e4cc02eda03cf714"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "current-bm25",
+      "category": "cross-paper",
+      "first_rank": 2,
+      "groups": 2,
+      "id": "HX16",
+      "pack_groups": 1,
+      "packed_characters": 1344,
+      "packed_ids": [
+        "ev1_14c412d417b85c9422b638a7e50edd1a5148488e1eabd318483dd333104323e3",
+        "ev1_84a23bedf4a3ac476899b841c8c87d6c5ee951ad030d1368bcdafda4894fd7d3",
+        "ev1_14d4840dfafeaa40fb08a71754051b46b8a1985a5dc453acb7b1f030447cb769"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": false,
+      "ranked_ids": [
+        "ev1_14c412d417b85c9422b638a7e50edd1a5148488e1eabd318483dd333104323e3",
+        "ev1_84a23bedf4a3ac476899b841c8c87d6c5ee951ad030d1368bcdafda4894fd7d3",
+        "ev1_14d4840dfafeaa40fb08a71754051b46b8a1985a5dc453acb7b1f030447cb769",
+        "ev1_564001c3a09986aa433eb73c24d40e4c6aff804a9b5dffc31120e77daf69a291",
+        "ev1_ef87269795a9c0ae6d322dfaed0a45104895fe0b44691e6a1c0a979d09f686aa"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "cross-paper",
+      "first_rank": 4,
+      "groups": 2,
+      "id": "HX16",
+      "pack_groups": 0,
+      "packed_characters": 1099,
+      "packed_ids": [
+        "ev1_ea0b42936c2d16228a1ee276316fc497102b3425ee0c5d6228d5a16d67759cb9",
+        "ev1_ce048b09c6973b7360b280e723f7871c2873b46b29f843ddbadb122f80adbe10",
+        "ev1_6147236d71220c466a8c913f9d85aaad7b1033730ddd67c6699816063c5f75ff"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": false,
+      "ranked_ids": [
+        "ev1_ea0b42936c2d16228a1ee276316fc497102b3425ee0c5d6228d5a16d67759cb9",
+        "ev1_ce048b09c6973b7360b280e723f7871c2873b46b29f843ddbadb122f80adbe10",
+        "ev1_6147236d71220c466a8c913f9d85aaad7b1033730ddd67c6699816063c5f75ff",
+        "ev1_84a23bedf4a3ac476899b841c8c87d6c5ee951ad030d1368bcdafda4894fd7d3",
+        "ev1_65b8bf77cac257ccbdfe0eab582633264ddd9c0d396d53828707f782a7e3a547"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "cross-paper",
+      "first_rank": 1,
+      "groups": 2,
+      "id": "HX16",
+      "pack_groups": 1,
+      "packed_characters": 1264,
+      "packed_ids": [
+        "ev1_84a23bedf4a3ac476899b841c8c87d6c5ee951ad030d1368bcdafda4894fd7d3",
+        "ev1_564001c3a09986aa433eb73c24d40e4c6aff804a9b5dffc31120e77daf69a291",
+        "ev1_14c412d417b85c9422b638a7e50edd1a5148488e1eabd318483dd333104323e3"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": false,
+      "ranked_ids": [
+        "ev1_84a23bedf4a3ac476899b841c8c87d6c5ee951ad030d1368bcdafda4894fd7d3",
+        "ev1_564001c3a09986aa433eb73c24d40e4c6aff804a9b5dffc31120e77daf69a291",
+        "ev1_14c412d417b85c9422b638a7e50edd1a5148488e1eabd318483dd333104323e3",
+        "ev1_ea0b42936c2d16228a1ee276316fc497102b3425ee0c5d6228d5a16d67759cb9",
+        "ev1_ef87269795a9c0ae6d322dfaed0a45104895fe0b44691e6a1c0a979d09f686aa"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "current-bm25",
+      "category": "cross-paper",
+      "first_rank": 1,
+      "groups": 2,
+      "id": "HX17",
+      "pack_groups": 1,
+      "packed_characters": 961,
+      "packed_ids": [
+        "ev1_f9677dad70ad500ca03709658fb633db0b69af3ff88c5b9d4f52aa4bd71da1f3",
+        "ev1_ea3d08b23fda9e89a79a4b5ce7ae8ddd191863c06e6246682acbe5458cecc258",
+        "ev1_42f0f5f7ce05ef6ac9715a0de567bfa3dbbe63f2f47afdae5a9d39047c6ab8fb"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": false,
+      "ranked_ids": [
+        "ev1_f9677dad70ad500ca03709658fb633db0b69af3ff88c5b9d4f52aa4bd71da1f3",
+        "ev1_ea3d08b23fda9e89a79a4b5ce7ae8ddd191863c06e6246682acbe5458cecc258",
+        "ev1_42f0f5f7ce05ef6ac9715a0de567bfa3dbbe63f2f47afdae5a9d39047c6ab8fb",
+        "ev1_75401ac742661f8f5c8d17562c004b4203bbc240a0c0aa58c9113632d98149bd",
+        "ev1_567af89863e8c199fda2efd5d8214a1f1eb96972482b38b1fe573341686a93b8"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "cross-paper",
+      "first_rank": 1,
+      "groups": 2,
+      "id": "HX17",
+      "pack_groups": 1,
+      "packed_characters": 994,
+      "packed_ids": [
+        "ev1_f9677dad70ad500ca03709658fb633db0b69af3ff88c5b9d4f52aa4bd71da1f3",
+        "ev1_9477c68aef966ede7f3caeeeb21a9180268fd5ac32c69ce84136eba780d6531c",
+        "ev1_ce2aff6dfc91683e171d3652b45d1bdf31bac98f5692c46b62d06f74518b0926"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": false,
+      "ranked_ids": [
+        "ev1_f9677dad70ad500ca03709658fb633db0b69af3ff88c5b9d4f52aa4bd71da1f3",
+        "ev1_9477c68aef966ede7f3caeeeb21a9180268fd5ac32c69ce84136eba780d6531c",
+        "ev1_ce2aff6dfc91683e171d3652b45d1bdf31bac98f5692c46b62d06f74518b0926",
+        "ev1_cf76827431d04942ea6f3d00b7c3ad85f08f9bfdec2cadf8298ba96a992b21ea",
+        "ev1_19f62a83548b80dafeb796d0412ccdc0b22eb10afb6a8cfcd871f72e0c8200e6"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "cross-paper",
+      "first_rank": 1,
+      "groups": 2,
+      "id": "HX17",
+      "pack_groups": 1,
+      "packed_characters": 837,
+      "packed_ids": [
+        "ev1_f9677dad70ad500ca03709658fb633db0b69af3ff88c5b9d4f52aa4bd71da1f3",
+        "ev1_cf76827431d04942ea6f3d00b7c3ad85f08f9bfdec2cadf8298ba96a992b21ea",
+        "ev1_13122d6ded47617530074954f4c653eb2f342e1fd1f9f2b9232d66f9edef1f0a"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": false,
+      "ranked_ids": [
+        "ev1_f9677dad70ad500ca03709658fb633db0b69af3ff88c5b9d4f52aa4bd71da1f3",
+        "ev1_cf76827431d04942ea6f3d00b7c3ad85f08f9bfdec2cadf8298ba96a992b21ea",
+        "ev1_13122d6ded47617530074954f4c653eb2f342e1fd1f9f2b9232d66f9edef1f0a",
+        "ev1_1637223cec8a8de232efc40ab8f1c431db3d2fa87932599e399bb79c53daa529",
+        "ev1_567af89863e8c199fda2efd5d8214a1f1eb96972482b38b1fe573341686a93b8"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "current-bm25",
+      "category": "cross-paper",
+      "first_rank": 1,
+      "groups": 2,
+      "id": "HX18",
+      "pack_groups": 1,
+      "packed_characters": 922,
+      "packed_ids": [
+        "ev1_b8647c4df1ace739d2f82d64554bf2fc127f258466bbbb2831de1ef09845bcfa",
+        "ev1_bb5591c8963db4377025290c3b2d499bae6f2f898529a210eb0487e978f32447",
+        "ev1_70b55bd60958559f294b176d921dd984c8854addd442c987b761f8041304d0a2"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_b8647c4df1ace739d2f82d64554bf2fc127f258466bbbb2831de1ef09845bcfa",
+        "ev1_bb5591c8963db4377025290c3b2d499bae6f2f898529a210eb0487e978f32447",
+        "ev1_70b55bd60958559f294b176d921dd984c8854addd442c987b761f8041304d0a2",
+        "ev1_5bb317b6c6737bdd92e48757a2788427ee7afc8d43ccaa43cc0e2b92cfd92481",
+        "ev1_19f62a83548b80dafeb796d0412ccdc0b22eb10afb6a8cfcd871f72e0c8200e6"
+      ],
+      "top5_groups": 2
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "cross-paper",
+      "first_rank": null,
+      "groups": 2,
+      "id": "HX18",
+      "pack_groups": 0,
+      "packed_characters": 822,
+      "packed_ids": [
+        "ev1_0d89c19b5f7da63089bec8702a9af824171b89093824d802fcc1d9fe7d73f27f",
+        "ev1_869ceb79a68eeb6415bda9a7e55603a4f20a9fee775e315f7f5aba8bc421ac83",
+        "ev1_a28d2c220ea3c556154a51fe7788fd3302139d4f2fb7e3e1200cad8984d85fc7"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_0d89c19b5f7da63089bec8702a9af824171b89093824d802fcc1d9fe7d73f27f",
+        "ev1_869ceb79a68eeb6415bda9a7e55603a4f20a9fee775e315f7f5aba8bc421ac83",
+        "ev1_a28d2c220ea3c556154a51fe7788fd3302139d4f2fb7e3e1200cad8984d85fc7",
+        "ev1_20588465264d6d436f51418f26650dadd32fff66f3470513e07889da73db40b5",
+        "ev1_ff95b683d277e59a8935607b77e61a20bf8571837842ba1123e0d14cb37c9dd0"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "cross-paper",
+      "first_rank": 1,
+      "groups": 2,
+      "id": "HX18",
+      "pack_groups": 1,
+      "packed_characters": 966,
+      "packed_ids": [
+        "ev1_b8647c4df1ace739d2f82d64554bf2fc127f258466bbbb2831de1ef09845bcfa",
+        "ev1_ba1259286f0c8ba52288cdf513d7e2de5e70c4d0ae3a0ee5d529c1286856b3d8",
+        "ev1_caaf0ced22b14ff67eafe2aad98a63eee6d7a98d9f2a1168b9e3a785c881edbb"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_b8647c4df1ace739d2f82d64554bf2fc127f258466bbbb2831de1ef09845bcfa",
+        "ev1_ba1259286f0c8ba52288cdf513d7e2de5e70c4d0ae3a0ee5d529c1286856b3d8",
+        "ev1_caaf0ced22b14ff67eafe2aad98a63eee6d7a98d9f2a1168b9e3a785c881edbb",
+        "ev1_bb5591c8963db4377025290c3b2d499bae6f2f898529a210eb0487e978f32447",
+        "ev1_19f62a83548b80dafeb796d0412ccdc0b22eb10afb6a8cfcd871f72e0c8200e6"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "current-bm25",
+      "category": "cross-paper",
+      "first_rank": 2,
+      "groups": 2,
+      "id": "HX19",
+      "pack_groups": 1,
+      "packed_characters": 923,
+      "packed_ids": [
+        "ev1_b994b7f0593a2d95873594426dcaa9faacded807fc01522dc94c6bd6e860ca0f",
+        "ev1_04a2bca5258bdeb20ab709646b1e33af908d6d4294bba8b28628a8432ff3fe73",
+        "ev1_c8b24b6d3fe54778941bfcbc8a1b290862c93ea1cbc4253e4d983f3dfd96dd6f"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": false,
+      "ranked_ids": [
+        "ev1_b994b7f0593a2d95873594426dcaa9faacded807fc01522dc94c6bd6e860ca0f",
+        "ev1_04a2bca5258bdeb20ab709646b1e33af908d6d4294bba8b28628a8432ff3fe73",
+        "ev1_c8b24b6d3fe54778941bfcbc8a1b290862c93ea1cbc4253e4d983f3dfd96dd6f",
+        "ev1_11bd00b4a299f350d256e390c2d3d4377eb7eff3971494ef317e5da7ad974eb8",
+        "ev1_6c6b711fc197c40b09e92830df43c9188ba15881f375a63206811a31400da17f"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "cross-paper",
+      "first_rank": 1,
+      "groups": 2,
+      "id": "HX19",
+      "pack_groups": 2,
+      "packed_characters": 949,
+      "packed_ids": [
+        "ev1_04a2bca5258bdeb20ab709646b1e33af908d6d4294bba8b28628a8432ff3fe73",
+        "ev1_456ba8874f50cfd69ce047a869f4d7f88929cea61e238bd2b6e334f096795dfb",
+        "ev1_ea30c3e9e5eb04acfc89574ce8bf29ca1314629e251a15beaf00c750a1feae84"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": false,
+      "ranked_ids": [
+        "ev1_04a2bca5258bdeb20ab709646b1e33af908d6d4294bba8b28628a8432ff3fe73",
+        "ev1_456ba8874f50cfd69ce047a869f4d7f88929cea61e238bd2b6e334f096795dfb",
+        "ev1_ea30c3e9e5eb04acfc89574ce8bf29ca1314629e251a15beaf00c750a1feae84",
+        "ev1_b994b7f0593a2d95873594426dcaa9faacded807fc01522dc94c6bd6e860ca0f",
+        "ev1_6c6b711fc197c40b09e92830df43c9188ba15881f375a63206811a31400da17f"
+      ],
+      "top5_groups": 2
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "cross-paper",
+      "first_rank": 1,
+      "groups": 2,
+      "id": "HX19",
+      "pack_groups": 1,
+      "packed_characters": 1096,
+      "packed_ids": [
+        "ev1_04a2bca5258bdeb20ab709646b1e33af908d6d4294bba8b28628a8432ff3fe73",
+        "ev1_b994b7f0593a2d95873594426dcaa9faacded807fc01522dc94c6bd6e860ca0f",
+        "ev1_6c6b711fc197c40b09e92830df43c9188ba15881f375a63206811a31400da17f"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": false,
+      "ranked_ids": [
+        "ev1_04a2bca5258bdeb20ab709646b1e33af908d6d4294bba8b28628a8432ff3fe73",
+        "ev1_b994b7f0593a2d95873594426dcaa9faacded807fc01522dc94c6bd6e860ca0f",
+        "ev1_6c6b711fc197c40b09e92830df43c9188ba15881f375a63206811a31400da17f",
+        "ev1_11bd00b4a299f350d256e390c2d3d4377eb7eff3971494ef317e5da7ad974eb8",
+        "ev1_456ba8874f50cfd69ce047a869f4d7f88929cea61e238bd2b6e334f096795dfb"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "current-bm25",
+      "category": "cross-paper",
+      "first_rank": null,
+      "groups": 2,
+      "id": "HX20",
+      "pack_groups": 0,
+      "packed_characters": 1213,
+      "packed_ids": [
+        "ev1_9477c68aef966ede7f3caeeeb21a9180268fd5ac32c69ce84136eba780d6531c",
+        "ev1_7c6bbce314fbab0747fd81d7538bcf755258d08930b0fa5e79cc29eae4167c54",
+        "ev1_11bd00b4a299f350d256e390c2d3d4377eb7eff3971494ef317e5da7ad974eb8"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": false,
+      "ranked_ids": [
+        "ev1_9477c68aef966ede7f3caeeeb21a9180268fd5ac32c69ce84136eba780d6531c",
+        "ev1_7c6bbce314fbab0747fd81d7538bcf755258d08930b0fa5e79cc29eae4167c54",
+        "ev1_11bd00b4a299f350d256e390c2d3d4377eb7eff3971494ef317e5da7ad974eb8",
+        "ev1_c972901386c812d559510c2eb0ed5122ac933a032275d603a72b27fa632466e7",
+        "ev1_df2ce31b354665bee84a0a04088fde15f96b8815c1403badd2aa9ab9aa2974b4"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "cross-paper",
+      "first_rank": 1,
+      "groups": 2,
+      "id": "HX20",
+      "pack_groups": 1,
+      "packed_characters": 506,
+      "packed_ids": [
+        "ev1_37db0e7fa0f8da2a9cf88f6beb53443b68c2bff8d4bf1f6b2b2d2705293c4aec",
+        "ev1_a8079d88f7c25d1ca09c3cfd077cb85c9f61550d70ec76d4c896b409551600e4",
+        "ev1_ff8ef5c7c4bc0e03cecacae52102306f2efe65f344f04f315ebae1882a05e5bb"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": false,
+      "ranked_ids": [
+        "ev1_37db0e7fa0f8da2a9cf88f6beb53443b68c2bff8d4bf1f6b2b2d2705293c4aec",
+        "ev1_a8079d88f7c25d1ca09c3cfd077cb85c9f61550d70ec76d4c896b409551600e4",
+        "ev1_ff8ef5c7c4bc0e03cecacae52102306f2efe65f344f04f315ebae1882a05e5bb",
+        "ev1_fe5e034bab0d203717a6539d3319a9e5b755087697d58d67461fc6f0a6d74353",
+        "ev1_c3ceb78d75169ac6ec750ff8167087f9fe6fdc2c194c749d8162ecf0727c9386"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "cross-paper",
+      "first_rank": 2,
+      "groups": 2,
+      "id": "HX20",
+      "pack_groups": 1,
+      "packed_characters": 982,
+      "packed_ids": [
+        "ev1_9477c68aef966ede7f3caeeeb21a9180268fd5ac32c69ce84136eba780d6531c",
+        "ev1_37db0e7fa0f8da2a9cf88f6beb53443b68c2bff8d4bf1f6b2b2d2705293c4aec",
+        "ev1_fe5e034bab0d203717a6539d3319a9e5b755087697d58d67461fc6f0a6d74353"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": false,
+      "ranked_ids": [
+        "ev1_9477c68aef966ede7f3caeeeb21a9180268fd5ac32c69ce84136eba780d6531c",
+        "ev1_37db0e7fa0f8da2a9cf88f6beb53443b68c2bff8d4bf1f6b2b2d2705293c4aec",
+        "ev1_fe5e034bab0d203717a6539d3319a9e5b755087697d58d67461fc6f0a6d74353",
+        "ev1_e051a248f912406a5c0fdc0fdd5da78b14d17668e1a2c3e00269741342ea5fbb",
+        "ev1_3d613ed8ca0c67b91cbfd505a68d88a59a5f8268756f50ed30b7d274d8f4eaa7"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "current-bm25",
+      "category": "cross-paper",
+      "first_rank": null,
+      "groups": 2,
+      "id": "HX21",
+      "pack_groups": 0,
+      "packed_characters": 1346,
+      "packed_ids": [
+        "ev1_3d613ed8ca0c67b91cbfd505a68d88a59a5f8268756f50ed30b7d274d8f4eaa7",
+        "ev1_309f5830ab0bcb72c3e99fe264176da15aa9ac4f123029612d9e5bae34555c2c",
+        "ev1_2a93e8bcfc95287c7a8b0c8542eeb3a564aa3d3a917192d13d8f7b8d4ef0c58f"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": false,
+      "ranked_ids": [
+        "ev1_3d613ed8ca0c67b91cbfd505a68d88a59a5f8268756f50ed30b7d274d8f4eaa7",
+        "ev1_309f5830ab0bcb72c3e99fe264176da15aa9ac4f123029612d9e5bae34555c2c",
+        "ev1_2a93e8bcfc95287c7a8b0c8542eeb3a564aa3d3a917192d13d8f7b8d4ef0c58f",
+        "ev1_473112fb1a194e98fb4e56843dd70a272a184bca2219bf521441c0a68a9b190f",
+        "ev1_9cdd01ed9922d60953b6e0d1641fc3b9e2707f2a0202f9a4ce4d9f69e7323151"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "cross-paper",
+      "first_rank": 1,
+      "groups": 2,
+      "id": "HX21",
+      "pack_groups": 1,
+      "packed_characters": 1179,
+      "packed_ids": [
+        "ev1_323d6c671c233ba07c2cd7049d663db2802e4a0def516ccbce7964339a340d13",
+        "ev1_fcba0a40da4043ba7ab65c1f3c76f5020f5cb54cb69f6a68f00bb317c52ef8c1",
+        "ev1_19f62a83548b80dafeb796d0412ccdc0b22eb10afb6a8cfcd871f72e0c8200e6"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": false,
+      "ranked_ids": [
+        "ev1_323d6c671c233ba07c2cd7049d663db2802e4a0def516ccbce7964339a340d13",
+        "ev1_fcba0a40da4043ba7ab65c1f3c76f5020f5cb54cb69f6a68f00bb317c52ef8c1",
+        "ev1_19f62a83548b80dafeb796d0412ccdc0b22eb10afb6a8cfcd871f72e0c8200e6",
+        "ev1_08cfd83c229373ae240fff9d35312e6737832566650bb91a9a9fdcf73bcc0548",
+        "ev1_9477c68aef966ede7f3caeeeb21a9180268fd5ac32c69ce84136eba780d6531c"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "cross-paper",
+      "first_rank": null,
+      "groups": 2,
+      "id": "HX21",
+      "pack_groups": 0,
+      "packed_characters": 1018,
+      "packed_ids": [
+        "ev1_473112fb1a194e98fb4e56843dd70a272a184bca2219bf521441c0a68a9b190f",
+        "ev1_ce2aff6dfc91683e171d3652b45d1bdf31bac98f5692c46b62d06f74518b0926",
+        "ev1_9477c68aef966ede7f3caeeeb21a9180268fd5ac32c69ce84136eba780d6531c"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": false,
+      "ranked_ids": [
+        "ev1_473112fb1a194e98fb4e56843dd70a272a184bca2219bf521441c0a68a9b190f",
+        "ev1_ce2aff6dfc91683e171d3652b45d1bdf31bac98f5692c46b62d06f74518b0926",
+        "ev1_9477c68aef966ede7f3caeeeb21a9180268fd5ac32c69ce84136eba780d6531c",
+        "ev1_19f62a83548b80dafeb796d0412ccdc0b22eb10afb6a8cfcd871f72e0c8200e6",
+        "ev1_309f5830ab0bcb72c3e99fe264176da15aa9ac4f123029612d9e5bae34555c2c"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "current-bm25",
+      "category": "cross-paper",
+      "first_rank": 1,
+      "groups": 2,
+      "id": "HX22",
+      "pack_groups": 1,
+      "packed_characters": 905,
+      "packed_ids": [
+        "ev1_ead26fce77fc3602995ad2054f24f383608d3cc46e63bfe47681a3af07bf1392",
+        "ev1_245ac16642adfc4abdefb12351b1e97006b507ecfafe1e868d62c7b39045365e",
+        "ev1_f665ab7c5c0167a99fa3ca2dd076ad7a0201d8b8b165e38b351a08704e82aefd"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": false,
+      "ranked_ids": [
+        "ev1_ead26fce77fc3602995ad2054f24f383608d3cc46e63bfe47681a3af07bf1392",
+        "ev1_245ac16642adfc4abdefb12351b1e97006b507ecfafe1e868d62c7b39045365e",
+        "ev1_f665ab7c5c0167a99fa3ca2dd076ad7a0201d8b8b165e38b351a08704e82aefd",
+        "ev1_4c93794d97ec5e8ac3d519651e66b9df9b1cced0081a5b2c54721aa1be9cae22",
+        "ev1_f9677dad70ad500ca03709658fb633db0b69af3ff88c5b9d4f52aa4bd71da1f3"
+      ],
+      "top5_groups": 2
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "cross-paper",
+      "first_rank": 3,
+      "groups": 2,
+      "id": "HX22",
+      "pack_groups": 1,
+      "packed_characters": 1069,
+      "packed_ids": [
+        "ev1_6c6b711fc197c40b09e92830df43c9188ba15881f375a63206811a31400da17f",
+        "ev1_42f0f5f7ce05ef6ac9715a0de567bfa3dbbe63f2f47afdae5a9d39047c6ab8fb",
+        "ev1_ead26fce77fc3602995ad2054f24f383608d3cc46e63bfe47681a3af07bf1392"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": false,
+      "ranked_ids": [
+        "ev1_6c6b711fc197c40b09e92830df43c9188ba15881f375a63206811a31400da17f",
+        "ev1_42f0f5f7ce05ef6ac9715a0de567bfa3dbbe63f2f47afdae5a9d39047c6ab8fb",
+        "ev1_ead26fce77fc3602995ad2054f24f383608d3cc46e63bfe47681a3af07bf1392",
+        "ev1_58a1d8f18fa58ffba42e1e606da4e48daf45f0af9a69312a4b7756201399b2df",
+        "ev1_2846e8ed9bd5b56a61e62343bb74bfbc66df39c3143230aafebf7284bcda8c54"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "cross-paper",
+      "first_rank": 1,
+      "groups": 2,
+      "id": "HX22",
+      "pack_groups": 1,
+      "packed_characters": 1057,
+      "packed_ids": [
+        "ev1_ead26fce77fc3602995ad2054f24f383608d3cc46e63bfe47681a3af07bf1392",
+        "ev1_58a1d8f18fa58ffba42e1e606da4e48daf45f0af9a69312a4b7756201399b2df",
+        "ev1_6c6b711fc197c40b09e92830df43c9188ba15881f375a63206811a31400da17f"
+      ],
+      "pool_groups": 2,
+      "positive": true,
+      "primary": false,
+      "ranked_ids": [
+        "ev1_ead26fce77fc3602995ad2054f24f383608d3cc46e63bfe47681a3af07bf1392",
+        "ev1_58a1d8f18fa58ffba42e1e606da4e48daf45f0af9a69312a4b7756201399b2df",
+        "ev1_6c6b711fc197c40b09e92830df43c9188ba15881f375a63206811a31400da17f",
+        "ev1_04a2bca5258bdeb20ab709646b1e33af908d6d4294bba8b28628a8432ff3fe73",
+        "ev1_42f0f5f7ce05ef6ac9715a0de567bfa3dbbe63f2f47afdae5a9d39047c6ab8fb"
+      ],
+      "top5_groups": 1
+    },
+    {
+      "arm": "current-bm25",
+      "category": "no-answer",
+      "first_rank": null,
+      "groups": 0,
+      "id": "HX23",
+      "pack_groups": 0,
+      "packed_characters": 982,
+      "packed_ids": [
+        "ev1_309f5830ab0bcb72c3e99fe264176da15aa9ac4f123029612d9e5bae34555c2c",
+        "ev1_f06381d816485a64039a029391fc7c63d660ff8e40e3fc3d20d23ef34abca312",
+        "ev1_28efb1be721d868c42a231f5d75ab453f78a137a5e2de261dc68ab0ea999ba4d"
+      ],
+      "pool_groups": 0,
+      "positive": false,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_309f5830ab0bcb72c3e99fe264176da15aa9ac4f123029612d9e5bae34555c2c",
+        "ev1_f06381d816485a64039a029391fc7c63d660ff8e40e3fc3d20d23ef34abca312",
+        "ev1_28efb1be721d868c42a231f5d75ab453f78a137a5e2de261dc68ab0ea999ba4d",
+        "ev1_bb5591c8963db4377025290c3b2d499bae6f2f898529a210eb0487e978f32447",
+        "ev1_285615c065906206c88b82d74e5312223d804ca1354030dbcda2c777e92ef0d7"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "no-answer",
+      "first_rank": null,
+      "groups": 0,
+      "id": "HX23",
+      "pack_groups": 0,
+      "packed_characters": 993,
+      "packed_ids": [
+        "ev1_ea0b42936c2d16228a1ee276316fc497102b3425ee0c5d6228d5a16d67759cb9",
+        "ev1_50cf1756f4e3dae8d930b7280dc088f2cb19bc9f85da6245f5a60c6f8eb9b757",
+        "ev1_b9b0b2171c24f23e4e0b088a9575517c0f3ab034498c42d1738ff1b269a348d8"
+      ],
+      "pool_groups": 0,
+      "positive": false,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_ea0b42936c2d16228a1ee276316fc497102b3425ee0c5d6228d5a16d67759cb9",
+        "ev1_50cf1756f4e3dae8d930b7280dc088f2cb19bc9f85da6245f5a60c6f8eb9b757",
+        "ev1_b9b0b2171c24f23e4e0b088a9575517c0f3ab034498c42d1738ff1b269a348d8",
+        "ev1_bb5591c8963db4377025290c3b2d499bae6f2f898529a210eb0487e978f32447",
+        "ev1_ce048b09c6973b7360b280e723f7871c2873b46b29f843ddbadb122f80adbe10"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "no-answer",
+      "first_rank": null,
+      "groups": 0,
+      "id": "HX23",
+      "pack_groups": 0,
+      "packed_characters": 1107,
+      "packed_ids": [
+        "ev1_bb5591c8963db4377025290c3b2d499bae6f2f898529a210eb0487e978f32447",
+        "ev1_ea0b42936c2d16228a1ee276316fc497102b3425ee0c5d6228d5a16d67759cb9",
+        "ev1_ce048b09c6973b7360b280e723f7871c2873b46b29f843ddbadb122f80adbe10"
+      ],
+      "pool_groups": 0,
+      "positive": false,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_bb5591c8963db4377025290c3b2d499bae6f2f898529a210eb0487e978f32447",
+        "ev1_ea0b42936c2d16228a1ee276316fc497102b3425ee0c5d6228d5a16d67759cb9",
+        "ev1_ce048b09c6973b7360b280e723f7871c2873b46b29f843ddbadb122f80adbe10",
+        "ev1_04e44027d12a15d49a61dc58ff7436c8fb96a29c3dce9e9c53a222550adc237e",
+        "ev1_285615c065906206c88b82d74e5312223d804ca1354030dbcda2c777e92ef0d7"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "current-bm25",
+      "category": "no-answer",
+      "first_rank": null,
+      "groups": 0,
+      "id": "HX24",
+      "pack_groups": 0,
+      "packed_characters": 1280,
+      "packed_ids": [
+        "ev1_08cfd83c229373ae240fff9d35312e6737832566650bb91a9a9fdcf73bcc0548",
+        "ev1_fcba0a40da4043ba7ab65c1f3c76f5020f5cb54cb69f6a68f00bb317c52ef8c1",
+        "ev1_6216d05b8716f9ee35e102620f340b11453458739ddc4bb00db7d4cfea479a73"
+      ],
+      "pool_groups": 0,
+      "positive": false,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_08cfd83c229373ae240fff9d35312e6737832566650bb91a9a9fdcf73bcc0548",
+        "ev1_fcba0a40da4043ba7ab65c1f3c76f5020f5cb54cb69f6a68f00bb317c52ef8c1",
+        "ev1_6216d05b8716f9ee35e102620f340b11453458739ddc4bb00db7d4cfea479a73",
+        "ev1_ef87269795a9c0ae6d322dfaed0a45104895fe0b44691e6a1c0a979d09f686aa",
+        "ev1_89b2e8edaabcc3c90116c95caa1305fafa50a78d1ac397f7a9ec4cd60ebed03a"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "no-answer",
+      "first_rank": null,
+      "groups": 0,
+      "id": "HX24",
+      "pack_groups": 0,
+      "packed_characters": 1092,
+      "packed_ids": [
+        "ev1_fcba0a40da4043ba7ab65c1f3c76f5020f5cb54cb69f6a68f00bb317c52ef8c1",
+        "ev1_14c412d417b85c9422b638a7e50edd1a5148488e1eabd318483dd333104323e3",
+        "ev1_5c624cdb35e34421aed803a45eae47b75cececd71807dfe4e4cc02eda03cf714"
+      ],
+      "pool_groups": 0,
+      "positive": false,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_fcba0a40da4043ba7ab65c1f3c76f5020f5cb54cb69f6a68f00bb317c52ef8c1",
+        "ev1_14c412d417b85c9422b638a7e50edd1a5148488e1eabd318483dd333104323e3",
+        "ev1_5c624cdb35e34421aed803a45eae47b75cececd71807dfe4e4cc02eda03cf714",
+        "ev1_5cab0437cfd18c641346e33f2a4de60e777d69b5e26abaa07acb7e8a0e943872",
+        "ev1_b327440d21a02b3dd1e7fe6fa58bcd0bf3e38e39491400bca713e1138a340d84"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "no-answer",
+      "first_rank": null,
+      "groups": 0,
+      "id": "HX24",
+      "pack_groups": 0,
+      "packed_characters": 1285,
+      "packed_ids": [
+        "ev1_fcba0a40da4043ba7ab65c1f3c76f5020f5cb54cb69f6a68f00bb317c52ef8c1",
+        "ev1_08cfd83c229373ae240fff9d35312e6737832566650bb91a9a9fdcf73bcc0548",
+        "ev1_14c412d417b85c9422b638a7e50edd1a5148488e1eabd318483dd333104323e3"
+      ],
+      "pool_groups": 0,
+      "positive": false,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_fcba0a40da4043ba7ab65c1f3c76f5020f5cb54cb69f6a68f00bb317c52ef8c1",
+        "ev1_08cfd83c229373ae240fff9d35312e6737832566650bb91a9a9fdcf73bcc0548",
+        "ev1_14c412d417b85c9422b638a7e50edd1a5148488e1eabd318483dd333104323e3",
+        "ev1_5c624cdb35e34421aed803a45eae47b75cececd71807dfe4e4cc02eda03cf714",
+        "ev1_ef87269795a9c0ae6d322dfaed0a45104895fe0b44691e6a1c0a979d09f686aa"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "current-bm25",
+      "category": "no-answer",
+      "first_rank": null,
+      "groups": 0,
+      "id": "HX25",
+      "pack_groups": 0,
+      "packed_characters": 1138,
+      "packed_ids": [
+        "ev1_3a911e6550154c2ea497839a32e4bd92b6442e04a200d526fde0a4b115929a35",
+        "ev1_9cdd01ed9922d60953b6e0d1641fc3b9e2707f2a0202f9a4ce4d9f69e7323151",
+        "ev1_3a2cfc72e93b3eb14bf4f075e79a6556894b1ace3955652effb93cda62c5625d"
+      ],
+      "pool_groups": 0,
+      "positive": false,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_3a911e6550154c2ea497839a32e4bd92b6442e04a200d526fde0a4b115929a35",
+        "ev1_9cdd01ed9922d60953b6e0d1641fc3b9e2707f2a0202f9a4ce4d9f69e7323151",
+        "ev1_3a2cfc72e93b3eb14bf4f075e79a6556894b1ace3955652effb93cda62c5625d",
+        "ev1_473112fb1a194e98fb4e56843dd70a272a184bca2219bf521441c0a68a9b190f",
+        "ev1_211b02d51e6e6846de26ee86d971e2ed08f1d308f69d2e406eac129f252ed0b4"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "no-answer",
+      "first_rank": null,
+      "groups": 0,
+      "id": "HX25",
+      "pack_groups": 0,
+      "packed_characters": 1041,
+      "packed_ids": [
+        "ev1_ce2aff6dfc91683e171d3652b45d1bdf31bac98f5692c46b62d06f74518b0926",
+        "ev1_7c6bbce314fbab0747fd81d7538bcf755258d08930b0fa5e79cc29eae4167c54",
+        "ev1_211b02d51e6e6846de26ee86d971e2ed08f1d308f69d2e406eac129f252ed0b4"
+      ],
+      "pool_groups": 0,
+      "positive": false,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_ce2aff6dfc91683e171d3652b45d1bdf31bac98f5692c46b62d06f74518b0926",
+        "ev1_7c6bbce314fbab0747fd81d7538bcf755258d08930b0fa5e79cc29eae4167c54",
+        "ev1_211b02d51e6e6846de26ee86d971e2ed08f1d308f69d2e406eac129f252ed0b4",
+        "ev1_2a93e8bcfc95287c7a8b0c8542eeb3a564aa3d3a917192d13d8f7b8d4ef0c58f",
+        "ev1_6540092c88ea12ee711ea65779583d82b9d70d3d51939b0eda2370bfb2434416"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "no-answer",
+      "first_rank": null,
+      "groups": 0,
+      "id": "HX25",
+      "pack_groups": 0,
+      "packed_characters": 1222,
+      "packed_ids": [
+        "ev1_211b02d51e6e6846de26ee86d971e2ed08f1d308f69d2e406eac129f252ed0b4",
+        "ev1_3a911e6550154c2ea497839a32e4bd92b6442e04a200d526fde0a4b115929a35",
+        "ev1_2a93e8bcfc95287c7a8b0c8542eeb3a564aa3d3a917192d13d8f7b8d4ef0c58f"
+      ],
+      "pool_groups": 0,
+      "positive": false,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_211b02d51e6e6846de26ee86d971e2ed08f1d308f69d2e406eac129f252ed0b4",
+        "ev1_3a911e6550154c2ea497839a32e4bd92b6442e04a200d526fde0a4b115929a35",
+        "ev1_2a93e8bcfc95287c7a8b0c8542eeb3a564aa3d3a917192d13d8f7b8d4ef0c58f",
+        "ev1_7c6bbce314fbab0747fd81d7538bcf755258d08930b0fa5e79cc29eae4167c54",
+        "ev1_3a2cfc72e93b3eb14bf4f075e79a6556894b1ace3955652effb93cda62c5625d"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "current-bm25",
+      "category": "no-answer",
+      "first_rank": null,
+      "groups": 0,
+      "id": "HX26",
+      "pack_groups": 0,
+      "packed_characters": 693,
+      "packed_ids": [
+        "ev1_d5889c487bc50857db33b3028716c249c35625ee516b97fecafd6f33387b735f",
+        "ev1_3927362cd61c5f3fa582280cbe2e033d888211361419cc4dec4cbe0fc1a477ce",
+        "ev1_7850e2541da2ec4173c9bd630adbd48228de01b0989a0c38ea4dd63d8fa9a0c7"
+      ],
+      "pool_groups": 0,
+      "positive": false,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_d5889c487bc50857db33b3028716c249c35625ee516b97fecafd6f33387b735f",
+        "ev1_3927362cd61c5f3fa582280cbe2e033d888211361419cc4dec4cbe0fc1a477ce",
+        "ev1_7850e2541da2ec4173c9bd630adbd48228de01b0989a0c38ea4dd63d8fa9a0c7",
+        "ev1_6635f432abbd76e3a70124296dabddaf6dba34b2be03bbe65fafb60d28cb2818",
+        "ev1_3e6afc58e30af46c028bd5ea44245c678e3224f2414f8d46cf4f410ad9906af7"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "no-answer",
+      "first_rank": null,
+      "groups": 0,
+      "id": "HX26",
+      "pack_groups": 0,
+      "packed_characters": 721,
+      "packed_ids": [
+        "ev1_2fa6890771d84b5c4e3e42508b1b884f919665c4c3d4140403945b318ae085cf",
+        "ev1_aa4c8da7814324e04f9252972f2326298793f20b7f556d1f22731328035ec29f",
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d"
+      ],
+      "pool_groups": 0,
+      "positive": false,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_2fa6890771d84b5c4e3e42508b1b884f919665c4c3d4140403945b318ae085cf",
+        "ev1_aa4c8da7814324e04f9252972f2326298793f20b7f556d1f22731328035ec29f",
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d",
+        "ev1_ea30c3e9e5eb04acfc89574ce8bf29ca1314629e251a15beaf00c750a1feae84",
+        "ev1_3927362cd61c5f3fa582280cbe2e033d888211361419cc4dec4cbe0fc1a477ce"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "no-answer",
+      "first_rank": null,
+      "groups": 0,
+      "id": "HX26",
+      "pack_groups": 0,
+      "packed_characters": 764,
+      "packed_ids": [
+        "ev1_3927362cd61c5f3fa582280cbe2e033d888211361419cc4dec4cbe0fc1a477ce",
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d",
+        "ev1_456ba8874f50cfd69ce047a869f4d7f88929cea61e238bd2b6e334f096795dfb"
+      ],
+      "pool_groups": 0,
+      "positive": false,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_3927362cd61c5f3fa582280cbe2e033d888211361419cc4dec4cbe0fc1a477ce",
+        "ev1_aae5b7b437734243b34e07d2a754d5ec5248a2fd179aee24e1ad4b5f822ccf0d",
+        "ev1_456ba8874f50cfd69ce047a869f4d7f88929cea61e238bd2b6e334f096795dfb",
+        "ev1_0bd004711bdac02169e1f4e2a4541bb6aa58d3be70c14e9b46967b13d0cfd921",
+        "ev1_2fa6890771d84b5c4e3e42508b1b884f919665c4c3d4140403945b318ae085cf"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "current-bm25",
+      "category": "no-answer",
+      "first_rank": null,
+      "groups": 0,
+      "id": "HX27",
+      "pack_groups": 0,
+      "packed_characters": 506,
+      "packed_ids": [
+        "ev1_46d6fdbc60b40b59204b126ac9b2c4cc703e530bfc7acd00f101d251a435fb30",
+        "ev1_ac9d7038b4ac5bd78818e9ee0ec17092772337686aacd6bd7809bf92eaac49cc",
+        "ev1_daf47d50b1391758eb7b0610f0aa9d4dfba5c974ec61f371c52f1b1e290060ef"
+      ],
+      "pool_groups": 0,
+      "positive": false,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_46d6fdbc60b40b59204b126ac9b2c4cc703e530bfc7acd00f101d251a435fb30",
+        "ev1_ac9d7038b4ac5bd78818e9ee0ec17092772337686aacd6bd7809bf92eaac49cc",
+        "ev1_daf47d50b1391758eb7b0610f0aa9d4dfba5c974ec61f371c52f1b1e290060ef",
+        "ev1_a4a05afd76d05718772ecea665e0872f9763867967a4a498ccc5518a9df341eb",
+        "ev1_5515ab59209e09cde2c5f55c2fdcec9fa968cf9877569faa8a4e5bcdd12d4368"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "dense-minilm",
+      "category": "no-answer",
+      "first_rank": null,
+      "groups": 0,
+      "id": "HX27",
+      "pack_groups": 0,
+      "packed_characters": 467,
+      "packed_ids": [
+        "ev1_5515ab59209e09cde2c5f55c2fdcec9fa968cf9877569faa8a4e5bcdd12d4368",
+        "ev1_c880bddd41f11c04f57765160d9fa859fecf9207b764f75546b8a452b6a6151c",
+        "ev1_2ade35a53e183e81f7a32bd4a6309b4a231688b6f19049737dd82baed2e2f075"
+      ],
+      "pool_groups": 0,
+      "positive": false,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_5515ab59209e09cde2c5f55c2fdcec9fa968cf9877569faa8a4e5bcdd12d4368",
+        "ev1_c880bddd41f11c04f57765160d9fa859fecf9207b764f75546b8a452b6a6151c",
+        "ev1_2ade35a53e183e81f7a32bd4a6309b4a231688b6f19049737dd82baed2e2f075",
+        "ev1_02c859e5601239221f9098a6e185622e9ae56b951a04581e4b91e92efb2f2387",
+        "ev1_1cfe2e32372822fd0e3ff7e77dccd4932add2c1f546b821a7aae7bd653349ab2"
+      ],
+      "top5_groups": 0
+    },
+    {
+      "arm": "hybrid-rrf",
+      "category": "no-answer",
+      "first_rank": null,
+      "groups": 0,
+      "id": "HX27",
+      "pack_groups": 0,
+      "packed_characters": 405,
+      "packed_ids": [
+        "ev1_5515ab59209e09cde2c5f55c2fdcec9fa968cf9877569faa8a4e5bcdd12d4368",
+        "ev1_1cfe2e32372822fd0e3ff7e77dccd4932add2c1f546b821a7aae7bd653349ab2",
+        "ev1_46d6fdbc60b40b59204b126ac9b2c4cc703e530bfc7acd00f101d251a435fb30"
+      ],
+      "pool_groups": 0,
+      "positive": false,
+      "primary": true,
+      "ranked_ids": [
+        "ev1_5515ab59209e09cde2c5f55c2fdcec9fa968cf9877569faa8a4e5bcdd12d4368",
+        "ev1_1cfe2e32372822fd0e3ff7e77dccd4932add2c1f546b821a7aae7bd653349ab2",
+        "ev1_46d6fdbc60b40b59204b126ac9b2c4cc703e530bfc7acd00f101d251a435fb30",
+        "ev1_5e07922f9c9d4f97d573bdfdf4e503ea3e29253959ec4572e78113cce5c3bbca",
+        "ev1_ac9d7038b4ac5bd78818e9ee0ec17092772337686aacd6bd7809bf92eaac49cc"
+      ],
+      "top5_groups": 0
+    }
+  ],
+  "scope_checks": 12,
+  "semantic_gate_passed": false,
+  "summary": {
+    "full": {
+      "current-bm25": {
+        "controls": 5,
+        "labeled_groups": 32,
+        "mrr5": 0.581060606060606,
+        "n": 27,
+        "nonempty_controls": 5,
+        "packed_complete": 9,
+        "packed_groups": 15,
+        "pool_complete": 22,
+        "positive": 22,
+        "top1_any": 11,
+        "top5_any": 16,
+        "top5_complete": 12,
+        "top5_groups": 19
+      },
+      "dense-minilm": {
+        "controls": 5,
+        "labeled_groups": 32,
+        "mrr5": 0.6174242424242424,
+        "n": 27,
+        "nonempty_controls": 5,
+        "packed_complete": 9,
+        "packed_groups": 16,
+        "pool_complete": 22,
+        "positive": 22,
+        "top1_any": 12,
+        "top5_any": 16,
+        "top5_complete": 9,
+        "top5_groups": 17
+      },
+      "hybrid-rrf": {
+        "controls": 5,
+        "labeled_groups": 32,
+        "mrr5": 0.6545454545454545,
+        "n": 27,
+        "nonempty_controls": 5,
+        "packed_complete": 9,
+        "packed_groups": 17,
+        "pool_complete": 22,
+        "positive": 22,
+        "top1_any": 12,
+        "top5_any": 19,
+        "top5_complete": 11,
+        "top5_groups": 20
+      }
+    },
+    "primary": {
+      "current-bm25": {
+        "controls": 5,
+        "labeled_groups": 20,
+        "mrr5": 0.6114583333333333,
+        "n": 21,
+        "nonempty_controls": 5,
+        "packed_complete": 9,
+        "packed_groups": 11,
+        "pool_complete": 16,
+        "positive": 16,
+        "top1_any": 9,
+        "top5_any": 12,
+        "top5_complete": 11,
+        "top5_groups": 14
+      },
+      "dense-minilm": {
+        "controls": 5,
+        "labeled_groups": 20,
+        "mrr5": 0.5625,
+        "n": 21,
+        "nonempty_controls": 5,
+        "packed_complete": 8,
+        "packed_groups": 10,
+        "pool_complete": 16,
+        "positive": 16,
+        "top1_any": 8,
+        "top5_any": 10,
+        "top5_complete": 8,
+        "top5_groups": 10
+      },
+      "hybrid-rrf": {
+        "controls": 5,
+        "labeled_groups": 20,
+        "mrr5": 0.61875,
+        "n": 21,
+        "nonempty_controls": 5,
+        "packed_complete": 9,
+        "packed_groups": 12,
+        "pool_complete": 16,
+        "positive": 16,
+        "top1_any": 8,
+        "top5_any": 14,
+        "top5_complete": 11,
+        "top5_groups": 15
+      }
+    }
+  }
+}

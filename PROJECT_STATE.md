@@ -2264,3 +2264,11 @@ rights remain gating dependencies.
   0/1. E3 oracle cause split: complete7, missing public pool9, pack budget1,
   rank missing packable set6, packing order1. No default production change,
   no answer quality or blind/gold benchmark claim.
+
+- Independent semantic retrieval: 27 independently authored/reviewed public
+  B evidence questions, primary 21 after excluding six known overlaps (16
+  positive/5 controls). Official fixed Apache-2.0 L6 MiniLM quantized CPU
+  ONNX, 22 verified PyPI wheel hashes, 12 scope checks each run, two
+  identical 81 rank/pack rows and vector bytes. BM25/dense/RRF primary
+  Top5 complete11/8/11, packed complete9/8/9, RRF partial groups11→12 but
+  all controls nonempty. Gate fails; no default adoption or live mutation.
